@@ -28,6 +28,11 @@ test('built fan homepage, guides and hashed game run without remote images', {ti
     await page.getByRole('heading', {level: 1}).waitFor();
     assert.match(await page.locator('.fan-notice').textContent(), /inoffizielles Fanprojekt/);
     assert.equal(requests.filter(url => /engine\/|data\/|https:\/\//.test(url)).length, 0, 'Homepage must not load game or external assets');
+    for (const selector of ['.topbar nav', '.hero .actions']) {
+      const link = page.locator(selector).getByRole('link', {name: /V3 spielen/});
+      assert.equal(await link.getAttribute('href'), 'v3.html');
+      assert.equal(await link.isVisible(), true, 'V3 must be accessible directly from ' + selector);
+    }
     await page.waitForFunction(()=>[...document.querySelectorAll('.home-starter img')].every(image=>image.complete&&image.naturalWidth===298));
     assert.equal(await page.locator('.home-editions [data-banner-edition]').count(),6);
     for(const banner of await page.locator('.home-editions .edition-banner-art').all()){
@@ -41,6 +46,10 @@ test('built fan homepage, guides and hashed game run without remote images', {ti
     }
     await page.setViewportSize({width: 390, height: 844});
     await page.screenshot({path: '.hosting-qa-mobile.png', fullPage: true});
+    await page.locator('.hero .actions').getByRole('link', {name: /V3 spielen/}).click();
+    await page.waitForFunction(() => !document.querySelector('#start').disabled);
+    assert.match(await page.title(), /Trainer V3/);
+    await page.goto(origin + '/');
     await page.getByRole('link', {name: 'Anleitungen', exact: true}).click();
     for (const name of ['schnellstart', 'spielzug', 'kampf', 'a-new-hope','hoth','dagobah','cloud-city']) {
       await page.goto(origin + '/anleitungen/' + name + '.html');

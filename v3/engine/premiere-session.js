@@ -103,19 +103,16 @@ function recirculate(side){
 function recirculateBoth(){recirculate('Light');recirculate('Dark')}
 
 function cardAbility(c){
- if(c?.asleep)return 0;
- if(isHoloUnit(c))return printedBattleDestiny(c);
- if(isBantha(c))return 0.5;
- if(hothEnabled()&&c?.id==='Light:2480')return 0.25;
+ if(c?.asleep)return V3CombatTrace.fixed('ability',c.ability??0,0,c,'Schläft: Ability 0');
+ if(isHoloUnit(c))return V3CombatTrace.term('ability',printedBattleDestiny(c),c,'Hologramm: Destiny als Ability');
+ if(isBantha(c))return V3CombatTrace.term('ability',0.5,c,'Bantha: Ability ½');
+ if(hothEnabled()&&c?.id==='Light:2480')return V3CombatTrace.term('ability',0.25,c,'Tauntaun: Ability ¼');
  const pilot=permanentPilotAbility(c);
- if(pilot!==null){
-  const slot=state?.locations?.findIndex((_,i)=>state.light?.[i]?.includes(c)||state.dark?.[i]?.includes(c))??-1;
-  return slot>=0&&landedAt(c,slot)?0:pilot;
- }
- // Droids have no ability, counting as zero in comparisons; unknown other ability stays unknown.
- if(Number.isFinite(c?.ability))return c.ability*tonnikaFactor(c);
- if(isDroid(c)||['Vehicle','Starship','Creature'].includes(c?.type))return 0;
- return null;
+ if(pilot!==null){const slot=state?.locations?.findIndex((_,i)=>state.light?.[i]?.includes(c)||state.dark?.[i]?.includes(c))??-1;
+  return slot>=0&&landedAt(c,slot)?V3CombatTrace.fixed('ability',pilot,0,c,'Gelandet: Pilot-Ability 0'):V3CombatTrace.term('ability',pilot,c,'Permanenter Pilot');}
+ if(Number.isFinite(c?.ability)){const factor=tonnikaFactor(c);V3CombatTrace.term('ability',c.ability,c,'Grundwert Ability');V3CombatTrace.term('ability',c.ability*(factor-1),c,'Tonnika Sisters: Zahlenwert verdoppelt');return c.ability*factor;}
+ if(isDroid(c)||['Vehicle','Starship','Creature'].includes(c?.type))return V3CombatTrace.term('ability',0,c,isDroid(c)?'Droide: keine Ability':'Keine eigene Ability');
+ return V3CombatTrace.term('ability',null,c,'Ability unbekannt');
 }
 
 function confirmedPresence(side,i){return state?PremiereLocations.presence(state,side,i,cardAbility):false}
@@ -686,12 +683,8 @@ function adjacentSites(from,to){
 
 function sentryModifier(side,slot,mode){
  if((currentGame()?.cardRulesVersion??latestCardRulesVersion)<21||!state.locationEffects)return 0;
- return Object.keys(state.locationEffects).some(index=>{
-  const site=Number(index);
-  return (site===slot||adjacentSites(site,slot))&&PremiereLocations.effectsAt(state,site).some(effect=>
-   effect.sentryMode===mode&&!PremiereUnits.textSuppressed(effect.card)&&
-   (mode==='power'?effect.card.side===side:effect.card.side!==side));
- })?1:0;
+ const site=Object.keys(state.locationEffects).find(index=>{const at=Number(index);return (at===slot||adjacentSites(at,slot))&&PremiereLocations.effectsAt(state,at).some(effect=>effect.sentryMode===mode&&!PremiereUnits.textSuppressed(effect.card)&&(mode==='power'?effect.card.side===side:effect.card.side!==side));});
+ if(site===undefined)return 0;const source=PremiereLocations.effectsAt(state,Number(site)).find(effect=>effect.sentryMode===mode&&!PremiereUnits.textSuppressed(effect.card)&&(mode==='power'?effect.card.side===side:effect.card.side!==side));return mode==='power'?combatTerm(1,source.card,'Sentry Mode','teamPower',Number(site)):1;
 }
 
 function landedAt(card,slot){
@@ -706,11 +699,11 @@ function craftStats(card,slot,forMovement=false){
   suspendsPilotText:pilot=>garoufSuspended(pilot,slot)});
  if(stats.powered&&card.type==='Starship'&&card.occupants?.some(({card:unit})=>PremiereUnits.active(unit)&&
    !excludedAtBattle(unit,slot)&&activeCardRules(unit,'ionRepair').length)){
-  stats.power++;
+  stats.power+=combatTerm(1,card.occupants.find(e=>PremiereUnits.active(e.card)&&!excludedAtBattle(e.card,slot)&&activeCardRules(e.card,'ionRepair').length).card,'Karten-Spieltext','craftPower');
   if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver++;
  }
  if(stats.powered)for(const rule of astromechShipRules(card,slot)){
-  stats.power+=rule.power;
+  stats.power+=combatTerm(rule.power,rule.v3Source,'Astromech-Spieltext','craftPower');
   if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver+=rule.maneuver??0;
   if(!card.ionDamage&&Number.isFinite(stats.hyperspeed))stats.hyperspeed+=rule.hyperspeed??0;
  }
@@ -723,42 +716,42 @@ function craftStats(card,slot,forMovement=false){
   }
  }
  if(stats.powered&&card.type==='Vehicle'&&attachments.some(effect=>activeCardRules(effect,'sensorPanel').length)){
-  stats.power++;
+  stats.power+=combatTerm(1,attachments.find(effect=>activeCardRules(effect,'sensorPanel').length),'Karten-Spieltext','craftPower');
   if(Number.isFinite(stats.landspeed))stats.landspeed++;
  }
  for(const modifier of state?.shipManeuvers?.get(card)??[]){
   if(modifier.turn!==state.game.timing.turn)continue;
   if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver+=modifier.maneuver??2;
   if(!card.ionDamage&&Number.isFinite(stats.hyperspeed))stats.hyperspeed+=modifier.hyperspeed??2;
-  stats.power+=modifier.power;
+  stats.power+=combatTerm(modifier.power,modifier.source??card,'Schiff-Manöver','craftPower');
  }
  if(Number.isFinite(stats.maneuver))stats.maneuver=Math.max(0,stats.maneuver);
  if(stats.powered&&isSystem(state.locations[slot])&&characterTraits(card).includes('rebel (starship)')){
   const side=PremiereLocations.findEntry(state,card)?.side;
   const region=locationGroup(state.locations[slot]);
-  const station=side&&PremiereLocations.entries(state,side).some(({card:officer,slot:site,unavailable})=>
+  const station=side&&PremiereLocations.entries(state,side).find(({card:officer,slot:site,unavailable})=>
    !unavailable&&activeCardRules(officer,'warRoomShipPower').length&&isSite(state.locations[site])&&
    sitePlanet(state.locations[site])===region&&/\bwar room\b/.test(locationTitle(state.locations[site]))&&
    PremiereLocations.control(state,side,site,cardAbility)===true);
-  if(station)stats.power++;
+  if(station)stats.power+=combatTerm(1,station.card,'Karten-Spieltext','craftPower');
  }
  if(stats.powered&&locationTitle(state.locations[slot])==='death star'){
   const side=PremiereLocations.findEntry(state,card)?.side;
   if(side&&state.locations.some((site,index)=>isSite(site)&&PremiereLocations.rulesAt(state,index,side,'massassiShipPower')
    .some(rule=>rulesVersion>=rule.since)&&PremiereLocations.control(state,side,index,cardAbility)===true&&
    PremiereLocations.entries(state,side).some(entry=>entry.slot===index&&!entry.unavailable&&
-    characterTraits(entry.card).includes('leader'))))stats.power++;
+    characterTraits(entry.card).includes('leader'))))stats.power+=combatTerm(1,state.locations.find((site,index)=>isSite(site)&&PremiereLocations.rulesAt(state,index,side,'massassiShipPower').some(rule=>rulesVersion>=rule.since)&&PremiereLocations.control(state,side,index,cardAbility)===true&&PremiereLocations.entries(state,side).some(entry=>entry.slot===index&&!entry.unavailable&&characterTraits(entry.card).includes('leader'))),'Karten-Spieltext','craftPower');
  }
  stats.power+=falconModificationBonus(card,forMovement?undefined:slot);
  if(stats.powered)stats.power+=kashyyykCrewBonus(card,slot);
  if(card.side==='Light'&&PremiereUnits.fighter(card)&&PremiereLocations.ruleAt(state,slot,'Light','trenchManeuver')&&Number.isFinite(stats.maneuver))stats.maneuver=Math.max(0,stats.maneuver-2);
- if(lateralDamage(card))stats.power=0;
+ if(lateralDamage(card))stats.power=V3CombatTrace.reset('craftPower',0,targetedUtinniEffects(card).find(effect=>effect.card.id==='Dark:1480')?.card,'Lateral Damage: Power 0');
  if(!stats.powered&&card.id==='Light:1677'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=10){
   stats.maneuver=0;
   stats.hyperspeed=0;
  }
  if(rulesVersion>=24&&!stats.powered&&['Starship','Vehicle'].includes(card.type)){
-  stats.power=0;
+  stats.power=V3CombatTrace.reset('craftPower',0,card,'Nicht einsatzbereit: Power 0');
   stats.armor=Number.isFinite(card.armor)?(card.ionDamage?0:2):null;
   for(const attribute of ['maneuver','hyperspeed','landspeed']){
    if(Number.isFinite(card[attribute]))stats[attribute]=0;
@@ -773,7 +766,7 @@ function astromechShipRules(card,slot){
  return (card.occupants??[]).flatMap(({card:unit})=>{
   if(!PremiereUnits.active(unit)||excludedAtBattle(unit,slot))return [];
   return activeCardRules(unit,'astromechShipStats').filter(rule=>rule.fighter&&PremiereUnits.fighter(card)||
-   rule.capital&&PremiereUnits.capital(card)&&(unit.owner??unit.side)===side).map(rule=>rule.redFive?{...rule,power:card.id==='Light:2061'?3:2,maneuver:card.id==='Light:2061'?3:2,hyperspeed:card.id==='Light:2061'?3:2}:rule);
+   rule.capital&&PremiereUnits.capital(card)&&(unit.owner??unit.side)===side).map(rule=>rule.redFive?{...rule,v3Source:V3CombatTrace.ref(unit),power:card.id==='Light:2061'?3:2,maneuver:card.id==='Light:2061'?3:2,hyperspeed:card.id==='Light:2061'?3:2}:{...rule,v3Source:V3CombatTrace.ref(unit)});
  });
 }
 
@@ -781,15 +774,12 @@ function kashyyykCrewBonus(card,slot){
  if(card.type!=='Starship'||(currentGame()?.cardRulesVersion??latestCardRulesVersion)<28)return 0;
  const side=card.controller??card.owner??card.side;
  const rule=side&&PremiereLocations.ruleAt(state,slot,side,'kashyyykCrew');
- return rule&&card.occupants?.some(({card:crew})=>PremiereUnits.active(crew)&&
-  !excludedAtBattle(crew,slot)&&characterTraits(crew).includes('wookiee'))?rule.amount:0;
+ return rule&&card.occupants?.some(({card:crew})=>PremiereUnits.active(crew)&&!excludedAtBattle(crew,slot)&&characterTraits(crew).includes('wookiee'))?combatTerm(rule.amount,state.locations[slot],'Kashyyyk: Wookiee-Besatzung','craftPower',slot):0;
 }
 
 function falconModificationBonus(card,slot){
- if(card.id!=='Light:1677'||!card.occupants?.some(({card,role})=>role==='pilot'&&PremiereUnits.active(card)&&
-  !excludedAtBattle(card,slot)&&
-  /^(han solo|lando calrissian|chewbacca)$/.test(locationTitle(card))))return 0;
- return Math.max(0,...(card.attachments??[]).flatMap(effect=>activeCardRules(effect,'falconModification').map(rule=>rule.amount)));
+ if(card.id!=='Light:1677'||!card.occupants?.some(({card,role})=>role==='pilot'&&PremiereUnits.active(card)&&!excludedAtBattle(card,slot)&&/^(han solo|lando calrissian|chewbacca)$/.test(locationTitle(card))))return 0;
+ const sources=(card.attachments??[]).flatMap(effect=>activeCardRules(effect,'falconModification').map(rule=>({effect,amount:rule.amount}))),amount=Math.max(0,...sources.map(s=>s.amount));return combatTerm(amount,sources.find(s=>s.amount===amount)?.effect,'Falcon-Modifikation','craftPower');
 }
 
 function movementRestriction(card){
@@ -1462,14 +1452,14 @@ function matchesRegisteredTarget(card,target){
 
 function registeredLocationModifier(event,card,side,slot){
  const version=currentGame()?.cardRulesVersion??latestCardRulesVersion;
- return PremiereLocations.rulesAt(state,slot,side,event).filter(rule=>version>=(rule.since??(rule.legacy?0:1))&&matchesRegisteredTarget(card,rule.targets))
-  .reduce((sum,rule)=>sum+rule.amount,0);
+ return PremiereLocations.ruleEntriesAt(state,slot,side,event).filter(({rule})=>version>=(rule.since??(rule.legacy?0:1))&&matchesRegisteredTarget(card,rule.targets))
+  .reduce((sum,{rule,card:source,slot:at,via})=>sum+(event==='power'?combatTerm(rule.amount,source,'Standort-Spieltext','modifierPower',at):rule.amount),0);
 }
 
 function deviceCharacterModifier(card,loc){
  const region=loc?(isSite(loc)?sitePlanet(loc):isSystem(loc)?locationGroup(loc):null):null;
- const bonuses=new Set((card.attachments??[]).flatMap(device=>activeCardRules(device,'device').map(rule=>rule.bonus)));
- return (bonuses.has('tatooine-belt')&&region==='tatooine'?2:0)+(bonuses.has('stormtrooper-belt')?(region==='death star'?2:1):0);
+ const devices=(card.attachments??[]).flatMap(device=>activeCardRules(device,'device').map(rule=>({device,bonus:rule.bonus}))),bonuses=new Set(devices.map(d=>d.bonus));
+ return (bonuses.has('tatooine-belt')&&region==='tatooine'?combatTerm(2,devices.find(d=>d.bonus==='tatooine-belt').device,'Belt auf Tatooine'):0)+(bonuses.has('stormtrooper-belt')?combatTerm(region==='death star'?2:1,devices.find(d=>d.bonus==='stormtrooper-belt').device,'Stormtrooper Belt'):0);
 }
 
 function registeredCharacterModifier(event,card,slot){
@@ -1478,16 +1468,15 @@ function registeredCharacterModifier(event,card,slot){
  const rules=activeCardRules(card,event);
  if(!rules.length)return 0;
  return rules.reduce((total,rule)=>{
-  if(rule.outsideRegion)return total+(region!==rule.outsideRegion?rule.amount:0);
+  if(rule.outsideRegion)return total+(region!==rule.outsideRegion?combatTerm(rule.amount,card,'Spieltext außerhalb der Region'):0);
   if(rule.companions){
    const companion=PremiereGame.sides.some(side=>PremiereLocations.entries(state,side).some(entry=>
     entry.slot===slot&&!entry.unavailable&&rule.companions.includes(entry.card.id)))||
     PremiereLocations.effectsAt(state,slot).some(effect=>rule.companions.includes(effect.card.id));
-   return total+(companion?rule.amount:0);
+   return total+(companion?combatTerm(rule.amount,card,'Spieltext mit Begleitkarte'):0);
   }
   if(rule.eachPresent&&PremiereLocations.present(state,card,slot)){
-   return total+rule.amount*PremiereGame.sides.flatMap(side=>PremiereLocations.presentCards(state,side,slot))
-    .filter(unit=>unit!==card&&matchesRegisteredTarget(unit,rule.eachPresent)).length;
+   return total+combatTerm(rule.amount*PremiereGame.sides.flatMap(side=>PremiereLocations.presentCards(state,side,slot)).filter(unit=>unit!==card&&matchesRegisteredTarget(unit,rule.eachPresent)).length,card,'Spieltext je anwesender Karte');
   }
   return total;
  },0);
@@ -1508,7 +1497,7 @@ function rebelAuraPower(card,side,slot,same){
  if(!['yavin 4','death star'].includes(region)||!same.includes(card)||(currentGame()?.cardRulesVersion??latestCardRulesVersion)<2)return 0;
  const sources=[...same,...PremiereLocations.presentCards(state,PremiereGame.otherSide(side),slot)];
  return sources.filter(unit=>unit!==card).reduce((total,unit)=>total+
-  activeCardRules(unit,'rebelAura').filter(rule=>rule.region===region).reduce((bonus,rule)=>bonus+rule.amount,0),0);
+  activeCardRules(unit,'rebelAura').filter(rule=>rule.region===region).reduce((bonus,rule)=>bonus+combatTerm(rule.amount,unit,'Rebel-Aura'),0),0);
 }
 
 const isNonUniqueTusken=card=>matchesRegisteredTarget(card,'tusken')&&!card.uniquenessLimit&&PremiereUnits.active(card);
@@ -1517,7 +1506,7 @@ function tuskenGroupPower(cards){
  const present=cards.filter(isNonUniqueTusken);
  const [rule]=(currentGame()?.cardRulesVersion??latestCardRulesVersion)<7?activeCardRules(present[0],'tuskenPower'):
   present.flatMap(card=>activeCardRules(card,'tuskenPower'));
- return rule&&present.length>=rule.minimum?rule.groupAmount:0;
+ return rule&&present.length>=rule.minimum?combatTerm(rule.groupAmount,present.find(card=>activeCardRules(card,'tuskenPower').length),'Tusken-Gruppe','teamPower'):0;
 }
 
 function isDroid(c){return String(c?.type||'').toLowerCase()==='character'&&String(c?.subType||'').toLowerCase()==='droid'}
@@ -1531,72 +1520,40 @@ function tooexNightRule(side,slot,event,present=PremiereLocations.presentCards(s
 }
 
 function cardPowerModifier(c,side,siteIndex,ownPresent){
- const disarmed=(PremiereWeapons.disarmed(c)?-1:0)+(hothEnabled()&&state?hothCharacterPower(c,side,siteIndex):0);
+ const add=(n,source=c,label='Eigener Spieltext')=>combatTerm(n,source,label);
+ const disarmed=add(PremiereWeapons.disarmed(c)?-1:0,c,'Entwaffnet')+(hothEnabled()&&state?hothCharacterPower(c,side,siteIndex):0);
  if(!state||!['Light','Dark'].includes(side))return disarmed;
- if(isHoloUnit(c))return holoPowerBonus(c);
- const anhPower=(activeCardRules(c,'brainiac').length?brainiacPower():0)+(c.power??0)*(tonnikaFactor(c)-1)+(activeCardRules(c,'anhCharacter').length?(c.id==='Dark:1126'?1+(c.salt??[]).length:c.id==='Dark:605'?1+(state.soupAbility?.[c.id]??0):0):0);
- const demotion=(c.attachments??[]).flatMap(card=>activeCardRules(card,'demotionPower'))[0]?.amount??0;
- const chewie=activeCardRules(c,'chewbacca').length&&PremiereGame.sides.some(actor=>PremiereLocations.entries(state,actor).some(entry=>entry.slot===siteIndex&&!entry.unavailable&&locationTitle(entry.card)==='han solo'))?1:0;
- let bonus=(c.remoteBonus&&c.remoteBonus.turn===state.game?.timing.turn&&c.remoteBonus.stat==='power'?1:0)+chewie+(c.scoutReactTurn!==undefined&&c.scoutReactTurn===state.game?.timing.turn?2:0)+disarmed+anhPower+demotion+deviceCharacterModifier(c,state.locations?.[siteIndex])+registeredLocationModifier('power',c,side,siteIndex)+lukeLarsPower(c)+PremiereUnits.trainingPower(c)+utinniGearBonus(c,siteIndex)-lukeUtinniPenalty(c);
+ if(isHoloUnit(c))return V3CombatTrace.reset('modifierPower',holoPowerBonus(c),state.locations.find(loc=>loc?.id==='Light:416'),'Clak’dor-Unterstützung');
+ const anhPower=add(activeCardRules(c,'brainiac').length?brainiacPower():0,c,'Brainiac: berechneter Power-Wert')+add((c.power??0)*(tonnikaFactor(c)-1),c,'Tonnika Sisters: Zahlenwert verdoppelt')+add(activeCardRules(c,'anhCharacter').length?(c.id==='Dark:1126'?1+(c.salt??[]).length:c.id==='Dark:605'?1+(state.soupAbility?.[c.id]??0):0):0);
+ const demotionCard=(c.attachments??[]).find(card=>activeCardRules(card,'demotionPower').length),demotion=add(demotionCard?activeCardRules(demotionCard,'demotionPower')[0].amount:0,demotionCard,'Demotion');
+ const chewie=add(activeCardRules(c,'chewbacca').length&&PremiereGame.sides.some(actor=>PremiereLocations.entries(state,actor).some(entry=>entry.slot===siteIndex&&!entry.unavailable&&locationTitle(entry.card)==='han solo'))?1:0,c,'Chewbacca mit Han Solo');
+ let bonus=add(c.remoteBonus&&c.remoteBonus.turn===state.game?.timing.turn&&c.remoteBonus.stat==='power'?1:0,combatSource('Light:2082'),'Remote-Training')+chewie+add(c.scoutReactTurn!==undefined&&c.scoutReactTurn===state.game?.timing.turn?2:0,c,'Scout-React in diesem Zug')+disarmed+anhPower+demotion+deviceCharacterModifier(c,state.locations?.[siteIndex])+registeredLocationModifier('power',c,side,siteIndex)+lukeLarsPower(c)+PremiereUnits.trainingPower(c)+utinniGearBonus(c,siteIndex)-lukeUtinniPenalty(c);
  const [forcePower]=activeCardRules(c,'forceIconPower');
- if(forcePower&&PremiereLocations.present(state,c,siteIndex)){
-  bonus+=forcePower.amount*(PremiereLocations.icons(state,siteIndex,'Dark')??0);
- if(PremiereLocations.conditions(state,siteIndex,side).night)bonus+=forcePower.nightAmount;
- }
+ if(forcePower&&PremiereLocations.present(state,c,siteIndex)){bonus+=add(forcePower.amount*(PremiereLocations.icons(state,siteIndex,'Dark')??0),c,'Power aus Dark-Force-Icons');if(PremiereLocations.conditions(state,siteIndex,side).night)bonus+=add(forcePower.nightAmount,c,'Nighttime-Bonus');}
  if(!state.locations?.[siteIndex]||!isSite(state.locations[siteIndex]))return bonus;
- if(c.type==='Character'&&(PremiereUnits.bountyHunter(c)||PremiereUnits.hasSkill(c,'smuggler')||locationTitle(c)==='greedo')&&
-   siteEntries(siteIndex).some(entry=>entry.side===side&&activeCardRules(entry.card,'rodianAura').length))
-  bonus+=locationTitle(c)==='greedo'?-1:1;
+ if(c.type==='Character'&&(PremiereUnits.bountyHunter(c)||PremiereUnits.hasSkill(c,'smuggler')||locationTitle(c)==='greedo')&&siteEntries(siteIndex).some(entry=>entry.side===side&&activeCardRules(entry.card,'rodianAura').length))bonus+=add(locationTitle(c)==='greedo'?-1:1,siteEntries(siteIndex).find(entry=>entry.side===side&&activeCardRules(entry.card,'rodianAura').length).card,'Rodian-Aura');
  const same=ownPresent??PremiereLocations.presentCards(state,side,siteIndex);
  bonus+=registeredCharacterModifier('characterPower',c,siteIndex)+rebelAuraPower(c,side,siteIndex,same);
  const fly=activeCardRules(c,'tzizvvtPower')[0];
- if(fly&&(/trash compactor$/.test(locationTitle(state.locations[siteIndex]))||sitePlanet(state.locations[siteIndex])==='dagobah'||
-    PremiereLocations.effectsAt(state,siteIndex).some(effect=>locationTitle(effect.card)==='dark waters')||
-    PremiereGame.sides.some(actor=>PremiereLocations.entries(state,actor).some(entry=>entry.slot===siteIndex&&!entry.unavailable&&
-     PremiereUnits.active(entry.card)&&locationTitle(entry.card)==='grand moff tarkin'))))bonus+=fly.amount;
+ if(fly&&(/trash compactor$/.test(locationTitle(state.locations[siteIndex]))||sitePlanet(state.locations[siteIndex])==='dagobah'||PremiereLocations.effectsAt(state,siteIndex).some(effect=>locationTitle(effect.card)==='dark waters')||PremiereGame.sides.some(actor=>PremiereLocations.entries(state,actor).some(entry=>entry.slot===siteIndex&&!entry.unavailable&&PremiereUnits.active(entry.card)&&locationTitle(entry.card)==='grand moff tarkin'))))bonus+=add(fly.amount);
  const guard=activeCardRules(c,'detentionPower').length&&PremiereLocations.findEntry(state,c);
- if(guard&&!guard.unavailable){
-  const title=locationTitle(state.locations[siteIndex]);
-  if(['death star: detention block corridor','death star: detention block control room'].includes(title))bonus+=2;
-  const aliens=PremiereLocations.presentCards(state,PremiereGame.otherSide(side),siteIndex).filter(card=>
-   card.type==='Character'&&(/^Alien\b/.test(card.subType)||characterTraits(card).includes('alien')));
-  if(aliens.length)bonus+=aliens.some(card=>characterTraits(card).some(trait=>['wookiee','talz','ewok'].includes(trait)))?3:2;
- }
- if(PremiereLocations.conditions(state,siteIndex,side).night)bonus+=activeCardRules(c,'nightPower')[0]?.amount??0;
- if(c.attachments?.some(effect=>locationTitle(effect)==="sai'torr kal fas"&&!PremiereUnits.textSuppressed(effect)))
-  bonus+=activeCardRules(c,'saurinProtection')[0]?.amount??0;
- if(activeCardRules(c,'hetStormtrooperPower').length&&
-    !PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,siteIndex).some(unit=>
-     PremiereUnits.active(unit)&&locationTitle(unit)==='reegesk'))){
-  bonus+=siteEntries(siteIndex).filter(entry=>characterTraits(entry.card).includes('stormtrooper')).length;
- }
+ if(guard&&!guard.unavailable){const title=locationTitle(state.locations[siteIndex]);if(['death star: detention block corridor','death star: detention block control room'].includes(title))bonus+=add(2,c,'Detention-Standort');const aliens=PremiereLocations.presentCards(state,PremiereGame.otherSide(side),siteIndex).filter(card=>card.type==='Character'&&(/^Alien\b/.test(card.subType)||characterTraits(card).includes('alien')));if(aliens.length)bonus+=add(aliens.some(card=>characterTraits(card).some(trait=>['wookiee','talz','ewok'].includes(trait)))?3:2,c,'Gegnerische Aliens');}
+ if(PremiereLocations.conditions(state,siteIndex,side).night)bonus+=add(activeCardRules(c,'nightPower')[0]?.amount??0,c,'Nighttime-Spieltext');
+ if(c.attachments?.some(effect=>locationTitle(effect)==="sai'torr kal fas"&&!PremiereUnits.textSuppressed(effect)))bonus+=add(activeCardRules(c,'saurinProtection')[0]?.amount??0,c,'Sai’torr Kal Fas');
+ if(activeCardRules(c,'hetStormtrooperPower').length&&!PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,siteIndex).some(unit=>PremiereUnits.active(unit)&&locationTitle(unit)==='reegesk')))bonus+=add(siteEntries(siteIndex).filter(entry=>characterTraits(entry.card).includes('stormtrooper')).length,c,'Stormtrooper am Standort');
  const myo=activeCardRules(c,'myoPower')[0],entry=myo&&PremiereLocations.findEntry(state,c);
- if(entry&&!entry.unavailable){
-  const place=PremiereLocations.physicalPlace(entry);
-  if(PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,place).some(card=>
-   card!==c&&(locationTitle(card)==="lirin car'n"||PremiereUnits.bountyHunter(card)))))bonus+=myo.amount;
- }
- const [tuskenRule]=activeCardRules(c,'tuskenPower');
- if(tuskenRule&&(same.some(card=>card!==c&&isNonUniqueTusken(card))||
-    ((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=7&&PremiereLocations.presentCards(state,PremiereGame.otherSide(side),siteIndex)
-     .some(isNonUniqueTusken))))bonus+=tuskenRule.amount;
+ if(entry&&!entry.unavailable){const place=PremiereLocations.physicalPlace(entry);if(PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,place).some(card=>card!==c&&(locationTitle(card)==="lirin car'n"||PremiereUnits.bountyHunter(card)))))bonus+=add(myo.amount);}
+ const [tuskenRule]=activeCardRules(c,'tuskenPower');if(tuskenRule&&(same.some(card=>card!==c&&isNonUniqueTusken(card))||((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=7&&PremiereLocations.presentCards(state,PremiereGame.otherSide(side),siteIndex).some(isNonUniqueTusken))))bonus+=add(tuskenRule.amount,c,'Weitere Tusken Raider');
  if(matchesRegisteredTarget(c,'rebel-or-alien')||characterTraits(c).some(x=>/\brebel\b|\balien\b/.test(x))){
-  if((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=14)bonus+=tooexNightRule(side,siteIndex,'nighttimeRebelAlien',same)?.amount??0;
-  else if(side==='Light'&&PremiereLocations.conditions(state,siteIndex,side).night&&sitePlanet(state.locations[siteIndex])&&
-    same.some(x=>x.id==='Light:2'&&!PremiereUnits.textSuppressed(x)&&/nighttime conditions/i.test(x.gametext||'')))bonus+=2;
+  if((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=14)bonus+=add(tooexNightRule(side,siteIndex,'nighttimeRebelAlien',same)?.amount??0,same.find(unit=>activeCardRules(unit,'nighttimeRebelAlien').length),'Nighttime-Aura');
+  else if(side==='Light'&&PremiereLocations.conditions(state,siteIndex,side).night&&sitePlanet(state.locations[siteIndex])&&same.some(x=>x.id==='Light:2'&&!PremiereUnits.textSuppressed(x)&&/nighttime conditions/i.test(x.gametext||'')))bonus+=add(2,same.find(x=>x.id==='Light:2'),'Nighttime-Aura');
  }
- // EG-6 gives +1 power to each other allied droid at its site, except power droids.
- if(isDroid(c)&&!isPowerDroid(c))
-   bonus+=same.filter(x=>x.id==='Dark:816'&&!PremiereUnits.textSuppressed(x)&&/adds 1 to power of each of your droids/i.test(x.gametext||'')).length;
- if(isExteriorPlanetSite(state.locations[siteIndex])){
-  const legacy=(currentGame()?.cardRulesVersion??latestCardRulesVersion)<7;
-  if(legacy&&c.id==='Dark:2648')bonus+=(state.dark[siteIndex]||[]).filter(isBantha).length;
-  if(!legacy&&matchesRegisteredTarget(c,'tusken')&&PremiereLocations.present(state,c,siteIndex)){
-   bonus+=PremiereGame.sides.flatMap(player=>PremiereLocations.presentCards(state,player,siteIndex))
-    .reduce((sum,unit)=>sum+(activeCardRules(unit,'tuskenAura')[0]?.amount??0),0);
-  }
+ if(isDroid(c)&&!isPowerDroid(c))bonus+=same.filter(x=>x.id==='Dark:816'&&!PremiereUnits.textSuppressed(x)&&/adds 1 to power of each of your droids/i.test(x.gametext||'')).reduce((n,source)=>n+add(1,source,'EG-6-Droidenbonus'),0);
+ if(isExteriorPlanetSite(state.locations[siteIndex])){const legacy=(currentGame()?.cardRulesVersion??latestCardRulesVersion)<7;
+  if(legacy&&c.id==='Dark:2648')bonus+=add((state.dark[siteIndex]||[]).filter(isBantha).length,c,'Bantha-Unterstützung');
+  if(!legacy&&matchesRegisteredTarget(c,'tusken')&&PremiereLocations.present(state,c,siteIndex))bonus+=PremiereGame.sides.flatMap(player=>PremiereLocations.presentCards(state,player,siteIndex)).reduce((sum,unit)=>sum+add(activeCardRules(unit,'tuskenAura')[0]?.amount??0,unit,'Tusken-Aura'),0);
  }
- return hothEnabled()&&(c.hothDoublePower||c.hothPowerDoubleTurn===state.game?.timing.turn)?bonus*2+(c.power??0):bonus;
+ if(hothEnabled()&&(c.hothDoublePower||c.hothPowerDoubleTurn===state.game?.timing.turn)){add(bonus+(c.power??0),c.v3DoublePowerSource??c,'Power durch Zug-Effekt verdoppelt');return bonus*2+(c.power??0);}return bonus;
 }
 
 function cardEffectStatus(c){
@@ -3815,13 +3772,13 @@ function wearingUtinniGear(card,mission){
 }
 
 function utinniGearBonus(card,slot){
- return 2*Number(wearingUtinniGear(card,'plastoid-armor'))+
-  2*Number(wearingUtinniGear(card,'breath-mask')&&sitePlanet(state.locations[slot])==='tatooine');
+ const source=mission=>card.attachments?.find(item=>locationEffectRule(item)?.mission===mission);
+ return (wearingUtinniGear(card,'plastoid-armor')?combatTerm(2,source('plastoid-armor'),'Plastoid Armor'):0)+(wearingUtinniGear(card,'breath-mask')&&sitePlanet(state.locations[slot])==='tatooine'?combatTerm(2,source('breath-mask'),'Breath Mask auf Tatooine'):0);
 }
 
 function lukeUtinniPenalty(card){
  if(!targetedUtinniEffects(card).some(effect=>effect.card.id==='Dark:1599'))return 0;
- return locationTitle(card)==='luke skywalker'?3:1;
+ const value=locationTitle(card)==='luke skywalker'?3:1;combatTerm(-value,targetedUtinniEffects(card).find(effect=>effect.card.id==='Dark:1599')?.card,'Luke-Utinni-Abzug');return value;
 }
 
 function juriDestination(loc){
@@ -3839,7 +3796,8 @@ function clearJuriAfterMove(card,side,to){
 
 function battleCardAbility(card){
  const used=state?.obiAbilityUsed?.get(card),value=cardAbility(card);
- return juriJuice(card)?0:used&&used.turn===state.game?.timing.turn&&Number.isFinite(value)?Math.max(0,value-used.amount):value;
+ if(juriJuice(card))return V3CombatTrace.reset('ability',0,juriJuice(card),'Juri Juice: keine Battle-Ability');
+ if(used&&used.turn===state.game?.timing.turn&&Number.isFinite(value)){const next=Math.max(0,value-used.amount);V3CombatTrace.term('ability',next-value,combatSource('Light:1125'),'Bereits als Obi-Wan-Unterstützung verwendete Ability');return next;}return value;
 }
 
 function apprehendMigOptions(side){
@@ -3897,7 +3855,7 @@ function lateralDamage(card){
 
 function tacticalPenalty(card){
  if(!targetedUtinniEffects(card).some(effect=>effect.card.id==='Dark:2397'))return 0;
- return locationTitle(card)==='leia organa'?3:2;
+ const value=locationTitle(card)==='leia organa'?3:2;combatTerm(-value,targetedUtinniEffects(card).find(effect=>effect.card.id==='Dark:2397')?.card,'Tactical-Effect','tacticalPower');return value;
 }
 
 function lateralRepairOptions(side){
@@ -4438,10 +4396,10 @@ function maneuverTarget(card,rule){
  return PremiereUnits.fighter(card)&&Number.isFinite(card.maneuver)&&(!rule.needsHyperdrive||Number.isFinite(card.hyperspeed));
 }
 
-function applyManeuverInterrupt(card,rule){
+function applyManeuverInterrupt(card,rule,source){
  const modifiers=(state.shipManeuvers??=new Map()),turn=state.game.timing.turn;
  const existing=(modifiers.get(card)??[]).filter(modifier=>modifier.turn===turn&&modifier.id!==rule.id);
- modifiers.set(card,[...existing,{...rule,turn}]);
+ modifiers.set(card,[...existing,{...rule,turn,source:V3CombatTrace.ref(source??combatSource(rule.id))}]);
 }
 
 function boardInterruptSites(side,card,index,rule,entries){
@@ -4754,11 +4712,11 @@ function settlePileInterrupt(frame){
    finishPileInterrupt(frame);
    return;
   case 'shipManeuvers':
-   applyManeuverInterrupt(entry.card,{id:card.id,power:frame.rule.power});
+   applyManeuverInterrupt(entry.card,{id:card.id,power:frame.rule.power},card);
    finishPileInterrupt(frame);
    return;
   case 'shipManeuverPenalty':
-   applyManeuverInterrupt(entry.card,{id:card.id,power:0,maneuver:-1,hyperspeed:0});
+   applyManeuverInterrupt(entry.card,{id:card.id,power:0,maneuver:-1,hyperspeed:0},card);
    finishPileInterrupt(frame);
    return;
   case 'scanning':
@@ -6127,8 +6085,8 @@ function advanceBotStep(kind){
 }
 
 function battleAbilityAt(card,slot){
- if(hothEnabled()&&HothRules.combat(card))return craftStats(card,slot).ability;
- if(card.type==='Starship')return craftStats(card,slot).ability;
+ if(hothEnabled()&&HothRules.combat(card))return V3CombatTrace.group('craftAbility','Piloten-Ability',card,()=>craftStats(card,slot),'ability');
+ if(card.type==='Starship')return V3CombatTrace.group('craftAbility','Piloten-Ability',card,()=>craftStats(card,slot),'ability');
  if((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=24&&card.type==='Vehicle'&&PremiereUnits.enclosed(card)){
   const driver=craftStats(card,slot).powered&&card.occupants?.find(({card,role})=>role==='driver'&&PremiereUnits.active(card)&&!card.asleep);
   if(driver)return battleCardAbility(driver.card);
@@ -6138,42 +6096,50 @@ function battleAbilityAt(card,slot){
 
 function battleTotals(i,initiator=battleSession?.site===i?battleSession.initiator:null,
  participants=battleSession?.segmented&&battleSession.site===i?battleSession.participants:null){
- const ability=(cards,side)=>{
-  const values=cards.map(card=>battleAbilityAt(card,i));
-  const known=Math.max(0,values.reduce((sum,value)=>sum+(Number.isFinite(value)?value:0),0)-jediAbilityReduction(side,i)+
-   (battleSession?.site===i?battleSession.obiAssistance?.[side]??0:0));
+ const ability=(cards,side)=>V3CombatTrace.group('teamAbility',side+' Side · Ability',null,()=>{
+  const values=cards.map(card=>V3CombatTrace.group('ability',card.name,card,()=>battleAbilityAt(card,i)));
+  const reduction=V3CombatTrace.group('abilityReduction','Gegnerische Ability-Abzüge',null,()=>-jediAbilityReduction(side,i));
+  const assistance=battleSession?.site===i?battleSession.obiAssistance?.[side]??0:0;
+  V3CombatTrace.term('teamAbility',assistance,combatSource('Light:1125'),'Obi-Wan-Unterstützung');
+  const raw=values.reduce((sum,value)=>sum+(Number.isFinite(value)?value:0),0)+reduction+assistance,known=Math.max(0,raw);
+  if(raw<0)V3CombatTrace.term('teamAbility',-raw,null,'Ability mindestens 0');
   return values.some(value=>value===null)&&known<4?null:known;
- };
+ });
  const presentAt=side=>PremiereLocations.presentCards(state,side,i).filter(card=>!excludedAtBattle(card,i));
  const lightPresent=presentAt('Light'),darkPresent=presentAt('Dark');
- const cards=(side,present)=>present.filter(card=>(!['Weapon','Device','Effect','Creature'].includes(card.type)||isHoloUnit(card))&&
-  PremiereUnits.active(card)&&(!participants||participants[side].includes(card)));
- const power=(cards,side,present)=>{
-  const jungle=cards.reduce((total,card)=>total+jungleBonus(card,side,i,cards),0);
-  const doubled=battleSession?.site===i?battleSession.doubledPowerCards:null;
-  const charges=battleSession?.site===i?battleSession.chargedTroopers:null;
+ const cards=(side,present)=>present.filter(card=>(!['Weapon','Device','Effect','Creature'].includes(card.type)||isHoloUnit(card))&&PremiereUnits.active(card)&&(!participants||participants[side].includes(card)));
+ const power=(cards,side,present)=>V3CombatTrace.group('teamPower',side+' Side · Power',null,()=>{
+  const jungle=cards.reduce((total,card)=>total+V3CombatTrace.group('teamPower','Allein im Jungle',state.locations[i],()=>jungleBonus(card,side,i,cards)),0);
+  const doubled=battleSession?.site===i?battleSession.doubledPowerCards:null,charges=battleSession?.site===i?battleSession.chargedTroopers:null;
   const bonus=battleSession?.site===i?battleSession.bonusPower?.[side]??0:0;
-  return cards.reduce((total,card)=>{
-   if(lateralDamage(card)||card.asleep)return total;
-   const base=isHoloUnit(card)?printedBattleDestiny(card):['Starship','Vehicle'].includes(card.type)?craftStats(card,i).power:(card.power??0);
-   const defense=initiator&&side!==initiator?activeCardRules(card,'defendingPower')[0]?.amount??0:0;
-   const partner=initiator?combatPartnerPower(card,side,i):0;
+  V3CombatTrace.receipts('teamPower','bonusPower',side,bonus);
+  const team=(label,run)=>V3CombatTrace.group('teamPower',label,null,run);
+  const extras=jungle+bonus+team('Kiffex',()=>kiffexPower(side,i))+team('Flottenunterstützung',()=>fleetPowerAtSite(side,i))+team('Rebel Planner',()=>rebelPlannerPower(side,i))+team('Droiden / Rebels',()=>droidRebelPower(i,present))+
+   (initiator?team('Fear',()=>fearPowerAtSite(side,i))+team('Orbitale Unterstützung',()=>orbitalSupportPower(side,i))+team('Undercover-Unterstützung',()=>spyBattlePower(side,i)):0)+team('Docking Control',()=>dockingControlPower(side,i))+team('Sentry',()=>sentryModifier(side,i,'power'))+team('Tusken-Gruppe',()=>tuskenGroupPower(present))+team('Yerka Mig',()=>-migPowerPenalty(side,i))+(hothEnabled()?team('Weitere Editionsquellen',()=>hothBattlePower(side,i)):0);
+  return cards.reduce((total,card)=>total+V3CombatTrace.group('unitPower',card.name,card,()=>{
+   if(lateralDamage(card)||card.asleep)return V3CombatTrace.fixed('unitPower',card.power??0,0,card,lateralDamage(card)?'Lateral Damage: Power 0':'Schläft: Power 0');
+   const base=['Starship','Vehicle'].includes(card.type)?V3CombatTrace.group('craftPower','Fahrzeug / Schiff und Besatzung',card,()=>craftStats(card,i),'power'):V3CombatTrace.term('unitPower',isHoloUnit(card)?printedBattleDestiny(card):(card.power??0),card,isHoloUnit(card)?'Hologramm: Destiny als Grundwert':'Grundwert Power');
+   const defense=initiator&&side!==initiator?combatTerm(activeCardRules(card,'defendingPower')[0]?.amount??0,card,'Verteidigungsbonus','unitPower'):0;
+   const partner=initiator?V3CombatTrace.group('partnerPower','Kampfpartner',card,()=>combatPartnerPower(card,side,i)):0;
    const charge=charges?.get(card),chargePower=charge?.amount??0;
-   const basePower=Math.max(0,base+defense+partner+cardPowerModifier(card,side,i,present)-tacticalPenalty(card)+(initiator?saberTraining(card)?.amount??0:0));
-   return total+(basePower+(charge?.afterDouble?0:chargePower))*(doubled?.has(card)?2:1)+(charge?.afterDouble?chargePower:0);
-  },jungle+bonus+kiffexPower(side,i)+fleetPowerAtSite(side,i)+rebelPlannerPower(side,i)+droidRebelPower(i,present)+
-    (initiator?fearPowerAtSite(side,i)+orbitalSupportPower(side,i)+spyBattlePower(side,i):0)+dockingControlPower(side,i)+
-    sentryModifier(side,i,'power')+tuskenGroupPower(present)-migPowerPenalty(side,i)+(hothEnabled()?hothBattlePower(side,i):0));
- };
+   const modifier=V3CombatTrace.group('modifierPower','Boni und Abzüge',card,()=>cardPowerModifier(card,side,i,present));
+   const penalty=V3CombatTrace.group('tacticalPower','Tactical-Unterbrechung',card,()=>-tacticalPenalty(card));
+   const training=initiator?combatTerm(saberTraining(card)?.amount??0,card.attachments?.find(c=>activeCardRules(c,'saberTraining').length),'Lightsaber Proficiency','unitPower'):0;
+   const raw=base+defense+partner+modifier+penalty+training,basePower=Math.max(0,raw);
+   if(raw<0)V3CombatTrace.term('unitPower',-raw,null,'Karten-Power mindestens 0');
+   V3CombatTrace.term('unitPower',chargePower,charge?.source??card,charge?.afterDouble?'Trooper-Bonus nach Verdopplung':'Trooper-Bonus vor Verdopplung');
+   if(doubled?.has(card))V3CombatTrace.term('unitPower',basePower+(charge?.afterDouble?0:chargePower),battleSession?.v3DoubleSources?.[card.instanceId]??card,charge?.afterDouble?'Power verdoppelt, ohne nachträglichen Trooper-Bonus':'Power verdoppelt');
+   return (basePower+(charge?.afterDouble?0:chargePower))*(doubled?.has(card)?2:1)+(charge?.afterDouble?chargePower:0);
+  }),extras);
+ });
  const light=cards('Light',lightPresent),dark=cards('Dark',darkPresent);
- return {lightPower:power(light,'Light',lightPresent),darkPower:power(dark,'Dark',darkPresent),
-  lightAbility:ability(light,'Light'),darkAbility:ability(dark,'Dark')};
+ return {lightPower:power(light,'Light',lightPresent),darkPower:power(dark,'Dark',darkPresent),lightAbility:ability(light,'Light'),darkAbility:ability(dark,'Dark')};
 }
 
 function spyBattlePower(side,slot){
  if(side!=='Light')return 0;
  return PremiereGame.sides.flatMap(actor=>undercoverSpies(actor,slot)).reduce((power,{card,side:owner})=>
-  activeCardRules(card,'spyBattlePower').length?power+Math.max(0,(card.power??0)+cardPowerModifier(card,owner,slot,[])):power,0);
+  activeCardRules(card,'spyBattlePower').length?power+combatTerm(Math.max(0,(card.power??0)+cardPowerModifier(card,owner,slot,[])),card,'Undercover-Spion unterstützt Power','teamPower',slot):power,0);
 }
 
 function dockingControlPower(side,slot){
@@ -6181,27 +6147,21 @@ function dockingControlPower(side,slot){
  const control=state.locations.findIndex(location=>location&&locationTitle(location)==='death star: docking control room 327');
  if(control<0)return 0;
  return PremiereLocations.presentCards(state,side,control).reduce((power,card)=>
-  power+(activeCardRules(card,'dockingControlPower')[0]?.amount??0),0);
+  power+combatTerm(activeCardRules(card,'dockingControlPower')[0]?.amount??0,card,'Docking Control','teamPower',control),0);
 }
 
 function migPowerPenalty(side,site){
- if(!isSite(state.locations[site]))return 0;
- return PremiereLocations.entries(state,PremiereGame.otherSide(side)).filter(entry=>entry.card.migTarget&&!entry.unavailable&&
-  PremiereLocations.physicalPlace(entry)===entry.slot&&(entry.slot===site||adjacentSites(entry.slot,site))).length;
+ if(!isSite(state.locations[site]))return 0;return PremiereLocations.entries(state,PremiereGame.otherSide(side)).filter(entry=>entry.card.migTarget&&!entry.unavailable&&PremiereLocations.physicalPlace(entry)===entry.slot&&(entry.slot===site||adjacentSites(entry.slot,site))).reduce((n,entry)=>n-combatTerm(-1,entry.card,'Yerka Mig','teamPower',entry.slot),0);
 }
 
 function droidRebelPower(slot,present){
- if(!isSite(state.locations[slot]))return 0;
- const bonus=present.flatMap(card=>activeCardRules(card,'droidRebelPairs'))[0]?.amount??0;
- return bonus*Math.min(present.filter(isDroid).length,present.filter(card=>card.type==='Character'&&card.subType==='Rebel').length);
+ if(!isSite(state.locations[slot]))return 0;const source=present.find(card=>activeCardRules(card,'droidRebelPairs').length),bonus=source?activeCardRules(source,'droidRebelPairs')[0].amount:0;return combatTerm(bonus*Math.min(present.filter(isDroid).length,present.filter(card=>card.type==='Character'&&card.subType==='Rebel').length),source,'Droiden-/Rebel-Paare','teamPower',slot);
 }
 
 function jediAbilityReduction(side,slot){
- if((currentGame()?.cardRulesVersion??latestCardRulesVersion)<19||!state.locations[slot]||!isSite(state.locations[slot]))return 0;
- if(PremiereLocations.presentCards(state,side,slot).some(forceUser))return 0;
- const opponents=PremiereLocations.presentCards(state,PremiereGame.otherSide(side),slot);
- return Math.max(0,...opponents.flatMap(card=>(card.attachments??[]).flatMap(effect=>
-  activeCardRules(effect,'reduceOpposingAbility').map(rule=>rule.amount))));
+ if((currentGame()?.cardRulesVersion??latestCardRulesVersion)<19||!state.locations[slot]||!isSite(state.locations[slot]))return 0;if(PremiereLocations.presentCards(state,side,slot).some(forceUser))return 0;
+ const sources=PremiereLocations.presentCards(state,PremiereGame.otherSide(side),slot).flatMap(card=>(card.attachments??[]).flatMap(effect=>activeCardRules(effect,'reduceOpposingAbility').map(rule=>({card:effect,amount:rule.amount}))));
+ const amount=Math.max(0,...sources.map(source=>source.amount));V3CombatTrace.term('abilityReduction',-amount,sources.find(s=>s.amount===amount)?.card,'Gegnerische Ability reduziert');return amount;
 }
 
 function jungleBonus(card,side,slot,participants){
@@ -6211,7 +6171,7 @@ function jungleBonus(card,side,slot,participants){
  const alone=legacy?participants.length===1:PremiereLocations.entries(state,side).every(entry=>
   entry.slot!==slot||entry.card===card||entry.unavailable||!PremiereUnits.active(entry.card)||
   (entry.card.type!=='Character'&&!(cardAbility(entry.card)>0)));
- return alone?rule.amount:0;
+ return alone?combatTerm(rule.amount,PremiereLocations.ruleEntriesAt(state,slot,side,'aloneInJungle')[0]?.card,'Allein im Jungle','teamPower',slot):0;
 }
 
 function fleetPowerAtSite(side,slot){
@@ -6221,18 +6181,13 @@ function fleetPowerAtSite(side,slot){
  return state.locations.reduce((total,loc,system)=>{
   if(!loc||!isSystem(loc)||!activeCardRules(loc,'fleetPower').some(rule=>rule.region===region)||
      PremiereLocations.control(state,side,system,cardAbility)!==true)return total;
-  return total+PremiereLocations.presentCards(state,side,system).filter(ship=>ship.type==='Starship'&&PremiereUnits.active(ship)).length;
+  return total+combatTerm(PremiereLocations.presentCards(state,side,system).filter(ship=>ship.type==='Starship'&&PremiereUnits.active(ship)).length,loc,'Flottenunterstützung je Schiff','teamPower',system);
  },0);
 }
 
 function orbitalSupportPower(side,slot){
- if(hothEnabled()&&side==='Dark'&&HothRules.shielded(state,slot))return 0;
- const loc=state.locations[slot],region=sitePlanet(loc);
- if(!region||!isSite(loc)||!loc.locationTags?.includes('Planet'))return 0;
- const system=state.locations.findIndex(location=>isPlanetSystem(location)&&locationGroup(location)===region);
- if(system<0)return 0;
- return Math.max(0,...PremiereLocations.presentCards(state,side,system).filter(PremiereUnits.active)
-  .flatMap(ship=>activeCardRules(ship,'orbitalSupportPower').map(rule=>rule.amount)));
+ if(hothEnabled()&&side==='Dark'&&HothRules.shielded(state,slot))return 0;const loc=state.locations[slot],region=sitePlanet(loc);if(!region||!isSite(loc)||!loc.locationTags?.includes('Planet'))return 0;const system=state.locations.findIndex(location=>isPlanetSystem(location)&&locationGroup(location)===region);if(system<0)return 0;
+ const sources=PremiereLocations.presentCards(state,side,system).filter(PremiereUnits.active).flatMap(ship=>activeCardRules(ship,'orbitalSupportPower').map(rule=>({ship,amount:rule.amount}))),amount=Math.max(0,...sources.map(source=>source.amount));return combatTerm(amount,sources.find(s=>s.amount===amount)?.ship,'Orbitale Unterstützung','teamPower',system);
 }
 
 function rebelPlannerPower(side,slot){
@@ -6243,19 +6198,19 @@ function rebelPlannerPower(side,slot){
  if(planner===undefined)return 0;
  const ships=PremiereLocations.presentCards(state,side,slot).filter(card=>card.type==='Starship'&&PremiereUnits.active(card)).length;
  const dodonna=PremiereLocations.entries(state,side).find(entry=>!entry.unavailable&&PremiereUnits.active(entry.card)&&activeCardRules(entry.card,'plannerSupport').length);
- return dodonna?dodonna.slot===planner?2*ships:ships+1:ships;
+ return combatTerm(dodonna?dodonna.slot===planner?2*ships:ships+1:ships,PremiereLocations.effectsAt(state,planner).find(({card})=>activeCardRules(card,'plannerPower').length)?.card,'Rebel Planner'+(dodonna?' mit Dodonna':''),'teamPower',planner);
 }
 
 function fearPowerAtSite(side,slot){
  if(hothEnabled()&&side==='Dark'&&HothRules.shielded(state,slot))return 0;
  const region=sitePlanet(state.locations[slot]);
  if(!region||!state.tableEffects?.length)return 0;
- return state.tableEffects.some(({card,host})=>{
+ const effect=state.tableEffects.find(({card,host})=>{
   if(!host||card.side!==side||!activeCardRules(card,'controlledSitePower').length)return false;
   const entry=PremiereLocations.findEntry(state,host),location=entry&&state.locations[entry.slot];
   return !entry?.unavailable&&location&&PremiereUnits.active(host)&&(isSystem(location)||location.subType==='Sector')&&
    locationGroup(location)===region&&PremiereLocations.control(state,side,entry.slot,cardAbility)===true;
- })?1:0;
+ });return effect?combatTerm(1,effect.card,'Kontrolliertes System unterstützt Site','teamPower',PremiereLocations.findEntry(state,effect.host)?.slot):0;
 }
 
 function excludedFromCurrentBattle(card){
@@ -6310,7 +6265,7 @@ function combatPartnerPower(card,side,slot){
  if(PremiereLocations.presentCards(state,opponent,slot).some(weapon=>PremiereWeapons.definition(weapon)?.saber))return 0;
  const together=PremiereGame.sides.some(actor=>PremiereLocations.entries(state,actor)
   .some(entry=>entry.slot===slot&&!entry.unavailable&&entry.card.id==='Dark:768'));
- return together?rule.amount:0;
+ return together?combatTerm(rule.amount,card,'Kampfpartner anwesend','partnerPower',slot):0;
 }
 
 function canInitiateBattleFor(side,i){
@@ -6770,7 +6725,7 @@ function useAbilityPower(side,index,amount){
  const spent=(x.powerAbilitySpent??=new Map());
  spent.set(option.card,(spent.get(option.card)??0)+amount);
  const bonus=(x.bonusPower??={Light:0,Dark:0});
- bonus[side]+=amount;
+ bonus[side]+=amount;V3CombatTrace.record(x,'bonusPower',side,amount,(state.tableEffects??[]).find(e=>e.target===side&&activeCardRules(e.card,'convertAbilityToPower').length)?.card,'Ability in Power umgewandelt');
  log(option.label+'.');
  finishWeaponAction(side,false);
  return true;
@@ -6807,17 +6762,17 @@ function settleBattleEffect(frame){
  if(!frame.cancelled){
   if(frame.powerTargets){
    const doubled=battleSession.doubledPowerCards??=new Set();
-   for(const target of frame.powerTargets)doubled.add(target);
+   for(const target of frame.powerTargets){doubled.add(target);(battleSession.v3DoubleSources??={})[target.instanceId]=V3CombatTrace.ref(frame.card);}
    log(frame.card.name+' verdoppelt die Kampf-Power von '+frame.powerTargets.map(target=>target.name).join(', ')+'.');
   }else if(frame.charge){
    const {target,amount}=frame.charge;
-   (battleSession.chargedTroopers??=new Map()).set(target,{amount,afterDouble:battleSession.doubledPowerCards?.has(target)});
+   (battleSession.chargedTroopers??=new Map()).set(target,{amount,afterDouble:battleSession.doubledPowerCards?.has(target),source:V3CombatTrace.ref(frame.card)});
    log(target.name+' erhält durch '+frame.card.name+' +'+amount+' Power und muss forfeitet werden.');
   }else{
    scheduleBattleDestiny(frame.side,'battle',frame.draws);
    if(frame.bonusPower){
     const bonus=battleSession.bonusPower??={Light:0,Dark:0};
-    bonus[frame.side]+=frame.bonusPower;
+    bonus[frame.side]+=frame.bonusPower;V3CombatTrace.record(battleSession,'bonusPower',frame.side,frame.bonusPower,frame.card,'Zusätzliche Kampf-Power');
    }
    log(frame.card.name+' fügt '+(frame.draws===2?'zwei':'eine')+' Battle Destiny'+(frame.target?' gegen '+frame.target.name:'')+' hinzu.');
   }
@@ -7051,7 +7006,7 @@ function settlePowerSegment(){
   const frame={kind:'battleOutcome',side:x.initiator,site:x.site,result:battleDamagePreview()};
   if(hasInterruptResponse(frame)){
    x.powerResult=frame.result;
-   x.decidedPower=battlePowerBreakdown();
+   x.v3PowerExplanation=explainCombatTotals(x.site);x.decidedPower=battlePowerBreakdown();
    PremiereGame.openResponse(state.game,frame);
    return;
   }
@@ -7099,7 +7054,7 @@ function maybePlanBotForfeits(){
  if(battleSession?.botForfeitsPending&&battleSession.lightCard!==null&&battleSession.darkCard!==null)botChooseForfeits();
 }
 
-function setBattleModifier(side,kind,value){const x=battleSession;if(!x||state.phase!==3||(x.segmented&&(!state.trainingBattle||x.segment==='damage')))return;const key=(side==='Light'?'light':'dark')+(kind==='power'?'PowerMod':'Bonus');const n=Number(value);if(!Number.isInteger(n)||n<0||n>20){log('Ungültiger Modifikator (0–20).');return}x[key]=n;log(side+' manueller '+(kind==='power'?'Power':'zusätzlicher Battle-Destiny')+'-Bonus '+n+' (Lernübung).');publishGame()}
+function setBattleModifier(side,kind,value){const x=battleSession;if(!x||state.phase!==3||(x.segmented&&(!state.trainingBattle||x.segment==='damage')))return;const key=(side==='Light'?'light':'dark')+(kind==='power'?'PowerMod':'Bonus');const n=Number(value);if(!Number.isInteger(n)||n<0||n>20){log('Ungültiger Modifikator (0–20).');return}if(kind==='power')V3CombatTrace.record(x,'powerMod',side,n-(x[key]??0),null,'Manueller Wert in der Lernübung');x[key]=n;log(side+' manueller '+(kind==='power'?'Power':'zusätzlicher Battle-Destiny')+'-Bonus '+n+' (Lernübung).');publishGame()}
 
 const battleDrawInfo=draw=>({name:draw.card.name,value:draw.cancelled?0:draw.value,cancelled:draw.cancelled});
 
@@ -7794,6 +7749,7 @@ function prepareDamageSegment(){
  const result=battleDamagePreview();
  if(!result)return;
  const power=battlePowerBreakdown();
+ if(!x.v3PowerExplanation)x.v3PowerExplanation=explainCombatTotals(x.site);
  if(hothEnabled()&&!x.hothLeadersSettled){
   x.hothLeadersSettled=true;x.powerResult=result;x.decidedPower=power;
   for(const card of x.hothFailedLeaders??[]){
@@ -7957,9 +7913,8 @@ function noteLarsLoss(card,fallbackSide){
 }
 
 function lukeLarsPower(card){
- if(!state.larsPower?.size||!(card.id==='Light:1593'||card.personas?.some(persona=>persona.toLowerCase()==='luke skywalker')))return 0;
- const turn=state.game?.timing.turn;
- return [...state.larsPower.values()].reduce((sum,effect)=>sum+(turn<=effect.throughTurn?effect.amount:0),0);
+ if(!state.larsPower?.size||!(card.id==='Light:1593'||card.personas?.some(persona=>persona.toLowerCase()==='luke skywalker')))return 0;const turn=state.game?.timing.turn;
+ return [...state.larsPower.entries()].reduce((sum,[source,effect])=>sum+(turn<=effect.throughTurn?combatTerm(effect.amount,typeof source==='object'?source:combatSource(source),'Lars-Familie'):0),0);
 }
 
 function detachTableCard(side,slot,card){
@@ -9090,7 +9045,7 @@ function settleShipTiming(frame,parent){
  if(!frame.cancelled&&parent?.shot){
   if(parent.kind==='weaponTarget'){
    (battleSession.weaponDestinyPenalty??=new Map()).set(parent.shot.weapon,frame.rule.amount);
-  }else applyManeuverInterrupt(parent.shot.target,{id:frame.card.id,power:frame.rule.power});
+  }else applyManeuverInterrupt(parent.shot.target,{id:frame.card.id,power:frame.rule.power},frame.card);
  }
  finishPileInterrupt(frame);
 }
@@ -10379,7 +10334,7 @@ function kiffexOccupants(side,slot){
  return !!PremiereLocations.ruleAt(state,slot,side,'kiffex')&&PremiereLocations.presence(state,side,slot,card=>card.ability??permanentPilotAbility(card)??0)===true&&
   PremiereLocations.presentCards(state,side,slot).filter(card=>card.type==='Starship'&&PremiereUnits.active(card)).length===2;
 }
-function kiffexPower(side,slot){return kiffexOccupants(side,slot)?2:0;}
+function kiffexPower(side,slot){return kiffexOccupants(side,slot)?combatTerm(2,state.locations[slot],'Kiffex: belegt','teamPower',slot):0;}
 function tonnikaFactor(card){
  if(!state?.locations||locationTitle(card)!=='tonnika sisters'||(currentGame()?.cardRulesVersion??latestCardRulesVersion)<29)return 1;
  return state.locations.some((loc,slot)=>loc?.id==='Dark:1434'&&kiffexOccupants('Dark',slot))?2:1;

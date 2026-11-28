@@ -4,7 +4,7 @@ function hothDestinyTriggers(drawingSide,draw,next,purpose) {
  if(draw.cancelled||!Number.isFinite(draw.value)){next();return;}
  if(purpose==='battle'&&draw.card.id==='Light:815'&&battleSession){
   const key=drawingSide.toLowerCase(),parts=battlePowerBreakdown();
-  if(!battleSession[key+'PowerDoubled']&&parts[drawingSide].power<parts[PremiereGame.otherSide(drawingSide)].power){battleSession[key+'PowerDoubled']=true;log('EG-4 als Battle Destiny: eigene Power einmal verdoppelt, bevor weitere Battle Destiny gezogen werden.');}
+  if(!battleSession[key+'PowerDoubled']&&parts[drawingSide].power<parts[PremiereGame.otherSide(drawingSide)].power){battleSession[key+'PowerDoubled']=true;(battleSession.v3PowerMultiplierSource??={})[drawingSide]=V3CombatTrace.ref(draw.card);log('EG-4 als Battle Destiny: eigene Power einmal verdoppelt, bevor weitere Battle Destiny gezogen werden.');}
  }
  const tasks=[];
  for(const effect of hothEffects('Light:2481',PremiereGame.otherSide(drawingSide)))tasks.push(done=>{

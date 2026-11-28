@@ -2,7 +2,7 @@
 const jpAmbassadors=[['Light:1012','saurin',0,2],['Light:1014','snivvian',0,2],['Light:784','kitonak',0,2],['Light:2156','yarkora',2,2],['Light:2247','ishi tib',2,2],['Light:2420','elom',1,1],['Light:1660','musician',0,3],['Dark:1342','whiphid',0,2],['Dark:1862','gamorrean',0,2],['Dark:1928','skrilling',2,1]];
 const jpUnitBase={power:cardPowerModifier,forfeit:cardForfeitValueAt,cost:crewDeployCost,allowed:characterLocationAllowed,stats:craftStats,immunity:battleImmunity,draws:battleDestinyDrawCount,traits:characterTraits,move:hothMovementAllowed,travel:travelOptions,unique:cardUniquenessLimit,escort:PremiereUnits.canEscort,drain:forceDrainEffects,generation:forceFromLocations,text:PremiereUnits.textSuppressed,ability:cardAbility,battleCost:battleInitiationCost};
 function jpTrait(card,trait){return trait==='musician'?characterTraits(card).includes(trait):jpSpecies(card,trait);}
-function jpAmbassadorBonus(card,side,stat){let bonus=0;for(const [id,trait,power,forfeit]of jpAmbassadors)if(card.id!==id&&jpTrait(card,trait)&&jpAtAudience(side,id))bonus+=stat==='power'?power:forfeit;return bonus;}
+function jpAmbassadorBonus(card,side,stat){let bonus=0;for(const [id,trait,power,forfeit]of jpAmbassadors)if(card.id!==id&&jpTrait(card,trait)&&jpAtAudience(side,id))bonus+=stat==='power'?combatTerm(power,combatSource(id),'Botschafter in der Audience Chamber'):forfeit;return bonus;}
 function jpDefending(side,slot){return battleSession?.site===slot&&battleSession.initiator!==side;}
 function jpLocationCost(card,side,loc){
  const slot=state.locations.indexOf(loc);let change=0;
@@ -40,45 +40,45 @@ crewDeployCost=function(card,side,loc){
 };
 cardPowerModifier=function(card,side,slot,...args){
  let value=jpUnitBase.power(card,side,slot,...args);if(!jpEnabled())return value;
- if(card.jpPowerTurn===state.game.timing.turn)value+=card.jpPowerBonus??0;
+ if(card.jpPowerTurn===state.game.timing.turn){const records=(card.v3PowerBonusSources??[]).filter(r=>r.turn===state.game.timing.turn),recorded=records.reduce((n,r)=>n+r.amount,0);for(const record of records)combatTerm(record.amount,record.source,'Weequay-Powerbonus','modifierPower');value+=combatTerm((card.jpPowerBonus??0)-recorded,card,'Eigener aktivierter Powerbonus','modifierPower')+recorded;}
  if(!jpLive(card))return value;
  const loc=state.locations[slot],planet=sitePlanet(loc),title=jpTitle(loc),night=PremiereLocations.conditions(state,slot,side).night,defending=jpDefending(side,slot),enemy=PremiereGame.otherSide(side),same=ccPresent(side,slot),all=PremiereGame.sides.flatMap(s=>ccPresent(s,slot));
  value+=jpAmbassadorBonus(card,side,'power');
- if(card.id==='Dark:1444')value+=1+Math.max(0,...ccPresent(enemy,slot).filter(c=>c.type==='Character').map(cardAbility))-(card.power??0);
- if(card.id==='Dark:196'){if(planet!=='tatooine')value-=card.power??0;else if(jpPalace(loc)&&jpAll(side).some(e=>ccPersona(e.card,'Jabba')))value+=2;}
- if(card.id==='Dark:1780'&&defending&&jpPalace(loc))value+=2;
- if(['Dark:1041','Dark:1802'].includes(card.id)&&defending&&jpPalace(loc))value+=3;
- if(card.id==='Dark:2724'&&defending)value+=3;
- if(card.id==='Dark:2827'&&defending&&jpPalace(loc))value+=2;
- if(card.id==='Dark:1448'&&(same.some(c=>c.id==='Dark:196')||defending&&jpPalace(loc)))value+=2;
- if(card.id==='Dark:2791'&&(defending||same.some(c=>c!==card&&jpSpecies(c,'weequay')))&&battleSession?.site===slot)value+=2;
- if(card.id==='Dark:1009'&&planet!=='tatooine')value--;
- if(card.id==='Dark:2628'&&(all.some(c=>jpSpecies(c,'wookiee'))||jpAtAudience(side,'Dark:290')))value++;
- if(card.id==='Dark:49'&&jpAtAudience(side,'Dark:1720'))value+=2;
- if(card.id==='Dark:122'&&jpAtAudience(side,'Dark:1922'))value+=2;
- if(card.id==='Dark:393'&&jpAtAudience(side,'Dark:878'))value+=2;
- if(card.id==='Light:387'&&jpAtAudience(side,'Light:1406'))value+=2;
- if(card.id==='Light:962'&&jpAtAudience(side,'Light:730'))value+=2;
- if(card.id==='Light:1339'&&jpAtAudience(side,'Light:1690'))value+=2;
- if(card.id==='Light:722'&&(title==='tatooine: mos eisley'||loc?.locationTags?.includes('Mobile')||PremiereLocations.conditions(state,slot,side).dockingBay))value+=2;
- if(card.id==='Light:828'&&all.some(c=>c.subType==='Imperial'))value+=3;
- if(card.id==='Light:1449'&&jpPalace(loc))value+=2;
- if(card.id==='Light:2903'&&CloudCityRules.city(loc))value+=2;
- if(['Light:1329','Light:2247'].includes(card.id)&&/swamp/.test(title))value++;
- if(['Light:1660','Dark:1342','Dark:2804'].includes(card.id)&&planet==='hoth')value+=2;
- if(card.id==='Light:1861'&&(planet==='hoth'||/dining room$/.test(title)))value+=2;
- if(card.id==='Light:784'&&(planet==='tatooine'||jpDesert(loc)))value+=2;
- if(card.id==='Light:1447')value+=jpDesert(loc)?2:planet==='tatooine'?1:0;
- if(card.id==='Light:2292'&&night)value+=2;
- if(card.id==='Dark:1781'&&same.some(c=>c!==card&&characterTraits(c).includes('musician')))value+=3;
- if(card.id==='Dark:878'&&battleSession?.site===slot&&same.some(c=>ccPersona(c,'Jabba')))value+=2;
- if(card.id==='Dark:2906'&&all.some(c=>jpSpecies(c,'ewok')))value+=2;
- if(jpSpecies(card,'jawa')&&(jpAtAudience(side,'Light:1408')||jpAll(side,'Light:1408').some(e=>/jawa camp$/.test(jpTitle(state.locations[e.slot])))))value+=2;
- if(jpSpecies(card,'jawa')&&(jpAtAudience(side,'Dark:2817')||jpAll(side,'Dark:2817').some(e=>/jawa camp$/.test(jpTitle(state.locations[e.slot])))))value+=2;
- if(jpSpecies(card,'tusken raider')&&jpAtAudience(side,'Dark:2488'))value+=3-(card.power??0);
- if(jpSpecies(card,'corellian')&&jpAtAudience(side,'Light:1890'))value+=JabbasPalaceRules.nonunique(card)?2:1;
- if(card.id==='Light:2730'&&typeof jpVulFactor==='function')value+=(card.power??0)*(jpVulFactor(side)-1);
- if(loc?.id==='Light:1358'&&side===jpSource(slot,'Dark')&&card.id==='Dark:1009')value++;
+ if(card.id==='Dark:1444')value+=combatTerm(1+Math.max(0,...ccPresent(enemy,slot).filter(c=>c.type==='Character').map(cardAbility))-(card.power??0),card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:196'){if(planet!=='tatooine')value+=combatTerm(-( card.power??0 ),card,'Karten-Spieltext','modifierPower');else if(jpPalace(loc)&&jpAll(side).some(e=>ccPersona(e.card,'Jabba')))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');}
+ if(card.id==='Dark:1780'&&defending&&jpPalace(loc))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(['Dark:1041','Dark:1802'].includes(card.id)&&defending&&jpPalace(loc))value+=combatTerm(3,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:2724'&&defending)value+=combatTerm(3,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:2827'&&defending&&jpPalace(loc))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:1448'&&(same.some(c=>c.id==='Dark:196')||defending&&jpPalace(loc)))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:2791'&&(defending||same.some(c=>c!==card&&jpSpecies(c,'weequay')))&&battleSession?.site===slot)value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:1009'&&planet!=='tatooine')value+=combatTerm(-1,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:2628'&&(all.some(c=>jpSpecies(c,'wookiee'))||jpAtAudience(side,'Dark:290')))value+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:49'&&jpAtAudience(side,'Dark:1720'))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:122'&&jpAtAudience(side,'Dark:1922'))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:393'&&jpAtAudience(side,'Dark:878'))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:387'&&jpAtAudience(side,'Light:1406'))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:962'&&jpAtAudience(side,'Light:730'))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:1339'&&jpAtAudience(side,'Light:1690'))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:722'&&(title==='tatooine: mos eisley'||loc?.locationTags?.includes('Mobile')||PremiereLocations.conditions(state,slot,side).dockingBay))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:828'&&all.some(c=>c.subType==='Imperial'))value+=combatTerm(3,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:1449'&&jpPalace(loc))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:2903'&&CloudCityRules.city(loc))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(['Light:1329','Light:2247'].includes(card.id)&&/swamp/.test(title))value+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
+ if(['Light:1660','Dark:1342','Dark:2804'].includes(card.id)&&planet==='hoth')value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:1861'&&(planet==='hoth'||/dining room$/.test(title)))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:784'&&(planet==='tatooine'||jpDesert(loc)))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:1447')value+=combatTerm(jpDesert(loc)?2:planet==='tatooine'?1:0,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:2292'&&night)value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:1781'&&same.some(c=>c!==card&&characterTraits(c).includes('musician')))value+=combatTerm(3,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:878'&&battleSession?.site===slot&&same.some(c=>ccPersona(c,'Jabba')))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:2906'&&all.some(c=>jpSpecies(c,'ewok')))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(jpSpecies(card,'jawa')&&(jpAtAudience(side,'Light:1408')||jpAll(side,'Light:1408').some(e=>/jawa camp$/.test(jpTitle(state.locations[e.slot])))))value+=combatTerm(2,combatSource('Light:1408'),'Karten-Spieltext','modifierPower');
+ if(jpSpecies(card,'jawa')&&(jpAtAudience(side,'Dark:2817')||jpAll(side,'Dark:2817').some(e=>/jawa camp$/.test(jpTitle(state.locations[e.slot])))))value+=combatTerm(2,combatSource('Dark:2817'),'Karten-Spieltext','modifierPower');
+ if(jpSpecies(card,'tusken raider')&&jpAtAudience(side,'Dark:2488'))value+=combatTerm(3-(card.power??0),combatSource('Dark:2488'),'Karten-Spieltext','modifierPower');
+ if(jpSpecies(card,'corellian')&&jpAtAudience(side,'Light:1890'))value+=combatTerm(JabbasPalaceRules.nonunique(card)?2:1,combatSource('Light:1890'),'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:2730'&&typeof jpVulFactor==='function')value+=combatTerm((card.power??0)*(jpVulFactor(side)-1),combatSource('Light:1435'),'Karten-Spieltext','modifierPower');
+ if(loc?.id==='Light:1358'&&side===jpSource(slot,'Dark')&&card.id==='Dark:1009')value+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
  return value;
 };
 cardForfeitValueAt=function(card,side,slot,...args){let value=jpUnitBase.forfeit(card,side,slot,...args);if(!jpEnabled()||!Number.isFinite(value))return value;
@@ -101,13 +101,13 @@ cardForfeitValueAt=function(card,side,slot,...args){let value=jpUnitBase.forfeit
 };
 craftStats=function(card,slot,...args){const stats=jpUnitBase.stats(card,slot,...args);if(!jpEnabled())return stats;
  for(const {card:crew,role}of card.occupants??[])if(stats.powered&&PremiereUnits.active(crew)&&!crew.asleep&&jpLive(crew)){
-  if(role==='driver'&&crew.id==='Dark:1928')stats.power+=3;
-  if(role==='driver'&&crew.id==='Dark:2791'&&/skiff/.test(jpTitle(card)))stats.power+=3;
-  if(role==='pilot'&&crew.id==='Light:2026'&&crew.trainedBy?.includes?.('Rycar Ryjerd'))stats.power+=2;
-  if(role==='pilot'&&crew.id==='Dark:2827'&&((card.characteristics??[]).includes('independent')||(card.occupants??[]).some(e=>ccPersona(e.card,'Jabba'))))stats.power++;
-  if(role==='pilot'&&crew.id==='Light:1505'&&jpAtAudience(ccOwner(crew),'Light:1505'))stats.power+=2*(card.occupants??[]).filter(e=>e.role==='pilot'&&ccPersona(e.card,'Ellorrs Madak')).length;
+  if(role==='driver'&&crew.id==='Dark:1928')stats.power+=combatTerm(3,crew,'Karten-Spieltext','craftPower');
+  if(role==='driver'&&crew.id==='Dark:2791'&&/skiff/.test(jpTitle(card)))stats.power+=combatTerm(3,crew,'Karten-Spieltext','craftPower');
+  if(role==='pilot'&&crew.id==='Light:2026'&&crew.trainedBy?.includes?.('Rycar Ryjerd'))stats.power+=combatTerm(2,crew,'Karten-Spieltext','craftPower');
+  if(role==='pilot'&&crew.id==='Dark:2827'&&((card.characteristics??[]).includes('independent')||(card.occupants??[]).some(e=>ccPersona(e.card,'Jabba'))))stats.power+=combatTerm(1,crew,'Karten-Spieltext','craftPower');
+  if(role==='pilot'&&crew.id==='Light:1505'&&jpAtAudience(ccOwner(crew),'Light:1505'))stats.power+=combatTerm(2*(card.occupants??[]).filter(e=>e.role==='pilot'&&ccPersona(e.card,'Ellorrs Madak')).length,crew,'Karten-Spieltext','craftPower');
  }
- if(stats.powered&&card.weapons?.some(w=>w.id==='Dark:764'&&jpLive(w)))stats.power+=3;
+ if(stats.powered&&card.weapons?.some(w=>w.id==='Dark:764'&&jpLive(w)))stats.power+=combatTerm(3,(card.attachments??[]).concat(card.weapons??[]).find(c=>c.id==='Dark:764'),'Karten-Spieltext','craftPower');
  return stats;
 };
 battleImmunity=function(side,card,slot,...args){let value=jpUnitBase.immunity(side,card,slot,...args);if(!jpEnabled()||!jpLive(card))return value;

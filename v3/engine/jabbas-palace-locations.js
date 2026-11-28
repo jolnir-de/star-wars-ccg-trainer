@@ -45,7 +45,7 @@ forceDrainEffects=function(side,slot){const plan=jpLocationBase.drain(side,slot)
  return V3DrainTrace.modify(plan,rows);
 };
 resolveForceDrain=function(side,slot,...args){const plan=drainPlan(side,slot),result=jpLocationBase.drainResolve(side,slot,...args);if(jpEnabled()&&plan&&ccPresent(side,slot).some(c=>c.subType==='Alien')&&(jpAtAudience(side,'Dark:1346')||jpAtAudience(side,'Light:1575')))activateReserve(side,1);return result;};
-hothBattlePower=function(side,slot){let value=jpLocationBase.total(side,slot);if(jpEnabled()&&state.locations[slot]?.id==='Light:1435'&&ccPresent(side,slot).filter(c=>c.type==='Starship').length===2)value+=2;return value;};
+hothBattlePower=function(side,slot){let value=jpLocationBase.total(side,slot);if(jpEnabled()&&state.locations[slot]?.id==='Light:1435'&&ccPresent(side,slot).filter(c=>c.type==='Starship').length===2)value+=combatTerm(2,state.locations[slot],'Kiffex: genau zwei Schiffe','teamPower',slot);return value;};
 forceFromLocations=function(side){const value=jpLocationBase.generation(side);if(jpEnabled()&&jpAtAudience(side,'Light:1890')&&state.locations.some(l=>isSystem(l)&&jpTitle(l)==='corellia'))value.count+=2;return value;};
 battleInitiationCost=function(slot){if(jpEnabled()&&(jpAt(state.activeSide,slot,'Dark:122')||jpAt(PremiereGame.otherSide(state.activeSide),slot,'Dark:2159')))return 0;return jpLocationBase.battleCost(slot);};
 hothMovementAllowed=function(side,card,from,to,kind){

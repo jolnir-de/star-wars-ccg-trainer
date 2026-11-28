@@ -62,21 +62,21 @@ function hothCharacterPower(card,side,slot) {
  const hoth=sitePlanet(state.locations[slot])==='hoth',on=id=>card.id===id&&!PremiereUnits.textSuppressed(card);
  let bonus=0;
  if(isDroid(card)&&(state.hothFusionPower??[]).some(record=>record.target===card&&
-  hothAllUnits().some(entry=>entry.card===record.device&&!entry.unavailable&&PremiereLocations.presentAt(entry,slot))))bonus++;
- if(on('Light:345')&&HothRules.marker(state.locations[slot])===3)bonus++;
- if(['Light:807','Dark:2295'].includes(card.id)&&!hoth&&!PremiereUnits.textSuppressed(card))bonus--;
- if(on('Light:707')&&all.some(unit=>unit.personas?.includes('Biggs')||locationTitle(unit)==='biggs darklighter'))bonus+=2;
- if(on('Dark:368')&&all.some(unit=>locationTitle(unit)==='darth vader'))bonus++;
- if(on('Dark:1029')&&all.some(unit=>unit.id==='Dark:62'))bonus++;
- if(hoth&&card.id!=='Light:1018'&&card.subType==='Rebel'&&has('Light:1018'))bonus++;
- if(hoth&&card.subType==='Imperial'&&entries.some(entry=>entry.card.id==='Dark:1029'&&!PremiereUnits.textSuppressed(entry.card)))bonus++;
- if(isDroid(card)&&!isPowerDroid(card)&&present.some(unit=>unit!==card&&unit.id==='Light:815'&&!PremiereUnits.textSuppressed(unit)))bonus++;
- if(on('Light:1404')&&['hoth','yavin 4'].includes(sitePlanet(state.locations[slot])))bonus+=entries.filter(entry=>entry.side===side&&entry.card!==card&&isDroid(entry.card)).length;
- if(on('Light:1621')&&locationTitle(state.locations[slot])==='tatooine: cantina')bonus++;
+  hothAllUnits().some(entry=>entry.card===record.device&&!entry.unavailable&&PremiereLocations.presentAt(entry,slot))))bonus+=combatTerm(1,(state.hothFusionPower??[]).find(record=>record.target===card).device,'Karten-Spieltext','modifierPower');
+ if(on('Light:345')&&HothRules.marker(state.locations[slot])===3)bonus+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
+ if(['Light:807','Dark:2295'].includes(card.id)&&!hoth&&!PremiereUnits.textSuppressed(card))bonus+=combatTerm(-1,card,'Karten-Spieltext','modifierPower');
+ if(on('Light:707')&&all.some(unit=>unit.personas?.includes('Biggs')||locationTitle(unit)==='biggs darklighter'))bonus+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(on('Dark:368')&&all.some(unit=>locationTitle(unit)==='darth vader'))bonus+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
+ if(on('Dark:1029')&&all.some(unit=>unit.id==='Dark:62'))bonus+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
+ if(hoth&&card.id!=='Light:1018'&&card.subType==='Rebel'&&has('Light:1018'))bonus+=combatTerm(1,present.find(c=>c.id==='Light:1018'),'Karten-Spieltext','modifierPower');
+ if(hoth&&card.subType==='Imperial'&&entries.some(entry=>entry.card.id==='Dark:1029'&&!PremiereUnits.textSuppressed(entry.card)))bonus+=combatTerm(1,entries.find(e=>e.card.id==='Dark:1029').card,'Karten-Spieltext','modifierPower');
+ if(isDroid(card)&&!isPowerDroid(card)&&present.some(unit=>unit!==card&&unit.id==='Light:815'&&!PremiereUnits.textSuppressed(unit)))bonus+=combatTerm(1,present.find(c=>c.id==='Light:815'),'Karten-Spieltext','modifierPower');
+ if(on('Light:1404')&&['hoth','yavin 4'].includes(sitePlanet(state.locations[slot])))bonus+=combatTerm(entries.filter(entry=>entry.side===side&&entry.card!==card&&isDroid(entry.card)).length,card,'Karten-Spieltext','modifierPower');
+ if(on('Light:1621')&&locationTitle(state.locations[slot])==='tatooine: cantina')bonus+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
  const entry=PremiereLocations.findEntry(state,card);
- if(hoth&&card.attachments?.some(item=>item.id==='Light:1165'&&!PremiereUnits.textSuppressed(item)))bonus++;
- if(card.attachments?.some(item=>item.id==='Dark:990'&&!PremiereUnits.textSuppressed(item)))bonus-=card.power??0;
- if(hothEffects('Dark:2572').some(effect=>effect.target===card))bonus-=2;
+ if(hoth&&card.attachments?.some(item=>item.id==='Light:1165'&&!PremiereUnits.textSuppressed(item)))bonus+=combatTerm(1,(card.attachments??[]).concat(card.weapons??[]).find(c=>c.id==='Light:1165'),'Karten-Spieltext','modifierPower');
+ if(card.attachments?.some(item=>item.id==='Dark:990'&&!PremiereUnits.textSuppressed(item)))bonus+=combatTerm(-( card.power??0 ),(card.attachments??[]).concat(card.weapons??[]).find(c=>c.id==='Dark:990'),'Karten-Spieltext','modifierPower');
+ if(hothEffects('Dark:2572').some(effect=>effect.target===card))bonus+=combatTerm(-( 2 ),combatSource('Dark:2572'),'Karten-Spieltext','modifierPower');
  return bonus;
 }
 function hothDeployModifier(card,side,slot) {
@@ -118,16 +118,13 @@ function hothForfeit(card,side,slot) {
    sitePlanet(state.locations[slot])==='hoth'&&PremiereLocations.entries(state,side).some(entry=>entry.slot===slot&&!entry.unavailable&&entry.card.id==='Light:498'&&!PremiereUnits.textSuppressed(entry.card)))bonus++;
  return bonus;
 }
-function hothBattlePower(side,slot) {
- let bonus=0;
- const loc=state.locations[slot],region=sitePlanet(loc)??locationGroup(loc);
- if(region==='hoth')for(const [site] of state.locations.entries())if(PremiereLocations.ruleAt(state,site,side,'hothLeaderPower')&&
-  PremiereLocations.control(state,side,site,cardAbility)===true)bonus+=PremiereLocations.presentCards(state,side,site).filter(card=>characterTraits(card).includes('leader')).length;
- if(isSystem(loc)&&hothEffects('Light:805',side).length)bonus+=3;
- if(isSystem(loc)&&hothEffects('Dark:651',side).some(effect=>effect.site===slot))bonus+=PremiereLocations.presentCards(state,side,slot).filter(card=>card.type==='Starship').length;
- if(isSite(loc)&&region==='hoth'&&hothEffects('Dark:327',side).length&&state.locations.some((site,index)=>HothRules.echo(site)&&PremiereLocations.presence(state,side,index,cardAbility)===true))bonus++;
- if(isSite(loc)&&region==='hoth'&&hothEffects('Light:2530',side).some(effect=>effect.completed))bonus+=2;
- return bonus;
+function hothBattlePower(side,slot){
+ let bonus=0;const loc=state.locations[slot],region=sitePlanet(loc)??locationGroup(loc),add=(n,card,label,site)=>combatTerm(n,card,label,'teamPower',site);
+ if(region==='hoth')for(const [site]of state.locations.entries())if(PremiereLocations.ruleAt(state,site,side,'hothLeaderPower')&&PremiereLocations.control(state,side,site,cardAbility)===true)bonus+=add(PremiereLocations.presentCards(state,side,site).filter(card=>characterTraits(card).includes('leader')).length,state.locations[site],'Kontrollierte Leader-Site',site);
+ if(isSystem(loc)&&hothEffects('Light:805',side).length)bonus+=add(3,hothEffects('Light:805',side)[0].card,'Globaler System-Bonus');
+ if(isSystem(loc)&&hothEffects('Dark:651',side).some(effect=>effect.site===slot))bonus+=add(PremiereLocations.presentCards(state,side,slot).filter(card=>card.type==='Starship').length,hothEffects('Dark:651',side).find(e=>e.site===slot).card,'Schiff-Bonus am System',slot);
+ if(isSite(loc)&&region==='hoth'&&hothEffects('Dark:327',side).length&&state.locations.some((site,index)=>HothRules.echo(site)&&PremiereLocations.presence(state,side,index,cardAbility)===true))bonus+=add(1,hothEffects('Dark:327',side)[0].card,'Presence an Echo-Site');
+ if(isSite(loc)&&region==='hoth'&&hothEffects('Light:2530',side).some(effect=>effect.completed))bonus+=add(2,hothEffects('Light:2530',side).find(e=>e.completed).card,'Abgeschlossener Effect auf Hoth');return bonus;
 }
 function hothDrainTerms(side,slot) {
  const rows=[],loc=state.locations[slot],add=(amount,card,label,sourceSite=slot,via)=>rows.push(V3DrainTrace.term('modifier',amount,card,label,sourceSite,{via:V3DrainTrace.ref(via)}));
@@ -151,21 +148,21 @@ function hothImmunity(side,card,slot,limit) {
 function hothCraftStats(card,slot,stats) {
  if(!['Starship','Vehicle'].includes(card.type)||!state.locations[slot])return stats;
  const region=sitePlanet(state.locations[slot])??locationGroup(state.locations[slot]);
- if(HothRules.creatureVehicle(card)&&card.occupants?.some(entry=>entry.role==='passenger'&&entry.card.id==='Light:2483'&&PremiereUnits.active(entry.card)&&!PremiereUnits.textSuppressed(entry.card)))stats.power+=2;
- if(card.hothDeltaTurn===state.game.timing.turn)stats.power++;
+ if(HothRules.creatureVehicle(card)&&card.occupants?.some(entry=>entry.role==='passenger'&&entry.card.id==='Light:2483'&&PremiereUnits.active(entry.card)&&!PremiereUnits.textSuppressed(entry.card)))stats.power+=combatTerm(2,(card.occupants??[]).find(e=>e.role==='passenger'&&e.card.id==='Light:2483').card,'Karten-Spieltext','craftPower');
+ if(card.hothDeltaTurn===state.game.timing.turn)stats.power+=combatTerm(1,card.v3DeltaPowerSource??card,'Karten-Spieltext','craftPower');
  if(stats.powered&&!PremiereUnits.textSuppressed(card)) {
-  if(card.id==='Dark:272'&&region==='hoth')stats.power++;
+  if(card.id==='Dark:272'&&region==='hoth')stats.power+=combatTerm(1,card,'Karten-Spieltext','craftPower');
   for(const {card:pilot,role} of card.occupants??[])if(role==='pilot'&&PremiereUnits.active(pilot)&&!PremiereUnits.textSuppressed(pilot)) {
-   if(pilot.id==='Light:707'&&PremiereGame.sides.some(side=>PremiereLocations.presentCards(state,side,slot).some(unit=>matchesRegisteredTarget(unit,'star-destroyer'))))stats.power++;
-   if(PremiereUnits.bountyHunter(pilot)&&PremiereLocations.ruleAt(state,slot,card.controller??card.owner??card.side,'hothHunterPilot'))stats.power++;
+   if(pilot.id==='Light:707'&&PremiereGame.sides.some(side=>PremiereLocations.presentCards(state,side,slot).some(unit=>matchesRegisteredTarget(unit,'star-destroyer'))))stats.power+=combatTerm(1,pilot,'Karten-Spieltext','craftPower');
+   if(PremiereUnits.bountyHunter(pilot)&&PremiereLocations.ruleAt(state,slot,card.controller??card.owner??card.side,'hothHunterPilot'))stats.power+=combatTerm(1,state.locations[slot],'Karten-Spieltext','craftPower');
   }
   if(card.id==='Light:1665'&&hothEffects('Light:889',card.controller??card.owner??card.side).some(effect=>sitePlanet(state.locations[effect.site])===region))stats.hyperspeed+=2;
  }
  if(HothRules.onHoth(state.locations[slot])&&HothRules.marker(state.locations[slot])!==null&&
    card.type==='Vehicle'&&!HothRules.creatureVehicle(card)&&PremiereLocations.conditions(state,slot,card.controller??card.owner??card.side).night&&hothEffects('Dark:2615').length) {
-  stats.power=0;stats.maneuver=0;stats.landspeed=0;
+  stats.power=V3CombatTrace.reset('craftPower',0,combatSource('Dark:2615'),'Nighttime auf Hoth: Power 0');stats.maneuver=0;stats.landspeed=0;
  }
- if(card.hothIonDamage){stats.power=0;if(Number.isFinite(stats.hyperspeed))stats.hyperspeed=0;}
+ if(card.hothIonDamage){stats.power=V3CombatTrace.reset('craftPower',0,card,'Ionentreffer: Power 0');if(Number.isFinite(stats.hyperspeed))stats.hyperspeed=0;}
  return stats;
 }
 function hothDrawModifier(side,card) {

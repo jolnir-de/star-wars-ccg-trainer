@@ -40,16 +40,16 @@ craftDeployCost=function(card,loc,side,pilot=null){
 };
 dagoCraftStats=function(card,slot,stats){
  stats=dagoPassiveBase.stats(card,slot,stats);
- if(card.id==='Dark:2598'&&card.dagobahBombingRun!==undefined&&battleSession?.site===slot)stats.power+=2;
- if(card.id==='Dark:906'&&state.locations.some((loc,site)=>loc?.id==='Dark:908'&&PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,site).some(unit=>unit.subType==='Imperial'&&characterTraits(unit).includes('leader')))))stats.power+=state.locations.filter(loc=>/^executor:/.test(dagoTitle(loc))).length;
- if(card.dagobahDisabledUntil>=state.game.timing.turn)stats.power=0;
+ if(card.id==='Dark:2598'&&card.dagobahBombingRun!==undefined&&battleSession?.site===slot)stats.power+=combatTerm(2,card,'Karten-Spieltext','craftPower');
+ if(card.id==='Dark:906'&&state.locations.some((loc,site)=>loc?.id==='Dark:908'&&PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,site).some(unit=>unit.subType==='Imperial'&&characterTraits(unit).includes('leader')))))stats.power+=combatTerm(state.locations.filter(loc=>/^executor:/.test(dagoTitle(loc))).length,card,'Karten-Spieltext','craftPower');
+ if(card.dagobahDisabledUntil>=state.game.timing.turn)stats.power=V3CombatTrace.reset('craftPower',0,card,'Vorübergehend deaktiviert: Power 0');
  if(dagoEffects('Dark:1221').some(effect=>effect.host===card)&&Number.isFinite(stats.maneuver)){const frame=PremiereGame.responseWindow(state.game);if(frame?.target===card&&frame.interrupt==='tractorBeam'||frame?.shot?.target===card&&/ion/i.test(frame.shot.weapon.name))stats.maneuver=Math.max(0,stats.maneuver-2);}
  return stats;
 };
 dagoPowerModifier=function(card,side,slot){
  let value=dagoPassiveBase.power(card,side,slot);
- if(squadTrooper(card,side)&&dagoUnits().some(entry=>entry.side===side&&entry.slot===slot&&entry.card.id==='Dark:1538'&&!entry.unavailable&&/^death star:|^executor:/.test(dagoTitle(state.locations[slot]))))value++;
- if(dagoEffects('Light:2089').some(effect=>effect.host===card||effect.target===card))value-=4;
+ if(squadTrooper(card,side)&&dagoUnits().some(entry=>entry.side===side&&entry.slot===slot&&entry.card.id==='Dark:1538'&&!entry.unavailable&&/^death star:|^executor:/.test(dagoTitle(state.locations[slot]))))value+=combatTerm(1,dagoUnits().find(e=>e.side===side&&e.slot===slot&&e.card.id==='Dark:1538'&&!e.unavailable).card,'Karten-Spieltext','modifierPower');
+ if(dagoEffects('Light:2089').some(effect=>effect.host===card||effect.target===card))value+=combatTerm(-( 4 ),combatSource('Light:2089'),'Karten-Spieltext','modifierPower');
  return value;
 };
 hothForfeit=function(card,side,slot){let value=dagoPassiveBase.forfeit(card,side,slot);if(!dagobahEnabled())return value;if(characterTraits(card).includes('ugnaught'))for(const [site,loc] of state.locations.entries()){if(loc?.id==='Light:113'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,side,site,cardAbility)===true)value+=2;if(loc?.id==='Dark:112'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true)value--;}
@@ -398,7 +398,7 @@ detachmentAttrition=function(site,side){let amount=dagoCombatHooks.detachment(si
 };
 function dagoTrainingRecord(card){return (state.dagobahTrainingRecords??[]).find(record=>record.personas.some(persona=>(card.personas?.length?card.personas:[dagoTitle(card)]).some(name=>name.toLowerCase()===persona)));}
 dagoCompleteJedi=function(effect){const records=state.dagobahTrainingRecords??=[],card=effect.apprentice;let record=dagoTrainingRecord(card);if(!record){record={personas:(card.personas?.length?card.personas:[dagoTitle(card)]).map(name=>name.toLowerCase()),ability:0};records.push(record);}record.ability=Math.max(record.ability,DagobahRules.testNumber(effect.card));return dagoCombatHooks.complete(effect);};
-cardAbility=function(card){const ability=dagoCombatHooks.ability(card);return dagobahEnabled()&&Number.isFinite(ability)?Math.max(ability,dagoTrainingRecord(card)?.ability??0):ability;};
+cardAbility=function(card){const ability=dagoCombatHooks.ability(card);if(!dagobahEnabled()||!Number.isFinite(ability))return ability;const next=Math.max(ability,dagoTrainingRecord(card)?.ability??0);V3CombatTrace.term('ability',next-ability,card.attachments?.find(test=>test.dagobahJediTest)||card,'Ability aus abgeschlossenem Training');return next;};
 dagoJediContinuous=function(){dagoCombatHooks.continuous();for(const entry of dagoJediCards())if(dagoTrainingRecord(entry.card)&&!(dagoTrainingRevision()?DagobahRules.jedi(entry.card):/Jedi/.test(entry.card.subType)))entry.card.dagobahApprentice=true;};
 function dagobahLocationTextCancelled(gameState,slot){return dagobahEnabled()&&gameState===state&&state.locations[slot]?.id==='Light:672'&&dagoUnits().some(entry=>entry.card.id==='Dark:538'&&!entry.unavailable&&dagoText(entry.card)&&dagoTitle(state.locations[entry.slot])==='death star: detention block corridor');}
 hothPromptChoice=function(offers,frame){

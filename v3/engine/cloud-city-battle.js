@@ -35,18 +35,18 @@ function ccSettleBattleInterrupt(frame,parent,done){
  if(mode==='matchingWeapon'){const pile=ccOwn(side)[frame.pileName],at=pile.indexOf(frame.weapon);if(at>=0&&ccEntry(frame.host)){pile.splice(at,1);(frame.host.weapons??=[]).push(frame.weapon);if(frame.pileName==='deck')pile.splice(0,pile.length,...PremiereGame.shuffleReserve(pile,state.game));openDeploymentReaction(side,[frame.weapon]);}done();return true;}
  if(mode==='stealWeapon'){const index=frame.original.weapons?.indexOf(frame.weapon);if(index>=0){frame.original.weapons.splice(index,1);(frame.host.weapons??=[]).push(frame.weapon);frame.weapon.owner=side;frame.weapon.controller=side;}done();return true;}
  if(mode==='smoke'){(x.cloudCitySmoke??={})[side]=frame.target;done();return true;}
- if(mode==='swapPower'){x.cloudCitySwapPower=true;done();return true;}
+ if(mode==='swapPower'){x.cloudCitySwapPower=true;x.v3SwapPowerSource=V3CombatTrace.ref(frame.card);done();return true;}
  if(mode==='punchIt'){scheduleBattleDestiny(side,'battle',frame.amount);frame.target.cloudCityPunchTurn=state.game.timing.turn;done();return true;}
  if(mode==='gamblersLuck'){scheduleBattleDestiny(side,'battle',frame.amount+1);(x.cloudCityGamble??={})[side]=frame.amount+1;done();return true;}
- if(mode==='abilityPower'){frame.target.cloudCityAbilityPowerTurn=state.game.timing.turn;frame.target.cloudCityNoAbilityTurn=state.game.timing.turn;frame.target.cloudCityChasmTurn=state.game.timing.turn;done();return true;}
- if(mode==='higherGround'){markWeaponFired({host:frame.host,weapon:frame.weapon});(frame.target.cloudCityPowerDebuffs??=[]).push({turn:state.game.timing.turn,amount:4});done();return true;}
- if(mode==='zeroVader'){frame.target.cloudCityZeroPowerTurn=state.game.timing.turn;done();return true;}
+ if(mode==='abilityPower'){frame.target.cloudCityAbilityPowerTurn=state.game.timing.turn;frame.target.v3AbilityPowerSource=V3CombatTrace.ref(frame.card);frame.target.cloudCityNoAbilityTurn=state.game.timing.turn;frame.target.cloudCityChasmTurn=state.game.timing.turn;done();return true;}
+ if(mode==='higherGround'){markWeaponFired({host:frame.host,weapon:frame.weapon});(frame.target.cloudCityPowerDebuffs??=[]).push({turn:state.game.timing.turn,amount:4,source:V3CombatTrace.ref(frame.card)});done();return true;}
+ if(mode==='zeroVader'){frame.target.cloudCityZeroPowerTurn=state.game.timing.turn;frame.target.v3PowerZeroSource=V3CombatTrace.ref(frame.card);done();return true;}
  if(mode==='relieveAttrition'){(x.dagobahAttritionRelief??={Light:0,Dark:0})[side]+=frame.amount;done();return true;}
- if(mode==='reduceBattle'){drawDestinySeries(side,'reduceBattle',frame.amount,0,draws=>{const amount=PremiereBattle.total(draws)??0;(x.dagobahAttritionRelief??={Light:0,Dark:0})[enemy]+=amount;x[enemy.toLowerCase()+'PowerMod']-=amount;done();});return true;}
+ if(mode==='reduceBattle'){drawDestinySeries(side,'reduceBattle',frame.amount,0,draws=>{const amount=PremiereBattle.total(draws)??0;(x.dagobahAttritionRelief??={Light:0,Dark:0})[enemy]+=amount;x[enemy.toLowerCase()+'PowerMod']-=amount;V3CombatTrace.record(x,'powerMod',enemy,-amount,frame.card,'Gezogene Destiny als Power-Abzug');done();});return true;}
  return false;
 }
 const ccBattleBase={power:cardPowerModifier,immunity:battleImmunity,draw:drawDestinySeries,breakdown:battlePowerBreakdown,prepare:prepareDamageSegment,end:endBattleTiming,vader:vaderBattleDestinyBonus,responses:destinyResponses};
-cardPowerModifier=function(card,side,slot,present){let value=ccBattleBase.power(card,side,slot,present);if(!cloudCityEnabled())return value;if(card.cloudCityAbilityPowerTurn===state.game.timing.turn)value+=cardAbility(card);value-=(card.cloudCityPowerDebuffs??[]).filter(record=>record.turn===state.game.timing.turn).reduce((sum,record)=>sum+record.amount,0);return card.cloudCityZeroPowerTurn===state.game.timing.turn?-(card.power??0):value;};
+cardPowerModifier=function(card,side,slot,present){let value=ccBattleBase.power(card,side,slot,present);if(!cloudCityEnabled())return value;if(card.cloudCityAbilityPowerTurn===state.game.timing.turn)value+=combatTerm(cardAbility(card),card.v3AbilityPowerSource??card,'Ability als Power addiert');value-=(card.cloudCityPowerDebuffs??[]).filter(record=>record.turn===state.game.timing.turn).reduce((sum,record)=>sum+-combatTerm(-record.amount,record.source??card,'Power-Abzug nach Waffenaktion'),0);return card.cloudCityZeroPowerTurn===state.game.timing.turn?V3CombatTrace.reset('modifierPower',-(card.power??0),card.v3PowerZeroSource??card,'Power für diesen Zug auf 0 gesetzt'):value;};
 battleImmunity=function(side,card,slot,...args){return cloudCityEnabled()&&card.cloudCityPunchTurn===state.game.timing.turn?Infinity:ccBattleBase.immunity(side,card,slot,...args);};
 drawDestinySeries=function(side,purpose,count,modifier,complete){
  if(!cloudCityEnabled()||purpose!=='battle'||!battleSession)return ccBattleBase.draw(side,purpose,count,modifier,complete);

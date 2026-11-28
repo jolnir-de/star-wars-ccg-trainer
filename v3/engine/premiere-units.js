@@ -1,4 +1,5 @@
 const PremiereUnits = (() => {
+  const trace=typeof V3CombatTrace==='undefined'?require('./combat-explanation.js'):V3CombatTrace;
   const capital = card => card?.type === 'Starship' && /^Capital\b/i.test(card.subType ?? '');
   const fighter = card => card?.type === 'Starship' && /^Starfighter\b/i.test(card.subType ?? '');
   const combat = card => card?.type === 'Vehicle' && /^Combat\b/.test(card.subType ?? '');
@@ -21,7 +22,7 @@ const PremiereUnits = (() => {
     for (const {id, training: {skill, power}} of training(card)) {
       if ((skill === 'pilot') === pilot) bonuses.set(id, Math.max(bonuses.get(id) ?? 0, power));
     }
-    return [...bonuses.values()].reduce((sum, value) => sum + value, 0);
+    return [...bonuses].reduce((sum,[id,value])=>sum+trace.term(pilot?'craftPower':'modifierPower',value,training(card).find(effect=>effect.id===id),'Training-Effekt'),0);
   }
   const name = card => (card.name ?? '').replace(/^[•*]+\s*/, '');
   const rUnit = card => card?.characteristics?.includes('r-unit');
@@ -127,9 +128,9 @@ const PremiereUnits = (() => {
     const combatMotor = combat(card) && (permanentAbility !== null || pilots.length > 0);
     const effectiveMotor = motor || combatMotor || creatureVehicle(card);
     const powered = effectiveMotor && !landed && active(card) && !card.disabled && !card.crashed;
-    let power = card.power ?? 0, maneuver = card.maneuver, hyperspeed = card.hyperspeed, landspeed = card.landspeed;
+    let power = trace.term('craftPower',card.power??0,card,'Grundwert Fahrzeug / Schiff'), maneuver = card.maneuver, hyperspeed = card.hyperspeed, landspeed = card.landspeed;
     if(permanentAbility!==null&&card.subType==='Shuttle'&&!Number.isFinite(landspeed))landspeed=card.id==='Light:1298'?4:3;
-    const ability = permanentAbility ?? 0;
+    const ability = trace.term('craftAbility',permanentAbility??0,card,'Permanenter Pilot');
     const navComputer = !!card.navComputer&&!card.attachments?.some(item=>item.id==='Dark:1238'&&!textSuppressed(item)) ||
       occupants.some(({card,role}) => (rUnit(card)||card.navComputer) && ['passenger','astromech'].includes(role));
     const hothPilotTitles=new Set();
@@ -148,7 +149,7 @@ const PremiereUnits = (() => {
       if(pilot.id==='Dark:368'&&/Executor/.test(name(card)))actualBonus=3;
       if(pilot.id==='Dark:1521'&&card.type==='Starship')actualBonus=2;
       if(pilot.id==='Light:2128')actualBonus=1;
-      power += actualBonus;
+      power += trace.term('craftPower',actualBonus,pilot,'Power des eingesetzten Piloten');
       const match = matchingPilot(card, pilot, activePilotText);
       if (Number.isFinite(maneuver) && match) {
         const suited=pilot.attachments?.some(device=>device.id==='Light:2037'&&!textSuppressed(device));
@@ -165,14 +166,14 @@ const PremiereUnits = (() => {
       const r2 = occupant.id === 'Light:1995' && fighter(card);
       const r1 = occupant.id === 'Dark:1989' && capital(card);
       const r4 = driveDroids.has(occupant.id) && card.type === 'Vehicle' && !bantha(card);
-      if (r1 || r2 || r4) power++;
+      if (r1 || r2 || r4) power+=trace.term('craftPower',1,occupant,'Droiden-Besatzung');
       if ((r2 || r4) && Number.isFinite(maneuver)) maneuver++;
       if ((r1 || r2) && Number.isFinite(hyperspeed)) hyperspeed++;
-      if(occupant.id==='Light:2004'&&capital(card)&&!hothR5Applied){hothR5Applied=true;power++;if(Number.isFinite(hyperspeed))hyperspeed++;}
+      if(occupant.id==='Light:2004'&&capital(card)&&!hothR5Applied){hothR5Applied=true;power+=trace.term('craftPower',1,occupant,'R5-M2 in Capital Ship');if(Number.isFinite(hyperspeed))hyperspeed++;}
       if (r4 && Number.isFinite(landspeed)) landspeed++;
     }
     if (powered && (card.attachments??[]).some(device=>['Light:997','Dark:996'].includes(device.id))) {
-      power++;
+      power+=trace.term('craftPower',1,(card.attachments??[]).find(device=>['Light:997','Dark:996'].includes(device.id)),'Fusion Generator Supply Tanks');
       if (Number.isFinite(maneuver)) maneuver++;
       if (Number.isFinite(hyperspeed)) hyperspeed++;
     }
@@ -180,7 +181,7 @@ const PremiereUnits = (() => {
       if (Number.isFinite(maneuver)) maneuver=0;
       if (Number.isFinite(hyperspeed)) hyperspeed=0;
     }
-    const pilotAbility = pilots.reduce((sum, pilot) => sum + (pilot.ability ?? 0), 0);
+    const pilotAbility = pilots.reduce((sum, pilot) => sum + trace.term('craftAbility',pilot.ability??0,pilot,'Ability des eingesetzten Piloten'), 0);
     let armor=card.ionDamage&&Number.isFinite(card.armor)?0:card.armor;
     if(powered&&Number.isFinite(armor)){
       if(card.id==='Dark:267'&&pilots.some(pilot=>pilot.id==='Dark:1029'&&!textSuppressed(pilot)))armor++;
@@ -188,6 +189,8 @@ const PremiereUnits = (() => {
       if(card.attachments?.some(item=>item.id==='Dark:692'&&!textSuppressed(item)))armor+=2;
     }
     if(combat(card)&&/\bAT-AT\b/.test(card.subType)&&Number.isFinite(landspeed))landspeed=Math.min(1,landspeed);
+    if(!powered)trace.reset('craftPower',0,card,landed?'Gelandet: Power 0':card.crashed?'Abgestürzt: Power 0':card.disabled?'Deaktiviert: Power 0':'Ohne einsatzbereiten Piloten / Fahrer: Power 0');
+    if(!(powered&&(card.type==='Starship'||combat(card))))trace.reset('craftAbility',0,card,'Keine wirksame Piloten-Ability');
     return {powered, motor:effectiveMotor, navComputer, power: powered ? power : 0, armor, maneuver: powered ? maneuver : null,
       hyperspeed: powered ? hyperspeed : null, landspeed: powered ? landspeed : null,
       ability: powered && (card.type === 'Starship'||combat(card)) ? ability + pilotAbility : 0};

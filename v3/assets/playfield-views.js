@@ -92,7 +92,7 @@
     'Die Karte wechselt zum Ziel. Presence und Kontrolle werden dort nach den Regeln neu bestimmt; ein späteres Antwortfenster kann die Aktion noch beeinflussen.')+'</p>'
    +'<p class="preview-unpaid" role="status">Vorschau · noch keine Force ausgegeben.</p>'
    +'<button type="button" class="preview-confirm">'+(action.kind==='move'?'Bewegung ausführen':'Karte ausspielen')+'</button> '
-   +'<button type="button" class="preview-cancel">Abbrechen</button>';
+   +'<button type="button" class="preview-cancel">Abbrechen</button>'+costTrigger(action);
   area.querySelector('.preview-confirm').onclick=confirm;
   area.querySelector('.preview-cancel').onclick=()=>{pending=null;render();};
  }

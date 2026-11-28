@@ -17,5 +17,5 @@ function jpDeviceOptions(side){
 ccProviders.push(jpDeviceOptions);
 const jpJetBase=travelOptions;
 travelOptions=function(card,side,from,to,react=false){let out=jpJetBase(card,side,from,to,react);if(!jpEnabled()||!card.attachments?.some(d=>d.id==='Dark:1394'&&jpLive(d)))return out;
- if(groundReach(card,from,to,3)&&hothMovementAllowed(side,card,from,to,'Landspeed')&&!out.some(o=>o.kind==='Landspeed'))out.push({kind:'Landspeed',cost:react?2:1});return out.map(o=>react&&o.kind==='Landspeed'?{...o,cost:2}:o);
+ if(groundReach(card,from,to,3)&&hothMovementAllowed(side,card,from,to,'Landspeed')&&!out.some(o=>o.kind==='Landspeed'))out.push(V3CostTrace.move({kind:'Landspeed',cost:react?2:1},1,()=>card.attachments.find(d=>d.id==='Dark:1394'&&jpLive(d)),'Jet Pack: React-Aufschlag'));return out.map(o=>react&&o.kind==='Landspeed'?V3CostTrace.change(o,2,()=>card.attachments.find(d=>d.id==='Dark:1394'&&jpLive(d)),'Jet Pack: feste React-Kosten'):o);
 };

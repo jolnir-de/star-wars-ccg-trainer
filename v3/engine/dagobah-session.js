@@ -97,8 +97,8 @@ hothContinuous=function(){dagoBase.hothContinuous();if(dagobahEnabled())dagoCont
 boardDeployCost=function(card,loc,side,free=false){if(dagobahEnabled()&&!dagoCanDeploy(card,loc,side))return null;return dagoBase.deploy(card,loc,side,free);};
 characterLocationAllowed=function(card,loc){return dagobahEnabled()&&DagobahRules.dagobah(loc)&&dagoEffects('Light:838',card.controller??card.owner??card.side).some(effect=>state.locations[effect.site]===loc)?true:dagoBase.characterLocationAllowed(card,loc);};
 characterDeployCost=function(card,loc,side){const cost=dagoBase.characterCost(card,loc,side);return cost;};
-crewDeployCost=function(card,side,loc){const cost=dagoBase.crewCost(card,side,loc);return Math.max(0,cost+(dagobahEnabled()?dagoCrewModifier(card,side,state.locations.indexOf(loc)):0));};
-craftDeployCost=function(card,loc,side,pilot=null){const cost=dagoBase.craftCost(card,loc,side,pilot);return cost===null?null:Math.max(0,cost+(dagobahEnabled()?dagoDeployModifier(card,side,state.locations.indexOf(loc)):0));};
+crewDeployCost=function(card,side,loc){const cost=dagoBase.crewCost(card,side,loc);return costFloor(cost+(dagobahEnabled()?dagoCrewModifier(card,side,state.locations.indexOf(loc)):0));};
+craftDeployCost=function(card,loc,side,pilot=null){const cost=dagoBase.craftCost(card,loc,side,pilot);return cost===null?null:costFloor(cost+(dagobahEnabled()?dagoDeployModifier(card,side,state.locations.indexOf(loc)):0));};
 travelOptions=function(card,side,from,to,react=false){return dagobahEnabled()?dagoTravel(card,side,from,to,react,()=>dagoBase.travel(card,side,from,to,react)):dagoBase.travel(card,side,from,to,react);};
 locationPositionsForCard=function(side,card){return dagobahEnabled()&&(DagobahRules.sector(card)||DagobahRules.cave(card)||card?.id==='Dark:2343')?[]:dagoBase.locationPositions(side,card);};
 conversionTarget=function(side,index){return dagobahEnabled()&&dagoOwn(side).hand[index]?.genericLimit?-1:dagoBase.conversion(side,index);};

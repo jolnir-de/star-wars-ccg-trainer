@@ -684,7 +684,7 @@ function adjacentSites(from,to){
 function sentryModifier(side,slot,mode){
  if((currentGame()?.cardRulesVersion??latestCardRulesVersion)<21||!state.locationEffects)return 0;
  const site=Object.keys(state.locationEffects).find(index=>{const at=Number(index);return (at===slot||adjacentSites(at,slot))&&PremiereLocations.effectsAt(state,at).some(effect=>effect.sentryMode===mode&&!PremiereUnits.textSuppressed(effect.card)&&(mode==='power'?effect.card.side===side:effect.card.side!==side));});
- if(site===undefined)return 0;const source=PremiereLocations.effectsAt(state,Number(site)).find(effect=>effect.sentryMode===mode&&!PremiereUnits.textSuppressed(effect.card)&&(mode==='power'?effect.card.side===side:effect.card.side!==side));return mode==='power'?combatTerm(1,source.card,'Sentry Mode','teamPower',Number(site)):1;
+ if(site===undefined)return 0;const source=PremiereLocations.effectsAt(state,Number(site)).find(effect=>effect.sentryMode===mode&&!PremiereUnits.textSuppressed(effect.card)&&(mode==='power'?effect.card.side===side:effect.card.side!==side));return mode==='power'?combatTerm(1,source.card,'Sentry Mode','teamPower',Number(site)):mode==='deploy'?costTerm(1,source.card,'Sentry: Deploy-Aufschlag',Number(site)):1;
 }
 
 function landedAt(card,slot){
@@ -860,12 +860,12 @@ function baseTravelOptions(card,side,from,to,react=false){
   const range=stats.hyperspeed>0?stats.hyperspeed+registeredLocationModifier('shipDepartureRange',card,side,from):0;
   const free=[from,to].some(slot=>registeredLocationModifier('shipTravelFree',card,side,slot)>0);
   if(isSpaceSystem(origin)&&isSpaceSystem(destination)&&stats.navComputer&&stats.hyperspeed>0&&
-     Math.abs(spaceParsec(origin)-spaceParsec(destination))<=range)options.push({kind:'Hyperspeed',cost:free?0:1});
+     Math.abs(spaceParsec(origin)-spaceParsec(destination))<=range)options.push(V3CostTrace.move({kind:'Hyperspeed',cost:free?0:1},1,()=>[from,to].flatMap(at=>PremiereLocations.ruleEntriesAt(state,at,side,'shipTravelFree'))[0]?.card,'Standort: Hyperspeed kostenfrei'));
   if(PremiereUnits.fighter(card)||hothEnabled()&&card.id==='Light:1665'||typeof dagobahEnabled==='function'&&dagobahEnabled()&&card.id==='Dark:1185'||typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Light:332'){
    const landing=isPlanetSystem(origin)&&isExteriorPlanetSite(destination)&&locationGroup(origin)===sitePlanet(destination);
    const takeoff=isExteriorPlanetSite(origin)&&isPlanetSystem(destination)&&sitePlanet(origin)===locationGroup(destination);
    const bay=PremiereLocations.conditions(state,landing?to:from,side).dockingBay;
-   if((landing||takeoff)&&(bay||!PremiereUnits.tie(card)))options.push({kind:landing?'Landen':'Starten',cost:bay?0:1});
+   if((landing||takeoff)&&(bay||!PremiereUnits.tie(card)))options.push(V3CostTrace.move({kind:landing?'Landen':'Starten',cost:bay?0:1},1,()=>state.locations[landing?to:from],'Docking Bay: Landen/Starten kostenfrei',landing?to:from));
   }
   return options;
  }
@@ -879,21 +879,21 @@ function baseTravelOptions(card,side,from,to,react=false){
  if(speed>0&&groundReach(card,from,to,react&&card.id==='Light:2250'?1:speed)){
   const free=!react&&state.phase===4&&character&&card.subType==='Imperial'&&adjacentSites(from,to)&&
    garindanBenefit(side,to,'imperialMove');
-  options.push({kind:'Landspeed',cost:vehicle?PremiereUnits.landspeedCost(card):free?0:1});
+  options.push(V3CostTrace.move({kind:'Landspeed',cost:vehicle?PremiereUnits.landspeedCost(card):free?0:1},vehicle?PremiereUnits.landspeedCost(card):1,()=>free?costUnit(side,to,'imperialMove'):vehicle?card:null,free?'Garindan: Imperial bewegt sich kostenfrei':'Landspeed-Regel',to));
  }
  if(!react&&state.phase===1){
   const names=[locationTitle(origin),locationTitle(destination)].sort();
   const mos=locationTitle(origin)==='tatooine: mos eisley'?from:to;
   return names[0]==='tatooine: cantina'&&names[1]==='tatooine: mos eisley'&&character&&
-   PremiereLocations.ruleAt(state,mos,side,'cantinaMove')?[{kind:'Mos Eisley',cost:0}]:[];
+   PremiereLocations.ruleAt(state,mos,side,'cantinaMove')?[V3CostTrace.move({kind:'Mos Eisley',cost:0},1,()=>costLocation(mos,side,'cantinaMove'),'Standort: kostenfreie Bewegung in der Kontrollphase',mos)]:[];
  }
  if(!react&&state.phase===4&&!PremiereUnits.tube(card)&&!PremiereUnits.crawler(card)&&
   PremiereLocations.conditions(state,from,side).dockingBay&&PremiereLocations.conditions(state,to,side).dockingBay){
-  options.push({kind:'Docking-Bay-Transit',cost:PremiereLocations.conditions(state,from,side).transitCost});
+  options.push(V3CostTrace.move({kind:'Docking-Bay-Transit',cost:PremiereLocations.conditions(state,from,side).transitCost},PremiereLocations.conditions(state,from,side).transitCost,()=>state.locations[from],'Docking-Bay-Transit laut Startort',from));
  }
  if(!react&&state.phase===4&&sitePlanet(destination)==='death star'&&character&&/^Imperial$/i.test(card.subType??'')&&
     PremiereLocations.ruleAt(state,from,side,'militaryCorridorMove')){
-  options.push({kind:'Militärkorridor',cost:0});
+  options.push(V3CostTrace.move({kind:'Militärkorridor',cost:0},1,()=>costLocation(from,side,'militaryCorridorMove'),'Militärkorridor: kostenfreie Bewegung',from));
  }
  return options;
 }
@@ -952,12 +952,13 @@ function transportOptions(side){
   barredThisTurn(card)||((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=10&&PremiereUnits.restrainingBolt(card));
  const move=state.phase===4,ready=card=>PremiereUnits.active(card)&&!state.movedThisTurn?.includes(card)&&!movementPrevented(card);
  const offer=(kind,from,to,unit,host,role,cost,card,carrier,label,opponentCost=0)=>{
+  let priced={cost,label,costRows:V3CostTrace.active()?(kind==='deployAboard'?V3CostTrace.capture(()=>jawaCosts.has(card.id)?jawaDeployPayment(card,state.locations[from],side).own:crewDeployCost(card,side,state.locations[from])).rows:[V3CostTrace.row(cost,null,'Grundkosten: '+label)]):undefined};
   const free=hothEnabled()&&kind!=='deployAboard'&&(hothCalFree(side,card,from,to)||['shuttleUp','shuttleDown'].includes(kind)&&hothShuttleFree(side,card,from,to));
-  if(free)cost=0;
-  if(hothEnabled()&&!free&&from!==to&&kind!=='deployAboard'&&!['dock','swap'].includes(kind))cost+=Number(!!state.locations[from]?.collapsed)+Number(!!state.locations[to]?.collapsed);
-  if(hothEnabled()&&carrier?.crashed&&PremiereUnits.enclosed(carrier)&&['embark','exit'].includes(kind)&&card?.type==='Character')cost=1;
-  if(cost>0&&from!==to&&card?.type==='Character')cost+=musicianCoverCharge(state.locations[to]);
-  if(cost<=(forceBudget(side)))options.push({args:[kind,from,to,unit,host,role],from,to,card,carrier,cost,label,opponentCost});
+  if(free){cost=0;priced=V3CostTrace.change(priced,0,()=>hothCalFree(side,card,from,to)?combatSource('Light:345'):hothEffects('Dark:651',side).find(e=>e.site===from)?.card,'Shuttle/Transport kostenfrei durch Spieltext');}
+  if(hothEnabled()&&!free&&from!==to&&kind!=='deployAboard'&&!['dock','swap'].includes(kind)){cost+=Number(!!state.locations[from]?.collapsed)+Number(!!state.locations[to]?.collapsed);for(const at of [from,to])if(state.locations[at]?.collapsed)priced=V3CostTrace.change(priced,priced.cost+1,()=>state.locations[at],'Eingestürzte Site: Transport-Aufschlag',at);}
+  if(hothEnabled()&&carrier?.crashed&&PremiereUnits.enclosed(carrier)&&['embark','exit'].includes(kind)&&card?.type==='Character'){cost=1;priced=V3CostTrace.change(priced,1,()=>carrier,'Abgestürztes geschlossenes Fahrzeug: feste Ausstiegskosten');}
+  if(cost>0&&from!==to&&card?.type==='Character'){priced=costMusicianMove(priced,to);cost=priced.cost;}
+  if(cost<=(forceBudget(side)))options.push({args:[kind,from,to,unit,host,role],from,to,card,carrier,cost,label,opponentCost,...(V3CostTrace.active()?{costRows:priced.costRows}:{})});
  };
  for(const [slot,row] of (board??[]).entries())for(const [i,host] of row.entries()){
   if(!PremiereUnits.active(host))continue;
@@ -1735,7 +1736,7 @@ function characterDeployCost(card,site,side){
  const legacy=(currentGame()?.cardRulesVersion??latestCardRulesVersion)<9;
  const droidTax=legacy&&isDroid(card)?PremiereLocations.presentCards(state,PremiereGame.otherSide(side),slot)
   .filter(unit=>unit.id==='Dark:12'&&!PremiereUnits.textSuppressed(unit)).length:0;
- return Math.max(0,crewDeployCost(card,side,site)-discount+droidTax);
+ return costFloor(crewDeployCost(card,side,site)+costTerm(-discount,costLocation(slot,side,'characterDeploy'),'Standort: Charakter-Discount',slot)+costTerm(droidTax,combatSource('Dark:12'),'Droiden-Aufschlag (älterer Regelstand)',slot));
 }
 
 function characterLocationAllowed(card,loc){
@@ -1758,55 +1759,58 @@ function characterLocationAllowed(card,loc){
 
 function crewDeployCost(card,side,loc){
  const cost=baseCrewDeployCost(card,side,loc);
- if(hothEnabled()&&hothFreeDeploy(card,side))return 0;
- return Math.max(0,cost+(hothEnabled()&&loc?hothDeployModifier(card,side,state.locations.indexOf(loc)):0));
+ if(hothEnabled()&&hothFreeDeploy(card,side))return costSet(0,costFreeSource(card,side),'Kostenfrei ausspielen');
+ return costFloor(cost+(hothEnabled()&&loc?hothDeployModifier(card,side,state.locations.indexOf(loc)):0));
 }
 function baseCrewDeployCost(card,side,loc){
  const expanded=(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=9;
  const droidTax=expanded&&loc&&isDroid(card)?PremiereGame.sides.filter(actor=>actor!==side||card.id==='Dark:1709')
   .flatMap(actor=>PremiereLocations.entries(state,actor))
   .filter(({slot,unavailable})=>!unavailable&&state.locations[slot]===loc)
-  .reduce((tax,{card:unit})=>tax+(activeCardRules(unit,'droidDeployTax')[0]?.amount??0),0):0;
+  .reduce((tax,{card:unit})=>tax+costTerm(activeCardRules(unit,'droidDeployTax')[0]?.amount??0,unit,'Droiden-Aufschlag',state.locations.indexOf(loc)),0):0;
  let garindan=0;
  if(loc&&characterTraits(card).includes('bothan')&&isSpyCharacter(card)&&PremiereLocations.entries(state,side).some(entry=>
-   !entry.unavailable&&state.locations[entry.slot]===loc&&activeCardRules(entry.card,'bothanDeploy').length))return droidTax;
+   !entry.unavailable&&state.locations[entry.slot]===loc&&activeCardRules(entry.card,'bothanDeploy').length))return costTerm(0,costUnit(side,state.locations.indexOf(loc),'bothanDeploy'),'Grundkosten entfallen durch Bothan-Spieltext')+droidTax;
  if(loc&&isSite(loc)){
   const slot=state.locations.indexOf(loc);
-  if(isSpyCharacter(card)&&PremiereLocations.nightEffectsAt(state,slot).length)return droidTax;
+  if(isSpyCharacter(card)&&PremiereLocations.nightEffectsAt(state,slot).length)return costTerm(0,PremiereLocations.nightEffectsAt(state,slot)[0]?.card,'Grundkosten entfallen unter Nighttime Conditions')+droidTax;
   if(activeCardRules(card,'freeSiteDeploy').some(rule=>rule.targets==='moisture-farm'?
     locationTitle(loc)==="tatooine: lars' moisture farm":PremiereLocations.entries(state,side).some(entry=>entry.slot===slot&&
-    !entry.unavailable&&entry.card.type==='Character'&&entry.card.subType===rule.targets&&cardAbility(entry.card)>2)))return droidTax;
+    !entry.unavailable&&entry.card.type==='Character'&&entry.card.subType===rule.targets&&cardAbility(entry.card)>2)))return costTerm(0,card,'Grundkosten entfallen durch eigenen Spieltext')+droidTax;
   if(card.subType==='Imperial')garindan=garindanBenefit(side,slot,'imperialDiscount')?.amount??0;
  }
  const imperials=card.id==='Dark:60'?PremiereLocations.activeCards(state,side).filter(unit=>
   unit.type==='Starship'&&unit.side==='Dark'&&!unit.characteristics?.includes('independent')).length:0;
- const sentry=loc?sentryModifier(side,state.locations.indexOf(loc),'deploy'):0;
  const kashyyyk=loc&&card.type==='Character'&&(characterTraits(card).includes('wookiee')||PremiereUnits.hasSkill(card,'smuggler'))?
   PremiereLocations.ruleAt(state,state.locations.indexOf(loc),side,'kashyyykDeploy')?.amount??0:0;
- const printed=activeCardRules(card,'brainiac').length?state.hand.length:card.deploy*tonnikaFactor(card);
- return Math.max(0,printed-(imperials>=2?2:0)+warriorDeployIncrease(card,side)-garindan+sentry-kashyyyk)+droidTax+musicianCoverCharge(loc);
+ const base=V3CostTrace.scope(card,'Grundkosten nach Rabatten, vor Droiden- und Eintrittsgebühren',()=>{
+ const sentry=loc?sentryModifier(side,state.locations.indexOf(loc),'deploy'):0;
+ const printed=activeCardRules(card,'brainiac').length?costTerm(state.hand.length,card,'Brainiac: aktuelle Handgröße statt gedrucktem Wert'):costTerm(card.deploy,card,'Gedruckte Deploy-Grundkosten')+costTerm(card.deploy*(tonnikaFactor(card)-1),card,'Tonnika: gedruckte Kosten verdoppelt');
+ return costFloor(printed+costTerm(-(imperials>=2?2:0),card,'Eigene Dark-Schiffe')+warriorDeployIncrease(card,side)+costTerm(-garindan,costUnit(side,state.locations.indexOf(loc),'imperialDiscount'),'Garindan-Discount')+sentry+costTerm(-kashyyyk,loc,'Kashyyyk-Discount'));
+ });
+ return base+droidTax+musicianCoverCharge(loc);
 }
 
 function warriorDeployIncrease(card,side){
  if(card.type!=='Character'||!PremiereUnits.hasSkill(card,'warrior'))return 0;
- return Math.max(0,...(state.tableEffects??[]).filter(effect=>effect.target===side)
-  .map(effect=>tableEffectRule(effect.card)?.warriorDeploy??0));
+ const amount=Math.max(0,...(state.tableEffects??[]).filter(effect=>effect.target===side).map(effect=>tableEffectRule(effect.card)?.warriorDeploy??0));
+ return costTerm(amount,(state.tableEffects??[]).find(effect=>effect.target===side&&tableEffectRule(effect.card)?.warriorDeploy===amount)?.card,'Krieger-Deploy-Aufschlag');
 }
 
 function craftDeployCost(card,loc,side,pilot=null){
  if(hothEnabled()&&!hothDeploymentAllowed(card,loc,side))return null;
  const cost=baseCraftDeployCost(card,loc,side,pilot);
- if(cost!==null&&hothEnabled()&&hothFreeDeploy(card,side))return pilot?crewDeployCost(pilot,side,loc):0;
- return cost===null?null:Math.max(0,cost+(hothEnabled()?hothDeployModifier(card,side,state.locations.indexOf(loc)):0));
+ if(cost!==null&&hothEnabled()&&hothFreeDeploy(card,side)){costSet(0,costFreeSource(card,side),'Schiff kostenfrei ausspielen');return costPilot(pilot,side,loc);}
+ return cost===null?null:costFloor(cost+(hothEnabled()?hothDeployModifier(card,side,state.locations.indexOf(loc)):0));
 }
 function baseCraftDeployCost(card,loc,side,pilot=null){
  if(!Number.isInteger(card.deploy)||card.deploy<0)return null;
- const sentry=sentryModifier(side,state.locations.indexOf(loc),'deploy');
- if(isBantha(card))return isExteriorPlanetSite(loc)?card.deploy+sentry:null;
+ const printed=costTerm(card.deploy,card,'Gedruckte Deploy-Grundkosten'),sentry=sentryModifier(side,state.locations.indexOf(loc),'deploy');
+ if(isBantha(card))return isExteriorPlanetSite(loc)?printed+sentry:null;
  if(card.type==='Vehicle'){
-  if(PremiereUnits.tube(card))return isSite(loc)&&loc.locationTags?.includes('Interior')&&loc.locationTags.includes('Mobile')?card.deploy+sentry:null;
+  if(PremiereUnits.tube(card))return isSite(loc)&&loc.locationTags?.includes('Interior')&&loc.locationTags.includes('Mobile')?printed+sentry:null;
   if(PremiereUnits.crawler(card)&&sitePlanet(loc)!=='tatooine')return null;
-  return isExteriorPlanetSite(loc)?card.deploy+sentry:null;
+  return isExteriorPlanetSite(loc)?printed+sentry:null;
  }
  if(card.type!=='Starship')return null;
  const slot=state.locations.indexOf(loc);
@@ -1829,9 +1833,9 @@ function baseCraftDeployCost(card,loc,side,pilot=null){
  const tax=(state.tableEffects??[]).reduce((sum,effect)=>{
   if(effect.target!==side)return sum;
   const [rule]=activeCardRules(effect.card,'shipDeployTax');
-  return sum+(rule&&(rule.target==='tie'?PremiereUnits.tie(card):card.navComputer===true)?rule.amount:0);
+  return sum+costTerm(rule&&(rule.target==='tie'?PremiereUnits.tie(card):card.navComputer===true)?rule.amount:0,effect.card,'Schiff-Deploy-Aufschlag');
  },0);
- return Math.max(0,card.deploy-discount+sentry+tax)+(pilot?crewDeployCost(pilot,side,loc):0);
+ return costFloor(printed+costTerm(-discount,costLocation(slot,side,'shipDeploy'),'Schiff-Deploy-Discount',slot)+sentry+tax)+costPilot(pilot,side,loc);
 }
 
 const jawaCosts=new Map([['Light:1373',1],['Light:1136',2],['Dark:1372',1],['Dark:643',2]]);
@@ -1841,10 +1845,10 @@ function jawaDeployPayment(card,loc,side){
  if(deployRule&&!activeCardRules(card,'jawaPayment').length){
   const sandcrawler=deployRule.freeWithCrawler&&PremiereGame.sides.some(player=>
    PremiereLocations.presentCards(state,player,slot).some(unit=>/Sandcrawler/i.test(unit.name??'')));
-  return {own:sandcrawler?0:1,opposing:0};
+  return {own:costTerm(sandcrawler?0:1,costLocation(slot,side,'jawaDeploy'),'Standort ersetzt Jawa-Kosten',slot),opposing:0};
  }
  const version=currentGame()?.cardRulesVersion??latestCardRulesVersion;
- const base=jawaCosts.get(card.id);
+ const base=costTerm(jawaCosts.get(card.id),card,'Jawa: eigener Kostenanteil');
  const cost=base+sentryModifier(side,slot,'deploy')+(version>=9?warriorDeployIncrease(card,side):0);
  return {own:cost,opposing:version>=23?base:cost};
 }
@@ -1883,17 +1887,17 @@ function boardDeployCost(card,loc,side,free=false){
  if(!state||!card||!loc||loc.id==='Light:681')return null;
  if(hothEnabled()&&!hothDeploymentAllowed(card,loc,side))return null;
  if(hothEnabled()&&hothFreeDeploy(card,side))free=true;
- if(card.type==='Creature'){const cost=Math.max(0,(card.deploy??0)+(hothEnabled()?hothDeployModifier(card,side,state.locations.indexOf(loc)):0));return (card.owner??card.side)===side&&creatureHabitat(card,state.locations.indexOf(loc))&&withinDeploymentLimit(card,side)&&(free||cost<=forceBudget(side))?free?0:cost:null;}
- if(isHoloSite(loc)){const value=printedBattleDestiny(card);return (card.owner??card.side)===side&&holoEligible(card)&&withinDeploymentLimit(card,side)&&(free||value<=forceBudget(side))?free?0:value:null;}
+ if(card.type==='Creature'){const cost=costFloor(costTerm(card.deploy??0,card,'Gedruckte Deploy-Grundkosten')+(hothEnabled()?hothDeployModifier(card,side,state.locations.indexOf(loc)):0));return (card.owner??card.side)===side&&creatureHabitat(card,state.locations.indexOf(loc))&&withinDeploymentLimit(card,side)&&(free||cost<=forceBudget(side))?free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):cost:null;}
+ if(isHoloSite(loc)){const value=costTerm(printedBattleDestiny(card),card,'Hologramm-Site: Destiny statt Deploy');return (card.owner??card.side)===side&&holoEligible(card)&&withinDeploymentLimit(card,side)&&(free||value<=forceBudget(side))?free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):value:null;}
  const owner=card.owner??card.side;
  if(owner&&owner!==side)return null;
  if(jawaCosts.has(card.id)){
   const payment=jawaDeployPayment(card,loc,side);
-  return withinDeploymentLimit(card,side)&&canPayJawaDeploy(side,payment,free)?(free?0:payment.own):null;
+  return withinDeploymentLimit(card,side)&&canPayJawaDeploy(side,payment,free)?(free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):payment.own):null;
  }
  const cost=isDeployableCharacter(card)?characterDeployCost(card,loc,side):
   (hasDeployPresence(side,loc)||activeCardRules(card,'shipDeployWithoutPresence').length)?craftDeployCost(card,loc,side):null;
- return cost!==null&&canPayBoardDeploy(card,side,free?0:cost)?(free?0:cost):null;
+ return cost!==null&&canPayBoardDeploy(card,side,free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):cost)?(free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):cost):null;
 }
 
 function weaponMounts(side,includeUndercover=false){
@@ -1938,7 +1942,7 @@ function weaponPlacementOptions(side,card,slot,free=false){
   const base=card.id==='Dark:2378'&&spaceParsec(mount.host)!==0?null:weaponDeployCost(card,mount.host);
   if(base===null)return [];
   const effectiveFree=free||hothEnabled()&&hothFreeDeploy(card,side);
-  const {cost,discount}=equipmentPrice(side,mount,effectiveFree?0:Math.max(0,base+sentryModifier(side,mount.slot,'deploy')+(hothEnabled()?hothDeployModifier(card,side,mount.slot):0)));
+  const {cost,discount}=weaponDeploymentPrice(side,card,mount,base,effectiveFree);
   if(cost===null||!free&&cost>forceBudget(side))return [];
   return [{mount,siteIndex:mount.slot,hostIndex:mount.index,host:mount.host,cost,discount}];
  });
@@ -1951,16 +1955,16 @@ function equipmentPrice(side,{host,slot},cost){
   return entry.slot===slot&&!entry.unavailable&&activeCardRules(entry.card,'corellianEquipment').length&&
    !PremiereGame.wasUsed(state.game,'turn',key);
  });
- return supplier?{cost:cost-1,discount:'corellian:'+(supplier.card.instanceId??supplier.card.id)}:{cost};
+ return supplier?{cost:cost+costTerm(-1,supplier.card,'Corellian: Ausrüstungs-Discount',slot),discount:'corellian:'+(supplier.card.instanceId??supplier.card.id)}:{cost};
 }
 
 function weaponDeployCost(weapon,host){
- const cost=PremiereWeapons.deployCost(weapon,host,cardAbility(host),weaponBearerPower(weapon,host));
- if(cost!==null&&hothEnabled()&&hothFreeDeploy(weapon,weapon.controller??weapon.owner??weapon.side))return 0;
+ const base=PremiereWeapons.deployCost(weapon,host,cardAbility(host),weaponBearerPower(weapon,host)),cost=base===null?null:costTerm(base,weapon,'Grundkosten der Waffe für diesen Träger');
+ if(cost!==null&&hothEnabled()&&hothFreeDeploy(weapon,weapon.controller??weapon.owner??weapon.side))return costSet(0,costFreeSource(weapon,weapon.controller??weapon.owner??weapon.side),'Kostenfreie Waffe');
  if(cost===null||weapon.subType!=='Starship'||host.type!=='Starship')return cost;
  const discount=(host.occupants??[]).some(({card,role})=>
   role==='pilot'&&PremiereUnits.active(card)&&activeCardRules(card,'shipWeaponDiscount').length);
- return discount?Math.max(0,cost-1):cost;
+ return discount?costFloor(cost+costTerm(-1,(host.occupants??[]).find(({card,role})=>role==='pilot'&&PremiereUnits.active(card)&&activeCardRules(card,'shipWeaponDiscount').length)?.card,'Pilot: Schiffwaffen-Discount')):cost;
 }
 
 function weaponBearerPower(weapon,host){
@@ -2482,7 +2486,7 @@ function devicePlacementOptions(side,device,budget=Infinity){
   const loc=state.locations[slot];
   return host.type==='Starship'&&isSystem(loc)&&state.locations.some((site,bay)=>
    sitePlanet(site)===locationGroup(loc)&&PremiereLocations.conditions(state,bay,side).dockingBay);
- }).map(mount=>({...mount,...equipmentPrice(side,mount,hothEnabled()&&hothFreeDeploy(device,side)?0:Math.max(0,(hothEnabled()&&device.id==='Dark:1949'&&mount.host.id==='Dark:1950'?0:rule?.cost??0)+sentryModifier(side,mount.slot,'deploy')+(hothEnabled()?hothDeployModifier(device,side,mount.slot):0)))}))
+ }).map(mount=>({...mount,...deviceDeploymentPrice(side,device,mount,rule)}))
   .filter(mount=>mount.cost<=budget);
 }
 
@@ -8174,7 +8178,7 @@ function baseReactOptions(side, window){
   if(window.kind==='battle'&&from===window.site&&activeCardRules(card,'reactAway').length){
    return state.locations.flatMap((loc,to)=>travelOptions(card,side,from,to,true)
     .filter(option=>option.kind==='Landspeed'&&option.cost<=forceBudget(side))
-    .map(option=>({from,to,index,card,cost:option.cost,movement:option.kind,away:true,
+    .map(option=>({from,to,index,card,cost:option.cost,costRows:option.costRows,movement:option.kind,away:true,
      label:card.name+' · als React zu '+loc.name+' ('+option.cost+' Force)'})));
   }
   const shipReact=card.type==='Starship'&&(PremiereLocations.ruleAt(state,window.site,side,'shipReact')||officerShipReact(side,card,window.site));
@@ -8185,7 +8189,7 @@ function baseReactOptions(side, window){
   if(!shipReact&&!scout&&!shuttle&&!floater&&!['Light:2250','Light:2125','Dark:191','Light:1548','Dark:1547','Light:1609','Light:2307','Dark:2660'].includes(card.id))return [];
   if(!shipReact&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=7&&PremiereUnits.textSuppressed(card))return [];
   return travelOptions(card,side,from,window.site,true).filter(option=>floater||option.cost<=forceBudget(side))
-   .map(option=>({from,to:window.site,index,card,cost:floater?0:option.cost,movement:option.kind,scoutBonus:!!scout&&!scout.training?.granted}));
+   .map(option=>({from,to:window.site,index,card,cost:floater?0:option.cost,costRows:(floater?V3CostTrace.change(option,0,()=>card,'Eigener Spieltext: React kostenfrei'):option).costRows,movement:option.kind,scoutBonus:!!scout&&!scout.training?.granted}));
  }));
 }
 
@@ -10216,7 +10220,7 @@ function musicianCoverCharge(loc){
  if(!isSite(loc)||(currentGame()?.cardRulesVersion??latestCardRulesVersion)<29)return 0;
  const slot=state.locations.indexOf(loc),present=PremiereGame.sides.flatMap(side=>PremiereLocations.presentCards(state,side,slot));
  const lirin=present.find(card=>activeCardRules(card,'coverCharge').length);
- return lirin?present.filter(card=>card!==lirin&&characterTraits(card).includes('musician')).length:0;
+ return lirin?present.filter(card=>card!==lirin&&characterTraits(card).includes('musician')).reduce((n,musician)=>n+costTerm(1,lirin,'Eintrittsgebühr für '+musician.name,slot),0):0;
 }
 function travelOptions(card,side,from,to,react=false){
  if(laserGateBlocks(card,side,from,to))return [];
@@ -10224,7 +10228,7 @@ function travelOptions(card,side,from,to,react=false){
  if(mobile!==null)return mobile;
  const options=hothEnabled()?hothTravelOptions(card,side,from,to,react):baseTravelOptions(card,side,from,to,react);
  if(card.type!=='Character')return options;
- return options.map(option=>({...option,cost:option.cost?option.cost+musicianCoverCharge(state.locations[to]):0}));
+ return options.map(option=>costMusicianMove(option,to));
 }
 function squadTrooper(card,side){
  return characterTraits(card).includes('trooper')||side==='Light'&&locationTitle(card)==='rebel guard';

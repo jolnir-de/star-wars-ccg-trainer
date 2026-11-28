@@ -43,7 +43,7 @@ const ccSpaceBase={travel:travelOptions,deploy:boardDeployCost,craftCost:craftDe
 isExteriorPlanetSite=function(card){return cloudCityEnabled()&&CloudCityRules.city(card)&&card.locationTags?.includes('Exterior')||ccSpaceBase.exterior(card);};
 travelOptions=function(card,side,from,to,react=false){if(!cloudCityEnabled()||!CloudCityRules.cloud(state.locations[from])&&!CloudCityRules.cloud(state.locations[to]))return cloudCityEnabled()?ccCloudTravel(card,side,from,to,react,()=>ccSpaceBase.travel(card,side,from,to,react)):ccSpaceBase.travel(card,side,from,to,react);
  const free=card.occupants?.some(entry=>entry.role==='pilot'&&entry.card.id==='Dark:492'&&ccText(entry.card));
- return ccCloudTravel(card,side,from,to,react,()=>[]).filter(option=>dagoMoveAllowed(side,card,from,to,option.kind)&&HothRules.canTravel(state,side,from,to,option.kind)).map(option=>({...option,cost:free?0:option.cost+Number(!!state.locations[from]?.collapsed)+Number(!!state.locations[to]?.collapsed)}));};
+ return ccCloudTravel(card,side,from,to,react,()=>[]).filter(option=>dagoMoveAllowed(side,card,from,to,option.kind)&&HothRules.canTravel(state,side,from,to,option.kind)).map(option=>costCollapsedTravel(option,from,to,free,()=>card.occupants?.find(e=>e.role==='pilot'&&e.card.id==='Dark:492'&&ccText(e.card))?.card));};
 sitePlanet=function(card){return cloudCityEnabled()&&CloudCityRules.city(card)?'bespin':ccSpaceBase.planet(card);};
 locationGroup=function(card){return cloudCityEnabled()&&(CloudCityRules.city(card)||CloudCityRules.cloud(card))?ccPlanet(card):ccSpaceBase.group(card);};
 dagoSystemSlot=function(slot){return cloudCityEnabled()&&(CloudCityRules.city(state.locations[slot])||CloudCityRules.cloud(state.locations[slot]))?state.locations.findIndex(loc=>isPlanetSystem(loc)&&ccTitle(loc)===ccPlanet(state.locations[slot])):ccSpaceBase.system(slot);};
@@ -53,9 +53,9 @@ craftDeployCost=function(card,loc,side,pilot=null){
  if(!cloudCityEnabled())return ccSpaceBase.craftCost(card,loc,side,pilot);
  if(CloudCityRules.cloud(loc)){
   if(!CloudCityRules.cloudCapable(card))return null;
-  if(card.type==='Vehicle')return Number.isFinite(card.deploy)?Math.max(0,card.deploy+(pilot?crewDeployCost(pilot,side,loc):0)):null;
+  if(card.type==='Vehicle')return Number.isFinite(card.deploy)?costFloor(costTerm(card.deploy,card,'Gedruckte Deploy-Grundkosten')+costPilot(pilot,side,loc)):null;
  }
- const cost=ccSpaceBase.craftCost(card,loc,side,pilot);return cost===null?null:Math.max(0,cost-(CloudCityRules.cloud(loc)&&['Dark:1817','Dark:1818'].includes(card.id)?1:0));
+ const cost=ccSpaceBase.craftCost(card,loc,side,pilot);return cost===null?null:costFloor(cost+costTerm(-(CloudCityRules.cloud(loc)&&['Dark:1817','Dark:1818'].includes(card.id)?1:0),card,'Eigener Wolkensektor-Discount'));
 };
 boardDeployCost=function(card,loc,side,free=false){
  if(!cloudCityEnabled()||!CloudCityRules.cloud(loc))return ccSpaceBase.deploy(card,loc,side,free);
@@ -74,5 +74,5 @@ transportOptions=function(side){return ccSpaceBase.transport(side).map(option=>{
  if(!cloudCityEnabled()||!['shuttleUp','shuttleDown'].includes(option.args[0]))return option;
  const planet=ccPlanet(state.locations[option.from]),amount=ccClouds(planet).length;
  const free=[option.from,option.to].some(slot=>ccUnits().some(entry=>entry.side===side&&entry.slot===slot&&!entry.unavailable&&ccOn(entry.card,'Dark:492')));
- return {...option,cost:free?0:option.cost+amount};
+ let priced=option;if(free)return V3CostTrace.change(priced,0,()=>ccUnits().find(e=>e.side===side&&[option.from,option.to].includes(e.slot)&&!e.unavailable&&ccOn(e.card,'Dark:492'))?.card,'Cloud City Engineer: Shuttle kostenfrei');for(const at of ccClouds(planet))priced=V3CostTrace.change(priced,priced.cost+1,()=>state.locations[at],'Shuttle durch Wolkensektor',at);return {...priced,cost:option.cost+amount};
 }).filter(option=>option.cost<=forceBudget(side));};

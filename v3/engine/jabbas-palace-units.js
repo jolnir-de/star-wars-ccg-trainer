@@ -6,15 +6,15 @@ function jpAmbassadorBonus(card,side,stat){let bonus=0;for(const [id,trait,power
 function jpDefending(side,slot){return battleSession?.site===slot&&battleSession.initiator!==side;}
 function jpLocationCost(card,side,loc){
  const slot=state.locations.indexOf(loc);let change=0;
- if(loc?.id==='Dark:1355'&&side===jpSource(slot,'Dark')&&isDroid(card))change--;
- if(loc?.id==='Dark:1357'&&side===jpSource(slot,'Dark')&&card.id==='Dark:232')change-=3;
- if(loc?.id==='Dark:1357'&&side===jpSource(slot,'Light')&&jpControl(side,slot)&&card.subType==='Alien')change-=2;
- if(card.subType==='Imperial'&&!JabbasPalaceRules.female(card))change+=2*jpAll(PremiereGame.otherSide(side),'Light:1092').filter(e=>e.slot===slot||adjacentSites(e.slot,slot)).length;
- if(card.subType==='Alien'&&JabbasPalaceRules.nonunique(card)&&jpAtAudience(side,'Light:2507'))change--;
- if(characterTraits(card).includes('musician')&&jpAtAudience(side,'Light:1660'))change--;
- if(card.id==='Dark:1346'&&['tatooine','nal hutta'].includes(sitePlanet(loc)??jpTitle(loc)))change-=2;
- if(['Light:2274','Dark:2273'].includes(card.id)&&sitePlanet(loc)==='tatooine')change--;
- if(card.id==='Dark:2788'&&jpUnits().some(e=>e.slot===slot&&!e.unavailable&&jpSpecies(e.card,'weequay')))change--;
+ if(loc?.id==='Dark:1355'&&side===jpSource(slot,'Dark')&&isDroid(card))change+=costTerm(-1,loc,'Standort: Droiden-Discount',slot);
+ if(loc?.id==='Dark:1357'&&side===jpSource(slot,'Dark')&&card.id==='Dark:232')change+=costTerm(-3,loc,'Standort: Jabba-Discount',slot);
+ if(loc?.id==='Dark:1357'&&side===jpSource(slot,'Light')&&jpControl(side,slot)&&card.subType==='Alien')change+=costTerm(-2,loc,'Kontrollierte Site: Alien-Discount',slot);
+ if(card.subType==='Imperial'&&!JabbasPalaceRules.female(card))for(const source of jpAll(PremiereGame.otherSide(side),'Light:1092').filter(e=>e.slot===slot||adjacentSites(e.slot,slot)))change+=costTerm(2,source.card,'Imperial-Aufschlag in der Nähe',source.slot);
+ if(card.subType==='Alien'&&JabbasPalaceRules.nonunique(card)&&jpAtAudience(side,'Light:2507'))change+=costTerm(-1,jpAll(side,'Light:2507').find(e=>jpTitle(state.locations[e.slot]).includes('audience chamber'))?.card,'Nicht-einzigartiger Alien: Botschafter-Discount');
+ if(characterTraits(card).includes('musician')&&jpAtAudience(side,'Light:1660'))change+=costTerm(-1,jpAll(side,'Light:1660').find(e=>jpTitle(state.locations[e.slot]).includes('audience chamber'))?.card,'Musiker-Discount');
+ if(card.id==='Dark:1346'&&['tatooine','nal hutta'].includes(sitePlanet(loc)??jpTitle(loc)))change+=costTerm(-2,card,'Eigener Planet-Discount',slot);
+ if(['Light:2274','Dark:2273'].includes(card.id)&&sitePlanet(loc)==='tatooine')change+=costTerm(-1,card,'Eigener Tatooine-Discount',slot);
+ if(card.id==='Dark:2788'&&jpUnits().some(e=>e.slot===slot&&!e.unavailable&&jpSpecies(e.card,'weequay')))change+=costTerm(-1,card,'Eigener Discount mit Weequay',slot);
  return change;
 }
 characterLocationAllowed=function(card,loc){
@@ -34,9 +34,9 @@ characterLocationAllowed=function(card,loc){
 crewDeployCost=function(card,side,loc){
  let cost=jpUnitBase.cost(card,side,loc);if(!jpEnabled()||!loc)return cost;
  const slot=state.locations.indexOf(loc),planet=sitePlanet(loc);
- if(card.id==='Dark:214')cost=3;
- if(card.id==='Light:128'&&planet==='tatooine'||card.id==='Light:2903'&&(planet==='bespin'||jpPalace(loc))||card.id==='Dark:1003'&&jpAt(side,slot,'Dark:1700'))return 0;
- return Math.max(0,cost+jpLocationCost(card,side,loc));
+ if(card.id==='Dark:214')cost=costSet(3,card,'Feste Deploy-Kosten');
+ if(card.id==='Light:128'&&planet==='tatooine'||card.id==='Light:2903'&&(planet==='bespin'||jpPalace(loc))||card.id==='Dark:1003'&&jpAt(side,slot,'Dark:1700'))return costSet(0,card,'Eigener Spieltext: kostenfrei am passenden Standort');
+ return costFloor(cost+jpLocationCost(card,side,loc));
 };
 cardPowerModifier=function(card,side,slot,...args){
  let value=jpUnitBase.power(card,side,slot,...args);if(!jpEnabled())return value;

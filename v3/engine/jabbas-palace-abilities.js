@@ -53,5 +53,5 @@ function jpAbilityOptions(side){
 }
 ccProviders.push(side=>jpEnabled()?jpAbilityOptions(side):[]);
 const jpFreeBase={crew:crewDeployCost,weapon:weaponDeployCost};
-crewDeployCost=function(card,...args){return jpEnabled()&&state.jpFreeDeploy===card?0:jpFreeBase.crew(card,...args);};
+crewDeployCost=function(card,...args){return jpEnabled()&&state.jpFreeDeploy===card?costTerm(0,card,'Kostenfreie Sonderausspielung'):jpFreeBase.crew(card,...args);};
 weaponDeployCost=function(card,...args){return jpEnabled()&&state.jpFreeDeploy===card?0:jpFreeBase.weapon(card,...args);};

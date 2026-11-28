@@ -36,19 +36,19 @@ function hothTravelOptions(card,side,from,to,react=false) {
  let options=baseTravelOptions(card,side,from,to,react).filter(option=>HothRules.canTravel(state,side,from,to,option.kind));
  if(!react&&state.phase===4&&PremiereUnits.active(card)&&!movementPrevented(card)&&(card.type==='Character'||card.type==='Vehicle'&&craftStats(card,from).powered)&&
    (HothRules.title(origin).includes('mountains')&&HothRules.title(loc).includes('ice plains')||HothRules.title(loc).includes('mountains')&&HothRules.title(origin).includes('ice plains'))) {
-  if(PremiereLocations.rulesAt(state,state.locations.indexOf(HothRules.title(loc).includes('ice plains')?loc:origin),side,'hothIceJump').length)options.push({kind:'Landspeed',cost:0});
+  if(PremiereLocations.rulesAt(state,state.locations.indexOf(HothRules.title(loc).includes('ice plains')?loc:origin),side,'hothIceJump').length)options.push(V3CostTrace.move({kind:'Landspeed',cost:0},1,()=>state.locations[state.locations.indexOf(HothRules.title(loc).includes('ice plains')?loc:origin)],'Ice Plains: kostenfreie Bewegung'));
  }
  const collapsed=Number(!!origin.collapsed)+Number(!!loc.collapsed);
  return options.map(option=>{
-  let cost=option.cost,free=option.free??(option.cost===0&&option.kind!=='Docking-Bay-Transit');
-  if(option.kind==='Docking-Bay-Transit')cost+=PremiereLocations.rulesAt(state,to,side,'hothArrivalTax').reduce((sum,rule)=>sum+rule.amount,0);
+  let priced=option,cost=option.cost,free=option.free??(option.cost===0&&option.kind!=='Docking-Bay-Transit');
+  if(option.kind==='Docking-Bay-Transit'){for(const entry of PremiereLocations.ruleEntriesAt(state,to,side,'hothArrivalTax'))priced=V3CostTrace.change(priced,priced.cost+entry.rule.amount,()=>entry.card,'Ankunfts-Aufschlag am Ziel',to);cost=priced.cost;}
   if(hothCalFree(side,card,from,to))free=true;
   if(HothRules.atat(card)&&PremiereLocations.ruleAt(state,to,side,'hothAtatFree')&&option.kind==='Landspeed')free=true;
   if(card.type==='Starship'&&isExteriorPlanetSite(origin)&&PremiereLocations.presentCards(state,side,from).some(unit=>unit.id==='Light:2413'&&!PremiereUnits.textSuppressed(unit)))free=true;
   if(card.id==='Light:1665'&&hothEffects('Light:889',side).some(effect=>sitePlanet(state.locations[effect.site])===(sitePlanet(origin)??locationGroup(origin))))free=true;
   if(card.type==='Starship'&&sitePlanet(origin)==='hoth'&&isSystem(loc)&&locationGroup(loc)==='hoth'&&
     state.locations.some((_,site)=>PremiereLocations.ruleAt(state,site,side,'hothTakeoffFree')&&PremiereLocations.control(state,side,site,cardAbility)===true))free=true;
-  return {...option,free,cost:free?0:cost+collapsed};
+  if(free)priced=V3CostTrace.change(priced,0,()=>costHothMoveFreeSource(side,card,from,to),'Kostenfreie Bewegung durch Spieltext');else for(const at of [from,to])if(state.locations[at]?.collapsed)priced=V3CostTrace.change(priced,priced.cost+1,()=>state.locations[at],'Eingestürzte Site: Bewegungs-Aufschlag',at);return {...priced,free,cost:free?0:cost+collapsed};
  });
 }
 function hothEffects(id,side) {
@@ -80,20 +80,20 @@ function hothCharacterPower(card,side,slot) {
  return bonus;
 }
 function hothDeployModifier(card,side,slot) {
- let bonus=Number(!!state.locations[slot]?.collapsed);
- if(isSystem(state.locations[slot])&&hothEffects('Light:805',side).length)bonus--;
- if(isSite(state.locations[slot])&&state.hothDeployDiscounts?.some(record=>record.side===side&&record.planet===sitePlanet(state.locations[slot])&&record.turn===state.game.timing.turn))bonus--;
+ let bonus=costTerm(Number(!!state.locations[slot]?.collapsed),state.locations[slot],'Eingestürzte Site',slot);
+ if(isSystem(state.locations[slot])&&hothEffects('Light:805',side).length)bonus+=costTerm(-1,hothEffects('Light:805',side)[0].card,'Globaler Deploy-Discount');
+ if(isSite(state.locations[slot])&&state.hothDeployDiscounts?.some(record=>record.side===side&&record.planet===sitePlanet(state.locations[slot])&&record.turn===state.game.timing.turn))bonus+=costTerm(-1,state.hothDeployDiscounts.find(r=>r.side===side&&r.planet===sitePlanet(state.locations[slot])&&r.turn===state.game.timing.turn)?.source??null,'Befristeter Planet-Discount',slot);
  const present=PremiereLocations.presentCards(state,side,slot),hoth=sitePlanet(state.locations[slot])==='hoth';
- if(card.id==='Light:807'&&(PremiereLocations.ruleAt(state,slot,side,'hothTrooperDeploy')||present.some(unit=>unit.id==='Light:808'&&!PremiereUnits.textSuppressed(unit))))bonus--;
- if(card.id==='Dark:2295'&&present.some(unit=>unit.id==='Dark:2296'&&!PremiereUnits.textSuppressed(unit)))bonus--;
- if(card.type==='Starship'&&PremiereUnits.capital(card)&&present.some(unit=>unit.id==='Dark:62'&&!PremiereUnits.textSuppressed(unit)))bonus--;
+ if(card.id==='Light:807'&&(PremiereLocations.ruleAt(state,slot,side,'hothTrooperDeploy')||present.some(unit=>unit.id==='Light:808'&&!PremiereUnits.textSuppressed(unit))))bonus+=costTerm(-1,PremiereLocations.ruleAt(state,slot,side,'hothTrooperDeploy')?costLocation(slot,side,'hothTrooperDeploy'):present.find(c=>c.id==='Light:808'&&!PremiereUnits.textSuppressed(c)),'Trooper-Discount',slot);
+ if(card.id==='Dark:2295'&&present.some(unit=>unit.id==='Dark:2296'&&!PremiereUnits.textSuppressed(unit)))bonus+=costTerm(-1,present.find(c=>c.id==='Dark:2296'&&!PremiereUnits.textSuppressed(c)),'Trooper-Discount',slot);
+ if(card.type==='Starship'&&PremiereUnits.capital(card)&&present.some(unit=>unit.id==='Dark:62'&&!PremiereUnits.textSuppressed(unit)))bonus+=costTerm(-1,present.find(c=>c.id==='Dark:62'&&!PremiereUnits.textSuppressed(c)),'Capital-Ship-Discount',slot);
  if(card.type==='Character'&&/medical/i.test((card.extraText??[]).join(' ')))for(const [site] of state.locations.entries()) {
-  if(PremiereLocations.ruleAt(state,site,side,'hothMedicalDeploy')&&!PremiereGame.wasUsed(state.game,'turn','hothMedLab:'+site))bonus-=2;
+  if(PremiereLocations.ruleAt(state,site,side,'hothMedicalDeploy')&&!PremiereGame.wasUsed(state.game,'turn','hothMedLab:'+site))bonus+=costTerm(-2,costLocation(site,side,'hothMedicalDeploy'),'Medical-Deploy-Discount',site);
  }
  if(card.id==='Dark:1950'&&PremiereLocations.entries(state,side).some(entry=>entry.card.id==='Dark:2339'&&!entry.unavailable&&
-  locationGroup(state.locations[entry.slot])===sitePlanet(state.locations[slot])&&!PremiereUnits.textSuppressed(entry.card)))bonus-=card.deploy;
- if(PremiereUnits.bountyHunter(card)&&PremiereLocations.ruleAt(state,slot,side,'hothHunterDeploy'))bonus-=2;
- if(hoth&&card.type==='Creature'&&card.id==='Dark:2737'&&PremiereLocations.ruleAt(state,slot,side,'hothWampaFree'))bonus-=card.deploy;
+  locationGroup(state.locations[entry.slot])===sitePlanet(state.locations[slot])&&!PremiereUnits.textSuppressed(entry.card)))bonus+=costTerm(-card.deploy,PremiereLocations.entries(state,side).find(e=>e.card.id==='Dark:2339'&&!e.unavailable&&locationGroup(state.locations[e.slot])===sitePlanet(state.locations[slot])&&!PremiereUnits.textSuppressed(e.card))?.card,'Schiffunterstützung: gedruckte Deploy-Kosten entfallen',slot);
+ if(PremiereUnits.bountyHunter(card)&&PremiereLocations.ruleAt(state,slot,side,'hothHunterDeploy'))bonus+=costTerm(-2,costLocation(slot,side,'hothHunterDeploy'),'Bounty-Hunter-Discount',slot);
+ if(hoth&&card.type==='Creature'&&card.id==='Dark:2737'&&PremiereLocations.ruleAt(state,slot,side,'hothWampaFree'))bonus+=costTerm(-card.deploy,costLocation(slot,side,'hothWampaFree'),'Wampa: gedruckte Deploy-Kosten entfallen',slot);
  return bonus;
 }
 function hothRecordDeployment(side,cards) {
@@ -341,7 +341,8 @@ function hothActionAllowed(action) {
  }
  if(action.kind==='transitGroup'&&side==='Dark'&&[action.from,action.to].some(slot=>HothRules.shielded(state,slot)))return false;
  if(action.kind==='groupRelocation'&&side==='Dark'&&[action.from,action.to,action.destination?.slot].some(slot=>HothRules.shielded(state,slot)))return false;
- if(['move','transport','react','reactDeploy','groupRelocation','transitGroup'].includes(action.kind)&&
+ if(action.kind==='transitGroup'&&!(action.plan??action.choices??[]).every(move=>move.card&&hothMovementAllowed(side,move.card,action.from,action.to,'transitGroup')))return false;
+ if(['move','transport','react','reactDeploy','groupRelocation'].includes(action.kind)&&
     !hothMovementAllowed(side,action.card,action.from,action.to??action.site??action.args[1],action.kind))return false;
  if(['battle','drain'].includes(action.kind)&&hothEffects('Dark:2098',PremiereGame.otherSide(side)).some(effect=>PremiereLocations.findEntry(state,effect.target)?.slot===action.args[0]))return false;
  return true;
@@ -812,7 +813,7 @@ function hothReactOptions(side,window) {
    const cost=scout?0:move.cost;
    if(move.kind!=='Landspeed'||cost>forceBudget(side)||!hothMovementAllowed(side,card,from,to,'react'))continue;
    const root=board[from].indexOf(card),index=root>=0?root:board[from].length+entryIndex;
-   options.push({card,from,to,index,cost,movement:move.kind,away:window.kind==='hothCreatureReact',hothCarried:root<0,device:sensor?.device,deviceHost:sensor?.host,
+   options.push({card,from,to,index,cost,costRows:(scout?V3CostTrace.change(move,0,()=>card,'Scout: React kostenfrei'):move).costRows,movement:move.kind,away:window.kind==='hothCreatureReact',hothCarried:root<0,device:sensor?.device,deviceHost:sensor?.host,
     label:card.name+' · als React '+(window.kind==='hothCreatureReact'?'weg nach ':'nach ')+state.locations[to].name+' ('+cost+' Force)'});
   }
  }

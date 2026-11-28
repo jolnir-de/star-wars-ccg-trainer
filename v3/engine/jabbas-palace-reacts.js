@@ -18,7 +18,7 @@ reactDeployOptions=function(side,window){const base=jpReactBase.deploy(side,wind
 reactOptions=function(side,window){const base=jpReactBase.move(side,window);if(!jpEnabled()||!window||!['battle','drain'].includes(window.kind)||window.side===side||window.cancelled)return base;
  const out=base.filter(o=>!jpReactBlocked(side,o.from,window.site)),own=jpOwn(side);if(jpReactBlocked(side,-1,window.site))return [];
  own.board.forEach((row,from)=>row.forEach((card,index)=>{if(from===window.site||!PremiereUnits.active(card)||reactMovementUsed(card)||jpReactBlocked(side,from,window.site))return;const allowed=['Light:2274','Dark:2273'].includes(card.id)||card.id==='Light:1449'&&PremiereGame.sides.some(s=>ccPresent(s,window.site).some(c=>jpSpecies(c,'hutt')))||card.attachments?.some(d=>d.id==='Dark:1394'&&jpLive(d));if(!allowed)return;
-  for(const movement of travelOptions(card,side,from,window.site,true))if(movement.cost<=forceBudget(side)&&!out.some(o=>o.card===card&&o.from===from&&o.to===window.site))out.push({card,from,to:window.site,index,cost:movement.cost,movement:movement.kind,label:card.name+' als React bewegen ('+movement.cost+' Force)'});
+  for(const movement of travelOptions(card,side,from,window.site,true))if(movement.cost<=forceBudget(side)&&!out.some(o=>o.card===card&&o.from===from&&o.to===window.site))out.push({card,from,to:window.site,index,cost:movement.cost,costRows:movement.costRows,movement:movement.kind,label:card.name+' als React bewegen ('+movement.cost+' Force)'});
  }));return out;
 };
 ccResponseProviders.push((side,window)=>{
@@ -29,5 +29,5 @@ ccResponseProviders.push((side,window)=>{
 });
 PremiereUnits.roles=function(host,card,...args){return jpEnabled()&&card?.id==='Light:183'?[]:jpReactBase.roles(host,card,...args);};
 transportOptions=function(side){return jpReactBase.transfer(side).filter(o=>!jpEnabled()||o.card?.id!=='Light:183').map(o=>{
- if(!jpEnabled()||o.args[0]!=='deployAboard')return o;if(o.carrier?.id==='Dark:1362'&&o.card.subType==='Alien')return {...o,cost:Math.max(0,o.cost-1)};if(o.card.id==='Dark:2589'&&(o.carrier?.characteristics??[]).includes('independent'))return {...o,cost:0};return o;
+ if(!jpEnabled()||o.args[0]!=='deployAboard')return o;if(o.carrier?.id==='Dark:1362'&&o.card.subType==='Alien')return V3CostTrace.change(o,Math.max(0,o.cost-1),()=>o.carrier,'Alien an Bord: Deploy-Discount');if(o.card.id==='Dark:2589'&&(o.carrier?.characteristics??[]).includes('independent'))return V3CostTrace.change(o,0,()=>o.card,'Kostenfrei auf unabhängigem Schiff');return o;
 });};

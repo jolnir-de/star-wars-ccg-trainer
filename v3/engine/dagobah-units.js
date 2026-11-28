@@ -53,11 +53,11 @@ function dagoUtilityOptions(side){
 }
 function dagoDeployModifier(card,side,slot){
  let value=0;
- if(card.type==='Character'&&dagoEffects('Dark:185',PremiereGame.otherSide(side)).length&&/luke|leia|han|chewbacca|lando|yoda|obi-wan/.test(dagoTitle(card)))value+=2;
- if(card.id==='Dark:2597'&&dagoUnits().some(entry=>entry.slot===slot&&entry.side===side&&!entry.unavailable&&PremiereUnits.capital(entry.card)))value--;
- if(DagobahRules.dagobah(state.locations[slot])&&card.type==='Creature'&&state.locations[slot].id==='Light:600'&&side===dagoLocationPlayer(slot,'Light'))value-=2;
- if(side==='Dark'&&PremiereUnits.tie(card)&&state.locations[slot]?.id==='Dark:2343')value-=2;
- if(squadTrooper(card,side)&&dagoUnits().some(entry=>entry.slot===slot&&entry.side===side&&entry.card.id==='Dark:1538'&&!entry.unavailable&&['death star','executor'].includes(dagoTitle(state.locations[slot]).split(':')[0])))value-=card.deploy??0;
+ if(card.type==='Character'&&dagoEffects('Dark:185',PremiereGame.otherSide(side)).length&&/luke|leia|han|chewbacca|lando|yoda|obi-wan/.test(dagoTitle(card)))value+=costTerm(2,dagoEffects('Dark:185',PremiereGame.otherSide(side))[0].card,'Gegnerischer Charakter-Aufschlag');
+ if(card.id==='Dark:2597'&&dagoUnits().some(entry=>entry.slot===slot&&entry.side===side&&!entry.unavailable&&PremiereUnits.capital(entry.card)))value+=costTerm(-1,card,'Discount bei eigenem Capital Ship',slot);
+ if(DagobahRules.dagobah(state.locations[slot])&&card.type==='Creature'&&state.locations[slot].id==='Light:600'&&side===dagoLocationPlayer(slot,'Light'))value+=costTerm(-2,state.locations[slot],'Standort: Creature-Discount',slot);
+ if(side==='Dark'&&PremiereUnits.tie(card)&&state.locations[slot]?.id==='Dark:2343')value+=costTerm(-2,state.locations[slot],'Standort: TIE-Discount',slot);
+ if(squadTrooper(card,side)&&dagoUnits().some(entry=>entry.slot===slot&&entry.side===side&&entry.card.id==='Dark:1538'&&!entry.unavailable&&['death star','executor'].includes(dagoTitle(state.locations[slot]).split(':')[0])))value+=costTerm(-(card.deploy??0),dagoUnits().find(e=>e.slot===slot&&e.side===side&&e.card.id==='Dark:1538'&&!e.unavailable)?.card,'Trooper: gedruckte Kosten entfallen',slot);
  return value;
 }
 function dagoCrewModifier(card,side,slot){return dagoDeployModifier(card,side,slot);}

@@ -1,6 +1,6 @@
 # V2 erhalten, V3 parallel entwickeln
 
-V2.19.3 unter `v2.html` bleibt die stabile Spielvariante. `v3.html` ist die gekennzeichnete Entwicklungsversion `3.0.0-preview.3`, mit [nachvollziehbaren Force-Drain-Berechnungen](V3_FORCE_DRAIN.md) sowie [Power- und Ability-Erklärungen](V3_COMBAT.md). Die in [V3_TODO.md](../V3_TODO.md) beschriebenen Verbesserungen entstehen anschließend ausschließlich in V3. Der Deckeditor ist zuletzt eingeordnet.
+V2.19.3 unter `v2.html` bleibt die stabile Spielvariante. `v3.html` ist die gekennzeichnete Entwicklungsversion `3.0.0-preview.4`, mit [nachvollziehbaren Force-Drain-Berechnungen](V3_FORCE_DRAIN.md) sowie [Power- und Ability-Erklärungen](V3_COMBAT.md). Die in [V3_TODO.md](../V3_TODO.md) beschriebenen Verbesserungen entstehen anschließend ausschließlich in V3. Der Deckeditor ist zuletzt eingeordnet.
 
 ## Technische Grenze
 
@@ -36,3 +36,5 @@ V2.19.3 und V3 `3.0.0-preview.1` wurden als gemeinsames Release **fe66650262f795
 - Private Drucktext-/Git-Pfade sind nicht abrufbar. V2 und V3 enthalten dieselben **16 unterschiedlichen öffentlichen Premiere-Drucktexte**; keine der 308 privaten Transkriptionen wurde ergänzt. Das interne V2-Prüfsummenverzeichnis wird nicht ausgeliefert.
 
 Die Parallelbasis ist damit abgeschlossen. Die in V3_TODO.md ab Abschnitt 1 aufgeführten Spielverbesserungen bleiben offen und werden anschließend in V3 entwickelt; der Deckeditor kommt zuletzt.
+
+Die V3-Kostenansicht erklärt jetzt Ausspiel- und Bewegungspreise aus den bestehenden Rechenwegen. [Bedienung und Abgrenzung](V3_COSTS.md).

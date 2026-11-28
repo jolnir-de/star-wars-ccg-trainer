@@ -60,7 +60,7 @@ function dagoTravel(card,side,from,to,react,next){
  if((ac||bc)&&card.type==='Starship'&&PremiereUnits.fighter(card))return [];
  const options=next();
  const crew=card.occupants??[],free=crew.some(entry=>entry.role==='pilot'&&entry.card.id==='Dark:490'&&dagoText(entry.card))||card.attachments?.some(device=>device.id==='Light:780'&&dagoText(device))&&DagobahRules.dagobah(a);
- return options.filter(option=>dagoMoveAllowed(side,card,from,to,option.kind)).map(option=>({...option,cost:free?0:option.cost}));
+ return options.filter(option=>dagoMoveAllowed(side,card,from,to,option.kind)).map(option=>free?V3CostTrace.change(option,0,()=>crew.find(e=>e.role==='pilot'&&e.card.id==='Dark:490'&&dagoText(e.card))?.card??card.attachments?.find(d=>d.id==='Light:780'&&dagoText(d)),'Pilot oder Gerät: kostenfreie Bewegung'):option);
 }
 function dagoSpaceContinuous(){
  const executor=dagoUnits().find(entry=>entry.card.id==='Dark:906');

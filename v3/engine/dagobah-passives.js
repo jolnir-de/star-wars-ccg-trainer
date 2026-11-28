@@ -31,11 +31,11 @@ boardDeployCost=function(card,loc,side,free=false){
  if(!dagobahEnabled()||cost===null||free||card.type!=='Creature')return cost;
  const actual=Math.max(0,cost+dagoDeployModifier(card,side,state.locations.indexOf(loc)));return actual<=forceBudget(side)?actual:null;
 };
-crewDeployCost=function(card,side,loc){const cost=dagoPassiveBase.crew(card,side,loc);if(!dagobahEnabled())return cost;return loc?.id==='Light:113'&&side===dagoLocationPlayer(state.locations.indexOf(loc),'Dark')&&characterTraits(card).includes('ugnaught')&&isSystem(loc)?0:cost;};
+crewDeployCost=function(card,side,loc){const cost=dagoPassiveBase.crew(card,side,loc);if(!dagobahEnabled())return cost;return loc?.id==='Light:113'&&side===dagoLocationPlayer(state.locations.indexOf(loc),'Dark')&&characterTraits(card).includes('ugnaught')&&isSystem(loc)?costSet(0,loc,'Bespin: Ugnaught kostenfrei'):cost;};
 craftDeployCost=function(card,loc,side,pilot=null){
  let cost=dagoPassiveBase.craft(card,loc,side,pilot);if(!dagobahEnabled())return cost;
- if(cost===null&&PremiereUnits.fighter(card)&&(['Light:598','Dark:2343'].includes(loc?.id))&&dagoCanDeploy(card,loc,side)&&(permanentPilotAbility(card)!==null||pilot&&PremiereUnits.accepts(card,pilot,'pilot')))cost=Math.max(0,(card.deploy??0)+dagoDeployModifier(card,side,state.locations.indexOf(loc))+(pilot?crewDeployCost(pilot,side,loc):0));
- if(cost!==null&&card.id==='Dark:1967'&&pilot?.id==='Dark:700')cost=Math.max(0,cost-3);
+ if(cost===null&&PremiereUnits.fighter(card)&&(['Light:598','Dark:2343'].includes(loc?.id))&&dagoCanDeploy(card,loc,side)&&(permanentPilotAbility(card)!==null||pilot&&PremiereUnits.accepts(card,pilot,'pilot')))cost=costFloor(costSet(0,loc,'Schiff wird über den Sonder-Deploy-Pfad ausgespielt')+costTerm(card.deploy??0,card,'Gedruckte Deploy-Grundkosten')+dagoDeployModifier(card,side,state.locations.indexOf(loc))+costPilot(pilot,side,loc));
+ if(cost!==null&&card.id==='Dark:1967'&&pilot?.id==='Dark:700')cost=costFloor(cost+costTerm(-3,pilot,'Passender Pilot: Schiff-Discount'));
  return cost;
 };
 dagoCraftStats=function(card,slot,stats){

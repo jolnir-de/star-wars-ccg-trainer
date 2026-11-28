@@ -29,7 +29,7 @@ reactOptions=function(side,window){
   const wrist=ccWrist(side,site)&&(card.id==='Light:1562'||ccTrooper(card));
   const leia=card.id==='Light:1943'&&ccPresent(side,site).some(unit=>ccPersona(unit,'Han')||ccPersona(unit,'Luke'));
   if(!wrist&&!leia)return;
-  for(const movement of travelOptions(card,side,from,site,true))if(movement.cost<=forceBudget(side))out.push({card,from,to:site,index,cost:movement.cost,movement:movement.kind,label:card.name+' als React bewegen ('+movement.cost+' Force)'});
+  for(const movement of travelOptions(card,side,from,site,true))if(movement.cost<=forceBudget(side))out.push({card,from,to:site,index,cost:movement.cost,costRows:movement.costRows,movement:movement.kind,label:card.name+' als React bewegen ('+movement.cost+' Force)'});
  }));return base.concat(out);
 };
 // The normal react frame still resolves deployment, cancellation, costs and pilots.

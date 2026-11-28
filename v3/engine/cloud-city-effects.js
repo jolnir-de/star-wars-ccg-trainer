@@ -74,15 +74,15 @@ settleHothEffect=function(frame){
  }
 };
 function ccEffectDeployBonus(card,side,slot){let bonus=0;
- if(card.subType==='Rebel'&&ccEffects('Light:989',side).some(effect=>!effect.forceBarrier)&&ccFrozenAt(slot))bonus-=2;
- if(card.subType==='Rebel'&&card.uniquenessLimit!==1&&ccLeiaNear(side,slot))bonus-=2;
- if(card.type==='Starship'&&PremiereUnits.fighter(card)&&card.uniquenessLimit!==1&&ccEffects('Light:1493',side).some(effect=>ccEntry(effect.host)?.slot===slot&&state.locations[slot]?.subType==='System'))bonus-=2;
- if(ccEffects('Light:1112',side).some(effect=>effect.site===slot))bonus-=card.type==='Starship'?2:card.pilot?1:0;
+ if(card.subType==='Rebel'&&ccEffects('Light:989',side).some(effect=>!effect.forceBarrier)&&ccFrozenAt(slot))bonus+=costTerm(-2,ccEffects('Light:989',side).find(e=>!e.forceBarrier)?.card,'Rebel-Discount bei eingefrorenem Charakter',slot);
+ if(card.subType==='Rebel'&&card.uniquenessLimit!==1&&ccLeiaNear(side,slot))bonus+=costTerm(-2,ccEffects('Light:1493',side).find(e=>{const p=ccEntry(e.host);return p&&!p.unavailable&&ccRebelBase(p.slot)&&(p.slot===slot||adjacentSites(p.slot,slot));})?.card,'Nicht-einzigartiger Rebel: Leia in der Nähe',slot);
+ if(card.type==='Starship'&&PremiereUnits.fighter(card)&&card.uniquenessLimit!==1&&ccEffects('Light:1493',side).some(effect=>ccEntry(effect.host)?.slot===slot&&state.locations[slot]?.subType==='System'))bonus+=costTerm(-2,ccEffects('Light:1493',side).find(e=>ccEntry(e.host)?.slot===slot)?.card,'Fighter-Discount am System',slot);
+ if(ccEffects('Light:1112',side).some(effect=>effect.site===slot))bonus+=costTerm(-(card.type==='Starship'?2:card.pilot?1:0),ccEffects('Light:1112',side).find(e=>e.site===slot)?.card,'Lokaler Schiff-/Piloten-Discount',slot);
  return bonus;
 }
-characterDeployCost=function(card,loc,side){const cost=ccEffectBase.charCost(card,loc,side);return cost===null||!cloudCityEnabled()?cost:Math.max(0,cost+ccEffectDeployBonus(card,side,state.locations.indexOf(loc)));};
-crewDeployCost=function(card,side,loc){const cost=ccEffectBase.crewCost(card,side,loc);return cloudCityEnabled()?Math.max(0,cost+ccEffectDeployBonus(card,side,state.locations.indexOf(loc))):cost;};
-craftDeployCost=function(card,loc,side,...rest){const cost=ccEffectBase.craftCost(card,loc,side,...rest);return cost===null||!cloudCityEnabled()?cost:Math.max(0,cost+ccEffectDeployBonus(card,side,state.locations.indexOf(loc)));};
+characterDeployCost=function(card,loc,side){const cost=ccEffectBase.charCost(card,loc,side);return cost===null||!cloudCityEnabled()?cost:costFloor(cost+ccEffectDeployBonus(card,side,state.locations.indexOf(loc)));};
+crewDeployCost=function(card,side,loc){const cost=ccEffectBase.crewCost(card,side,loc);return cloudCityEnabled()?costFloor(cost+ccEffectDeployBonus(card,side,state.locations.indexOf(loc))):cost;};
+craftDeployCost=function(card,loc,side,...rest){const cost=ccEffectBase.craftCost(card,loc,side,...rest);return cost===null||!cloudCityEnabled()?cost:costFloor(cost+ccEffectDeployBonus(card,side,state.locations.indexOf(loc)));};
 cardPowerModifier=function(card,side,slot,present){let value=ccEffectBase.power(card,side,slot,present);if(!cloudCityEnabled())return value;
  if(card.subType==='Rebel'&&battleSession?.site===slot&&ccEffects('Light:989',side).some(effect=>!effect.forceBarrier)&&ccFrozenAt(slot))value+=combatTerm(2,combatSource('Light:989'),'Karten-Spieltext','modifierPower');
  if(card.subType==='Rebel'&&card.uniquenessLimit!==1&&ccLeiaNear(side,slot))value+=combatTerm(2,ccEffects('Light:1493',side).find(effect=>{const e=ccEntry(effect.host);return e&&!e.unavailable&&ccRebelBase(e.slot)&&(e.slot===slot||adjacentSites(e.slot,slot));}).card,'Karten-Spieltext','modifierPower');
@@ -110,7 +110,7 @@ travelOptions=function(card,side,from,to,react=false){
  const options=ccEffectBase.travel(card,side,from,to,react);if(!cloudCityEnabled()||card.type!=='Character')return options;
  const order=boardLocationOrder(),a=order.indexOf(from),b=order.indexOf(to),path=order.slice(Math.min(a,b),Math.max(a,b)+1),titles=new Set();
  for(const effect of ccAllEffects())if(['Light:54','Dark:2101'].includes(effect.card.id)&&ccOwner(effect.card)!==side&&path.includes(effect.site)&&path.includes(effect.to)&&adjacentSites(effect.site,effect.to))titles.add(ccTitle(effect.card));
- return titles.size?options.map(option=>option.kind==='Landspeed'?{...option,cost:option.cost+titles.size}:option):options;
+ return titles.size?options.map(option=>{if(option.kind!=='Landspeed')return option;let priced=option;for(const title of titles){const source=ccAllEffects().find(e=>ccTitle(e.card)===title&&ccOwner(e.card)!==side&&path.includes(e.site)&&path.includes(e.to)&&adjacentSites(e.site,e.to));priced=V3CostTrace.change(priced,priced.cost+1,()=>source?.card,'Bewegungs-Aufschlag auf der Route',source?.site);}return priced;}):options;
 };
 openDeploymentReaction=function(side,cards){if(cloudCityEnabled()&&state.phase===2&&!state.cloudCitySpecialDeploy&&cards.some(card=>cardAbility(card)>0))(state.cloudCityAbilityDeployed??={})[side]=state.game.timing.turn;return ccEffectBase.deploy(side,cards);};
 initiateBattleFor=function(side,site,...args){if(cloudCityEnabled())for(const card of battleCandidates(side,site))card.cloudCityBattledTurn=state.game.timing.turn;return ccEffectBase.begin(side,site,...args);};

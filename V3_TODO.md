@@ -1,6 +1,6 @@
 # V3 – Spielverständnis, Decks und Spielfluss
 
-V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; die Vorschau liegt unter `v3.html`. Beide besitzen eigene Regelmodule, Kataloge, Deckdefinitionen, Autosaves und Darstellungseinstellungen. Die Vorschau baut auf dem Funktionsstand von V2.19.3 auf. Force-Drain- sowie Power-/Ability-Erklärungen sind als erste V3-Verbesserungen umgesetzt; der folgende Plan zeigt den weiteren Stand.
+V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; die Vorschau liegt unter `v3.html`. Beide besitzen eigene Regelmodule, Kataloge, Deckdefinitionen, Autosaves und Darstellungseinstellungen. Die Vorschau baut auf dem Funktionsstand von V2.19.3 auf. Force-Drain-, Power-/Ability- und Kosten-Erklärungen sind als erste V3-Verbesserungen umgesetzt; der folgende Plan zeigt den weiteren Stand.
 
 ## 0. Sichere Parallelversion
 
@@ -17,7 +17,8 @@ V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; 
 - [x] Ausführungskosten und verursachten Force-Verlust getrennt anzeigen.
 - [x] Während eines Antwortfensters Änderungen erklären und nach Abschluss das tatsächliche Ergebnis im Zugprotokoll erhalten.
 - [x] Power und Ability aus den tatsächlichen Rechenschritten erklären: Einheiten, Besatzung, Standorte, globale Quellen, Überschreibungen, Kampfteilnahme und gespeicherte Power-Feststellung. V2/V3 oben auf der Startseite direkt verlinken. [Details](docs/V3_COMBAT.md).
-- [ ] Dasselbe Quellenmodell für Deploy-/Bewegungskosten, Waffen und Attrition ausbauen; keine zweite unabhängige Regelberechnung in der Oberfläche.
+- [x] Ausspiel- und Bewegungskosten aus den vorhandenen Rechenwegen erklären: Grundkosten, Rabatte, Aufschläge, Quellen, Grenzen, Pilot/Transport, Reacts und getrennte Jawa-Zahlung. [Details](docs/V3_COSTS.md).
+- [ ] Dasselbe Quellenmodell für Waffenabläufe und Attrition ausbauen; keine zweite unabhängige Regelberechnung in der Oberfläche.
 - [x] Kombinationen, aufgehobene positive Boni, negative Modifikatoren, beide Spielseiten und Fortsetzen während einer Antwort prüfen.
 
 ## 2. Vorhandene Decks und Bot-Pläne verbessern

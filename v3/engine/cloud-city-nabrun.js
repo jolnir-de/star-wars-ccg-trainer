@@ -33,5 +33,5 @@ ccSettleBattleInterrupt=function(frame,parent,done){
  state.cloudCityNabrun={side:frame.side,site:frame.site,card:frame.card,frame,parent,waiting:false};ccShowNabrun();return true;
 };
 characterDeployCost=function(card,loc,side){return cloudCityEnabled()&&state.cloudCityNabrun?.side===side&&state.cloudCityNabrun.site===state.locations.indexOf(loc)&&characterTraits(card).includes('trooper')?0:ccNabrunBase.charCost(card,loc,side);};
-crewDeployCost=function(card,side,loc){return cloudCityEnabled()&&state.cloudCityNabrun?.side===side&&state.cloudCityNabrun.site===state.locations.indexOf(loc)&&characterTraits(card).includes('trooper')?0:ccNabrunBase.crewCost(card,side,loc);};
+crewDeployCost=function(card,side,loc){return cloudCityEnabled()&&state.cloudCityNabrun?.side===side&&state.cloudCityNabrun.site===state.locations.indexOf(loc)&&characterTraits(card).includes('trooper')?costTerm(0,state.cloudCityNabrun?.card,'Trooper kostenfrei durch Nabrun'):ccNabrunBase.crewCost(card,side,loc);};
 ccContinuousProviders.push(()=>{const record=state.cloudCityNabrun;if(record?.waiting&&!state.pendingCardView&&!state.pendingForceLoss&&!state.pendingCustody?.length&&(!PremiereGame.responseWindow(state.game)||PremiereGame.responseWindow(state.game)===record.parent))ccShowNabrun();});

@@ -16,13 +16,13 @@ characterDeployCost=function(card,loc,side){
  const cost=ccUnitsBase.cost(card,loc,side);if(cost===null||!cloudCityEnabled())return cost;
  const slot=state.locations.indexOf(loc);let value=cost;
  if(CloudCityRules.city(loc)){
-  if(ccTrooper(card)&&ccAt(side,slot,'Light:1562'))return 0;
-  if(card.id==='Light:2640'&&ccPresent(side,slot).some(unit=>ccPersona(unit,'Lando')))return 0;
-  if(['Light:2592','Dark:2591'].includes(card.id)&&ccEffects('Light:217',side).length)return 0;
-  if(card.id==='Dark:2662'&&ccAt(side,slot,'Dark:430'))value--;
+  if(ccTrooper(card)&&ccAt(side,slot,'Light:1562'))return costSet(0,ccUnits().find(e=>e.side===side&&e.slot===slot&&ccOn(e.card,'Light:1562'))?.card,'Trooper kostenfrei');
+  if(card.id==='Light:2640'&&ccPresent(side,slot).some(unit=>ccPersona(unit,'Lando')))return costSet(0,ccPresent(side,slot).find(c=>ccPersona(c,'Lando')),'Kostenfrei mit Lando');
+  if(['Light:2592','Dark:2591'].includes(card.id)&&ccEffects('Light:217',side).length)return costSet(0,ccEffects('Light:217',side)[0]?.card,'Kostenfreies Ausspielen durch Effect');
+  if(card.id==='Dark:2662'&&ccAt(side,slot,'Dark:430'))value+=costTerm(-1,ccUnits().find(e=>e.side===side&&e.slot===slot&&ccOn(e.card,'Dark:430'))?.card,'Lokaler Deploy-Discount',slot);
  }
- if(card.id==='Dark:1522'&&/^executor:/.test(ccTitle(loc)))return 0;
- return Math.max(0,value);
+ if(card.id==='Dark:1522'&&/^executor:/.test(ccTitle(loc)))return costSet(0,card,'Kostenfrei auf Executor');
+ return costFloor(value);
 };
 cardPowerModifier=function(card,side,slot,present){
  let value=ccUnitsBase.power(card,side,slot,present);if(!cloudCityEnabled()||!ccText(card))return value;

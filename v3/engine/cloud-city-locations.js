@@ -5,8 +5,8 @@ function ccBespinDeployModifier(card,loc,side){
  let modifier=0;
  for(const [slot,system]of state.locations.entries())if(['Light:226','Dark:225'].includes(system?.id)&&dagoLocationText(slot)){
   const printed=system.side,own=ccLocationSource(slot,printed),other=ccLocationSource(slot,PremiereGame.otherSide(printed));
-  if(own&&side!==own&&ccControl(own,slot))modifier++;
-  if(other&&side===other&&ccControl(other,slot))modifier--;
+  if(own&&side!==own&&ccControl(own,slot))modifier+=costTerm(1,system,'Bespin-Kontrolle: Deploy-Aufschlag',slot);
+  if(other&&side===other&&ccControl(other,slot))modifier+=costTerm(-1,system,'Bespin-Kontrolle: Deploy-Discount',slot);
  }return modifier;
 }
 function ccLocationDrain(side,slot){
@@ -38,8 +38,8 @@ function ccLocationOptions(side){
 }
 ccProviders.push(ccLocationOptions);
 const ccLocationBase={charCost:characterDeployCost,craftCost:craftDeployCost,power:cardPowerModifier,total:hothBattlePower,drain:forceDrainEffects,resolve:resolveForceDrain,transit:PremiereLocations.conditions,generation:forceFromLocations};
-characterDeployCost=function(card,loc,side){const cost=ccLocationBase.charCost(card,loc,side);if(cost===null||!cloudCityEnabled())return cost;const site=state.locations.indexOf(loc);return Math.max(0,cost+ccBespinDeployModifier(card,loc,side)-(loc?.id==='Light:448'&&side===ccLocationSource(site,'Light')&&ccPersona(card,'Leia')?2:0));};
-craftDeployCost=function(card,loc,side,...args){const cost=ccLocationBase.craftCost(card,loc,side,...args);return cost===null||!cloudCityEnabled()?cost:Math.max(0,cost+ccBespinDeployModifier(card,loc,side));};
+characterDeployCost=function(card,loc,side){const cost=ccLocationBase.charCost(card,loc,side);if(cost===null||!cloudCityEnabled())return cost;const site=state.locations.indexOf(loc);return costFloor(cost+ccBespinDeployModifier(card,loc,side)+costTerm(-(loc?.id==='Light:448'&&side===ccLocationSource(site,'Light')&&ccPersona(card,'Leia')?2:0),loc,'Leia-Discount am Standort',site));};
+craftDeployCost=function(card,loc,side,...args){const cost=ccLocationBase.craftCost(card,loc,side,...args);return cost===null||!cloudCityEnabled()?cost:costFloor(cost+ccBespinDeployModifier(card,loc,side));};
 cardPowerModifier=function(card,side,slot,present){let value=ccLocationBase.power(card,side,slot,present);const loc=state.locations[slot];if(cloudCityEnabled()&&['Light:453','Dark:452'].includes(loc?.id)&&side===ccLocationSource(slot,loc.side)&&card.type==='Character'&&ownLightsaber(card))value+=combatTerm(2,loc,'Lightsaber am Standort','modifierPower',slot);return value;};
 hothBattlePower=function(side,slot){let value=ccLocationBase.total(side,slot);if(cloudCityEnabled()&&CloudCityRules.city(state.locations[slot]))for(const [source,loc]of state.locations.entries())if(CloudCityRules.sector(loc)&&dagoLocationText(source)&&ccControl(side,source))value+=combatTerm(ccPresent(side,source).filter(card=>['Vehicle','Starship'].includes(card.type)).length,loc,'Kontrollierter Cloud-Sektor','teamPower',source);return value;};
 forceDrainEffects=function(side,slot){let plan=ccLocationBase.drain(side,slot);if(!plan||!cloudCityEnabled())return plan;

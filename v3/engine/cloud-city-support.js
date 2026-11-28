@@ -3,10 +3,10 @@ function ccDiningDouble(side){return state.locations.some((loc,slot)=>loc?.id===
 const ccSupportBase={transport:transportOptions,charCost:characterDeployCost,crew:crewDeployCost,options:hothActionOptions};
 const ccStewSettle=settlePileInterrupt;
 settlePileInterrupt=function(frame){if(cloudCityEnabled()&&!frame.cancelled&&frame.rule?.mode==='blueMilk'&&ccDiningDouble(frame.side)){activateReserve(frame.targetSide,2);finishPileInterrupt(frame);return;}return ccStewSettle(frame);};
-characterDeployCost=function(card,loc,side){const cost=ccSupportBase.charCost(card,loc,side);return cost===null||!cloudCityEnabled()?cost:Math.max(0,cost-(loc?.id==='Dark:444'&&side===ccLocationSource(state.locations.indexOf(loc),'Light')&&ccPersona(card,'Jek')?2:0));};
+characterDeployCost=function(card,loc,side){const cost=ccSupportBase.charCost(card,loc,side);return cost===null||!cloudCityEnabled()?cost:costFloor(cost+costTerm(-(loc?.id==='Dark:444'&&side===ccLocationSource(state.locations.indexOf(loc),'Light')&&ccPersona(card,'Jek')?2:0),loc,'Jek-Discount am Standort',state.locations.indexOf(loc)));};
 // A medical droid is free only when the selected carrier is Redemption.
 crewDeployCost=function(card,side,loc){return ccAbilityBase.crew(card,side,loc);};
-transportOptions=function(side){return ccSupportBase.transport(side).map(option=>cloudCityEnabled()&&option.args[0]==='deployAboard'&&option.carrier?.id==='Light:2073'&&/medical/i.test((option.card.extraText??[]).join(' '))?{...option,cost:0}:option);};
+transportOptions=function(side){return ccSupportBase.transport(side).map(option=>cloudCityEnabled()&&option.args[0]==='deployAboard'&&option.carrier?.id==='Light:2073'&&/medical/i.test((option.card.extraText??[]).join(' '))?V3CostTrace.change(option,0,()=>option.carrier,'Medical-Droide auf Redemption kostenfrei'):option);};
 ccProviders.push(side=>{
  const out=[],x=battleSession,own=ccOwn(side);
  if(x?.damage&&x.damage.priority===side){

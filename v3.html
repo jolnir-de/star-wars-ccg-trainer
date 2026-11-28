@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SWCCG Trainer V3 · Starter</title><link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg"><link rel="stylesheet" href="assets/edition-banners.css"><link rel="stylesheet" href="assets/playfield-views.css"><link rel="stylesheet" href="assets/version-picker.css"><link rel="stylesheet" href="v3/assets/drain-explanation.css"><link rel="stylesheet" href="v3/assets/combat-explanation.css"><style>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SWCCG Trainer V3 · Starter</title><link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg"><link rel="stylesheet" href="assets/edition-banners.css"><link rel="stylesheet" href="assets/playfield-views.css"><link rel="stylesheet" href="assets/version-picker.css"><link rel="stylesheet" href="v3/assets/drain-explanation.css"><link rel="stylesheet" href="v3/assets/combat-explanation.css"><link rel="stylesheet" href="v3/assets/cost-explanation.css"><style>
 :root{color-scheme:dark;--gold:#f3cf7a;--frame:#50617a;--ink:#e7edf9}
 *{box-sizing:border-box}
 body{
@@ -218,7 +218,7 @@ a{color:#b6d8ff}
 .deck-card-link:hover,.deck-card-link:focus-visible{color:#ffe2a6}
 .deck-card-link:focus-visible{outline:2px solid #eac977;outline-offset:3px}
 html{scrollbar-gutter:stable}
-html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#movementDialog[open],#extraActionDialog[open],#drainCalculationDialog[open],#combatCalculationDialog[open]){overflow:hidden}
+html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#movementDialog[open],#extraActionDialog[open],#drainCalculationDialog[open],#combatCalculationDialog[open],#costCalculationDialog[open]){overflow:hidden}
 #movementDialog[open]{display:flex;flex-direction:column;gap:10px;overflow:hidden}
 #movementOptions{min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px;overflow-wrap:anywhere}
 #movementOptions details{padding:7px;border:1px solid #526782;border-radius:7px;margin-bottom:5px}
@@ -594,6 +594,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
   </header>
   <div id="cardInspectorBody" tabindex="0"></div>
 </dialog>
+<dialog id="costCalculationDialog" class="game-dialog" aria-labelledby="costCalculationTitle"><header class="dialog-header"><h2 id="costCalculationTitle">Force-Kosten</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="costCalculationBody"></div><button type="button" id="costCalculationConfirm" onclick="confirmCostAction()">Aktion ausführen</button></dialog>
 <dialog id="combatCalculationDialog" class="game-dialog" aria-labelledby="combatCalculationTitle"><header class="dialog-header"><h2 id="combatCalculationTitle">Power &amp; Ability</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="combatCalculationBody"></div></dialog>
 <dialog id="drainCalculationDialog" class="game-dialog" aria-labelledby="drainCalculationTitle"><header class="dialog-header"><h2 id="drainCalculationTitle">Force-Drain-Berechnung</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="drainCalculationBody"></div></dialog>
 <dialog id="extraActionDialog" class="game-dialog" aria-labelledby="extraActionTitle">
@@ -609,9 +610,9 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
   <div id="movementOptions"></div>
   <p id="movementStatus" class="hint movement-status" role="status" hidden></p>
 </dialog>
-<script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script>
+<script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script>
 const german=['Aktivieren','Kontrolle','Ausspielen','Kampf','Bewegung','Nachziehen'];
-const trainerVersion='3.0.0-preview.3';
+const trainerVersion='3.0.0-preview.4';
 const lessonCompleteMessage='Übung abgeschlossen. Du kannst die Partie weiterspielen oder die Übung neu starten.';
 let supplementalCatalog=[];
 const cardBackUrls={
@@ -648,7 +649,7 @@ function dispatchUI(action){
  return result;
 }
 function ruleButton(action,label,handler){
- return '<button '+(action?.kind==='battle'?'aria-haspopup="dialog" ':'')+ruleClick(action,handler)+'>'+escapeHTML(label)+'</button>';
+ return '<button '+(action?.kind==='battle'?'aria-haspopup="dialog" ':'')+ruleClick(action,handler)+'>'+escapeHTML(label)+'</button>'+costTrigger(action);
 }
 function actionForceCost({cost,opponentCost}){
  return cost+' Force'+(opponentCost?' + '+opponentCost+' gegnerische Force':'');
@@ -726,7 +727,7 @@ function openExtraAction(mode=null){extraActionMode=mode;extraActionDismissed=nu
 function selectJediTest(index,gameId,revision){closeExtraAction();return select(index,gameId,revision);}
 function syncExtraActionDialog(){
  const dialog=el('extraActionDialog');
- const otherDialog=['combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','starterDeckDialog','battlePreview','battleAnalysis','gameReview'].some(id=>el(id).open);
+ const otherDialog=['costCalculationDialog','combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','starterDeckDialog','battlePreview','battleAnalysis','gameReview'].some(id=>el(id).open);
  if(extraActionWanted&&extraActionDismissed!==extraActionKey&&!otherDialog){if(!dialog.open)dialog.showModal();}
  else if(!extraActionWanted&&dialog.open)dialog.close();
 }
@@ -1341,7 +1342,7 @@ function transportGroupMarkup(option){
  const submit=escapeHTML('return submitTransportGroup(this,'+JSON.stringify({kind,side,args,gameId,revision})+')');
  return '<details><summary>'+escapeHTML(label)+'</summary><form onsubmit="'+submit+'">'
   +choices.map(choice=>'<div>'+choice+'</div>').join('')
-  +'<button type="submit">'+(transit?'Transit ausführen':'Transfer ausführen')+'</button><p class="hint" role="status"></p></form></details>';
+  +'<button type="submit">'+(transit?'Transit ausführen':'Transfer ausführen')+'</button>'+costTrigger(option)+'<p class="hint" role="status"></p></form></details>';
 }
 
 function locationMovementOptions(i,available){
@@ -1385,7 +1386,7 @@ function selectedMovementUnits(form){
 function updateGroupMoveTargets(form){
  const units=selectedMovementUnits(form),plans=groupMovePlans(Number(form.dataset.slot),units);
  form.querySelector('.movement-choices').innerHTML=plans.map(({to,cost})=>'<button type="submit" value="'+to+'">'
-  +escapeHTML(state.locations[to].name)+' · '+cost+' Force gesamt</button>').join('');
+  +escapeHTML(state.locations[to].name)+' · '+cost+' Force gesamt</button>'+costMovementGroupTrigger(Number(form.dataset.slot),units,to)).join('');
  form.querySelector('[role="status"]').textContent=units.length<2?'Wähle mindestens zwei Karten.':plans.length?'':
   'Kein gemeinsames Ziel mit der verfügbaren Force.';
 }
@@ -1858,7 +1859,7 @@ function inspectorActions(actions,card){
    option.kind==='drain'?option.amount+' Force':null].filter(Boolean).join(' · ');
   const source=option.rule?.summary??(option.card??option.weapon)?.name??'Grundregel am Ort '+card.name;
   return '<button type="button" title="'+escapeHTML('Regelquelle · '+source)+'" '+ruleClick(option,'playInspectorEffect')+'>'
-   +escapeHTML(label+(cost&&!/\d+\s*Force/.test(label)?cost:''))+'</button>';
+   +escapeHTML(label+(cost&&!/\d+\s*Force/.test(label)?cost:''))+'</button>'+costTrigger(option);
  }).join('')+'</div><p class="hint">Regelquelle · '+escapeHTML(card.name)+'</p><p id="inspectorActionStatus" class="hint" role="status"></p>';
 }
 
@@ -2305,9 +2306,9 @@ function renderPlaymatSelection(selection,available,side){
   if(location)targets.set(slot,!!targets.get(slot)||!reason);
   if(jediSelection&&option.mode==='dago:testDeploy')continue;
   if(!groups.has(slot))groups.set(slot,[]);
-  groups.get(slot).push(reason?'<div class="playmat-action-blocked"><strong>'+escapeHTML(label)+'</strong> · '+escapeHTML(reason)+'</div>':
+  groups.get(slot).push(reason?'<div class="playmat-action-blocked"><strong>'+escapeHTML(label)+'</strong> · '+escapeHTML(reason)+'</div>'+costTrigger(option):
    option.kind==='combinedAttack'?combinedAttackMarkup(option):option.choices&&['dockGroup','transitGroup'].includes(option.kind)?transportGroupMarkup(option):
-    '<button type="button" '+(option.kind==='battle'?'aria-haspopup="dialog" ':'')+ruleClick(option)+'>'+caption+'</button>');
+    '<button type="button" '+(option.kind==='battle'?'aria-haspopup="dialog" ':'')+ruleClick(option)+'>'+caption+'</button>'+costTrigger(option));
  }
  const showResponse=window&&(window.priority!==side?'Priorität hat '+window.priority+' Side.':
   'Du hast Priorität im Antwortfenster'+(state.locations[window.site]?' bei '+state.locations[window.site].name:'')+'.');
@@ -2612,6 +2613,7 @@ function render(){
  renderExtraAction(available);
  if(el('drainCalculationDialog').open)renderDrainCalculation();
  if(el('combatCalculationDialog').open)renderCombatCalculation();
+ if(el('costCalculationDialog').open)renderCostCalculation();
 }
 
 function runBotStep(action){
@@ -2623,7 +2625,7 @@ function runBotStep(action){
 const autoBotKey='swccg.v3.autoBot';
 let autoBotTimer=null;
 const automaticBot=()=>el('autoBot').checked&&!replayingGame&&!setupDecks&&state&&!state.gameWinner&&
- !launchOpen&&!battleOnPlaymat&&!el('battlePreview').open&&!el('cardInspector').open&&!el('starterDeckDialog').open&&!el('movementDialog').open&&!el('gameReview').open&&!el('drainCalculationDialog').open&&!el('combatCalculationDialog').open;
+ !launchOpen&&!battleOnPlaymat&&!el('battlePreview').open&&!el('cardInspector').open&&!el('starterDeckDialog').open&&!el('movementDialog').open&&!el('gameReview').open&&!el('drainCalculationDialog').open&&!el('combatCalculationDialog').open&&!el('costCalculationDialog').open;
 
 function offTurnBotInterrupt(available){
  if(!plannedBot()||(currentGame()?.cardRulesVersion??0)<23||state.activeSide!==playerSide()||pendingActionReason())return null;
@@ -2652,7 +2654,7 @@ function automaticBotAction(){
 
 function automaticBotDamageAction(){
  if(!el('autoBotDamage').checked||replayingGame||launchOpen||!state||state.gameWinner||setupDecks||battleSession?.segment!=='damage'||
-  ['combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','starterDeckDialog','gameReview'].some(id=>el(id).open))return null;
+  ['costCalculationDialog','combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','starterDeckDialog','gameReview'].some(id=>el(id).open))return null;
  const offers=legalActions(state,botSide());
  if(!offers.length){
   // Damage priority alternates after every loss. Passing an empty player debt
@@ -2697,7 +2699,7 @@ presentGame=()=>{
   if(el('extraActionDialog').open)el('extraActionDialog').close();
   selected=-1;
   selectedTableCard=null;
-  shownGame=currentGame();combatView=null;if(el('combatCalculationDialog').open)el('combatCalculationDialog').close();shownDrainSite=null;if(el('drainCalculationDialog').open)el('drainCalculationDialog').close();
+  shownGame=currentGame();costView=null;if(el('costCalculationDialog').open)el('costCalculationDialog').close();combatView=null;if(el('combatCalculationDialog').open)el('combatCalculationDialog').close();shownDrainSite=null;if(el('drainCalculationDialog').open)el('drainCalculationDialog').close();
   closeCard();
   if(el('movementDialog').open)el('movementDialog').close();
  }
@@ -3279,6 +3281,7 @@ const afterAuxiliaryDialog=()=>{syncExtraActionDialog();scheduleAutomaticBot();}
 el('cardInspector').onclose=afterAuxiliaryDialog;
 el('starterDeckDialog').onclose=afterAuxiliaryDialog;
 el('movementDialog').onclose=afterAuxiliaryDialog;
+el('costCalculationDialog').onclose=()=>{costView=null;afterAuxiliaryDialog();};
 el('combatCalculationDialog').onclose=()=>{combatView=null;afterAuxiliaryDialog();};
 el('drainCalculationDialog').onclose=()=>{shownDrainSite=null;afterAuxiliaryDialog();};
 el('gameReview').onclose=afterAuxiliaryDialog;

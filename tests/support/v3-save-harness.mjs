@@ -5,8 +5,8 @@ import data from '../../v3/engine/premiere-data.js';
 const root=new URL('../../',import.meta.url);
 const html=readFileSync(new URL('v3.html',root),'utf8');
 const inline=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/load\(\);\s*$/,'');
-const scripts=['data','game','battle','drain-explanation','combat-explanation','units','locations','card-rules','weapons','bot','learning','session']
- .map(name=>readFileSync(new URL('v3/engine/'+(['drain-explanation','combat-explanation'].includes(name)?name:'premiere-'+name)+'.js',root),'utf8'));
+const scripts=['data','game','battle','drain-explanation','combat-explanation','cost-explanation','units','locations','card-rules','weapons','bot','learning','session']
+ .map(name=>readFileSync(new URL('v3/engine/'+(['drain-explanation','combat-explanation','cost-explanation'].includes(name)?name:'premiere-'+name)+'.js',root),'utf8'));
 const files=Object.fromEntries(['premiere','premiere-starter-decks','premiere-themed-decks','premiere-supplemental-cards','play-format-decks','a-new-hope','hoth','hoth-decks','dagobah','dagobah-decks','cloud-city','cloud-city-decks','jabbas-palace','jabbas-palace-decks']
  .map(name=>['v3/data/'+name+'.json',JSON.parse(readFileSync(new URL('v3/data/'+name+'.json',root),'utf8'))]));
 const cards=[...data.readCatalog(files['v3/data/premiere.json']),...data.readCatalog(files['v3/data/a-new-hope.json'],'2'),...data.readCatalog(files['v3/data/hoth.json'],'3'),...data.readCatalog(files['v3/data/dagobah.json'],'4'),...data.readCatalog(files['v3/data/cloud-city.json'],'5'),...data.readCatalog(files['v3/data/jabbas-palace.json'],'6')];
@@ -41,7 +41,7 @@ export async function savedPosition(spec,value){
  if(spec.format?.startsWith('premiere-a-new-hope-hoth-dagobah'))for(const name of ['rules','card-rules','session','jedi','space','creatures','units','effects','weapons','locations','interrupts','timing','abilities','passives'])run(readFileSync(new URL('v3/engine/dagobah-'+name+'.js',root),'utf8'));
  if(spec.format?.startsWith('premiere-a-new-hope-hoth-dagobah-cloud-city'))for(const name of ["rules","card-rules","session","space","sabacc","captives","devices","freezing","locations","weather-vane","units","weapons","effects","abilities","reacts","interrupts","battle","duels","storage","timing","layout","support","captive-battle","reactions","answers","information","drains","nabrun","limits","bot"])run(readFileSync(new URL('v3/engine/cloud-city-'+name+'.js',root),'utf8'));
  if(spec.format==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace')for(const name of ["rules","card-rules","session","layout","units","abilities","locations","creatures","weapons","devices","effects","sabacc","interrupts","battle","captives","storage","support","reacts","vehicles","timing","combinations","answers","droids","numbers","attacks","personas","choices","mindscan","bot"])run(readFileSync(new URL('v3/engine/jabbas-palace-'+name+'.js',root),'utf8'));
- run(readFileSync(new URL('v3/assets/drain-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/combat-explanation.js',root),'utf8'));
+ run(readFileSync(new URL('v3/assets/drain-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/combat-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/cost-explanation.js',root),'utf8'));
  run(inline);
  if(value){storage.clear();storage.set(run('saveKey'),value)}
  await run('load()');

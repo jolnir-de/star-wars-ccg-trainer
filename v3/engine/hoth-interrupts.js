@@ -245,7 +245,7 @@ function settleHothInterrupt(frame,parent) {
  if(mode==='perimeterHand'){state.pendingCardView={mode:'hothInterruptPerimeter',side,card:frame.card,shown:PremiereGame.zones(state,enemy).hand.slice(),interrupt:frame};return;}
  if(mode==='perimeterCard'){state.pendingCardView={mode:'hothPeek',side,card:frame.card,shown:[entry.card]};done();return;}
  if(mode==='weatherSacrifice'){state.pendingCardView={mode:'hothInterruptWeather',side,card:frame.card,shown:[],targets:frame.targets.slice(),selected:[],interrupt:frame};return;}
- if(mode==='telemetryDiscount'){(state.hothDeployDiscounts??=[]).push({side,planet:frame.planet,turn:state.game.timing.turn});done();return;}
+ if(mode==='telemetryDiscount'){(state.hothDeployDiscounts??=[]).push({side,source:V3CostTrace.ref(frame.card),planet:frame.planet,turn:state.game.timing.turn});done();return;}
  if(mode==='binaryOff'){entry.card.hothSwitchBack={turn:state.game.timing.turn,previous:!!entry.card.switchedOff};entry.card.switchedOff=true;done();return;}
  if(['dagobah','probeShip','comscan'].includes(mode)) {
   if(detachTableCard(side,entry.slot,entry.card)){PremiereGame.zones(state,side).board[frame.to].push(entry.card);hothMoved(side,entry.card,entry.slot,frame.to);if(mode!=='dagobah')(state.movedThisTurn??=[]).push(entry.card);}
@@ -291,7 +291,7 @@ function settleHothInterrupt(frame,parent) {
   if(placed&&detachTableCard(placed.side,placed.slot,target)) {
    const targetSide=target.owner??frame.targetSide;
    PremiereUnits.remove(target,card=>card===target?PremiereGame.zones(state,targetSide).hand.push(card):loseOwnedCard(card,placed.side),card=>loseOwnedCard(card,placed.side));
-   (state.hothFreeDeploys??=[]).push({side:targetSide,title:locationTitle(target),turn:state.game.timing.turn+(state.activeSide===targetSide?2:1)});
+   (state.hothFreeDeploys??=[]).push({side:targetSide,source:V3CostTrace.ref(frame.card),title:locationTitle(target),turn:state.game.timing.turn+(state.activeSide===targetSide?2:1)});
   }
   done();return;
  }

@@ -55,9 +55,9 @@ function dagoResolveWeapon(side,shot,total,draws,complete){
   record(Number.isFinite(value));complete();return;
  }
  const hit=Number.isFinite(total)&&total>shot.defense;record(hit);
- if(shot.effect==='dagobahPulse'&&value===0&&entry)shot.target.dagobahDebuffTurn=state.game.timing.turn;
+ if(shot.effect==='dagobahPulse'&&value===0&&entry){shot.target.dagobahDebuffTurn=state.game.timing.turn;shot.target.v3DebuffSource=V3CombatTrace.ref(shot.weapon);}
  if(hit&&entry){
-  if(shot.effect==='dagobahNeural')shot.target.dagobahNeuralUntil=dagoDeadline(side);
+  if(shot.effect==='dagobahNeural'){shot.target.dagobahNeuralUntil=dagoDeadline(side);shot.target.v3PowerZeroSource=V3CombatTrace.ref(shot.weapon);}
   else{if(shot.host.id==='Dark:1245')shot.target.dagobahHitByIG88=state.game.timing.turn;applyWeaponResult({...shot,effect:'hit'},entry.side,slot);}
  }
  complete();

@@ -93,7 +93,7 @@ function ccSettleInterrupt(frame,parent){
  if(mode==='noImmunity'){target.cloudCityNoImmunityBattleKey=ccBattleKey();done();return;}
  if(mode==='pursuit'){(state.cloudCityPursuit??=[]).push({side,target,site:battleSession.site});done();return;}
  if(mode==='pirates'){battleSession.cloudCityPirates=true;done();return;}
- if(mode==='levitateDevice'){const index=own.used.indexOf(target);if(index>=0){own.used.splice(index,1);own.used.push(target);battleSession[side.toLowerCase()+'PowerMod']+=PremiereBattle.printedDestiny(target)??0;}done();return;}
+ if(mode==='levitateDevice'){const index=own.used.indexOf(target);if(index>=0){own.used.splice(index,1);own.used.push(target);battleSession[side.toLowerCase()+'PowerMod']+=PremiereBattle.printedDestiny(target)??0;V3CombatTrace.record(battleSession,'powerMod',side,PremiereBattle.printedDestiny(target)??0,card,'Levitiertes Device als Power');}done();return;}
  if(mode==='trooperAssault'){for(const unit of battleCandidates(side,parent.site))if(characterTraits(unit).includes('trooper'))unit.cloudCityTrooperTurn=state.game.timing.turn;done();return;}
  if(mode==='cancelDestiny'){parent.draw.cancelled=true;done();return;}
  if(mode==='lostToVane'){ccToWeatherVane(target,frame.site);done();return;}
@@ -128,4 +128,4 @@ PremiereUnits.landspeedCost=function(...args){return ccInterruptBase.land(...arg
 PremiereLocations.conditions=function(position,slot,side){const value=ccInterruptBase.conditions(position,slot,side);return cloudCityEnabled()&&position===state&&state.cloudCityScompOff?.[slot]===state.game.timing.turn?{...value,scompLink:false}:value;};
 hothWeaponDestiny=function(side,shot){return ccInterruptBase.weapon(side,shot)+(cloudCityEnabled()?shot.cloudCityEachPenalty??0:0);};
 battleImmunity=function(side,card,slot,...args){return cloudCityEnabled()&&(card.cloudCityNoImmunityBattleKey&&card.cloudCityNoImmunityBattleKey===ccBattleKey())?0:cloudCityEnabled()&&card.cloudCityTrooperTurn===state.game.timing.turn?Infinity:ccInterruptBase.immunity(side,card,slot,...args);};
-cardPowerModifier=function(card,side,slot,present){return ccInterruptBase.power(card,side,slot,present)+(cloudCityEnabled()&&card.cloudCityTrooperTurn===state.game.timing.turn?2:0);};
+cardPowerModifier=function(card,side,slot,present){return ccInterruptBase.power(card,side,slot,present)+(cloudCityEnabled()&&card.cloudCityTrooperTurn===state.game.timing.turn?combatTerm(2,combatSource('Dark:2633'),'Trooper Assault'):0);};

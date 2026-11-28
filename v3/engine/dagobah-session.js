@@ -102,7 +102,7 @@ craftDeployCost=function(card,loc,side,pilot=null){const cost=dagoBase.craftCost
 travelOptions=function(card,side,from,to,react=false){return dagobahEnabled()?dagoTravel(card,side,from,to,react,()=>dagoBase.travel(card,side,from,to,react)):dagoBase.travel(card,side,from,to,react);};
 locationPositionsForCard=function(side,card){return dagobahEnabled()&&(DagobahRules.sector(card)||DagobahRules.cave(card)||card?.id==='Dark:2343')?[]:dagoBase.locationPositions(side,card);};
 conversionTarget=function(side,index){return dagobahEnabled()&&dagoOwn(side).hand[index]?.genericLimit?-1:dagoBase.conversion(side,index);};
-cardAbility=function(card){const value=dagoBase.ability(card);return dagobahEnabled()&&Number.isFinite(value)?Math.max(value,...(card?.attachments??[]).map(test=>test.dagobahJediTest??0)):value;};
+cardAbility=function(card){const value=dagoBase.ability(card);if(!dagobahEnabled()||!Number.isFinite(value))return value;const next=Math.max(value,...(card?.attachments??[]).map(test=>test.dagobahJediTest??0));V3CombatTrace.term('ability',next-value,card.attachments?.find(test=>test.dagobahJediTest===next),'Ability durch abgeschlossenen Jedi-Test');return next;};
 cardPowerModifier=function(card,side,slot,present){return dagoBase.power(card,side,slot,present)+(dagobahEnabled()?dagoPowerModifier(card,side,slot):0);};
 craftStats=function(card,slot,...args){const stats=dagoBase.stats(card,slot,...args);return dagobahEnabled()?dagoCraftStats(card,slot,stats):stats;};
 battleImmunity=function(side,card,slot,...args){const original=dagoBase.immunity(side,card,slot,...args);return dagobahEnabled()?Math.max(original,dagoImmunity(side,card,slot)):original;};

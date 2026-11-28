@@ -36,7 +36,7 @@ function ccDeviceOptions(side){
 }
 ccProviders.push(ccDeviceOptions);
 const ccDeviceStats={power:cardPowerModifier,immunity:battleImmunity,defense:PremiereWeapons.defense,destiny:hothWeaponDestiny};
-cardPowerModifier=function(card,side,slot,present){let value=ccDeviceStats.power(card,side,slot,present);if(cloudCityEnabled())for(const device of card.attachments??[])if(ccText(device)){if(device.id==='Light:244')value++;if(device.id==='Dark:1637')value+=2;}return value;};
+cardPowerModifier=function(card,side,slot,present){let value=ccDeviceStats.power(card,side,slot,present);if(cloudCityEnabled())for(const device of card.attachments??[])if(ccText(device)){if(device.id==='Light:244')value+=combatTerm(1,device,'Karten-Spieltext','modifierPower');if(device.id==='Dark:1637')value+=combatTerm(2,device,'Karten-Spieltext','modifierPower');}return value;};
 battleImmunity=function(side,card,slot,...args){const value=ccDeviceStats.immunity(side,card,slot,...args);return cloudCityEnabled()&&card.attachments?.some(device=>device.id==='Dark:1637'&&ccText(device))?Math.max(value,3):value;};
 PremiereWeapons.defense=function(card,ability,stats){const base=ccDeviceStats.defense(card,ability,stats);return cloudCityEnabled()&&card.type==='Character'&&card.attachments?.some(device=>device.id==='Dark:1637'&&ccText(device))?Math.max(5,base??0):base;};
 hothWeaponDestiny=function(side,shot){return ccDeviceStats.destiny(side,shot)+(cloudCityEnabled()&&shot.weapon.subType==='Character'&&shot.host.attachments?.some(device=>device.id==='Light:244'&&ccText(device))?1:0);};

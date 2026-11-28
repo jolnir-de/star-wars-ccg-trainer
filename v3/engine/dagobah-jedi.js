@@ -68,7 +68,7 @@ function dagoAttemptJedi(effect,siteBonus){
  if(siteBonus!==undefined&&(!Number.isInteger(siteBonus)||siteBonus<0||siteBonus>dagoTrainingSites()))return false;
  PremiereGame.useOnce(state.game,'turn',dagoUsed(effect.card,'attempt'));(state.dagobahTurnActivity??={})[side]={...(state.dagobahTurnActivity?.[side]??{}),test:true,turn:state.game.timing.turn};
  const n=DagobahRules.testNumber(effect.card);
- if(n===5){effect.apprentice.dagobahMeditationUntil=state.game.timing.turn+2;effect.meditation=true;return true;}
+ if(n===5){effect.apprentice.v3PowerZeroSource=V3CombatTrace.ref(effect.card);effect.apprentice.dagobahMeditationUntil=state.game.timing.turn+2;effect.meditation=true;return true;}
  state.dagobahTrainingResolution={testId:effect.card.instanceId,number:n,side,apprentice:effect.apprentice.name};
  drawDestinySeries(side,'training',1,dagoTrainingModifier(effect,siteBonus),draws=>{
   const destiny=draws.length?PremiereBattle.total(draws):null,ability=cardAbility(effect.apprentice),total=destiny===null?null:destiny+ability,passed=Number.isFinite(total)&&total>11+n;

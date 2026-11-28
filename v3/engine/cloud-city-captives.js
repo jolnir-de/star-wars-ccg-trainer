@@ -56,7 +56,7 @@ transferPrisoner=function(option){
  }
  const result=ccCaptiveBase.transfer(option);if(result&&option.args[0]==='deliver')ccCaptiveReward(option.card,option.escort,option.args[1]);return result;
 };
-cardAbility=function(card){return cloudCityEnabled()&&card?.frozen?0:ccCaptiveBase.ability(card);};
+cardAbility=function(card){return cloudCityEnabled()&&card?.frozen?V3CombatTrace.fixed('ability',card.ability??0,0,card,'In Carbonit: Ability 0'):ccCaptiveBase.ability(card);};
 clearCaptivity=function(card){ccCaptiveBase.clear(card);delete card.cloudCityDelivered;delete card.cloudCitySeizedByBounty;};
 ccProviders.push(side=>{
  const out=[];if(battleSession)return out;

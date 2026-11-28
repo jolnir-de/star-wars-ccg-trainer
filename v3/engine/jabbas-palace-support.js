@@ -22,7 +22,7 @@ weaponEffectOptions=function(side){
  }).filter(option=>(option.cost??0)<=forceBudget(side));
 };
 revolutionOptions=function(...args){return jpSupportBase.revolution(...args).filter(slot=>!jpEnabled()||!['Dark:2452','Dark:1353'].includes(state.locations[slot]?.id));};
-battleAbilityAt=function(card,...args){return jpEnabled()&&card.id==='Light:183'?0:jpSupportBase.ability(card,...args);};
+battleAbilityAt=function(card,...args){return jpEnabled()&&card.id==='Light:183'?V3CombatTrace.fixed('ability',card.ability??0,0,card,'B’omarr Monk: keine Battle-Ability'):jpSupportBase.ability(card,...args);};
 weaponDeployCost=function(weapon,host,...args){if(jpEnabled()){
  if(host?.id==='Light:183')return null;
  if(host?.id==='Light:1988'&&/jawa/i.test(weapon.name))return 0;
@@ -32,8 +32,8 @@ crewDeployCost=function(card,side,loc){return jpSupportBase.cost(card,side,loc);
 craftStats=function(card,slot,...args){const stats=jpSupportBase.stats(card,slot,...args);if(!jpEnabled())return stats;
  const side=ccOwner(card),leslomy=jpAtAudience(side,'Light:1505');
  if(stats.powered)for(const {card:crew,role}of card.occupants??[])if(role==='pilot'&&PremiereUnits.active(crew)){
-  if(crew.id==='Light:2026'&&crew.attachments?.some(c=>c.id==='Light:2141'&&jpLive(c)))stats.power+=2;
-  if(leslomy&&crew.attachments?.some(c=>c.id==='Light:826'&&jpLive(c)))stats.power+=2;
+  if(crew.id==='Light:2026'&&crew.attachments?.some(c=>c.id==='Light:2141'&&jpLive(c)))stats.power+=combatTerm(2,crew,'Karten-Spieltext','craftPower');
+  if(leslomy&&crew.attachments?.some(c=>c.id==='Light:826'&&jpLive(c)))stats.power+=combatTerm(2,(card.attachments??[]).concat(card.weapons??[]).find(c=>c.id==='Light:826'),'Karten-Spieltext','craftPower');
  }return stats;
 };
 function jpSeekerKeeper(side,slot){return jpAll(side).some(e=>e.slot===slot&&['Light:170','Dark:2711'].includes(e.card.id)&&jpControl(side,slot));}
@@ -64,8 +64,8 @@ beginBattleResponses=function(...args){jpBattleInitiated();return jpBeginBattle(
 initiateBattleFor=function(...args){const result=jpSupportBase.battle(...args);if(result)jpBattleInitiated();return result;};
 battleImmunity=function(side,card,slot,...args){if(jpEnabled()&&card.id==='Dark:1362'&&state.locations.some((loc,i)=>loc?.hostInstanceId===card.instanceId&&loc.id==='Dark:1364'&&PremiereLocations.occupy(state,side,i,cardAbility)===true))return Infinity;return jpSupportBase.immunity(side,card,slot,...args);};
 cardPowerModifier=function(card,side,slot,...args){let value=jpSupportBase.power(card,side,slot,...args);if(jpEnabled()){
- if(card.type==='Character'&&card.attachments?.some(c=>c.id==='Light:2157')&&jpAtAudience(side,'Light:1012'))value++;
- if(isHoloUnit(card)&&jpAll(side,'Light:230').some(e=>jpControl(side,e.slot))&&isHoloSite(state.locations[slot]))value++;
- if(jpAtAudience(side,'Dark:214')&&jpSpecies(card,'rodian'))value+=2;
+ if(card.type==='Character'&&card.attachments?.some(c=>c.id==='Light:2157')&&jpAtAudience(side,'Light:1012'))value+=combatTerm(1,combatSource('Light:1012'),'Leesub-Sirln-Unterstützung');
+ if(isHoloUnit(card)&&jpAll(side,'Light:230').some(e=>jpControl(side,e.slot))&&isHoloSite(state.locations[slot]))value+=combatTerm(1,jpAll(side,'Light:230').find(e=>jpControl(side,e.slot)).card,'Holosite-Unterstützung');
+ if(jpAtAudience(side,'Dark:214')&&jpSpecies(card,'rodian'))value+=combatTerm(2,combatSource('Dark:214'),'Beedo unterstützt Rodians');
  }return value;};
 cardForfeitValueAt=function(card,side,slot,...args){let value=jpSupportBase.forfeit(card,side,slot,...args);if(jpEnabled()&&card.attachments?.some(c=>c.id==='Light:2157')&&jpAtAudience(side,'Light:1012'))value++;return value;};

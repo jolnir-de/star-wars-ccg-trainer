@@ -63,24 +63,24 @@ function dagoDeployModifier(card,side,slot){
 function dagoCrewModifier(card,side,slot){return dagoDeployModifier(card,side,slot);}
 function dagoPowerModifier(card,side,slot){
  let value=0;const present=dagoUnits().filter(entry=>entry.slot===slot&&!entry.unavailable&&PremiereLocations.presentAt(entry,slot));
- if(card.id==='Dark:700'&&dagoText(card))value+=present.filter(entry=>entry.side!==side&&entry.card.type==='Character').length;
- if(card.id==='Dark:538'&&/^executor:/.test(dagoTitle(state.locations[slot]))&&dagoText(card))value++;
- if(card.id==='Dark:1542'&&dagoText(card)&&(/^executor:/.test(dagoTitle(state.locations[slot]))||present.some(entry=>['Dark:1061','Dark:406'].includes(entry.card.id))||state.locations.some(loc=>loc?.id==='Dark:654'&&loc.blownAway)))value+=2;
- if(card.weapons?.some(weapon=>weapon.id==='Dark:1251'&&dagoText(weapon)))value+=2;
- if(!dagoEffects('Dark:918').length&&card.attachments?.some(test=>test.dagobahJediTest===2))value++;
- if(card.attachments?.some(effect=>effect.id==='Dark:937'&&!PremiereUnits.textSuppressed(effect)))value++;
- value-=(card.attachments??[]).filter(creature=>creature.attachedParasite&&dagoTitle(creature)==='vine snake').reduce((sum,creature)=>sum+(creature.dagobahSqueeze??0),0);
- if(card.dagobahDebuffTurn===state.game.timing.turn)value--;
- if(card.dagobahNeuralUntil>=state.game.timing.turn||card.dagobahMeditationUntil)value-=card.power??0;
+ if(card.id==='Dark:700'&&dagoText(card))value+=combatTerm(present.filter(entry=>entry.side!==side&&entry.card.type==='Character').length,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:538'&&/^executor:/.test(dagoTitle(state.locations[slot]))&&dagoText(card))value+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Dark:1542'&&dagoText(card)&&(/^executor:/.test(dagoTitle(state.locations[slot]))||present.some(entry=>['Dark:1061','Dark:406'].includes(entry.card.id))||state.locations.some(loc=>loc?.id==='Dark:654'&&loc.blownAway)))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
+ if(card.weapons?.some(weapon=>weapon.id==='Dark:1251'&&dagoText(weapon)))value+=combatTerm(2,(card.attachments??[]).concat(card.weapons??[]).find(c=>c.id==='Dark:1251'),'Karten-Spieltext','modifierPower');
+ if(!dagoEffects('Dark:918').length&&card.attachments?.some(test=>test.dagobahJediTest===2))value+=combatTerm(1,card.attachments.find(test=>test.dagobahJediTest===2),'Abgeschlossener Jedi-Test 2','modifierPower');
+ if(card.attachments?.some(effect=>effect.id==='Dark:937'&&!PremiereUnits.textSuppressed(effect)))value+=combatTerm(1,(card.attachments??[]).concat(card.weapons??[]).find(c=>c.id==='Dark:937'),'Karten-Spieltext','modifierPower');
+ value-=(card.attachments??[]).filter(creature=>creature.attachedParasite&&dagoTitle(creature)==='vine snake').reduce((sum,creature)=>sum-combatTerm(-(creature.dagobahSqueeze??0),creature,'Vine Snake würgt','modifierPower'),0);
+ if(card.dagobahDebuffTurn===state.game.timing.turn)value+=combatTerm(-1,card.v3DebuffSource??card,'Power-Abzug in diesem Zug','modifierPower');
+ if(card.dagobahNeuralUntil>=state.game.timing.turn||card.dagobahMeditationUntil)value+=combatTerm(-( card.power??0 ),card,'Karten-Spieltext','modifierPower');
  return value;
 }
 function dagoCraftStats(card,slot,stats){
  const crew=(card.occupants??[]).filter(entry=>DagobahRules.live(entry.card)),pilots=crew.filter(entry=>entry.role==='pilot');
- if(stats.powered&&pilots.some(entry=>entry.card.id==='Dark:501'&&dagoText(entry.card))){stats.power++;if(Number.isFinite(stats.maneuver))stats.maneuver++;}
- const mynocks=(card.attachments??[]).filter(creature=>creature.attachedParasite&&dagoTitle(creature)==='mynock').length;stats.power=Math.max(0,stats.power-2*mynocks);if(Number.isFinite(stats.hyperspeed))stats.hyperspeed=Math.max(0,stats.hyperspeed-2*mynocks);
+ if(stats.powered&&pilots.some(entry=>entry.card.id==='Dark:501'&&dagoText(entry.card))){stats.power+=combatTerm(1,pilots.find(e=>e.card.id==='Dark:501'&&dagoText(e.card)).card,'Pilot unterstützt Power','craftPower');if(Number.isFinite(stats.maneuver))stats.maneuver++;}
+ const mynocks=(card.attachments??[]).filter(creature=>creature.attachedParasite&&dagoTitle(creature)==='mynock').length;stats.power+=combatTerm(Math.max(0,stats.power-2*mynocks)-stats.power,(card.attachments??[]).find(creature=>creature.attachedParasite&&dagoTitle(creature)==='mynock'),'Mynocks: Abzug, mindestens Power 0','craftPower');if(Number.isFinite(stats.hyperspeed))stats.hyperspeed=Math.max(0,stats.hyperspeed-2*mynocks);
 
  if(card.id==='Dark:1244'&&pilots.some(entry=>entry.card.id==='Dark:1245'))stats.maneuver=(stats.maneuver??0)+3;
- if(card.dagobahMovingToAttackTurn===state.game.timing.turn&&pilots.some(entry=>entry.card.characteristics?.includes('corellian')))stats.power+=2;
+ if(card.dagobahMovingToAttackTurn===state.game.timing.turn&&pilots.some(entry=>entry.card.characteristics?.includes('corellian')))stats.power+=combatTerm(2,combatSource('Light:1708'),'Moving To Attack Position','craftPower');
  return stats;
 }
 function dagoImmunity(side,card,slot){

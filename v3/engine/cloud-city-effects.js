@@ -84,17 +84,17 @@ characterDeployCost=function(card,loc,side){const cost=ccEffectBase.charCost(car
 crewDeployCost=function(card,side,loc){const cost=ccEffectBase.crewCost(card,side,loc);return cloudCityEnabled()?Math.max(0,cost+ccEffectDeployBonus(card,side,state.locations.indexOf(loc))):cost;};
 craftDeployCost=function(card,loc,side,...rest){const cost=ccEffectBase.craftCost(card,loc,side,...rest);return cost===null||!cloudCityEnabled()?cost:Math.max(0,cost+ccEffectDeployBonus(card,side,state.locations.indexOf(loc)));};
 cardPowerModifier=function(card,side,slot,present){let value=ccEffectBase.power(card,side,slot,present);if(!cloudCityEnabled())return value;
- if(card.subType==='Rebel'&&battleSession?.site===slot&&ccEffects('Light:989',side).some(effect=>!effect.forceBarrier)&&ccFrozenAt(slot))value+=2;
- if(card.subType==='Rebel'&&card.uniquenessLimit!==1&&ccLeiaNear(side,slot))value+=2;
- for(const effect of ccAllEffects().filter(effect=>effect.host===card&&ccText(effect.card))){if(['Light:66','Light:2670'].includes(effect.card.id))value+=2;if(effect.card.id==='Dark:1701')value--;}
- if(ccEffects('Dark:1201').some(effect=>effect.host===card&&ccUnits().some(entry=>ccPersona(entry.card,'Vader')&&entry.slot===slot&&!entry.unavailable)))return -(card.power??0);
+ if(card.subType==='Rebel'&&battleSession?.site===slot&&ccEffects('Light:989',side).some(effect=>!effect.forceBarrier)&&ccFrozenAt(slot))value+=combatTerm(2,combatSource('Light:989'),'Karten-Spieltext','modifierPower');
+ if(card.subType==='Rebel'&&card.uniquenessLimit!==1&&ccLeiaNear(side,slot))value+=combatTerm(2,ccEffects('Light:1493',side).find(effect=>{const e=ccEntry(effect.host);return e&&!e.unavailable&&ccRebelBase(e.slot)&&(e.slot===slot||adjacentSites(e.slot,slot));}).card,'Karten-Spieltext','modifierPower');
+ for(const effect of ccAllEffects().filter(effect=>effect.host===card&&ccText(effect.card))){if(['Light:66','Light:2670'].includes(effect.card.id))value+=combatTerm(2,effect.card,'Karten-Spieltext','modifierPower');if(effect.card.id==='Dark:1701')value+=combatTerm(-1,effect.card,'Karten-Spieltext','modifierPower');}
+ if(ccEffects('Dark:1201').some(effect=>effect.host===card&&ccUnits().some(entry=>ccPersona(entry.card,'Vader')&&entry.slot===slot&&!entry.unavailable)))return V3CombatTrace.reset('modifierPower',-(card.power??0),ccEffects('Dark:1201').find(effect=>effect.host===card)?.card,'Im Bann von Vader: Power 0');
  return value;
 };
-hothBattlePower=function(side,slot){return ccEffectBase.total(side,slot)+(cloudCityEnabled()&&CloudCityRules.city(state.locations[slot])&&ccEffects('Dark:614',side).length?4:0);};
+hothBattlePower=function(side,slot){return ccEffectBase.total(side,slot)+(cloudCityEnabled()&&CloudCityRules.city(state.locations[slot])&&ccEffects('Dark:614',side).length?combatTerm(4,ccEffects('Dark:614',side)[0].card,'Globaler Cloud-City-Bonus','teamPower'):0);};
 battleImmunity=function(side,card,slot,...args){if(cloudCityEnabled()){if(card.cloudCityChasmTurn===state.game.timing.turn)return 0;if(card.attachments?.some(effect=>effect.id==='Dark:2699'&&ccText(effect)))return Math.max(5,ccEffectBase.immunity(side,card,slot,...args));}return ccEffectBase.immunity(side,card,slot,...args);};
 PremiereUnits.textSuppressed=function(card){return ccEffectBase.text(card)||cloudCityEnabled()&&!!card?.attachments?.some(effect=>effect.id==='Dark:1210'&&!ccEffectBase.text(effect));};
 let ccDestinySuppression=null;
-cardAbility=function(card){return cloudCityEnabled()&&ccDestinySuppression?.has(card)?0:ccEffectBase.ability(card);};
+cardAbility=function(card){return cloudCityEnabled()&&ccDestinySuppression?.has(card)?V3CombatTrace.fixed('ability',card.ability??0,0,card,'Ability während Destiny-Modifikation ausgesetzt'):ccEffectBase.ability(card);};
 battleDestinyDrawCount=function(side,slot,ability,...rest){
  if(!cloudCityEnabled())return ccEffectBase.draws(side,slot,ability,...rest);
  const suppressed=new Set(ccEffects('Dark:714').map(effect=>effect.host));for(const entry of ccUnits())if(entry.card.cloudCityNoAbilityTurn===state.game.timing.turn)suppressed.add(entry.card);

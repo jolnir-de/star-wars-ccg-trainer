@@ -132,15 +132,15 @@ performAction=function(action,...rest){
  return result;
 };
 const dagoDrawBefore=drawDestinySeries;
-drawDestinySeries=function(side,kind,count,modifier,complete){
+drawDestinySeries=function(side,kind,count,modifier,complete,modifierRows=[]){
  const source=dagobahEnabled()&&!dagoEffects('Dark:918').length&&dagoJediCards().filter(entry=>entry.side===side).flatMap(entry=>entry.card.attachments??[]).find(card=>card.dagobahJediTest===5&&card.support?.length);
- if(!source||count<=0)return dagoDrawBefore(side,kind,count,modifier,complete);
+ if(!source||count<=0)return dagoDrawBefore(side,kind,count,modifier,complete,modifierRows);
  const collected=[];
  const next=()=>{if(collected.length>=count){complete(collected);return;}
   dagoPrompt(side,source,'SubstituteDestiny',[{args:['use'],label:'Gespeicherte Destiny '+source.dagobahDestinyValue+' verwenden'},{args:['draw'],label:'Regulär Destiny ziehen'}],choice=>{
    state.pendingCardView=null;
-   if(choice.args[0]==='use'){const draw={card:source.support[0],value:source.dagobahDestinyValue,cancelled:false,substituted:true};collected.push(draw);hothDestinyTriggers(side,draw,next,kind);}
-   else dagoDrawBefore(side,kind,1,modifier,draws=>{if(!draws.length){complete(collected);return;}collected.push(...draws);next();});return true;
+   if(choice.args[0]==='use'){const draw={card:source.support[0],value:source.dagobahDestinyValue,cancelled:false,substituted:true};V3Battle.drawStart(draw,0);for(const row of draw.v3Receipt.rows)row.canceled=true;draw.v3Receipt.rows.push(V3Battle.row(draw.value,source,'Gespeicherte Destiny aus Jedi-Test 5'));collected.push(draw);hothDestinyTriggers(side,draw,next,kind);}
+   else dagoDrawBefore(side,kind,1,modifier,draws=>{if(!draws.length){complete(collected);return;}collected.push(...draws);next();},modifierRows);return true;
   });
  };next();
 };

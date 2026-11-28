@@ -67,7 +67,7 @@ craftStats=function(card,slot,...args){
  const loc=state.locations[slot];if(CloudCityRules.cloud(loc)){
   if(CloudCityRules.car(card)&&ccText(card))stats.power+=combatTerm(1,card,'Karten-Spieltext','craftPower');
   if(['Dark:1817','Dark:1818'].includes(card.id)&&ccText(card))stats.power+=combatTerm(3,card,'Karten-Spieltext','craftPower');
-  if(['Light:464','Dark:463'].includes(loc.id)&&dagoLocationText(slot)&&card.type==='Starship'){stats.power+=combatTerm(Math.max(0,stats.power-2)-stats.power,loc,'Cloud-Sektor: Abzug, mindestens Power 0','craftPower');if(Number.isFinite(stats.maneuver))stats.maneuver=Math.max(0,stats.maneuver-2);}
+  if(['Light:464','Dark:463'].includes(loc.id)&&dagoLocationText(slot)&&card.type==='Starship'){stats.power+=combatTerm(Math.max(0,stats.power-2)-stats.power,loc,'Cloud-Sektor: Abzug, mindestens Power 0','craftPower');if(Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',Math.max(0,stats.maneuver-2)-stats.maneuver,loc,'Wolkensektor: Maneuver-Abzug');}
  }return stats;
 };
 transportOptions=function(side){return ccSpaceBase.transport(side).map(option=>{

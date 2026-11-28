@@ -137,12 +137,12 @@ function hothDrainTerms(side,slot) {
 }
 function hothDrainModifier(side,slot){return V3DrainTrace.sum(hothDrainTerms(side,slot));}
 function hothImmunity(side,card,slot,limit) {
- if(card.hothDeltaTurn===state.game.timing.turn)return Infinity;
+ if(card.hothDeltaTurn===state.game.timing.turn)return V3Protection.set(Infinity,card.v3DeltaPowerSource??card,'Delta Squadron: Attrition-Immunität');
  if(card.id==='Light:2004')return limit;
- if(PremiereUnits.capital(card)&&card.occupants?.some(entry=>entry.card.id==='Light:2004'&&PremiereUnits.active(entry.card)&&!PremiereUnits.textSuppressed(entry.card)))limit=Math.max(limit,3);
- if(card.attachments?.some(item=>item.id==='Light:811'&&!PremiereUnits.textSuppressed(item))&&isSite(state.locations[slot])&&sitePlanet(state.locations[slot]))limit=Math.max(limit,3);
- if(card.id==='Light:1665'&&hothEffects('Light:889',side).some(effect=>sitePlanet(state.locations[effect.site])===(sitePlanet(state.locations[slot])??locationGroup(state.locations[slot]))))limit=Math.max(limit,3);
- if(card.attachments?.some(item=>item.id==='Dark:692'&&!PremiereUnits.textSuppressed(item))&&limit>0)limit+=2;
+ if(PremiereUnits.capital(card)&&card.occupants?.some(entry=>entry.card.id==='Light:2004'&&PremiereUnits.active(entry.card)&&!PremiereUnits.textSuppressed(entry.card)))limit=V3Protection.max(limit,3,card.occupants?.find(e=>e.card.id==='Light:2004')?.card,'R5-M2 im Capital Ship');
+ if(card.attachments?.some(item=>item.id==='Light:811'&&!PremiereUnits.textSuppressed(item))&&isSite(state.locations[slot])&&sitePlanet(state.locations[slot]))limit=V3Protection.max(limit,3,card.attachments?.find(e=>e.id==='Light:811'),'Angelegter Schutz-Effect');
+ if(card.id==='Light:1665'&&hothEffects('Light:889',side).some(effect=>sitePlanet(state.locations[effect.site])===(sitePlanet(state.locations[slot])??locationGroup(state.locations[slot]))))limit=V3Protection.max(limit,3,hothEffects('Light:889',side)[0]?.card,'Unterstützung an verwandtem Planeten');
+ if(card.attachments?.some(item=>item.id==='Dark:692'&&!PremiereUnits.textSuppressed(item))&&limit>0)limit=V3Protection.max(limit,limit+2,card.attachments?.find(e=>e.id==='Dark:692'),'Angelegter Effect: Immunitätsgrenze +2');
  return limit;
 }
 function hothCraftStats(card,slot,stats) {
@@ -160,7 +160,7 @@ function hothCraftStats(card,slot,stats) {
  }
  if(HothRules.onHoth(state.locations[slot])&&HothRules.marker(state.locations[slot])!==null&&
    card.type==='Vehicle'&&!HothRules.creatureVehicle(card)&&PremiereLocations.conditions(state,slot,card.controller??card.owner??card.side).night&&hothEffects('Dark:2615').length) {
-  stats.power=V3CombatTrace.reset('craftPower',0,combatSource('Dark:2615'),'Nighttime auf Hoth: Power 0');stats.maneuver=0;stats.landspeed=0;
+  stats.power=V3CombatTrace.reset('craftPower',0,combatSource('Dark:2615'),'Nighttime auf Hoth: Power 0');stats.maneuver=V3CombatTrace.reset('maneuver',0,combatSource('Dark:2615'),'Nighttime auf Hoth: Maneuver 0');stats.landspeed=0;
  }
  if(card.hothIonDamage){stats.power=V3CombatTrace.reset('craftPower',0,card,'Ionentreffer: Power 0');if(Number.isFinite(stats.hyperspeed))stats.hyperspeed=0;}
  return stats;
@@ -177,13 +177,13 @@ function hothBattleDestinyResult(side,draws,totals) {
  if(Number.isFinite(battleSession[key+'Destiny']))battleSession[key+'Destiny']=Math.max(0,battleSession[key+'Destiny']-penalty);
 }
 function hothWeaponDestiny(side,shot) {
- let bonus=HothRules.crewWeaponBonus(shot.host)+(shot.hothDestinyBonus??0);
+ let bonus=HothRules.crewWeaponBonus(shot.host)+(shot.v3HothDestinySources??[]).reduce((n,r)=>n+v3WeaponTerm(r.value,r.source,r.label),0)+v3WeaponTerm((shot.hothDestinyBonus??0)-(shot.v3HothDestinySources??[]).reduce((n,r)=>n+r.value,0),null,'Weiterer Hoth-Modifikator');
  const present=PremiereLocations.presentCards(state,side,shot.from);
- if((HothRules.artillery(shot.weapon)||/blaster rifle/i.test(shot.weapon.name??''))&&shot.host.attachments?.some(item=>item.id==='Dark:1925'&&!PremiereUnits.textSuppressed(item)))bonus++;
+ if((HothRules.artillery(shot.weapon)||/blaster rifle/i.test(shot.weapon.name??''))&&shot.host.attachments?.some(item=>item.id==='Dark:1925'&&!PremiereUnits.textSuppressed(item)))bonus+=v3WeaponTerm(1,shot.host.attachments.find(item=>item.id==='Dark:1925'&&!PremiereUnits.textSuppressed(item)),'Angelegtes Waffen-Device');
  if(shot.weapon.id==='Light:1910') {
   const planet=sitePlanet(state.locations[shot.from]);
   if(PremiereLocations.entries(state,side).some(entry=>entry.card.id==='Light:2618'&&!entry.unavailable&&!PremiereUnits.textSuppressed(entry.card)&&
-    sitePlanet(state.locations[entry.slot])===planet&&/war room/.test(locationTitle(state.locations[entry.slot]))))bonus++;
+    sitePlanet(state.locations[entry.slot])===planet&&/war room/.test(locationTitle(state.locations[entry.slot]))))bonus+=v3WeaponTerm(1,PremiereLocations.entries(state,side).find(e=>e.card.id==='Light:2618'&&!e.unavailable&&!PremiereUnits.textSuppressed(e.card)&&sitePlanet(state.locations[e.slot])===planet&&/war room/.test(locationTitle(state.locations[e.slot])))?.card,'Unterstützung aus dem War Room');
  }
  return bonus;
 }
@@ -693,10 +693,10 @@ function hothArtilleryShots(side,timing='weapons',battle=battleSession,budget=fo
      if(weapon.id==='Dark:894'&&PremiereUnits.fighter(target.card))defense=5;
      const bonus=weapon.id==='Light:1910'?3:weapon.id==='Light:1044'&&character?2:weapon.id==='Dark:894'?1:0;
      const cost=2;if(cost>budget||!Number.isFinite(defense))return;
-     shots.push({host,weapon,target:target.card,targets:targets.map(entry=>entry.card),targetSlot:target.slot,from,operatorSite:operator.slot,device:outside&&state.phase===1?remote:null,deviceHost:host,
+     shots.push(V3Battle.shot({host,weapon,target:target.card,targets:targets.map(entry=>entry.card),targetSlot:target.slot,from,operatorSite:operator.slot,device:outside&&state.phase===1?remote:null,deviceHost:host,
       cost,draws:weapon.id==='Light:1664'?2:1,bonus,defense,effect:weapon.id==='Light:161'?'atgar':weapon.id==='Light:1910'?'hothIon':targets.length>1?'multiHit':'hit',
       args:['hothArtillery',from,weaponIndex,operatorIndex,...indices],keyUse,outside,
-      label:weapon.name+' → '+targets.map(entry=>entry.card.name).join(' + ')+' (2 Force)'});
+      label:weapon.name+' → '+targets.map(entry=>entry.card.name).join(' + ')+' (2 Force)'},weapon,host,target.card));
     };
     targets.forEach((target,i)=>{
      make([target],[i]);
@@ -712,26 +712,27 @@ function hothArtilleryShots(side,timing='weapons',battle=battleSession,budget=fo
 }
 function hothResolveShot(side,shot,total,draws,complete) {
  if(!['harpoon','concussion','atgar','hothIon','multiHit'].includes(shot.effect))return false;
+ v3RecordWeaponDraws(shot,draws);
  const site=shot.targetSlot??battleSession?.site,enemy=PremiereGame.otherSide(side),value=draws.find(draw=>!draw.cancelled)?.value;
  const record=(defense,hit)=>{if(battleSession)recordBattleShot(battleSession,side,shot,total,defense,hit);};
  if(shot.effect==='harpoon') {
   const hit=total!==null&&total>shot.defense;
   if(value===0){shot.host.crashed=true;log(shot.host.name+' stürzt durch Power Harpoon mit Destiny 0 ab.');}
   else if(hit){shot.target.crashed=true;log(shot.target.name+' stürzt durch die Harpune ab.');}
-  record(shot.defense,hit);
+  shot.v3Comparisons={mode:'harpoon',value,targetCrashed:hit&&value!==0,selfCrashed:value===0};record(shot.defense,hit);
  }else if(shot.effect==='concussion') {
   if(value===0){const entry=PremiereLocations.findEntry(state,shot.host);if(entry)loseTableCard(entry.side,entry.slot,entry.card);}
   else if(Number.isFinite(value))for(const entry of hothAllUnits().slice())if(entry.slot===site&&PremiereLocations.presentAt(entry,site)&&
     ['Character','Weapon','Device'].includes(entry.card.type)&&PremiereBattle.printedDestiny(entry.card)===value&&PremiereLocations.findEntry(state,entry.card))loseTableCard(entry.side,site,entry.card);
   const grenade=PremiereLocations.findEntry(state,shot.weapon);if(grenade)loseTableCard(grenade.side,grenade.slot,grenade.card);
-  record(null,Number.isFinite(value));log('Concussion Grenade · Destiny '+(value??'fehlgeschlagen')+'.');
+  shot.v3Comparisons={mode:'destinyMatch',value};record(null,Number.isFinite(value));log('Concussion Grenade · Destiny '+(value??'fehlgeschlagen')+'.');
  }else if(shot.effect==='atgar') {
   const stats=craftStats(shot.target,site),armor=stats.armor,maneuver=stats.maneuver;
   const crash=Number.isFinite(value)&&Number.isFinite(armor)&&value+2>armor;
   const hit=Number.isFinite(value)&&Number.isFinite(maneuver)&&value+1>maneuver;
   if(crash){shot.target.crashed=true;log(shot.target.name+' stürzt durch Atgar Laser Cannon ab.');}
   if(hit)applyWeaponResult({...shot,effect:'hit'},enemy,site);
-  record(Number.isFinite(armor)?armor:maneuver,crash||hit);
+  shot.v3Comparisons={mode:'atgar',value,armor,maneuver,crash,hit};record(Number.isFinite(armor)?armor:maneuver,crash||hit);
  }else {
   const hit=total!==null&&total>shot.defense;record(shot.defense,hit);
   if(hit&&shot.effect==='hothIon') {

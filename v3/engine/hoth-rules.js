@@ -82,10 +82,10 @@ const HothRules = (() => {
     const crew=host.occupants??[];
     // Different gunner titles combine; additional copies of one title do not stack.
     const passengers=[...new Map(crew.filter(entry=>entry.role==='passenger'&&text(entry.card)).map(entry=>[entry.card.id,entry])).values()];
-    return passengers.reduce((sum,{card})=>sum+
+    return passengers.reduce((sum,{card})=>{const amount=
       (['Light:2126','Dark:1272'].includes(card.id)?1:
        card.id==='Light:595'?(host.id==='Light:2119'||crew.some(entry=>live(entry.card)&&pilotIdentity(entry.card,'luke'))?3:1):
-       card.id==='Light:2796'?(host.id==='Light:2121'||crew.some(entry=>live(entry.card)&&['wedge','jek'].some(name=>pilotIdentity(entry.card,name)))?3:1):0),0);
+       card.id==='Light:2796'?(host.id==='Light:2121'||crew.some(entry=>live(entry.card)&&['wedge','jek'].some(name=>pilotIdentity(entry.card,name)))?3:1):0);return sum+(typeof v3WeaponTerm==='function'?v3WeaponTerm(amount,card,'Gunner-Besatzung'):amount);},0);
   }
   function pilotPower(host,pilot,ordinary) {
     if(!text(pilot))return 0;

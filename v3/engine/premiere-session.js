@@ -700,19 +700,19 @@ function craftStats(card,slot,forMovement=false){
  if(stats.powered&&card.type==='Starship'&&card.occupants?.some(({card:unit})=>PremiereUnits.active(unit)&&
    !excludedAtBattle(unit,slot)&&activeCardRules(unit,'ionRepair').length)){
   stats.power+=combatTerm(1,card.occupants.find(e=>PremiereUnits.active(e.card)&&!excludedAtBattle(e.card,slot)&&activeCardRules(e.card,'ionRepair').length).card,'Karten-Spieltext','craftPower');
-  if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver++;
+  if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',1,card.occupants.find(e=>PremiereUnits.active(e.card)&&!excludedAtBattle(e.card,slot)&&activeCardRules(e.card,'ionRepair').length)?.card,'Ion-Reparatur-Droide');
  }
  if(stats.powered)for(const rule of astromechShipRules(card,slot)){
   stats.power+=combatTerm(rule.power,rule.v3Source,'Astromech-Spieltext','craftPower');
-  if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver+=rule.maneuver??0;
+  if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',rule.maneuver??0,rule.v3Source,'Astromech-Spieltext');
   if(!card.ionDamage&&Number.isFinite(stats.hyperspeed))stats.hyperspeed+=rule.hyperspeed??0;
  }
  const attachments=card.attachments??[];
  if(!card.ionDamage){
-  if(Number.isFinite(stats.maneuver)&&attachments.some(effect=>activeCardRules(effect,'doubleWeaponFire').length))stats.maneuver++;
+  if(Number.isFinite(stats.maneuver)&&attachments.some(effect=>activeCardRules(effect,'doubleWeaponFire').length))stats.maneuver+=V3CombatTrace.term('maneuver',1,attachments.find(e=>activeCardRules(e,'doubleWeaponFire').length),'Targeting Computer');
   for(const effect of attachments){
    const stat=effect.hullStat;
-   if(stat&&Number.isFinite(stats[stat])&&activeCardRules(effect,'falconModification').length)stats[stat]+=2;
+   if(stat&&Number.isFinite(stats[stat])&&activeCardRules(effect,'falconModification').length)stats[stat]+=V3CombatTrace.term(stat,2,effect,'Angelegte Schiffsmodifikation');
   }
  }
  if(stats.powered&&card.type==='Vehicle'&&attachments.some(effect=>activeCardRules(effect,'sensorPanel').length)){
@@ -721,11 +721,11 @@ function craftStats(card,slot,forMovement=false){
  }
  for(const modifier of state?.shipManeuvers?.get(card)??[]){
   if(modifier.turn!==state.game.timing.turn)continue;
-  if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver+=modifier.maneuver??2;
+  if(!card.ionDamage&&Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',modifier.maneuver??2,modifier.source,'Schiffsmanöver');
   if(!card.ionDamage&&Number.isFinite(stats.hyperspeed))stats.hyperspeed+=modifier.hyperspeed??2;
   stats.power+=combatTerm(modifier.power,modifier.source??card,'Schiff-Manöver','craftPower');
  }
- if(Number.isFinite(stats.maneuver))stats.maneuver=Math.max(0,stats.maneuver);
+ if(Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',Math.max(0,stats.maneuver)-stats.maneuver,null,'Untergrenze: Maneuver 0');
  if(stats.powered&&isSystem(state.locations[slot])&&characterTraits(card).includes('rebel (starship)')){
   const side=PremiereLocations.findEntry(state,card)?.side;
   const region=locationGroup(state.locations[slot]);
@@ -744,17 +744,17 @@ function craftStats(card,slot,forMovement=false){
  }
  stats.power+=falconModificationBonus(card,forMovement?undefined:slot);
  if(stats.powered)stats.power+=kashyyykCrewBonus(card,slot);
- if(card.side==='Light'&&PremiereUnits.fighter(card)&&PremiereLocations.ruleAt(state,slot,'Light','trenchManeuver')&&Number.isFinite(stats.maneuver))stats.maneuver=Math.max(0,stats.maneuver-2);
+ if(card.side==='Light'&&PremiereUnits.fighter(card)&&PremiereLocations.ruleAt(state,slot,'Light','trenchManeuver')&&Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',Math.max(0,stats.maneuver-2)-stats.maneuver,state.locations[slot],'Death-Star-Trench: Maneuver-Abzug');
  if(lateralDamage(card))stats.power=V3CombatTrace.reset('craftPower',0,targetedUtinniEffects(card).find(effect=>effect.card.id==='Dark:1480')?.card,'Lateral Damage: Power 0');
  if(!stats.powered&&card.id==='Light:1677'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=10){
-  stats.maneuver=0;
+  stats.maneuver=V3CombatTrace.reset('maneuver',0,card,'Ohne einsatzbereiten Piloten: Maneuver 0');
   stats.hyperspeed=0;
  }
  if(rulesVersion>=24&&!stats.powered&&['Starship','Vehicle'].includes(card.type)){
   stats.power=V3CombatTrace.reset('craftPower',0,card,'Nicht einsatzbereit: Power 0');
-  stats.armor=Number.isFinite(card.armor)?(card.ionDamage?0:2):null;
+  stats.armor=V3CombatTrace.reset('armor',Number.isFinite(card.armor)?(card.ionDamage?0:2):null,card,'Nicht einsatzbereit: Armor nach Grundregel');
   for(const attribute of ['maneuver','hyperspeed','landspeed']){
-   if(Number.isFinite(card[attribute]))stats[attribute]=0;
+   if(Number.isFinite(card[attribute]))stats[attribute]=V3CombatTrace.reset(attribute,0,card,'Nicht einsatzbereit: Bewegungswert 0');
   }
  }
  return hothEnabled()?hothCraftStats(card,slot,stats):stats;
@@ -1978,11 +1978,11 @@ function weaponBearerPower(weapon,host){
 function weaponShot(weapon,host,target,defense){
  if(hothEnabled()&&weapon.id==='Light:1929') {
   const slot=PremiereLocations.findEntry(state,host)?.slot;
-  return PremiereWeapons.shot(weapon,{...host,maneuver:craftStats(host,slot).maneuver},target,cardAbility(host),defense);
+  return V3Battle.shot(PremiereWeapons.shot(weapon,{...host,maneuver:craftStats(host,slot).maneuver},target,cardAbility(host),defense),weapon,host,target);
  }
- if(laserGateRecord(target)){if(weapon.subType!=='Character')return null;const shot=PremiereWeapons.shot(weapon,host,{...target,type:'Character'},cardAbility(host),3);return shot?{...shot,target,defense:3,effect:'destroy'}:null;}
+ if(laserGateRecord(target)){if(weapon.subType!=='Character')return null;const shot=PremiereWeapons.shot(weapon,host,{...target,type:'Character'},cardAbility(host),3);return shot?V3Battle.shot({...shot,target,defense:3,effect:'destroy'},weapon,host,target):null;}
  if(PremiereWeapons.definition(weapon)?.effect==='ion'&&fireExtinguisherProtects(target))return null;
- return PremiereWeapons.shot(weapon,host,target,cardAbility(host),defense,weaponBearerPower(weapon,host));
+ return V3Battle.shot(PremiereWeapons.shot(weapon,host,target,cardAbility(host),defense,weaponBearerPower(weapon,host)),weapon,host,target);
 }
 
 function deployWeaponFor(side,handIndex,siteIndex,hostIndex){
@@ -3890,7 +3890,7 @@ function detachmentAttrition(battleSite,side){
  if(sitePlanet(state.locations[battleSite])!=='tatooine')return 0;
  return state.locations.reduce((amount,loc,slot)=>amount+PremiereLocations.effectsAt(state,slot).filter(({card,target})=>
   card.id==='Dark:2214'&&card.side!==side&&!PremiereUnits.textSuppressed(card)&&
-  PremiereLocations.findEntry(state,target)?.slot===slot).length,0);
+  PremiereLocations.findEntry(state,target)?.slot===slot).reduce((sum,effect)=>sum+V3CombatTrace.term('attrition',1,effect.card,'Stormtrooper Detachment',slot),0),0);
 }
 
 const lostRetrieval = new Map([
@@ -4474,7 +4474,7 @@ function settlePileInterrupt(frame){
  const rival=PremiereGame.zones(state,opponent);
  const view={side,card,opponent,interruptFrame:frame,shown:[]};
  switch(mode){
-  case 'leaderWeapon':frame.entry.card.leaderWeaponTurn=state.game.timing.turn;finishPileInterrupt(frame);return;
+  case 'leaderWeapon':frame.entry.card.leaderWeaponTurn=state.game.timing.turn;frame.entry.card.v3LeaderWeaponSource=V3Battle.ref(frame.card);finishPileInterrupt(frame);return;
   case 'leaderKill':{
    const run=state.attackRun,ships=runSurvivors('Dark'),bonus=ships.reduce((sum,ship)=>sum+(/^Squadron/.test(ship.subType)?3:1),0);
    drawDestinySeries(side,'interrupt',1,bonus,draws=>{
@@ -4596,7 +4596,7 @@ function settlePileInterrupt(frame){
   case 'droidAttrition':{
    loseEncounterTarget(frame);
    const shields=state.droidAttritionShields??=[];
-   shields.push({side,site:entry.slot,turn:state.game.timing.turn});
+   shields.push({side,source:V3Battle.ref(frame.card),site:entry.slot,turn:state.game.timing.turn});
    if(battleSession?.damage?.debt[side])battleSession.damage.debt[side].attrition=0;
    finishPileInterrupt(frame);
    return;
@@ -5258,7 +5258,7 @@ function finishCardInformation(side,...args){
   return true;
  }
  if(frame.mode==='destinyValue'){
-  state.pendingCardView=null;frame.draw.value=Math.max(0,args[0]+frame.modifier);frame.resume();return true;
+  state.pendingCardView=null;V3Battle.drawChange(frame.draw,Math.max(0,args[0]+frame.modifier),frame.draw.card,'Gewählter gedruckter Destiny-Wert');frame.resume();return true;
  }
  if(frame.mode==='anhDestinyTrigger')return finishAnhDestinyTrigger(frame,...args);
  if(frame.mode==='greedoThreat'){
@@ -6309,6 +6309,7 @@ function initiateBattleFor(side,i,restrictedFighters=null,extra=0){
   if(restrictedFighters){battleSession.restrictedFighters=restrictedFighters;battleSession.extraDraws[side]=extra;}
   refreshBattleParticipants();
  }
+ V3Battle.begin(battleSession);
  log(side+' initiiert Battle bei '+state.locations[i].name+(restrictedFighters?' durch Local Trouble':' ('+cost+' Force → Used Pile)')+'.');
  const version=state.game?.cardRulesVersion??latestCardRulesVersion;
  const prophetess=side==='Dark'&&state.game&&PremiereLocations.presentCards(state,side,i).find(card=>
@@ -6321,7 +6322,7 @@ function initiateBattleFor(side,i,restrictedFighters=null,extra=0){
 function beginBattleResponses(){
  const {initiator,site}=battleSession;
  if(offerRogueTrample(site))return;
- if(!battlePresence('Light',site)||!battlePresence('Dark',site)){battleSession=null;endBattleTiming(site);return;}
+ if(!battlePresence('Light',site)||!battlePresence('Dark',site)){V3Battle.complete(battleSession,'Vorzeitig beendet: keine teilnehmende Presence');battleSession=null;endBattleTiming(site);return;}
  if(!openReactWindow('battle',initiator,site))enterBattleSegments();
 }
 
@@ -6820,7 +6821,7 @@ function fallbackBattleDestinyCount(side,siteIndex){
   sameSite.some(other=>other.card!==card&&matchesRegisteredTarget(other.card,'tusken')))?1:0;
 }
 
-function drawDestinySeries(side,kind,count,modifier,complete){
+function drawDestinySeries(side,kind,count,modifier,complete,modifierRows=[]){
  const piles=PremiereGame.zones(state,side),game=state.game,draws=[];
  function next(replacement=false){
   if(typeof dagobahEnabled==='function'&&dagobahEnabled()&&PremiereGame.isReserveInsert(piles.deck.at(-1))&&['4','5'].includes(piles.deck.at(-1).set)){dagoResolveTop(side,()=>next(replacement));return;}
@@ -6829,8 +6830,9 @@ function drawDestinySeries(side,kind,count,modifier,complete){
   revealReserveInserts(side);
   const draw=PremiereBattle.draw(piles,modifier);
   if(!draw){complete(draws);return;}
+  V3Battle.drawStart(draw,modifier,modifierRows);
   if(typeof dagobahEnabled==='function'&&dagobahEnabled())delete draw.card.dagobahFaceUp;
-  if(hothEnabled()&&Number.isFinite(draw.value))draw.value+=hothDrawModifier(side,draw.card);
+  if(hothEnabled()&&Number.isFinite(draw.value))V3Battle.drawChange(draw,draw.value+hothDrawModifier(side,draw.card),combatSource('Light:2836'),'Scan-Bonus beim Destiny-Draw');
   revealReserveInserts(side);
   const finish=frame=>{
    draws.push(PremiereBattle.settle(piles,frame.draw));
@@ -6839,7 +6841,7 @@ function drawDestinySeries(side,kind,count,modifier,complete){
   };
   const frame={kind:'destiny',purpose:kind,side,draw,site:battleSession?.site,finish};
   const resume=()=>{
-   if((game?.cardRulesVersion??0)>=29&&Number.isFinite(draw.value))draw.value=Math.max(0,draw.value+clakdorDestinyModifier(draw.card)+(tonnikaFactor(draw.card)-1)*(draw.card.destiny??0));
+   if((game?.cardRulesVersion??0)>=29&&Number.isFinite(draw.value))v3DrawCombined(draw,[V3Battle.row(clakdorDestinyModifier(draw.card),state.locations.find(c=>c?.id==='Light:416'),'Clakdor VII: Destiny-Modifikator'),V3Battle.row((tonnikaFactor(draw.card)-1)*(draw.card.destiny??0),draw.card,'Tonnika Sisters: gedruckten Destiny-Wert verdoppeln')]);
    if(game&&(battleSession?.segmented||typeof dagobahEnabled==='function'&&dagobahEnabled())&&(PremiereGame.sides.some(actor=>destinyResponses(actor,frame).length)||typeof dagobahEnabled==='function'&&dagobahEnabled()&&hasInterruptResponse(frame)))PremiereGame.openResponse(game,frame);
    else finish(frame);
   };
@@ -7060,7 +7062,7 @@ function maybePlanBotForfeits(){
 
 function setBattleModifier(side,kind,value){const x=battleSession;if(!x||state.phase!==3||(x.segmented&&(!state.trainingBattle||x.segment==='damage')))return;const key=(side==='Light'?'light':'dark')+(kind==='power'?'PowerMod':'Bonus');const n=Number(value);if(!Number.isInteger(n)||n<0||n>20){log('Ungültiger Modifikator (0–20).');return}if(kind==='power')V3CombatTrace.record(x,'powerMod',side,n-(x[key]??0),null,'Manueller Wert in der Lernübung');x[key]=n;log(side+' manueller '+(kind==='power'?'Power':'zusätzlicher Battle-Destiny')+'-Bonus '+n+' (Lernübung).');publishGame()}
 
-const battleDrawInfo=draw=>({name:draw.card.name,value:draw.cancelled?0:draw.value,cancelled:draw.cancelled});
+const battleDrawInfo=draw=>({name:draw.card.name,value:draw.cancelled?0:draw.value,cancelled:draw.cancelled,source:V3Battle.ref(draw.card),receipt:V3Battle.drawSnapshot(draw)});
 
 function battleWeaponOptions(side,timing='weapons',x=battleSession,budget){
  return baseBattleWeaponOptions(side,timing,x,budget).concat(hothEnabled()?hothArtilleryShots(side,timing,x,budget):[]);
@@ -7101,8 +7103,8 @@ function baseBattleWeaponOptions(side,timing='weapons',x=battleSession,budget){
     if(!shot||shot.cost>budget||shot.effect!=='block'&&droidProtectedFrom(target,side)||
       shot.effect==='capture'&&(side!=='Dark'||(target.owner??target.side)!=='Light'))return [];
     if(shot.effect==='jawaSteal'){
-     shot.defense=cardForfeitValueAt(target,opponent,slot);
-     shot.bonus=1;
+     V3Battle.change(shot,'defense',cardForfeitValueAt(target,opponent,slot),target,'Jawa-Waffe vergleicht mit Forfeit');
+     V3Battle.change(shot,'bonus',1,weapon,'Jawa-Waffenregel');
      if(!Number.isFinite(shot.defense)||!withinDeploymentLimit(target,side))return [];
     }
     if(shot.effect==='exclude'&&scopeExternal)return [];
@@ -7191,6 +7193,7 @@ function markWeaponFired(shot){
  (state.weaponUsersThisTurn??=[]).push(shot.host);
  PremiereUnits.recordWeaponUse(state,shot.host,shot.weapon);
  if(x){
+  x.v3ShotSerial=(x.v3ShotSerial??0)+1;x.v3FiringSide=shot.weapon.controller??shot.weapon.owner??shot.weapon.side;x.v3ActiveShot=V3Battle.snapshot(shot,null,shot.defense,false);
   (x.usedWeapons??=[]).push(shot.weapon);
   if(shot.scopeExternal)(x.scopeWeapons??=[]).push(shot.weapon);
   x.lastHit=null;
@@ -7198,17 +7201,18 @@ function markWeaponFired(shot){
 }
 
 function recordBattleShot(battle,side,shot,total,defense,hit){
+ battle.v3ActiveShot=null;
  const effects={ion:'Ionenschaden',capture:'Gefangennahme',block:'Waffen blockiert',destroy:'Karte verloren',
   jawaSteal:'Gestohlen',exclude:'Vom Battle ausgeschlossen'};
  (battle.weaponResults??=[]).push({side,weapon:shot.weapon.name,target:shot.target.name,total,defense,
-  outcome:hit?(effects[shot.effect]??'Treffer'):total===null?'Kein verwertbarer Destiny-Draw':'Kein Treffer'});
+  outcome:hit?(effects[shot.effect]??'Treffer'):total===null?'Kein verwertbarer Destiny-Draw':'Kein Treffer',v3:V3Battle.snapshot(shot,total,defense,hit)});
 }
 
 function weaponDestinyModifier(side,shot){
- const passenger=shot.host?.occupants?.some(({card,role})=>role==='passenger'&&PremiereUnits.active(card)&&
-  !excludedAtBattle(card,shot.from)&&activeCardRules(card,'passengerWeaponDestiny').length)?1:0;
- return PremiereLocations.rulesAt(state,shot.from,side,'weaponDestiny').reduce((sum,rule)=>sum+rule.amount,passenger)+(hothEnabled()?hothWeaponDestiny(side,shot):0)+
-  (shot.host.leaderWeaponTurn!==undefined&&shot.host.leaderWeaponTurn===state.game?.timing.turn?1:0)+(shot.computerPenalty??0)+(battleSession?.weaponDestinyPenalty?.get(shot.weapon)??0);
+ const passengerSource=shot.host?.occupants?.find(({card,role})=>role==='passenger'&&PremiereUnits.active(card)&&
+  !excludedAtBattle(card,shot.from)&&activeCardRules(card,'passengerWeaponDestiny').length)?.card;const passenger=v3WeaponTerm(passengerSource?1:0,passengerSource,'Passagier-Bonus');
+ return PremiereLocations.ruleEntriesAt(state,shot.from,side,'weaponDestiny').reduce((sum,{rule,card,slot})=>sum+v3WeaponTerm(rule.amount,card,'Standort: Waffen-Destiny',slot),passenger)+(hothEnabled()?hothWeaponDestiny(side,shot):0)+
+  v3WeaponTerm(shot.host.leaderWeaponTurn!==undefined&&shot.host.leaderWeaponTurn===state.game?.timing.turn?1:0,shot.host.v3LeaderWeaponSource??shot.host,'Leader-Bonus je Ziehung')+v3WeaponTerm(shot.computerPenalty??0,shot.v3ComputerSource,'Targeting Computer: Abzug je Ziehung')+v3WeaponTerm(battleSession?.weaponDestinyPenalty?.get(shot.weapon)??0,battleSession?.v3WeaponPenaltySources?.get(shot.weapon),'Gegnerischer Abzug je Ziehung');
 }
 
 function shootWeapon(side,shot,complete){
@@ -7217,12 +7221,14 @@ function shootWeapon(side,shot,complete){
  spendForce(side,shot.cost);
  markWeaponFired(shot);
  withShipWeaponResponse({kind:'weaponTarget',side,shot,site:slot},frame=>{
-  if(frame?.cancelled){complete();return;}
-  const sourceBonus=weaponDestinyModifier(side,shot);
+  if(frame?.cancelled){v3CancelWeapon(side,shot);complete();return;}
+  const v3Modifiers=v3WeaponDestinyQuote(side,shot),sourceBonus=v3Modifiers.totals;shot.v3DestinyTerms=v3Modifiers.rows[0]?.rows??[];
   drawDestinySeries(side,'weapon',shot.draws,sourceBonus,draws=>{
+   v3RecordWeaponDraws(shot,draws);
    const valid=draws.filter(draw=>!draw.cancelled);
    const automated=PremiereWeapons.projector(shot.weapon)||PremiereWeapons.seeker(shot.weapon);
-   const sum=PremiereBattle.total(draws);let total=valid.length&&sum!==null?Math.max(0,sum+shot.bonus+(automated?holocamDestiny(side,shot.from):0)):null;
+   const totalBonus=automated?holocamDestiny(side,shot.from):0;shot.v3TotalRows=automated?nearbyHolocams(side,shot.from).map(e=>V3Battle.row(1,e.card,'Holocam: Bonus auf das gesamte Ergebnis')):[];
+   const sum=PremiereBattle.total(draws);let total=valid.length&&sum!==null?Math.max(0,sum+shot.bonus+totalBonus):null;
    const afterShot=()=>afterCharacterFires(side,shot.host,shot.from,complete);
    const finish=()=>{
     if(hothEnabled()&&hothResolveShot(side,shot,total,draws,afterShot))return;
@@ -7248,8 +7254,8 @@ function shootWeapon(side,shot,complete){
       !Number.isFinite(shot.target.armor)&&!Number.isFinite(PremiereWeapons.definition(shot.weapon)?.threshold)){
     withShipWeaponResponse({kind:'weaponDefense',side,shot,site:slot},finish);
    }else finish();};
-   if(typeof dagobahEnabled==='function'&&dagobahEnabled()&&shot.target.type==='Starship'&&!Number.isFinite(PremiereWeapons.definition(shot.weapon)?.threshold))dagoTargetTotal(side,shot.target,total,value=>{total=value;finishTotal();});else finishTotal();
-  });
+   if(typeof dagobahEnabled==='function'&&dagobahEnabled()&&shot.target.type==='Starship'&&!Number.isFinite(PremiereWeapons.definition(shot.weapon)?.threshold))dagoTargetTotal(side,shot.target,total,value=>{if(Number.isFinite(total)&&value!==total)(shot.v3TotalRows??=[]).push(V3Battle.row(value-total,shot.target.dagobahCrazyDestiny?.source??null,'Geändertes Gesamtergebnis nach Antwort'));total=value;finishTotal();});else finishTotal();
+  },shot.v3DestinyTerms);
  });
 }
 
@@ -7368,8 +7374,8 @@ function fireWithTargetingComputer(side,...args){
  if(!choice)return false;
  const {shot,mode,rule,card,nextShots}=choice,penalty=rule.penalty,complete=()=>finishWeaponAction(side,false);
  if(mode==='combined'){
-  shootWeapon(side,{...shot,draws:shot.draws*2,cost:shot.cost*2,computerPenalty:penalty},complete);
- }else shootWeapon(side,{...shot,computerPenalty:penalty},()=>{
+  shootWeapon(side,v3ComputerShot(choice),complete);
+ }else shootWeapon(side,v3ComputerShot(choice),()=>{
   const opponent=PremiereGame.otherSide(side),site=battleSession.site;
   const legal=nextShots.filter(option=>PremiereLocations.findEntry(state,option.target)?.slot===site);
   if(!legal.length||!battlePresence(opponent,site)){complete();return;}
@@ -7440,7 +7446,7 @@ function settleCombinedAttack(frame){
   loseOwnedCard(frame.card,side);
   finishWeaponAction(side,false);
  };
- if(frame.cancelled){complete();return;}
+ if(frame.cancelled){for(const shot of shots)v3CancelWeapon(side,shot);complete();return;}
  for(const shot of shots)markWeaponFired(shot);
  let total=0,drawn=false,known=true;
  function draw(index){
@@ -7450,7 +7456,7 @@ function settleCombinedAttack(frame){
     const shot=shots[i];
     if(!shot||!PremiereLocations.findEntry(state,shot.target)){complete();return;}
     const defense=updatedShotDefense(shot,site),hit=attacks!==null&&attacks>defense;
-    recordBattleShot(battleSession,side,shot,attacks,defense,hit);
+    shot.v3Comparisons={mode:'combined',sources:shots.map(s=>({weapon:V3Battle.ref(s.weapon),bonus:s.bonus,draws:s.v3Draws??[]})),total:attacks};recordBattleShot(battleSession,side,shot,attacks,defense,hit);
     log(shot.weapon.name+' · '+frame.card.name+' '+(attacks??'–')+' gegen Verteidigung '+defense+' · '+(hit?'Treffer':'kein Treffer')+'.');
     if(hit){
      applyWeaponResult(shot,opponent,site);
@@ -7466,8 +7472,9 @@ function settleCombinedAttack(frame){
   }
   const shot=shots[index];
   withShipWeaponResponse({kind:'weaponTarget',side,shot,site,combined:true},()=>{
-   const modifier=weaponDestinyModifier(side,shot);
+   const quote=v3WeaponDestinyQuote(side,shot),modifier=quote.totals;shot.v3DestinyTerms=quote.rows[0]?.rows??[];
    drawDestinySeries(side,'weapon',shot.draws,modifier,draws=>{
+   v3RecordWeaponDraws(shot,draws);
    if(draws.some(draw=>!draw.cancelled)){
     const value=PremiereBattle.total(draws);
     drawn=true;
@@ -7475,7 +7482,7 @@ function settleCombinedAttack(frame){
     if(value!==null)total+=value+shot.bonus;
    }
     draw(index+1);
-   });
+   },shot.v3DestinyTerms);
   });
  }
  draw(0);
@@ -7499,7 +7506,7 @@ function applyWeaponResult(shot,opponent,slot){
    target.weapons.splice(target.weapons.indexOf(weapon),1);
    loseOwnedCard(weapon,opponent);
   }
-  target.ionDamage=true;
+  target.ionDamage=true;target.v3IonSource=V3Battle.ref(shot.weapon);
   log(target.name+' verliert seine Schiffswaffen. Verteidigungswert und Hyperspeed fallen auf 0.');
  }else if(shot.effect==='block'){
   (x.blockedWeapons??=[]).push(target);
@@ -7593,60 +7600,60 @@ function activeBattleUnits(side){
 }
 
 function battleImmunity(side,card,slot=battleSession.site,members=activeBattleUnits(side)){
- if(card.immunityCancelled)return 0;
+ if(card.immunityCancelled)return V3Protection.set(0,card.v3ImmunityZeroSource??card,'Immunität aufgehoben');
  const site=state.locations[slot],rules=PremiereLocations.conditions(state,slot,side);
- let limit=PremiereUnits.textSuppressed(card)?0:printedAttritionImmunityBelow(card)??0;
+ let limit=V3Protection.term(PremiereUnits.textSuppressed(card)?0:printedAttritionImmunityBelow(card)??0,card,PremiereUnits.textSuppressed(card)?'Eigener Spieltext aufgehoben':'Gedruckte Attrition-Immunität');
  const pilots=(card.occupants??[]).filter(entry=>entry.role==='pilot'&&PremiereUnits.active(entry.card)&&
   !excludedAtBattle(entry.card,slot)).map(entry=>locationTitle(entry.card));
  if(!PremiereUnits.textSuppressed(card)&&craftStats(card,slot).powered){
   const pilotRules=activeCardRules(card,'pilotAttritionImmunity').filter(rule=>pilots.some(name=>name===rule.pilot||name.startsWith(rule.pilot+' ')||hothEnabled()&&rule.persona&&name.includes(rule.persona)));
-  limit=Math.max(limit,...pilotRules.map(rule=>rule.below));
-  if(card.id==='Light:1677'&&pilots.some(name=>/^(han solo|chewbacca|lando calrissian)$/.test(name)))limit=Math.max(limit,5);
-  if(card.id==='Dark:2700'&&pilots.includes('darth vader'))limit=Math.max(limit,4);
+  for(const rule of pilotRules)limit=V3Protection.max(limit,rule.below,card,'Schiffsregel: passender Pilot');
+  if(card.id==='Light:1677'&&pilots.some(name=>/^(han solo|chewbacca|lando calrissian)$/.test(name)))limit=V3Protection.max(limit,5,card,'Passender Pilot im Falcon');
+  if(card.id==='Dark:2700'&&pilots.includes('darth vader'))limit=V3Protection.max(limit,4,card.occupants?.find(e=>locationTitle(e.card)==='darth vader')?.card,'Vader als Pilot');
   if(PremiereUnits.capital(card)&&card.occupants?.some(entry=>entry.card.id==='Dark:1989'&&PremiereUnits.active(entry.card)&&
-    !PremiereUnits.textSuppressed(entry.card)&&!excludedAtBattle(entry.card,slot)))limit=Math.max(limit,3);
-  for(const rule of astromechShipRules(card,slot))limit=Math.max(limit,rule.below??0);
+    !PremiereUnits.textSuppressed(entry.card)&&!excludedAtBattle(entry.card,slot)))limit=V3Protection.max(limit,3,card.occupants?.find(e=>e.card.id==='Dark:1989')?.card,'R1-G4 im Capital Ship');
+  for(const rule of astromechShipRules(card,slot))limit=V3Protection.max(limit,rule.below??0,rule.v3Source,'Astromech-Spieltext');
  }
- if(card.id==='Dark:12'&&rules.night&&!PremiereUnits.textSuppressed(card))return Infinity;
- if(jungleBonus(card,side,slot,members))return Infinity;
+ if(card.id==='Dark:12'&&rules.night&&!PremiereUnits.textSuppressed(card))return V3Protection.set(Infinity,card,'Eigener Spieltext unter Nighttime Conditions');
+ if(jungleBonus(card,side,slot,members))return V3Protection.set(Infinity,state.locations[slot],'Allein im Jungle');
  const attachments=card.attachments??[];
- for(const effect of attachments)for(const rule of activeCardRules(effect,'grantedAttritionImmunity'))limit=Math.max(limit,rule.below);
+ for(const effect of attachments)for(const rule of activeCardRules(effect,'grantedAttritionImmunity'))limit=V3Protection.max(limit,rule.below,effect,'Angelegter Effect gewährt Immunität');
  if(attachments.some(effect=>effect.id==='Light:1810'&&
-    ((currentGame()?.cardRulesVersion??latestCardRulesVersion)<21||activeCardRules(effect,'battleMoveAway').length)))limit=Math.max(limit,5);
+    ((currentGame()?.cardRulesVersion??latestCardRulesVersion)<21||activeCardRules(effect,'battleMoveAway').length)))limit=V3Protection.max(limit,5,attachments.find(e=>e.id==='Light:1810'),'Angelegter Effect: Immunität < 5');
  if(site.locationTags?.includes('Planet')&&((currentGame()?.cardRulesVersion??latestCardRulesVersion)<10||isSite(site))&&
-    attachments.some(device=>device.id==='Dark:2357'))limit=Math.max(limit,3);
+    attachments.some(device=>device.id==='Dark:2357'))limit=V3Protection.max(limit,3,attachments.find(e=>e.id==='Dark:2357'),'Angelegtes Gerät auf Planeten-Site');
  const {board}=PremiereGame.zones(state,side);
  const version=currentGame()?.cardRulesVersion??latestCardRulesVersion;
  const mechanic=unit=>((version<21&&unit.id==='Light:2785')||(version<15&&unit.id==='Dark:2783'))&&
   PremiereUnits.active(unit)&&!PremiereUnits.textSuppressed(unit);
- if((card.type==='Vehicle'||isDroid(card))&&(board?.[slot]??[]).some(mechanic))limit=Math.max(limit,2);
+ if((card.type==='Vehicle'||isDroid(card))&&(board?.[slot]??[]).some(mechanic))limit=V3Protection.max(limit,2,(board?.[slot]??[]).find(mechanic),'Mechaniker am Ort');
  if(PremiereUnits.fighter(card)&&isPlanetSystem(site)&&state.locations.some((loc,index)=>loc&&sitePlanet(loc)===locationGroup(site)&&
-   PremiereLocations.conditions(state,index,side).dockingBay&&(board?.[index]??[]).some(mechanic)))limit=Math.max(limit,3);
+   PremiereLocations.conditions(state,index,side).dockingBay&&(board?.[index]??[]).some(mechanic)))limit=V3Protection.max(limit,3,PremiereLocations.entries(state,side).find(e=>mechanic(e.card))?.card,'Mechaniker an zugehöriger Docking Bay');
  if(version>=15&&(card.type==='Vehicle'||isDroid(card)||PremiereUnits.fighter(card))){
   const allied=PremiereLocations.entries(state,side);
   if(card.type==='Vehicle'||isDroid(card)){
    for(const entry of allied)if(entry.slot===slot&&!entry.unavailable)
-    limit=Math.max(limit,activeCardRules(entry.card,'mechanicImmunity')[0]?.below??0);
+    limit=V3Protection.max(limit,activeCardRules(entry.card,'mechanicImmunity')[0]?.below??0,entry.card,'Mechaniker am Ort');
   }else if(isPlanetSystem(site)||site.subType==='Sector'){
    for(const entry of allied)if(!entry.unavailable&&sitePlanet(state.locations[entry.slot])===locationGroup(site)&&
       PremiereLocations.conditions(state,entry.slot,side).dockingBay)
-    limit=Math.max(limit,activeCardRules(entry.card,'dockingMechanicImmunity')[0]?.below??0);
+    limit=V3Protection.max(limit,activeCardRules(entry.card,'dockingMechanicImmunity')[0]?.below??0,entry.card,'Mechaniker an zugehöriger Docking Bay');
   }
  }
  const devices=PremiereLocations.effectsAt(state,slot);
  if(version>=14){
   const tooex=matchesRegisteredTarget(card,'rebel-or-alien')&&tooexNightRule(side,slot,'nighttimeRebelAlienImmunity');
-  if(tooex&&devices.some(effect=>activeCardRules(effect.card,'activationDraw').length))limit=Math.max(limit,tooex.below);
+  if(tooex&&devices.some(effect=>activeCardRules(effect.card,'activationDraw').length))limit=V3Protection.max(limit,tooex.below,costUnit(side,slot,'nighttimeRebelAlienImmunity')??combatSource('Light:2'),'Tooex und Aktivierungs-Gerät bei Nighttime');
  }else if(rules.night&&characterTraits(card).some(trait=>/rebel|alien/.test(trait))&&members.some(unit=>unit.id==='Light:2'&&!PremiereUnits.textSuppressed(unit))&&
-    devices.some(effect=>effect.card.id==='Light:1196'))limit=Math.max(limit,3);
+    devices.some(effect=>effect.card.id==='Light:1196'))limit=V3Protection.max(limit,3,combatSource('Light:2'),'Nighttime-Schutz mit Tooex');
  return hothEnabled()?hothImmunity(side,card,slot,limit):limit;
 }
 
 function battleAttritionProtection(side,card,site,members){
- if(card.immunityCancelled)return {below:0,atThree:false};
+ if(card.immunityCancelled){V3Protection.set(0,card.v3ImmunityZeroSource??card,'Immunität aufgehoben');return {below:0,atThree:false};}
  const carriers=members.filter(host=>PremiereUnits.enclosed(host)&&PremiereLocations.aboard(state,card,host));
  const protectedBy=[card,...carriers];
- return {below:Math.max(...protectedBy.map(unit=>battleImmunity(side,unit,site,members))),
+ return {below:Math.max(...protectedBy.map(unit=>V3Protection.scope(unit,()=>battleImmunity(side,unit,site,members)))),
   atThree:sitePlanet(state.locations[site])==='tatooine'&&protectedBy.some(unit=>wearingUtinniGear(unit,'breath-mask'))};
 }
 
@@ -7766,13 +7773,15 @@ function prepareDamageSegment(){
    }
   }
  }
+ x.v3Protection={Light:[],Dark:[]};
  const debt=Object.fromEntries(PremiereGame.sides.map(side=>{
   const key=side.toLowerCase(),{board}=PremiereGame.zones(state,side);
   const hits=(x.hitUnits?.[side]??(x.weaponHits[side]??[]).map(index=>board[x.site][index])).filter(card=>activeBattleUnits(side).includes(card));
   const attrition=attritionPrevented(side,x.site)?0:result[key+'Attrition'],members=activeBattleUnits(side);
   const charged=members.filter(card=>x.chargedTroopers?.has(card));
   const immunity=members.filter(card=>{
-   const protection=battleAttritionProtection(side,card,x.site,members);
+   const quote=V3Protection.capture(()=>battleAttritionProtection(side,card,x.site,members)),protection=quote.value;
+   x.v3Protection[side].push({card:V3Battle.ref(card),below:V3Protection.number(protection.below),atThree:protection.atThree,rows:quote.rows,immune:protection.below>attrition||protection.atThree&&attrition===3});
    return protection.below>attrition||protection.atThree&&attrition===3;
   });
   return [side,{damage:Math.round(result[key+'Damage']),attrition,hits,immunity,charged}];
@@ -7780,6 +7789,7 @@ function prepareDamageSegment(){
  x.segment='damage';
  const initial=Object.fromEntries(PremiereGame.sides.map(side=>[side,{...debt[side]}]));
  x.damage={result,power,debt,initial,priority:x.initiator,passes:0};
+ V3Battle.damageReady(x);
 }
 
 function battleDamageOptions(side){
@@ -7835,6 +7845,7 @@ function removeBattleUnit(side,card){
 function loseOwnedCard(card,fallback,source='table',site,forfeited=false){
  const owner=card.owner??card.side??fallback;
  PremiereGame.zones(state,owner).lost.push(card);
+ V3Battle.loss(card,owner,source,site);
  if(source!=='lifeForce'&&PremiereGame.lostPileFaceDown(state,owner))log(card.name+' geht offen verloren und wird anschließend verdeckt abgelegt.');
  if(source!=='lifeForce'||!PremiereGame.lostPileFaceDown(state,owner))queueCharacterLoss(owner,card,site,forfeited);
  if(source!=='support'&&(source!=='lifeForce'||!PremiereGame.lostPileFaceDown(state,owner)))queueMemorialLoss(owner,card,site);
@@ -7958,6 +7969,7 @@ function stopBattleWithoutPresence(){
   const entry=PremiereLocations.findEntry(state,card);
   if(entry?.slot===x.site&&loseTableCard(entry.side,entry.slot,card))log(card.name+' wird wegen Trooper Charge forfeitet.');
  }
+ V3Battle.complete(x,'Vorzeitig beendet: keine teilnehmende Presence');
  battleSession=null;
  endBattleTiming(x.site);
  return true;
@@ -8030,6 +8042,7 @@ function battleDamageAction(side,kind,args){
  d.priority=PremiereGame.otherSide(side);
  if(d.passes===2){
   log('Battle beendet: Light '+d.result.lightTotal+' / Dark '+d.result.darkTotal+' Power.');
+  V3Battle.complete(x,'Schadensregulierung abgeschlossen',d.result);
   battleSession=null;
   endBattleTiming(x.site,d.result,x.participants);
  }
@@ -8109,16 +8122,17 @@ function battleDamagePreview(){
  if(x.segmented){
   const destiny=Object.fromEntries(PremiereGame.sides.map(side=>[side,{battle:parts[side].battle,power:parts[side].powerDestiny,
    attrition:parts[side].attritionDestiny}]));
-  const result=PremiereBattle.result(power,destiny);
+  const result=PremiereBattle.result(power,destiny);if(result)v3ResultStart(x,parts,result);
   if(result&&hothEnabled()){
-   for(const side of PremiereGame.sides){const key=side.toLowerCase();result[key+'Total']=Math.max(0,result[key+'Total']-(x.hothReduction?.[side]??0));}
+   for(const side of PremiereGame.sides){const key=side.toLowerCase(),before=result[key+'Total'];result[key+'Total']=Math.max(0,before-(x.hothReduction?.[side]??0));v3ResultChange(result,side,'power',before,result[key+'Total'],'Abzug vom gesamten Power-Ergebnis, mindestens 0',v3ReductionSources(x,side));}
    result.lightDamage=Math.max(0,result.darkTotal-result.lightTotal);result.darkDamage=Math.max(0,result.lightTotal-result.darkTotal);
   }
   if(result)for(const [key,side] of [['lightDamage','Light'],['darkDamage','Dark']]){
-   result[side.toLowerCase()+'Attrition']+=detachmentAttrition(x.site,side);
-   if(hothEnabled())result[side.toLowerCase()+'Attrition']=Math.max(0,result[side.toLowerCase()+'Attrition']-(x.hothReduction?.[PremiereGame.otherSide(side)]??0));
+   const quote=V3CombatTrace.capture(()=>V3CombatTrace.group('attrition','Weitere Attrition',null,()=>detachmentAttrition(x.site,side)));result[side.toLowerCase()+'Attrition']+=quote.totals;result.v3Calculation.sides[side].attrition.push(...quote.rows);
+   if(hothEnabled()){const field=side.toLowerCase()+'Attrition',before=result[field];result[field]=Math.max(0,result[field]-(x.hothReduction?.[PremiereGame.otherSide(side)]??0));v3ResultChange(result,side,'attrition',before,result[field],'Attrition-Abzug, mindestens 0',v3ReductionSources(x,PremiereGame.otherSide(side)));}
+   result.v3Calculation.sides[side].damage.push(V3Battle.row(result[key],null,'Power-Differenz: Battle Damage'));
    for(const modifier of x.damageMultipliers??[]){
-    if(!modifier.loser||modifier.loser===side)result[key]*=modifier.multiplier;
+    if(!modifier.loser||modifier.loser===side){const before=result[key];result[key]*=modifier.multiplier;v3ResultChange(result,side,'damage',before,result[key],'Battle Damage × '+modifier.multiplier,[{source:modifier.source,value:modifier.multiplier}]);}
    }
   }
   return result;
@@ -8146,6 +8160,7 @@ function resolveBattleLosses(){
  const loser=damage.lightDamage?'Light':damage.darkDamage?'Dark':null;
  const amount=loser==='Light'?light.remainingDamage:loser==='Dark'?dark.remainingDamage:0;
  log('Battle beendet: Power Light '+damage.lightTotal+', Dark '+damage.darkTotal+'. Light Attrition '+light.incoming+', Dark Attrition '+dark.incoming+'.');
+ V3Battle.complete(x,'Forfeits festgestellt; Force-Verluste folgen gegebenenfalls',damage);
  battleSession=null;
  if(loser&&amount>0){
   if(!beginForceLoss(loser,amount,{reason:'battleDamage',locationIndex:x.site}))endBattleTiming(x.site);
@@ -8523,7 +8538,7 @@ function resolveResponsePass(side){
   resolveForceDrain(frame.side,frame.site,frame.bonus);
  }else if(frame.kind==='battle'){
   if(!frame.cancelled&&battlePresence('Light',frame.site)&&battlePresence('Dark',frame.site))enterBattleSegments();
-  else {loseHitsFromInterruptedBattle(battleSession);battleSession=null;PremiereGame.expire(game,'battle');}
+  else {loseHitsFromInterruptedBattle(battleSession);V3Battle.complete(battleSession,'Kampf aufgehoben oder ohne Presence beendet');battleSession=null;PremiereGame.expire(game,'battle');}
  }
  settleCancelledResponse(game);
  return true;
@@ -8646,6 +8661,7 @@ function finishGarbageChute(frame,parent){
   for(const unit of frame.units)relocateCharacter(frame.side,unit,frame.destination);
   PremiereGame.cancelResponse(state.game,parent);
   loseHitsFromInterruptedBattle(battleSession);
+  V3Battle.complete(battleSession,'Kampf aufgehoben: Rückzug durch Garbage Chute');
   battleSession=null;
   endBattleTiming();
  }
@@ -8898,7 +8914,7 @@ function settleBattleDamageModifier(frame,parent){
  (frame.card.subType==='Used'?used:lost).push(frame.card);
  if(frame.amplifies){
   if(parent?.interrupt==='battleDamageModifier')parent.multiplier*=frame.multiplier;
- }else if(battleSession)(battleSession.damageMultipliers??=[]).push({multiplier:frame.multiplier,loser:frame.loser});
+ }else if(battleSession)(battleSession.damageMultipliers??=[]).push({multiplier:frame.multiplier,loser:frame.loser,source:V3Battle.ref(frame.card)});
  log(frame.card.name+' · Battle Damage ×'+frame.multiplier+'.');
 }
 
@@ -9048,7 +9064,7 @@ function droidRedirectOptions(side,window){
 function settleShipTiming(frame,parent){
  if(!frame.cancelled&&parent?.shot){
   if(parent.kind==='weaponTarget'){
-   (battleSession.weaponDestinyPenalty??=new Map()).set(parent.shot.weapon,frame.rule.amount);
+   (battleSession.weaponDestinyPenalty??=new Map()).set(parent.shot.weapon,frame.rule.amount);(battleSession.v3WeaponPenaltySources??=new Map()).set(parent.shot.weapon,V3Battle.ref(frame.card));
   }else applyManeuverInterrupt(parent.shot.target,{id:frame.card.id,power:frame.rule.power},frame.card);
  }
  finishPileInterrupt(frame);
@@ -9539,7 +9555,7 @@ function baseLegalActions(position,side,request){
   const choices=startingLocationChoices(side==='Dark'?setup.dark:setup.light);
   return choices.length?choices.map(x=>offer('chooseStart',[x.index],{card:x.card})):[offer('chooseStart',[null])];
  }
- if(position.gameWinner)return [];
+ if(position.gameWinner)return V3Battle.blocks()&&side===playerSide()?[offer('battleReview',[V3Battle.review().id])]:[];
  if(position.pendingCardView){
   if(position.pendingCardView.side!==side)return [];
   return cardInformationChoices(position.pendingCardView).map(option=>offer('finishCardInformation',option.args,option));
@@ -9631,6 +9647,7 @@ function baseLegalActions(position,side,request){
  }
  const active=position.activeSide??(position.botTurn?botSide():playerSide());
  const actions=side===playerSide()&&(!position.game||position.trainingBattle)?[offer('trainingNight',[!position.nightConditions])]:[];
+ if(V3Battle.blocks()&&side===playerSide())actions.push(offer('battleReview',[V3Battle.review().id]));
  for(const option of anhCharacterActions(side))actions.push(offer('anhCharacter',option.args,option));
  if(hothEnabled())for(const option of hothActionOptions(side))actions.push(offer('hothAction',option.args,option));
  const spyOptions=spyActions(side);
@@ -9808,6 +9825,7 @@ function executeActionWithoutTrace(action){
  if(hothEnabled()&&action.kind==='hothAction')return playHothAction(action.side,...action.args);
  const {kind,side,args,plan,ships,card}=action;
  switch(kind){
+  case 'battleReview': return V3Battle.acknowledge(args[0]);
   case 'chooseStart': return resolveStartingChoice(side,...args);
   case 'retrySetup': prepareStartingRound();return true;
   case 'beginGame': return finishSetup();
@@ -9936,6 +9954,8 @@ const explainedBotActions=new Set(['battle','drain','deployLocation','convertLoc
 
 function performAction(action,followUp=true){
  const game=currentGame();
+ if(action?.kind==='battleReview'){const result=PremiereGame.execute(game,action,(side,request)=>legalActions(state,side,request),valid=>V3Battle.acknowledge(valid.args[0]));if(result)publishGame();return result;}
+ let v3Observation;
  const hothTraffic=hothEnabled()&&state?hothMineTraffic():null;
  const startingPhase=state?.phase,startingTimingPhase=game?.timing.phase;
  const traffic=state?.buriedMines?.length?new Map(mineTraffic().map(entry=>[entry.card,entry.slot])):null;
@@ -9951,6 +9971,7 @@ function performAction(action,followUp=true){
   const fromHand=!!(state&&valid.card&&PremiereGame.zones(state,valid.side).hand?.includes(valid.card));
   const usedDevice=hothEnabled()?hothActionDevice(valid):null;
   if(fromHand&&valid.card.type==='Interrupt')delete valid.card.grabbedBy;
+  v3Observation=V3Battle.observe(valid);
   const result=executeAction(valid);
   if(result&&usedDevice)PremiereUnits.recordDeviceUse(state,usedDevice.host,usedDevice.device);
   if(result&&fromHand&&['Weapon','Device'].includes(valid.card.type)&&!PremiereGame.zones(state,valid.side).hand.includes(valid.card)){
@@ -10020,6 +10041,7 @@ function performAction(action,followUp=true){
     (PremiereGame.responseWindow(game)||game?.timing.pending))state.botTurn.decision='deploy';
  if(followUp&&action.kind==='retrySetup')chooseBotStartingLocation();
  if(followUp&&!state?.pendingCustody?.length&&state?.pendingForceLoss?.payer===botSide())botPayDrainLoss();
+ V3Battle.after(v3Observation,result);
  publishGame();
  return result;
 }
@@ -10313,7 +10335,7 @@ function resolveAnhResponse(frame,parent){
   const battleFrame=state.game.responses?.find(window=>window.kind==='battle');
   if(parent?.kind==='battle')PremiereGame.cancelResponse(state.game,parent);
   else if(battleFrame)PremiereGame.cancelResponse(state.game,battleFrame);
-  if(battleSession){loseHitsFromInterruptedBattle(battleSession);const site=battleSession.site;battleSession=null;endBattleTiming(site);}
+  if(battleSession){loseHitsFromInterruptedBattle(battleSession);const site=battleSession.site;V3Battle.complete(battleSession,'Kampf vorzeitig beendet');battleSession=null;endBattleTiming(site);}
  }
  if(mode==='prohibitBattle')for(const card of frame.targets)card.noBattleTurn=state.game.timing.turn;
  if(mode==='stopSmuggler')frame.target.noMoveTurn=state.game.timing.turn;

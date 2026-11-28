@@ -1,6 +1,6 @@
 # V3 – Spielverständnis, Decks und Spielfluss
 
-V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; die Vorschau liegt unter `v3.html`. Beide besitzen eigene Regelmodule, Kataloge, Deckdefinitionen, Autosaves und Darstellungseinstellungen. Die Vorschau baut auf dem Funktionsstand von V2.19.3 auf. Force-Drain-, Power-/Ability- und Kosten-Erklärungen sind als erste V3-Verbesserungen umgesetzt; der folgende Plan zeigt den weiteren Stand.
+V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; die Vorschau liegt unter `v3.html`. Beide besitzen eigene Regelmodule, Kataloge, Deckdefinitionen, Autosaves und Darstellungseinstellungen. Die Vorschau baut auf dem Funktionsstand von V2.19.3 auf. Force-Drain-, Power-/Ability- Kosten-Erklärungen und die neue Kampfansicht sind als erste V3-Verbesserungen umgesetzt; der folgende Plan zeigt den weiteren Stand.
 
 ## 0. Sichere Parallelversion
 
@@ -18,7 +18,8 @@ V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; 
 - [x] Während eines Antwortfensters Änderungen erklären und nach Abschluss das tatsächliche Ergebnis im Zugprotokoll erhalten.
 - [x] Power und Ability aus den tatsächlichen Rechenschritten erklären: Einheiten, Besatzung, Standorte, globale Quellen, Überschreibungen, Kampfteilnahme und gespeicherte Power-Feststellung. V2/V3 oben auf der Startseite direkt verlinken. [Details](docs/V3_COMBAT.md).
 - [x] Ausspiel- und Bewegungskosten aus den vorhandenen Rechenwegen erklären: Grundkosten, Rabatte, Aufschläge, Quellen, Grenzen, Pilot/Transport, Reacts und getrennte Jawa-Zahlung. [Details](docs/V3_COSTS.md).
-- [ ] Dasselbe Quellenmodell für Waffenabläufe und Attrition ausbauen; keine zweite unabhängige Regelberechnung in der Oberfläche.
+- [x] Waffenabläufe und Attrition aus den tatsächlichen Rechenschritten erklären; übersichtliche Kampfsegmente, abschaltbare Animationen und gespeichertes Ergebnis mit gegnerischen Verlusten bis „Kampf abschließen“. [Details und Quellenumfang](docs/V3_BATTLE.md).
+- [ ] Die verbliebenen Einzelquellen für Erweiterungs-Immunität sowie Forfeit-Modifikatoren ergänzen; tatsächliche Grenzen/Werte werden bereits angezeigt.
 - [x] Kombinationen, aufgehobene positive Boni, negative Modifikatoren, beide Spielseiten und Fortsetzen während einer Antwort prüfen.
 
 ## 2. Vorhandene Decks und Bot-Pläne verbessern

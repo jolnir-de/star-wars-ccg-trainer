@@ -15,7 +15,7 @@ weaponShot=function(weapon,host,target,defense){
   if(weapon.id==='Dark:705'&&isDroid(target))return null;
   if(['Dark:119','Dark:764'].includes(weapon.id)&&!host.occupants?.some(e=>PremiereUnits.active(e.card)&&PremiereUnits.hasSkill(e.card,'warrior')))return null;
  }
- const shot=jpWeaponBase.shot(weapon,host,target,defense);if(shot&&jpEnabled()&&shot.effect==='capture'&&ccOwner(host)!=='Dark')return null;if(shot&&jpEnabled()&&weapon.id==='Dark:119'&&battleSession?.usedWeapons?.includes(weapon))shot.cost=2;return shot;
+ const shot=jpWeaponBase.shot(weapon,host,target,defense);if(shot&&jpEnabled()&&shot.effect==='capture'&&ccOwner(host)!=='Dark')return null;if(shot&&jpEnabled()&&weapon.id==='Dark:119'&&battleSession?.usedWeapons?.includes(weapon))V3Battle.change(shot,'cost',2,weapon,'Erneutes Feuern: reduzierte Kosten');return shot;
 };
 applyWeaponResult=function(shot,side,slot,...args){if(jpEnabled()&&shot.effect==='jpForfeit'){shot.target.jpForfeitTurn=state.game.timing.turn;shot.target.jpForfeitBonus=(shot.target.jpForfeitBonus??0)-2;return true;}return jpWeaponBase.apply(shot,side,slot,...args);};
 cardPowerModifier=function(card,...args){let value=jpWeaponBase.power(card,...args);if(jpEnabled())value+=(card.weapons??[]).filter(w=>jpLive(w)&&['Light:2714','Dark:2713','Dark:1008'].includes(w.id)).reduce((n,w)=>n+combatTerm(1,w,'Angelegte Waffe'),0);return value;};
@@ -24,9 +24,10 @@ battleDestinyDrawCount=function(side,slot,...args){const count=jpWeaponBase.draw
 shootWeapon=function(side,shot,complete){
  if(!jpEnabled()||shot.effect!=='jpVibro')return jpWeaponBase.shoot(side,shot,complete);
  spendForce(side,shot.cost);markWeaponFired(shot);const enemy=PremiereGame.otherSide(side),slot=shot.targetSlot??battleSession?.site;
- withShipWeaponResponse({kind:'weaponTarget',side,shot,site:slot},frame=>{if(frame?.cancelled){complete();return;}
+ withShipWeaponResponse({kind:'weaponTarget',side,shot,site:slot},frame=>{if(frame?.cancelled){v3CancelWeapon(side,shot);complete();return;}
   drawDestinySeries(side,'weapon',1,weaponDestinyModifier(side,shot),a=>drawDestinySeries(enemy,'weapon',1,0,b=>{
-   const total=a.length?PremiereBattle.total(a)+creaturePower(shot.host,side,slot):null,defense=b.length?PremiereBattle.total(b)+creaturePower(shot.target,enemy,slot):null,hit=total!==null&&defense!==null&&total>defense;
+   const attackPower=a.length?creaturePower(shot.host,side,slot):0,defensePower=b.length?creaturePower(shot.target,enemy,slot):0;v3RecordWeaponDraws(shot,a);shot.v3DefenderDraws=b.map(V3Battle.drawSnapshot);shot.v3Comparisons={mode:'powerDuel',attackPower,defensePower};
+   const total=a.length?PremiereBattle.total(a)+attackPower:null,defense=b.length?PremiereBattle.total(b)+defensePower:null,hit=total!==null&&defense!==null&&total>defense;
    if(battleSession)recordBattleShot(battleSession,side,shot,total,defense,hit);
    if(hit&&battleSession){(battleSession.excludedUnits??=new Set()).add(shot.target);refreshBattleParticipants();}complete();
   }));

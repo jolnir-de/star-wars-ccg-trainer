@@ -93,21 +93,22 @@ const PremiereGame = (() => {
   }
 
   function loseForce(state, side, zone, index) {
+    const record=card=>{if(card&&typeof V3Battle!=='undefined')V3Battle.forceLoss(card,side,zone,state);return card;};
     const {hand, deck, force, used, lost} = zones(state, side);
     if (zone === 'sabacc') {
       const cards=state.cloudCitySabacc?.hands?.[side];
       if(!Number.isInteger(index)||!cards?.[index])return null;
-      const [card]=cards.splice(index,1);lost.push(card);return card;
+      const [card]=cards.splice(index,1);lost.push(card);return record(card);
     }
     if (zone === 'hand') {
       if (!Number.isInteger(index) || !hand[index]) return null;
       const [card] = hand.splice(index, 1);
       lost.push(card);
-      return card;
+      return record(card);
     }
     const piles = {deck, force, used};
     if (!Object.hasOwn(piles, zone) || !piles[zone]?.length || isReserveInsert(piles[zone].at(-1))) return null;
-    return moveTop(piles[zone], lost)[0];
+    return record(moveTop(piles[zone], lost)[0]);
   }
 
   function retrieveForce(state, side, count) {

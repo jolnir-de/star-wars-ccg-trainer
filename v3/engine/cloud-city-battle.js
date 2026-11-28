@@ -48,14 +48,14 @@ function ccSettleBattleInterrupt(frame,parent,done){
 const ccBattleBase={power:cardPowerModifier,immunity:battleImmunity,draw:drawDestinySeries,breakdown:battlePowerBreakdown,prepare:prepareDamageSegment,end:endBattleTiming,vader:vaderBattleDestinyBonus,responses:destinyResponses};
 cardPowerModifier=function(card,side,slot,present){let value=ccBattleBase.power(card,side,slot,present);if(!cloudCityEnabled())return value;if(card.cloudCityAbilityPowerTurn===state.game.timing.turn)value+=combatTerm(cardAbility(card),card.v3AbilityPowerSource??card,'Ability als Power addiert');value-=(card.cloudCityPowerDebuffs??[]).filter(record=>record.turn===state.game.timing.turn).reduce((sum,record)=>sum+-combatTerm(-record.amount,record.source??card,'Power-Abzug nach Waffenaktion'),0);return card.cloudCityZeroPowerTurn===state.game.timing.turn?V3CombatTrace.reset('modifierPower',-(card.power??0),card.v3PowerZeroSource??card,'Power für diesen Zug auf 0 gesetzt'):value;};
 battleImmunity=function(side,card,slot,...args){return cloudCityEnabled()&&card.cloudCityPunchTurn===state.game.timing.turn?Infinity:ccBattleBase.immunity(side,card,slot,...args);};
-drawDestinySeries=function(side,purpose,count,modifier,complete){
- if(!cloudCityEnabled()||purpose!=='battle'||!battleSession)return ccBattleBase.draw(side,purpose,count,modifier,complete);
+drawDestinySeries=function(side,purpose,count,modifier,complete,modifierRows=[]){
+ if(!cloudCityEnabled()||purpose!=='battle'||!battleSession)return ccBattleBase.draw(side,purpose,count,modifier,complete,modifierRows);
  const x=battleSession;
  ccBattleBase.draw(side,purpose,count,modifier,draws=>{
   if(!x.cloudCityGamble?.[side]||draws.length<2){complete(draws);return;}
   const candidates=draws.slice(-x.cloudCityGamble[side]);delete x.cloudCityGamble[side];
   ccChoose(side,candidates[0].card,'GamblerDestiny',candidates.map((draw,i)=>({args:[i],draw,card:draw.card,label:draw.card.name+' ('+draw.value+') NICHT zählen'})),choice=>{choice.draw.cancelled=true;complete(draws);},{shown:candidates.map(draw=>draw.card),publicView:true});
- });
+ },modifierRows);
 };
 battlePowerBreakdown=function(...args){const result=ccBattleBase.breakdown(...args);if(cloudCityEnabled()&&battleSession?.cloudCitySwapPower&&!battleSession.decidedPower&&!battleSession.damage?.power)return {...result,Light:{...result.Light,power:result.Dark.power},Dark:{...result.Dark,power:result.Light.power}};return result;};
 prepareDamageSegment=function(){ccBattleBase.prepare();if(cloudCityEnabled()&&battleSession?.cloudCityPirates&&battleSession.damage){const result=battleSession.damage.result;battleSession.cloudCityPiratesLoser=result.lightTotal<result.darkTotal?'Light':result.darkTotal<result.lightTotal?'Dark':null;}};

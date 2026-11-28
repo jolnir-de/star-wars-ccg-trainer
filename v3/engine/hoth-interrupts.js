@@ -260,7 +260,7 @@ function settleHothInterrupt(frame,parent) {
  if(mode==='redirectDroid') {
   if(parent?.shot===frame.shot){const original=frame.shot.target;frame.shot.forfeitReplacement=original.forfeit;frame.shot.target=entry.card;frame.shot.targetSlot=entry.slot;frame.shot.defense=PremiereWeapons.defense(entry.card,cardAbility(entry.card),craftStats(entry.card,entry.slot));}done();return;
  }
- if(mode==='weaponBonus'){if(parent?.shot===frame.shot)frame.shot.hothDestinyBonus=(frame.shot.hothDestinyBonus??0)+frame.amount;done();return;}
+ if(mode==='weaponBonus'){if(parent?.shot===frame.shot){frame.shot.hothDestinyBonus=(frame.shot.hothDestinyBonus??0)+frame.amount;(frame.shot.v3HothDestinySources??=[]).push(V3Battle.row(frame.amount,frame.card,'Interrupt: Bonus je Waffen-Destiny'));}done();return;}
  if(mode==='tractorBonus'){if(parent)parent.hothDestinyBonus=(parent.hothDestinyBonus??0)+frame.amount;done();return;}
  if(mode==='delta'){for(const target of frame.targets){target.hothDeltaTurn=state.game.timing.turn;target.v3DeltaPowerSource=V3CombatTrace.ref(frame.card);}done();return;}
  if(mode==='failedLeader'){(battleSession.hothFailedLeaders??=[]).push(frame.target);done();return;}
@@ -273,11 +273,11 @@ function settleHothInterrupt(frame,parent) {
  if(mode==='rugPower'){if(!(battleSession.hothRugPower??={})[side]){battleSession.hothRugPower[side]=true;const key=side.toLowerCase()+'PowerMod';battleSession[key]=(battleSession[key]??0)+4;V3CombatTrace.record(battleSession,'powerMod',side,4,frame.card,'Rug Hug');}done();return;}
  if(mode==='selfDestruct') {
   const found=PremiereLocations.findEntry(state,frame.target);if(found)loseTableCard(found.side,found.slot,frame.target);
-  (state.hothAttritionCancelled??=[]).push({side,site:frame.site,turn:state.game.timing.turn});done();return;
+  (state.hothAttritionCancelled??=[]).push({side,source:V3Battle.ref(frame.card),site:frame.site,turn:state.game.timing.turn});done();return;
  }
  if(mode==='reduceBattle') {
   drawDestinySeries(side,'hothInterrupt',2,0,draws=>{const amount=PremiereBattle.total(draws);if(amount!==null&&battleSession){
-   const records=(battleSession.hothReductions??={}),key=enemy+':'+frame.card.id;records[key]=Math.max(records[key]??0,amount);
+   const records=(battleSession.hothReductions??={}),key=enemy+':'+frame.card.id;records[key]=Math.max(records[key]??0,amount);(battleSession.v3ReductionSources??={})[key]=V3Battle.ref(frame.card);
    (battleSession.hothReduction??={})[enemy]=Object.entries(records).filter(([key])=>key.startsWith(enemy+':')).reduce((sum,[,value])=>sum+value,0);
   }done();});return;
  }

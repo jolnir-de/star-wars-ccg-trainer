@@ -1,6 +1,6 @@
 # V3 – Spielverständnis, Decks und Spielfluss
 
-V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; die Vorschau liegt unter `v3.html`. Beide besitzen eigene Regelmodule, Kataloge, Deckdefinitionen, Autosaves und Darstellungseinstellungen. Die Vorschau baut auf dem Funktionsstand von V2.19.3 auf. Force-Drain-, Power-/Ability- Kosten-Erklärungen und die neue Kampfansicht sind als erste V3-Verbesserungen umgesetzt; der folgende Plan zeigt den weiteren Stand.
+V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; die Vorschau liegt unter `v3.html`. Beide besitzen eigene Regelmodule, Kataloge, Deckdefinitionen, Autosaves und Darstellungseinstellungen. Die Vorschau baut auf dem Funktionsstand von V2.19.3 auf. Erklärungen zu Force Drain, Power, Ability und Kosten, die neue Kampfansicht, 96 Deckpläne und der strategische Gegner sind umgesetzt; der folgende Plan zeigt den weiteren Stand.
 
 ## 0. Sichere Parallelversion
 
@@ -24,12 +24,14 @@ V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; 
 
 ## 2. Vorhandene Decks und Bot-Pläne verbessern
 
-- [ ] Vorhandene Themendecks mit vielen reproduzierbaren Starthänden und vollständigen Partien untersuchen: früher Aufbau, Force, Einsatzmöglichkeiten und lange unspielbare Karten.
-- [ ] Decks gezielt verbessern, ohne ihre Themen zu verlieren; Kartenauswahl und Änderungen begründen.
-- [ ] Je Deck einen konkreten Aufbau-, Haupt- und Ausweichplan hinterlegen, den auch der Bot ausführt.
-- [ ] Bot auf passende Besatzungen, Suchfähigkeiten, Missionsvorbereitung, sichere Drains, Rückzug und sinnvolle Verstärkung ausrichten.
-- [ ] Vorhandene Spielstile mit kurzen vorbereitenden Aktionsfolgen verbinden; keine verdeckte gegnerische Hand oder unbekannte Deckreihenfolge auswerten.
-- [ ] Lerngegner und stärkeren Gegner anhand nachvollziehbarer Testpositionen prüfen; Siegquote nicht als einziges Qualitätsmaß verwenden.
+- [x] Vorhandene Themendecks mit vielen reproduzierbaren Starthänden und vollständigen Partien untersuchen: früher Aufbau, Force, Einsatzmöglichkeiten und lange unspielbare Karten.
+- [x] Decks gezielt verbessern, ohne ihre Themen zu verlieren; Kartenauswahl und Änderungen begründen.
+- [x] Je Deck einen konkreten Aufbau-, Haupt- und Ausweichplan hinterlegen, den auch der Bot ausführt.
+- [x] Bot auf passende Besatzungen, Suchfähigkeiten, Missionsvorbereitung, sichere Drains, Rückzug und sinnvolle Verstärkung ausrichten.
+- [x] Vorhandene Spielstile mit kurzen vorbereitenden Aktionsfolgen verbinden; keine verdeckte gegnerische Hand oder unbekannte Deckreihenfolge auswerten.
+- [x] Lerngegner und stärkeren Gegner anhand nachvollziehbarer Testpositionen prüfen; Siegquote nicht als einziges Qualitätsmaß verwenden.
+
+Abnahme: 96 Deckpläne, 12.288 reproduzierbare Starthände und 48 vollständig beendete Partien mit 120 eindeutigen Karten. Methoden, Änderungen und Grenzen: [V3_DECKS_BOT.md](docs/V3_DECKS_BOT.md).
 
 ## 3. Phasen- und Kampfberater
 

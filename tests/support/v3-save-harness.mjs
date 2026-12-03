@@ -84,8 +84,8 @@ export async function savedPosition(spec,value){
  if(!value){
   run(`const qaFormat=${JSON.stringify(spec.format??'premiere-a-new-hope')};selectPlayFormat(qaFormat);const qaDefinition=${JSON.stringify(definition)};
    const qaDecks=readStarterDecks(qaDefinition,[...catalog,...aNewHopeCatalog,...(hothCatalog??[]),...(dagobahCatalog??[]),...(cloudCityCatalog??[]),...(jabbasPalaceCatalog??[])],{format:qaFormat,cardRulesVersion:${rules}});
-   beginSavedScenario(7001,false,qaDecks,${rules},2,undefined,${JSON.stringify(spec.player??'Light')},undefined,qaFormat);
-   activateSave({version:saveVersion,seed:7001,cardRevision:REVISION,...(qaFormat===premiereFormat?{}:{expansionRevision:REVISION}),cardRulesVersion:${rules},botStrategyVersion:2,playerSide:${JSON.stringify(spec.player??'Light')},trainingBattle:false,decks:qaDefinition,commands:[],playFormat:qaFormat});
+   beginSavedScenario(7001,false,qaDecks,${rules},${spec.botVersion??2},undefined,${JSON.stringify(spec.player??'Light')},'balanced',qaFormat);
+   activateSave({version:saveVersion,seed:7001,cardRevision:REVISION,...(qaFormat===premiereFormat?{}:{expansionRevision:REVISION}),cardRulesVersion:${rules},botStrategyVersion:${spec.botVersion??2},...(${spec.botVersion??2}>=3?{botPlayStyle:'balanced'}:{}),playerSide:${JSON.stringify(spec.player??'Light')},trainingBattle:false,decks:qaDefinition,commands:[],playFormat:qaFormat});
    const qaStart=legalActions(null,playerSide()).find(action=>action.kind==='chooseStart');dispatchUI(qaStart);dispatchUI(legalActions(null,playerSide()).find(action=>action.kind==='beginGame'));launchOpen=false;presentGame();`);
  }
  return {run,elements,tick(){const [id,callback]=timers.entries().next().value??[];if(!callback)return false;timers.delete(id);callback();return true},saved:()=>localStorage.getItem(run('saveKey')),snapshot:()=>run('qaSnapshot()'),act(step){

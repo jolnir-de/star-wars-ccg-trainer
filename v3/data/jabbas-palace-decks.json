@@ -11,7 +11,7 @@
             "cover": "Light:1012"
           },
           "strategy": {
-            "start": "Beginne in Audience Chamber und verteile günstige Aliens erst nach gesicherter Verteidigung.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Garon stärkt andere Saurins; Tessek senkt die Kosten nicht einzigartiger Aliens und verbessert ihre Drains. Bargaining Table hält Verstärkung bereit.",
             "tactics": "Bo Shuda verhindert Battles und Drains nur, solange dein Alien dort steht. Diese Ruhezone eignet sich zum Aufbau, ersetzt aber keine Kontrolle anderer Sites."
           },
@@ -201,7 +201,27 @@
               "id": "Light:521",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Die Palastbotschafter",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:2173",
+              "Light:2507",
+              "Light:198",
+              "Light:285",
+              "Light:1012",
+              "Light:1593",
+              "Light:1690",
+              "Light:1482"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Garon stärkt andere Saurins; Tessek senkt die Kosten nicht einzigartiger Aliens und verbessert ihre Drains. Bargaining Table hält Verstärkung bereit.",
+            "main": "Bo Shuda verhindert Battles und Drains nur, solange dein Alien dort steht. Diese Ruhezone eignet sich zum Aufbau, ersetzt aber keine Kontrolle anderer Sites.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -211,7 +231,7 @@
             "cover": "Light:136"
           },
           "strategy": {
-            "start": "Bringe Artoo und einen zweiten Presence-Träger sicher zum Palast. Ein Droid allein kontrolliert gewöhnlich keine Site.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Artoo sucht A Gift; nach einer tatsächlichen Bewegung in Audience Chamber darf der Droid undercover gehen. Arc Welder befreit eskortierte Gefangene.",
             "tactics": "A Gift endet, wenn sein Droid Tatooine verlässt. Spare Force für das Antwortfenster und Hidden Compartment statt jede Ausrüstung sofort auszulegen."
           },
@@ -405,7 +425,27 @@
               "id": "Light:521",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Artoos Geheimplan",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:136",
+              "Light:25",
+              "Light:126",
+              "Light:1138",
+              "Light:1593",
+              "Light:2730",
+              "Light:1690",
+              "Light:1482"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Artoo sucht A Gift; nach einer tatsächlichen Bewegung in Audience Chamber darf der Droid undercover gehen. Arc Welder befreit eskortierte Gefangene.",
+            "main": "A Gift endet, wenn sein Droid Tatooine verlässt. Spare Force für das Antwortfenster und Hidden Compartment statt jede Ausrüstung sofort auszulegen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -415,7 +455,7 @@
             "cover": "Light:1842"
           },
           "strategy": {
-            "start": "Sichere eine Interior Site, bevor du Musiker und Oola ungeschützt ausspielst.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Jess holt Force beim Ausspielen weiterer Musiker an ihrer Site zurück. Oolas Aktion kostet so viel Force wie die gegnerische Hand Karten enthält.",
             "tactics": "Nutze Forfeit 0 und zusätzliche Power, um einen günstigen Kampf vorzubereiten. Gegen eine große Hand ist Oola teuer; sichere zuerst deine eigene Versorgung."
           },
@@ -625,7 +665,25 @@
               "id": "Light:521",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Oolas Palastintrige",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:1393",
+              "Light:1842",
+              "Light:1593",
+              "Light:170",
+              "Light:1690",
+              "Light:1482"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Jess holt Force beim Ausspielen weiterer Musiker an ihrer Site zurück. Oolas Aktion kostet so viel Force wie die gegnerische Hand Karten enthält.",
+            "main": "Nutze Forfeit 0 und zusätzliche Power, um einen günstigen Kampf vorzubereiten. Gegen eine große Hand ist Oola teuer; sichere zuerst deine eigene Versorgung.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -635,7 +693,7 @@
             "cover": "Light:1988"
           },
           "strategy": {
-            "start": "Wähle eine Tatooine-Site. Halte Jawas zusammen und nutze Kalit zum Verstärken der kleinen Figuren.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "R’kik spielt Jawa-Waffen kostenlos und kann ihre Waffen-Destiny erhöhen. Aved sucht Jawas oder Utinni!, Kirdo III sucht Wüstenhilfen.",
             "tactics": "Bei Dune Sea Sabacc gelten andere Wild cards und Einsätze als in Cloud City. R’kik gewinnt doppelt; prüfe trotzdem deine Reserve, bevor du weitere Karten ziehst."
           },
@@ -833,7 +891,25 @@
               "id": "Light:521",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Jawas in der Dünensee",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:797",
+              "Light:1988",
+              "Light:1593",
+              "Light:174",
+              "Light:1408",
+              "Light:2026"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. R’kik spielt Jawa-Waffen kostenlos und kann ihre Waffen-Destiny erhöhen. Aved sucht Jawas oder Utinni!, Kirdo III sucht Wüstenhilfen.",
+            "main": "Bei Dune Sea Sabacc gelten andere Wild cards und Einsätze als in Cloud City. R’kik gewinnt doppelt; prüfe trotzdem deine Reserve, bevor du weitere Karten ziehst.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -843,7 +919,7 @@
             "cover": "Light:784"
           },
           "strategy": {
-            "start": "Baue Außen-Sites und einen sicheren Rückweg auf. Kitonaks und Droopy ignorieren die besonderen Wüstenanforderungen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Mos Eisley. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Sandwhirl bewegt sich in deiner Kontrollphase. Seine Richtung wird beim Ausspielen festgelegt; am Rand kehrt er um.",
             "tactics": "Sandwhirl verschont nicht alle deine Figuren. Schütze empfindliche Charaktere und verlass dich bei Begegnungen mit Creatures nicht allein auf hohe Battle-Power."
           },
@@ -1021,7 +1097,25 @@
               "id": "Light:521",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Musik aus der Wüste",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:2171",
+              "Light:784",
+              "Light:1593",
+              "Light:2227",
+              "Light:1690",
+              "Light:1482"
+            ],
+            "start": "Light:2466",
+            "opening": "Beginne bei •Tatooine: Mos Eisley. Sandwhirl bewegt sich in deiner Kontrollphase. Seine Richtung wird beim Ausspielen festgelegt; am Rand kehrt er um.",
+            "main": "Sandwhirl verschont nicht alle deine Figuren. Schütze empfindliche Charaktere und verlass dich bei Begegnungen mit Creatures nicht allein auf hohe Battle-Power.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1031,7 +1125,7 @@
             "cover": "Light:1945"
           },
           "strategy": {
-            "start": "Princess Leia Organa kommt als Gefangene eines geeigneten gegnerischen Jägers oder Jabbas ins Spiel. Bereite die Befreiung vor.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Mos Eisley. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Arc Welder, Jedi Mind Trick und Someone Who Loves You schaffen unterschiedliche Befreiungsfenster. Ein kontrollierter Dungeon bietet einen weiteren Weg.",
             "tactics": "Nach Leias Befreiung erhältst du Force zurück. Leia als Gefangene einzusetzen sperrt dort zunächst deine Battle-Initiierung; plane nicht mit einem sofortigen Überraschungsangriff."
           },
@@ -1193,7 +1287,27 @@
               "id": "Light:2543",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Leias Befreiung",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:126",
+              "Light:1388",
+              "Light:2300",
+              "Light:1945",
+              "Light:1593",
+              "Light:1482",
+              "Light:1690",
+              "Light:183"
+            ],
+            "start": "Light:2466",
+            "opening": "Beginne bei •Tatooine: Mos Eisley. Arc Welder, Jedi Mind Trick und Someone Who Loves You schaffen unterschiedliche Befreiungsfenster. Ein kontrollierter Dungeon bietet einen weiteren Weg.",
+            "main": "Nach Leias Befreiung erhältst du Force zurück. Leia als Gefangene einzusetzen sperrt dort zunächst deine Battle-Initiierung; plane nicht mit einem sofortigen Überraschungsangriff.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Princess Leia Organa bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1203,7 +1317,7 @@
             "cover": "Light:722"
           },
           "strategy": {
-            "start": "Setze einen geeigneten Spieler an einer Jabba’s-Palace-Site ein und halte genügend Karten im Reserve Deck.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Jabba’s Palace Sabacc verwendet andere Klone und Einsätze als Dune Sea Sabacc. Devaronian kann mit Klonen seine eigene Destiny verwenden.",
             "tactics": "Beende das Ziehen rechtzeitig. Sabacc ersetzt weder Presence noch eine bemannte Flotte; nutze gewonnene Ausrüstung in passenden Folgezügen."
           },
@@ -1389,7 +1503,25 @@
               "id": "Light:521",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Sabacc am Hof",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:1351",
+              "Light:722",
+              "Light:1593",
+              "Light:1466",
+              "Light:1690",
+              "Light:1482"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Jabba’s Palace Sabacc verwendet andere Klone und Einsätze als Dune Sea Sabacc. Devaronian kann mit Klonen seine eigene Destiny verwenden.",
+            "main": "Beende das Ziehen rechtzeitig. Sabacc ersetzt weder Presence noch eine bemannte Flotte; nutze gewonnene Ausrüstung in passenden Folgezügen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1399,7 +1531,7 @@
             "cover": "Light:1964"
           },
           "strategy": {
-            "start": "Starte bei Bedarf auf Cloud City und sichere dort Pucumir, bevor du dich an weiteren Orten verteilst.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Pucumir kann nicht einzigartige Rebellen aus Reserve an seiner Cloud-City-Site deployen. Yoxgit und Baragwin bergen verlorene Ausrüstung.",
             "tactics": "Nutze die zusätzlichen Drains als Druck, aber überdehne deine Verteidigung nicht. Die Tatooine-Karten brauchen weiterhin ihre eigenen legalen Einsatzorte."
           },
@@ -1593,7 +1725,26 @@
               "id": "Light:521",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Thryss’ Rückkehr",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:2903",
+              "Light:197",
+              "Light:1964",
+              "Light:1593",
+              "Light:2415",
+              "Light:1690",
+              "Light:1482"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Pucumir kann nicht einzigartige Rebellen aus Reserve an seiner Cloud-City-Site deployen. Yoxgit und Baragwin bergen verlorene Ausrüstung.",
+            "main": "Nutze die zusätzlichen Drains als Druck, aber überdehne deine Verteidigung nicht. Die Tatooine-Karten brauchen weiterhin ihre eigenen legalen Einsatzorte.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         }
       ],
       "Dark": [
@@ -1605,7 +1756,7 @@
             "cover": "Dark:1346"
           },
           "strategy": {
-            "start": "Sichere Audience Chamber und bringe Jabba sowie einen zweiten Alien ins Spiel.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Jabba's Palace. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Scum And Villainy verlangt eine passende Zusammensetzung deiner Ability. Prüfe die Bedingung, bevor du nicht passende Imperials nachlegst.",
             "tactics": "Jabba verbessert Forfeit und aktiviert Force bei eigenen Alien-Drains. Wähle Battles sorgfältig, damit die Rückholung durch Scum deine Verluste übersteigt."
           },
@@ -1782,7 +1933,25 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Jabbas Verbrecherhof",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:2188",
+              "Dark:1346",
+              "Dark:287",
+              "Dark:196",
+              "Dark:2827",
+              "Dark:700"
+            ],
+            "start": "Dark:2452",
+            "opening": "Beginne bei •Tatooine: Jabba's Palace. Scum And Villainy verlangt eine passende Zusammensetzung deiner Ability. Prüfe die Bedingung, bevor du nicht passende Imperials nachlegst.",
+            "main": "Jabba verbessert Forfeit und aktiviert Force bei eigenen Alien-Drains. Wähle Battles sorgfältig, damit die Rückholung durch Scum deine Verluste übersteigt.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1792,7 +1961,7 @@
             "cover": "Dark:232"
           },
           "strategy": {
-            "start": "Beginne am Eingang und halte Force für Reacts bereit. Bib ist hier besonders günstig.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Jabba's Palace. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Bib ermöglicht passenden Gamorreanern und Niktos Deploy-Reacts an Palast-Sites. Ortugg verbessert die Gardisten aus Audience Chamber.",
             "tactics": "Ein Creature-Angriff ist kein Battle. Ein Gamorrean darf sich gegen einen gerade begonnenen Creature-Angriff opfern; die Entscheidung gehört in dieses Fenster."
           },
@@ -1962,7 +2131,25 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Bibs Torwächter",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:1780",
+              "Dark:1862",
+              "Dark:232",
+              "Dark:287",
+              "Dark:1130",
+              "Dark:196"
+            ],
+            "start": "Dark:2452",
+            "opening": "Beginne bei •Tatooine: Jabba's Palace. Bib ermöglicht passenden Gamorreanern und Niktos Deploy-Reacts an Palast-Sites. Ortugg verbessert die Gardisten aus Audience Chamber.",
+            "main": "Ein Creature-Angriff ist kein Battle. Ein Gamorrean darf sich gegen einen gerade begonnenen Creature-Angriff opfern; die Entscheidung gehört in dieses Fenster.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1972,7 +2159,7 @@
             "cover": "Dark:196"
           },
           "strategy": {
-            "start": "Baue zuerst einen Palast-Einsatzort für Barada und passende Fahrer für die Skiffs auf.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Jabba's Palace. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Weequay unterstützen einander; der Skiff Master verstärkt seinen Skiff. Vibro-Ax schließt Ziele aus dem Battle aus, statt sie gewöhnlich zu treffen.",
             "tactics": "Besatzung und Waffe benötigen eigene legale Ziele und Kosten. Geht ein Skiff verloren, können Charaktere abspringen; prüfe die Landeposition rechtzeitig."
           },
@@ -2146,7 +2333,26 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Baradas Skiffgarde",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Dark:2273",
+              "Dark:2713",
+              "Dark:196",
+              "Dark:287",
+              "Dark:1342",
+              "Dark:2827",
+              "Dark:700"
+            ],
+            "start": "Dark:2452",
+            "opening": "Beginne bei •Tatooine: Jabba's Palace. Weequay unterstützen einander; der Skiff Master verstärkt seinen Skiff. Vibro-Ax schließt Ziele aus dem Battle aus, statt sie gewöhnlich zu treffen.",
+            "main": "Besatzung und Waffe benötigen eigene legale Ziele und Kosten. Geht ein Skiff verloren, können Charaktere abspringen; prüfe die Landeposition rechtzeitig.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2156,7 +2362,7 @@
             "cover": "Dark:700"
           },
           "strategy": {
-            "start": "Sichere den Dungeon und rüste Dengar oder Boba aus. Ein Gefangener allein liefert noch keine Auszahlung.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Jabba's Palace. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Dengars Riot Gun nimmt Nicht-Droiden gefangen. Hutt Bounty und die Dungeon-Regel belohnen unterschiedliche Lieferbedingungen.",
             "tactics": "Plane Eskorte und Transportweg. Ein verlorener Eskorteur gibt dem Gegner Befreiungsoptionen, und Light kann bei Kontrolle des Dungeon Gefangene freikaufen."
           },
@@ -2334,7 +2540,25 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Dengars Kerkerjagd",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:700",
+              "Dark:1192",
+              "Dark:287",
+              "Dark:878",
+              "Dark:196",
+              "Dark:1928"
+            ],
+            "start": "Dark:2452",
+            "opening": "Beginne bei •Tatooine: Jabba's Palace. Dengars Riot Gun nimmt Nicht-Droiden gefangen. Hutt Bounty und die Dungeon-Regel belohnen unterschiedliche Lieferbedingungen.",
+            "main": "Plane Eskorte und Transportweg. Ein verlorener Eskorteur gibt dem Gegner Befreiungsoptionen, und Light kann bei Kontrolle des Dungeon Gefangene freikaufen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2344,7 +2568,7 @@
             "cover": "Dark:1633"
           },
           "strategy": {
-            "start": "Sichere Rancor Pit. Außerhalb des Pits darf Rancor nur zu einem allein stehenden Malakili deployen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Jabba's Palace: Audience Chamber. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Malakili verhindert Creature-Angriffe an seiner Site. Trap Door wird erst am Ende deiner Deploy Phase geprüft.",
             "tactics": "Rancor trifft beide Seiten und bewegt sich nach Möglichkeit auf andere Rancors zu. Stelle eigene Charaktere nur mit Schutz in seine Nähe."
           },
@@ -2518,7 +2742,26 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Malakilis Bestien",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:1633",
+              "Dark:2630",
+              "Dark:2021",
+              "Dark:287",
+              "Dark:196",
+              "Dark:2827",
+              "Dark:700"
+            ],
+            "start": "Dark:1353",
+            "opening": "Beginne bei •Jabba's Palace: Audience Chamber. Malakili verhindert Creature-Angriffe an seiner Site. Trap Door wird erst am Ende deiner Deploy Phase geprüft.",
+            "main": "Rancor trifft beide Seiten und bewegt sich nach Möglichkeit auf andere Rancors zu. Stelle eigene Charaktere nur mit Schutz in seine Nähe.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2528,7 +2771,7 @@
             "cover": "Dark:2817"
           },
           "strategy": {
-            "start": "Halte Wittin an Audience Chamber oder Jawa Camp, damit andere Jawas ihren Power-Bonus erhalten.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Jabba's Palace. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Herat sucht Jawas und Utinni!, während Dune Sea Sabacc Devices oder ungepanzerte Droiden als Einsatz gewinnen kann.",
             "tactics": "Der Sandsturm kann auch eigene Charaktere vermissen lassen. Nutze Jawas und Tusken gezielt und halte empfindliche Jäger aus seiner Bahn."
           },
@@ -2714,7 +2957,25 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Wittins Wüstenhandel",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:1128",
+              "Dark:796",
+              "Dark:2817",
+              "Dark:287",
+              "Dark:196",
+              "Dark:1041"
+            ],
+            "start": "Dark:2452",
+            "opening": "Beginne bei •Tatooine: Jabba's Palace. Herat sucht Jawas und Utinni!, während Dune Sea Sabacc Devices oder ungepanzerte Droiden als Einsatz gewinnen kann.",
+            "main": "Der Sandsturm kann auch eigene Charaktere vermissen lassen. Nutze Jawas und Tusken gezielt und halte empfindliche Jäger aus seiner Bahn.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Taym Dren-garen bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2724,7 +2985,7 @@
             "cover": "Dark:2077"
           },
           "strategy": {
-            "start": "Besetze eine verteidigbare Site und spare Force für die teuren Destiny-Antworten.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Jabba's Palace. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Ree-Yees verbessert passende Dreier-Draws. Salacious Crumb belastet gegnerische Battle-Draws an derselben oder einer benachbarten Site.",
             "tactics": "Ein Thermal Detonator unterscheidet nicht zwischen deinen und gegnerischen Figuren. Prüfe die Destiny-Werte und deine eigene Ausrüstung vor der Zündung."
           },
@@ -2902,7 +3163,26 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Ree-Yees’ letzter Trick",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:2077",
+              "Dark:2159",
+              "Dark:2556",
+              "Dark:287",
+              "Dark:196",
+              "Dark:214",
+              "Dark:2827"
+            ],
+            "start": "Dark:2452",
+            "opening": "Beginne bei •Tatooine: Jabba's Palace. Ree-Yees verbessert passende Dreier-Draws. Salacious Crumb belastet gegnerische Battle-Draws an derselben oder einer benachbarten Site.",
+            "main": "Ein Thermal Detonator unterscheidet nicht zwischen deinen und gegnerischen Figuren. Prüfe die Destiny-Werte und deine eigene Ausrüstung vor der Zündung.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Beedo bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2912,7 +3192,7 @@
             "cover": "Dark:887"
           },
           "strategy": {
-            "start": "Besetze Droid Workshop mit einer Figur, die Presence beiträgt; Droiden ersetzen diese normalerweise nicht.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Jabba's Palace. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "EV-9D9 sucht Unterstützung. CZ-4 verhindert gegnerische Reacts und kann Aliens aus Reserve als Verstärkung bringen.",
             "tactics": "Torture benötigt einen geeigneten gefangenen oder gestohlenen Droiden am Workshop. Halte deine Gefangenen bewacht und verwende Information Exchange für entscheidende Battles."
           },
@@ -3094,7 +3374,27 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Werkstatt der Schatten",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:887",
+              "Dark:594",
+              "Dark:2617",
+              "Dark:1310",
+              "Dark:287",
+              "Dark:188",
+              "Dark:196",
+              "Dark:102"
+            ],
+            "start": "Dark:2452",
+            "opening": "Beginne bei •Tatooine: Jabba's Palace. EV-9D9 sucht Unterstützung. CZ-4 verhindert gegnerische Reacts und kann Aliens aus Reserve als Verstärkung bringen.",
+            "main": "Torture benötigt einen geeigneten gefangenen oder gestohlenen Droiden am Workshop. Halte deine Gefangenen bewacht und verwende Information Exchange für entscheidende Battles.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         }
       ]
     }

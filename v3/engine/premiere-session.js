@@ -93,7 +93,7 @@ function drawFor(side){
  if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&ownForceBudget(side)===0)return false;
  const {force,hand}=PremiereGame.zones(state,side);
  if(!PremiereGame.moveTop(force,hand).length)return false;
- log(side+' Side zieht 1 Karte aus der Force Pile auf die Hand.');return true;
+ if(state.game.botStrategyVersion>=4){const previous=state.v3BotDraws?.[side],turn=state.game.timing.turn;(state.v3BotDraws??={})[side]={turn,count:previous?.turn===turn?previous.count+1:1};}log(side+' Side zieht 1 Karte aus der Force Pile auf die Hand.');return true;
 }
 function recirculate(side){
  const {deck,used}=PremiereGame.zones(state,side);
@@ -527,8 +527,8 @@ function startingLocationChoices(deck){
 const latestCardRulesVersion=35;
 const hothEnabled=()=>typeof HothRules!=='undefined'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=HothRules.VERSION&&
  (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace'].includes(currentGame().playFormat));
-const latestBotStrategyVersion=3;
-const usesBotPlanner=version=>version===2||version===latestBotStrategyVersion;
+const latestBotStrategyVersion=4;
+const usesBotPlanner=version=>[2,3,latestBotStrategyVersion].includes(version);
 const playerSide=()=>currentGame()?.playerSide??'Light';
 const botSide=()=>PremiereGame.otherSide(playerSide());
 const expandedCardRules=()=> (currentGame()?.cardRulesVersion??latestCardRulesVersion)>=3;
@@ -541,7 +541,7 @@ function start(seed=Math.floor(Math.random()*4294967296),autoChoose=true,trainin
  botStrategyVersion=2,side='Light',botPlayStyle='balanced',playFormat){
  if(!decks||!Number.isInteger(seed)||seed<0||seed>4294967295||!PremiereGame.sides.includes(side)||
     (side==='Dark'&&!usesBotPlanner(botStrategyVersion))||
-    (botStrategyVersion===latestBotStrategyVersion&&!PremiereBot.isStyle(botPlayStyle)))return false;
+    (botStrategyVersion>=3&&!PremiereBot.isStyle(botPlayStyle)))return false;
  battleSession=null;state=null;
  const game=PremiereGame.actionState(++nextGameId,seed);
  game.publicHistory=[];
@@ -549,7 +549,7 @@ function start(seed=Math.floor(Math.random()*4294967296),autoChoose=true,trainin
  game.cardRulesVersion=cardRulesVersion;
  game.playFormat=playFormat;
  game.botStrategyVersion=botStrategyVersion;
- if(botStrategyVersion===latestBotStrategyVersion)game.botPlayStyle=botPlayStyle;
+ if(botStrategyVersion>=3)game.botPlayStyle=botPlayStyle;
  game.playerSide=side;
  setupDecks={game,trainingBattle,
   light:PremiereGame.copyDeck(decks.light,'Light'),
@@ -570,8 +570,8 @@ function chooseBotStartingLocation(){
  const fraction=PremiereGame.random(cursor);
  const index=usesBotPlanner(setupDecks.game.botStrategyVersion)
   ?PremiereBot.startingLocation(setupDecks[side.toLowerCase()].cards.map(({type})=>({type})),options.map(({card})=>card&&{
-   icons:card.icons??{},subType:card.subType,locationTags:card.locationTags
-  }),fraction,side)
+   id:card.id,icons:card.icons??{},subType:card.subType,locationTags:card.locationTags,...(setupDecks.game.botStrategyVersion>=4?{deploySupport:v3StartingSupport(side,setupDecks[side.toLowerCase()].cards,card,setupDecks.game)}:{})
+  }),fraction,side,setupDecks.game.botStrategyVersion>=4?setupDecks.game.starterDecks[side.toLowerCase()].botPlan??{start:null}:null)
   :Math.floor(fraction*options.length);
  return performAction(options[index]);
 }
@@ -1136,7 +1136,7 @@ function botMoveScore(option){
 
 function strategicBot(){return state?.game?.botStrategyVersion===1}
 function plannedBot(){return usesBotPlanner(state?.game?.botStrategyVersion)}
-function styledBot(){return state?.game?.botStrategyVersion===latestBotStrategyVersion}
+function styledBot(){return state?.game?.botStrategyVersion>=3}
 
 function botPosition(slot){
  return {...battleTotals(slot),dark:confirmedPresence('Dark',slot),light:confirmedPresence('Light',slot),
@@ -1158,7 +1158,8 @@ function botUnitStrength(card,slot,pilot=null,side='Dark'){
 function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.botPlayStyle:undefined){
  const rival=PremiereGame.otherSide(side);
  const {hand=[],board=[],deck=[],force=[]}=PremiereGame.zones(state,side);
- const entries=PremiereGame.sides.flatMap(side=>PremiereLocations.entries(state,side));
+ const strategic=state.game.botStrategyVersion>=4,known=strategic?v3BotVisibleInstances(side):null;
+ const entries=PremiereGame.sides.flatMap(side=>PremiereLocations.entries(state,side)).filter(e=>!strategic||known.has(e.card.instanceId));
  const publicEntries=new Map(entries.map(entry=>[entry.card,entry]));
  const visible=new Set([...hand,...publicEntries.keys(),...state.locations.filter(Boolean)]);
  const frame=state.pendingCardView?.side===side?state.pendingCardView:null;
@@ -1171,7 +1172,7 @@ function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.b
   if(!card||(!offered&&!visible.has(card)))return null;
   const own=hand.includes(card);
   const title=own&&(card.type==='Location'||card.uniquenessLimit)?locationTitle(card):null;
-  return {type:card.type,power:card.power??0,ability:cardAbility(card)??0,
+  return {...(strategic?{id:card.id,pilot:!!card.pilot}:{}),type:card.type,power:card.power??0,ability:cardAbility(card)??0,
    icons:{own:card.icons?.[side.toLowerCase()]??0,rival:card.icons?.[rival.toLowerCase()]??0},
    redundant:!!title&&Array.from(visible).some(copy=>copy!==card&&locationTitle(copy)===title),
    needsCrew:own&&card.type==='Starship'&&permanentPilotAbility(card)===null&&
@@ -1189,7 +1190,7 @@ function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.b
   const weapons=side=>entries.some(entry=>entry.side===side&&entry.slot===slot&&!entry.unavailable&&
    entry.card.type==='Weapon'&&entry.carriers.every(PremiereUnits.active));
   const readyWeapons=weapons(side);
-  return {own:ownPresence===true,rival:rivalPresence===true,ownKnown:ownPresence!==null,rivalKnown:rivalPresence!==null,drain,readyWeapons,
+  return {...(strategic?{domain:isSystem(location)?'space':'ground',ownPower:totals[ownKey+'Power'],rivalPower:totals[rivalKey+'Power'],ownDraws,rivalDraws,ownForfeit:offers.some(a=>a.kind==='battle'&&a.args[0]===slot)?entries.filter(e=>e.side===side&&e.slot===slot&&!e.unavailable&&['Character','Vehicle','Starship'].includes(e.card.type)).reduce((n,e)=>n+(cardForfeitValueAt(e.card,side,slot)??0),0):0,rivalImmune:offers.some(a=>a.kind==='battle'&&a.args[0]===slot)&&entries.some(e=>e.side===rival&&e.slot===slot&&!e.unavailable&&battleImmunity(rival,e.card,slot,battleParticipantsAt(rival,slot))>3)}:{}),own:ownPresence===true,rival:rivalPresence===true,ownKnown:ownPresence!==null,rivalKnown:rivalPresence!==null,drain,readyWeapons,
    generation:PremiereLocations.icons(state,slot,side)??0,
    margin:totals[ownKey+'Power']-totals[rivalKey+'Power']+3*(ownDraws-rivalDraws)+Number(readyWeapons)-Number(weapons(rival))};
  });
@@ -1207,6 +1208,7 @@ function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.b
   debt:pending?{damage:pending.remaining,attrition:0}:debt?{damage:debt.damage,attrition:debt.attrition}:null};
  if(hothEnabled()&&state.phase===5&&!sites.some(site=>site?.own))view.needsDeployAccess=
   !hand.some(card=>['Character','Vehicle','Starship'].includes(card.type)&&state.locations.some(loc=>loc&&boardDeployCost(card,loc,side)!==null));
+ if(strategic){view.plan=v3BotDeckPlan(side);view.savingForCost=offers.some(a=>a.kind==='draw')?v3BotSavingCost(side,hand):0;view.needsDeployAccess=!sites.some(s=>s?.own)&&view.savingForCost===null;view.extraDraws=state.v3BotDraws?.[side]?.turn===state.game.timing.turn?state.v3BotDraws[side].count:0;}
  const actions=offers.map((offer,index)=>{
   const {kind,args,from}=offer;
   const mode=kind==='interruptResponse'?offer.responseKind:args[0];
@@ -1234,7 +1236,7 @@ function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.b
   const locationSupport=kind==='convertLocation'?(checked?.icons.own??0)-(sites[site]?.generation??0)-
    (checked?.icons.rival??0)+(sites[site]?.drain??0)-2:
    (kind==='deployLocation'&&hand.some(card=>card.type===(primary.subType==='System'?'Starship':'Character'))?1:0);
-  return {index,kind,site,from,to,card:checked,target:project(target),targetSide:publicEntries.get(primary)?.side,
+  return {...(strategic?{domain:primary?.type==='Starship'?'space':'ground',unpowered:['deploy','deployWithPilot'].includes(kind)&&v3BotUnpowered(offer,site),crewFollowUp:['deploy','deployWithPilot'].includes(kind)&&v3BotCrewFollowUp(offer,side,site),unpowersCarrier:v3BotUnpowersCarrier(offer),deliveryGain:v3BotDeliveryGain(offer,side)}:{}),index,kind,site,from,to,card:checked,target:project(target),targetSide:publicEntries.get(primary)?.side,
    mode,unitPower:unit.power,unitAbility:unit.ability,bringsPresence:unit.ability>=1||visible.has(primary)&&primary?.presence===true,
    leavesControl,locationSupport,cost,
    carrierGain:plannedCarrierGain(offer,site,unit,sites,side,rival),
@@ -11039,3 +11041,15 @@ function chooseEpicRoom(event,resume){
  if(!room){resume(fixed);return;}
  state.pendingCardView={mode:'epicRoomChoice',side:room.side,card:state.locations[room.site],room,fixed,resume,shown:[]};
 }
+
+// V3 strategy adapters: facts come from own hand and the public player view only.
+function v3BotVisibleInstances(side){const view=PremiereGame.playerView(state,side),ids=new Set();const visit=o=>{if(!o||typeof o!=='object')return;if(o.id&&o.instanceId)ids.add(o.instanceId);for(const [k,v]of Object.entries(o))if(k!=='hand'&&v&&typeof v==='object')visit(v);};visit(view);return ids;}
+function v3BotDeckPlan(side){const deck=state.game.starterDecks?.[side.toLowerCase()];return deck?.botPlan??{version:1,name:deck?.theme?.name??'Sicherer Aufbau',domain:'ground',focus:'ground',keyCards:[],start:null};}
+function v3BotQuotedDeployCost(card,loc,side,hand){if(card.type==='Starship'&&permanentPilotAbility(card)===null){const options=deployPilotOptions(side,hand.indexOf(card),state.locations.indexOf(loc));return options.length?Math.min(...options.map(o=>o.cost)):null;}return boardDeployCost(card,loc,side);}
+function v3BotSavingCost(side,hand){if(hand.length<5)return 0;const before=quotingForce;quotingForce=true;try{const costs=hand.filter(c=>['Character','Vehicle','Starship'].includes(c.type)).flatMap(c=>state.locations.filter(Boolean).flatMap(loc=>{const n=v3BotQuotedDeployCost(c,loc,side,hand);return n===null?[]:[n];}));return costs.length?Math.min(...costs):null;}finally{quotingForce=before;}}
+function v3BotCrewFollowUp(offer,side,slot){const ship=offer.ship??offer.card;if(!ship||!['Starship','Vehicle'].includes(ship.type)||!state.locations[slot]||craftStats(ship,slot,true).powered)return false;return PremiereGame.zones(state,side).hand.some(c=>c!==ship&&PremiereUnits.roles(ship,c).some(role=>['pilot','driver'].includes(role))&&characterLocationAllowed(c,state.locations[slot])&&Number.isFinite(crewDeployCost(c,side,state.locations[slot]))&&(offer.cost??0)+crewDeployCost(c,side,state.locations[slot])<=forceBudget(side));}
+function v3BotUnpowersCarrier(offer){const host=offer.carrier;if(offer.kind!=='transport'||offer.args[0]!=='exit'||!host)return false;const before=craftStats(host,offer.from,true),after=craftStats({...host,occupants:(host.occupants??[]).filter(e=>e.card!==offer.card)},offer.from,true);return before.powered&&!after.powered;}
+function v3BotDeliveryGain(offer,side){const c=offer.card;if(!c?.escortedCaptive||!Number.isInteger(offer.from)||!Number.isInteger(offer.to)||offer.from===offer.to||controlledLocationRule('Light','releasePrisoners'))return 0;const order=boardLocationOrder(),distance=site=>Math.min(Infinity,...order.filter(i=>PremiereLocations.prison(state.locations[i])&&sitePlanet(state.locations[i])===sitePlanet(state.locations[site])).map(i=>Math.abs(order.indexOf(i)-order.indexOf(site))));return distance(offer.to)<distance(offer.from)?3:0;}
+function v3StartingSupport(side,cards,loc,game){const prior=state,priorBattle=battleSession,priorQuote=quotingForce;try{const preview=PremiereGame.actionState(game.id??0,game.seed??0);Object.assign(preview,{cardRulesVersion:game.cardRulesVersion,playFormat:game.playFormat,playerSide:side,botStrategyVersion:game.botStrategyVersion});state=PremiereGame.createState(preview,[],[],[loc],[0],side);battleSession=null;quotingForce=true;const z=PremiereGame.zones(state,side);z.hand=cards;return cards.filter(c=>['Character','Vehicle','Starship'].includes(c.type)).reduce((n,c)=>{const price=v3BotQuotedDeployCost(c,loc,side,cards);return n+(price!==null&&price<=6?1:0);},0);}finally{state=prior;battleSession=priorBattle;quotingForce=priorQuote;}}
+
+function v3BotUnpowered(offer,slot){const c=offer.ship??offer.card;if(!c||!['Starship','Vehicle'].includes(c.type)||!state.locations[slot])return false;return !craftStats(offer.pilot?{...c,occupants:[...(c.occupants??[]),{card:offer.pilot,role:'pilot'}]}:c,slot,true).powered;}

@@ -11,7 +11,7 @@
             "cover": "Light:2865"
           },
           "strategy": {
-            "start": "Beginne am Dagobah-System. Es liefert während der Deploy-Phase direkt den fehlenden Trainingsort aus dem Reserve Deck.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Yoda wird Mentor und Son Of Skywalker sein Apprentice. Bezahle beide regulär, beginne mit Great Warrior und absolviere die Tests in Reihenfolge. Encampment ermöglicht Verstärkung auf Dagobah.",
             "tactics": "Ausbildung findet zu den auf den Tests genannten Zeitpunkten statt. Halte den Apprentice aktiv und am Testort; Test 2 verlangt persönliche Landspeed. Test 5 braucht einen weiteren eigenen Zug und bietet danach eine wiederverwendbare Destiny."
           },
@@ -150,7 +150,26 @@
               "id": "Light:265",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Yodas Schule",
+            "domain": "ground",
+            "focus": "training",
+            "keyCards": [
+              "Light:2865",
+              "Light:2304",
+              "Light:1071",
+              "Light:838",
+              "Light:1495",
+              "Light:1992",
+              "Light:2040"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Yoda wird Mentor und Son Of Skywalker sein Apprentice. Bezahle beide regulär, beginne mit Great Warrior und absolviere die Tests in Reihenfolge. Encampment ermöglicht Verstärkung auf Dagobah.",
+            "main": "Ausbildung findet zu den auf den Tests genannten Zeitpunkten statt. Halte den Apprentice aktiv und am Testort; Test 2 verlangt persönliche Landspeed. Test 5 braucht einen weiteren eigenen Zug und bietet danach eine wiederverwendbare Destiny.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -160,7 +179,7 @@
             "cover": "Light:2304"
           },
           "strategy": {
-            "start": "Docking Bay 94 bietet einen offenen Brückenkopf; suche Dagobah später für Luke und Yoda.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Baue zuerst Presence und Force auf. Son Of Skywalker deployt nur auf Dagobah oder Cloud City; setze ihn am Bog Clearing ein und hole sein Lichtschwert einmal pro Partie kostenlos aus dem Reserve Deck.",
             "tactics": "Sammle Helden vor einem Battle und halte Force für Waffen und Reaktionen. Great Warrior reduziert gegnerische Drain-Boni, A Jedi’s Strength erschwert dessen Battle Destiny."
           },
@@ -279,7 +298,26 @@
               "id": "Light:265",
               "count": 3
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Skywalkers Erbe",
+            "domain": "ground",
+            "focus": "training",
+            "keyCards": [
+              "Light:2304",
+              "Light:1071",
+              "Light:30",
+              "Light:1803",
+              "Light:2865",
+              "Light:394",
+              "Light:1495"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Baue zuerst Presence und Force auf. Son Of Skywalker deployt nur auf Dagobah oder Cloud City; setze ihn am Bog Clearing ein und hole sein Lichtschwert einmal pro Partie kostenlos aus dem Reserve Deck.",
+            "main": "Sammle Helden vor einem Battle und halte Force für Waffen und Reaktionen. Great Warrior reduziert gegnerische Drain-Boni, A Jedi’s Strength erschwert dessen Battle Destiny.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -289,7 +327,7 @@
             "cover": "Light:150"
           },
           "strategy": {
-            "start": "Beginne bei Anoat; Asteroidensektoren werden anschließend an dieses Planetensystem angelegt.",
+            "start": "Bevorzugter geprüfter Einstieg: •Anoat. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Setze zuerst bemannte Jäger ein. Lege Asteroid Field und Big One an und bringe Asteroid Sanctuary auf einen kontrollierten Sektor.",
             "tactics": "Jeder weitere Sektor erhöht das Asteroidenrisiko und das Potenzial von Sanctuary. Setze This Is No Cave und Closer?! gezielt ein, statt riskante Jäger ohne Fluchtweg stehenzulassen."
           },
@@ -406,7 +444,26 @@
               "id": "Light:265",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Asteroidenzuflucht",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:150",
+              "Light:2574",
+              "Light:424",
+              "Light:2057",
+              "Light:2838",
+              "Light:2907",
+              "Light:151"
+            ],
+            "start": "Light:113",
+            "opening": "Beginne bei •Anoat. Setze zuerst bemannte Jäger ein. Lege Asteroid Field und Big One an und bringe Asteroid Sanctuary auf einen kontrollierten Sektor.",
+            "main": "Jeder weitere Sektor erhöht das Asteroidenrisiko und das Potenzial von Sanctuary. Setze This Is No Cave und Closer?! gezielt ein, statt riskante Jäger ohne Fluchtweg stehenzulassen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -416,7 +473,7 @@
             "cover": "Light:1677"
           },
           "strategy": {
-            "start": "Beginne am Kessel-System. Ergänze einen Außenposten und eine bemannte Falcon.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Han und Chewie bilden den mobilen Kern. Rüste deine Jäger aus, bevor du sie in die Asteroidensektoren schickst. Rycar’s Run verlangt Hin- und Rückweg.",
             "tactics": "Sichere den Rückflug und halte Force für Antworten zurück. Landing Claw schützt einen Jäger durch Verbergen; löse sie rechtzeitig, wenn du wieder Präsenz brauchst."
           },
@@ -543,7 +600,26 @@
               "id": "Light:265",
               "count": 3
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Schmugglerrouten",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:2143",
+              "Light:1464",
+              "Light:1677",
+              "Light:2057",
+              "Light:2838",
+              "Light:394",
+              "Light:2907"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Han und Chewie bilden den mobilen Kern. Rüste deine Jäger aus, bevor du sie in die Asteroidensektoren schickst. Rycar’s Run verlangt Hin- und Rückweg.",
+            "main": "Sichere den Rückflug und halte Force für Antworten zurück. Landing Claw schützt einen Jäger durch Verbergen; löse sie rechtzeitig, wenn du wieder Präsenz brauchst.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -553,7 +629,7 @@
             "cover": "Light:1992"
           },
           "strategy": {
-            "start": "Beginne bei Docking Bay 94 und halte einen zweiten Ort als Ausweichbasis.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Setze einen Piloten und einen R-Droiden ein, bevor du den Jäger vollständig ausrüstest. Astromech Translator ermöglicht dem Astromech, ein unbemanntes Schiff zu bewegen.",
             "tactics": "Retractable Arm stiehlt Ausrüstung nach erfolgreicher Destiny. The Professor spart Battle Damage mit einem Protokolldroiden an Bord. Levitation und Quick Draw bringen passende Karten zurück."
           },
@@ -675,7 +751,27 @@
               "id": "Light:95",
               "count": 3
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Droidenwerkstatt",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:155",
+              "Light:2104",
+              "Light:2539",
+              "Light:1512",
+              "Light:1976",
+              "Light:1992",
+              "Light:343",
+              "Light:2040"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Setze einen Piloten und einen R-Droiden ein, bevor du den Jäger vollständig ausrüstest. Astromech Translator ermöglicht dem Astromech, ein unbemanntes Schiff zu bewegen.",
+            "main": "Retractable Arm stiehlt Ausrüstung nach erfolgreicher Destiny. The Professor spart Battle Damage mit einem Protokolldroiden an Bord. Levitation und Quick Draw bringen passende Karten zurück.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -685,7 +781,7 @@
             "cover": "Light:1799"
           },
           "strategy": {
-            "start": "Beginne am Dagobah-System und lege passende Habitate aus dem Reserve Deck aus.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Kreaturen ersetzen keine Charakter-Presence. Baue deshalb parallel einen besetzten Außenposten auf und setze Encampment ein, um zusätzliche Charaktere nach Dagobah zu bringen.",
             "tactics": "Kreaturen greifen nach ihren eigenen Regeln an. Parasiten schwächen Träger; Bog-wings verlagern ihre Opfer. Yoda verhindert viele Angriffe an seinem Ort, daher Kreaturen und Ausbildungsort bewusst trennen."
           },
@@ -819,7 +915,26 @@
               "id": "Light:265",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Leben im Sumpf",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:838",
+              "Light:297",
+              "Light:2865",
+              "Light:2304",
+              "Light:2052",
+              "Light:2040",
+              "Light:2838"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Kreaturen ersetzen keine Charakter-Presence. Baue deshalb parallel einen besetzten Außenposten auf und setze Encampment ein, um zusätzliche Charaktere nach Dagobah zu bringen.",
+            "main": "Kreaturen greifen nach ihren eigenen Regeln an. Parasiten schwächen Träger; Bog-wings verlagern ihre Opfer. Yoda verhindert viele Angriffe an seinem Ort, daher Kreaturen und Ausbildungsort bewusst trennen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -829,7 +944,7 @@
             "cover": "Light:1803"
           },
           "strategy": {
-            "start": "Mos Eisley bietet einen Ausgangspunkt für einen gestaffelten Bodenaufbau.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Sichere deine Force-Generierung und lege die dauerhaften Effekte aus. Halte Force für Control und andere Antworten frei; Wars Not Make One Great verteuert auch deine eigenen Aktionen.",
             "tactics": "Insert-Effekte wirken erst beim Erreichen der Reserve-Oberseite. Vergleiche sichtbare Charakter-Destiny für Never Tell Me The Odds und vermeide Kämpfe, die nur gegnerische Bounty Hunter belohnen."
           },
@@ -951,7 +1066,27 @@
               "id": "Light:95",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Ruhe in der Macht",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:521",
+              "Light:2741",
+              "Light:1768",
+              "Light:1803",
+              "Light:394",
+              "Light:1495",
+              "Light:1098",
+              "Light:1992"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Sichere deine Force-Generierung und lege die dauerhaften Effekte aus. Halte Force für Control und andere Antworten frei; Wars Not Make One Great verteuert auch deine eigenen Aktionen.",
+            "main": "Insert-Effekte wirken erst beim Erreichen der Reserve-Oberseite. Vergleiche sichtbare Charakter-Destiny für Never Tell Me The Odds und vermeide Kämpfe, die nur gegnerische Bounty Hunter belohnen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -961,7 +1096,7 @@
             "cover": "Light:1495"
           },
           "strategy": {
-            "start": "Docking Bay 94 verbindet den Bodenkern mit deinen Jägern.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Setze günstige Presence ein und verwende den Rest der Force für Verstärkung und Antworten. Leere deine Hand nicht blind; Yoda Stew und Recoil In Fear verändern deine verfügbaren Ressourcen.",
             "tactics": "Visored Vision nutzt bekannte Interrupt-Kopien im Used Pile. Moving To Attack Position schützt einen Jäger vor Attrition, verhindert aber weitere Bewegung im selben Zug."
           },
@@ -1096,7 +1231,27 @@
               "id": "Light:265",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Rebellischer Durchhaltewille",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:2867",
+              "Light:2055",
+              "Light:2722",
+              "Light:1708",
+              "Light:1495",
+              "Light:1803",
+              "Light:2057",
+              "Light:2838"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Setze günstige Presence ein und verwende den Rest der Force für Verstärkung und Antworten. Leere deine Hand nicht blind; Yoda Stew und Recoil In Fear verändern deine verfügbaren Ressourcen.",
+            "main": "Visored Vision nutzt bekannte Interrupt-Kopien im Used Pile. Moving To Attack Position schützt einen Jäger vor Attrition, verhindert aber weitere Bewegung im selben Zug.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         }
       ],
       "Dark": [
@@ -1108,7 +1263,7 @@
             "cover": "Dark:308"
           },
           "strategy": {
-            "start": "Docking Bay 94 bietet einen Bodenstart für die Gilde.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Kombiniere Zuckuss und 4-LOM am Boden und rüste deine Jäger gezielt mit persönlichen Waffen aus. Ein passender Pilot verschafft den Schiffen ihre gedruckten Vorteile.",
             "tactics": "IG-88 kann Getroffene sofort verlieren lassen. Bossks Mortar Gun trifft genau eine Karte mit passender Destiny; die Null gefährdet den Schützen. Spare Force für Waffen und Fangaktionen."
           },
@@ -1226,7 +1381,24 @@
               "id": "Dark:264",
               "count": 3
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Kopfgeldjäger-Gilde",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:2912",
+              "Dark:9",
+              "Dark:1245",
+              "Dark:308",
+              "Dark:700"
+            ],
+            "start": "Dark:2446",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Kombiniere Zuckuss und 4-LOM am Boden und rüste deine Jäger gezielt mit persönlichen Waffen aus. Ein passender Pilot verschafft den Schiffen ihre gedruckten Vorteile.",
+            "main": "IG-88 kann Getroffene sofort verlieren lassen. Bossks Mortar Gun trifft genau eine Karte mit passender Destiny; die Null gefährdet den Schützen. Spare Force für Waffen und Fangaktionen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1236,7 +1408,7 @@
             "cover": "Dark:906"
           },
           "strategy": {
-            "start": "Starte am Kessel-System und baue die Executor samt Kommandostruktur auf.",
+            "start": "Bevorzugter geprüfter Einstieg: •••Star Destroyer: Launch Bay. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Bringe erst genügend Force und eine einsatzfähige Flotte auf den Tisch. Gherant sucht Executor-Sites; unter Deck stationierte Charaktere verstärken das Schiff nicht als Brückenpiloten.",
             "tactics": "Lieutenant Suba unterstützt Trooper an Executor-Sites. Control Station, Comm Station und Meditation Chamber belohnen die jeweils passenden Besatzungen. Schütze das Flaggschiff vor seinem zusätzlichen Force-Verlust."
           },
@@ -1375,7 +1547,26 @@
               "id": "Dark:264",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Executors Kommando",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:906",
+              "Dark:1538",
+              "Dark:520",
+              "Dark:723",
+              "Dark:634",
+              "Dark:2597",
+              "Dark:1061"
+            ],
+            "start": "Dark:2343",
+            "opening": "Beginne bei •••Star Destroyer: Launch Bay. Bringe erst genügend Force und eine einsatzfähige Flotte auf den Tisch. Gherant sucht Executor-Sites; unter Deck stationierte Charaktere verstärken das Schiff nicht als Brückenpiloten.",
+            "main": "Lieutenant Suba unterstützt Trooper an Executor-Sites. Control Station, Comm Station und Meditation Chamber belohnen die jeweils passenden Besatzungen. Schütze das Flaggschiff vor seinem zusätzlichen Force-Verlust.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -1385,7 +1576,7 @@
             "cover": "Dark:2598"
           },
           "strategy": {
-            "start": "Beginne am Kessel-System; Bombing Run braucht ein verwandtes nicht-interiores Planetensite.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Kontrolliere zuerst das System und bringe TIE-Bomber mit Proton Bombs in Stellung. Brandei sucht TIEs; Piloten geben den Avengern Einsatzfähigkeit.",
             "tactics": "Bombardiere geschützte Ziele erst nach Prüfung der Schilde. Bombing Runs sind besondere reguläre Bewegungen; ihre nächste Battle-Phase endet mit dem kostenlosen Rückflug, sofern der Bomber dazu noch fähig ist."
           },
@@ -1484,7 +1675,26 @@
               "id": "Dark:264",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Imperiale Bomberstaffel",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:2598",
+              "Dark:1961",
+              "Dark:299",
+              "Dark:2597",
+              "Dark:2600",
+              "Dark:1538",
+              "Dark:491"
+            ],
+            "start": "Dark:2446",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Kontrolliere zuerst das System und bringe TIE-Bomber mit Proton Bombs in Stellung. Brandei sucht TIEs; Piloten geben den Avengern Einsatzfähigkeit.",
+            "main": "Bombardiere geschützte Ziele erst nach Prüfung der Schilde. Bombing Runs sind besondere reguläre Bewegungen; ihre nächste Battle-Phase endet mit dem kostenlosen Rückflug, sofern der Bomber dazu noch fähig ist.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -1494,7 +1704,7 @@
             "cover": "Dark:176"
           },
           "strategy": {
-            "start": "Beginne bei Anoat und lege die Sektoren an das Planetensystem.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Avenger reduziert das eigene Asteroidenrisiko; Needa ergänzt Attrition-Immunität. Bewahre trotzdem Force für Close Call und Take Evasive Action auf.",
             "tactics": "Rogue Asteroid wandert während jeder Bewegungsphase. Mynocks bedrohen gegnerische Jäger, können aber auch eigene Schiffe erwischen. Ein Slug verwandelt die Höhle in einen riskanten Belly."
           },
@@ -1608,7 +1818,27 @@
               "id": "Dark:264",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Avengers Asteroidenjagd",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:176",
+              "Dark:421",
+              "Dark:2401",
+              "Dark:2123",
+              "Dark:1718",
+              "Dark:2597",
+              "Dark:2600",
+              "Dark:366"
+            ],
+            "start": "Dark:2446",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Avenger reduziert das eigene Asteroidenrisiko; Needa ergänzt Attrition-Immunität. Bewahre trotzdem Force für Close Call und Take Evasive Action auf.",
+            "main": "Rogue Asteroid wandert während jeder Bewegungsphase. Mynocks bedrohen gegnerische Jäger, können aber auch eigene Schiffe erwischen. Ein Slug verwandelt die Höhle in einen riskanten Belly.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -1618,7 +1848,7 @@
             "cover": "Dark:2518"
           },
           "strategy": {
-            "start": "Starte bei Mos Eisley und sichere eine kleine günstige Bodentruppe.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Lege The Dark Path aus und stelle deine Reserve für kommende Destiny-Ziehungen ein. Die dafür verlorenen Karten bleiben echte Kosten, deshalb den Life-Force-Vorrat beobachten.",
             "tactics": "Broken Concentration stört die Ausbildung, Knowledge And Defense verhindert nach dem Aufdecken neue Battles. Imbalance reagiert auf gegnerische Rückholung; Control hält wichtige Antworten offen."
           },
@@ -1748,7 +1978,27 @@
               "id": "Dark:264",
               "count": 3
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Der dunkle Pfad",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:2518",
+              "Dark:336",
+              "Dark:1450",
+              "Dark:1255",
+              "Dark:520",
+              "Dark:634",
+              "Dark:1061",
+              "Dark:2912"
+            ],
+            "start": "Dark:2446",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Lege The Dark Path aus und stelle deine Reserve für kommende Destiny-Ziehungen ein. Die dafür verlorenen Karten bleiben echte Kosten, deshalb den Life-Force-Vorrat beobachten.",
+            "main": "Broken Concentration stört die Ausbildung, Knowledge And Defense verhindert nach dem Aufdecken neue Battles. Imbalance reagiert auf gegnerische Rückholung; Control hält wichtige Antworten offen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1758,7 +2008,7 @@
             "cover": "Dark:918"
           },
           "strategy": {
-            "start": "Die Dagobah-Höhle stört den Gegner; normale imperiale Truppen deployen zunächst an anderen Orten.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Wähle für Kreaturen passende Habitate. Failure At The Cave braucht einen gegnerischen Apprentice auf Dagobah; ohne dieses Ziel setzt du auf Force-Druck und eigenständige Boden-Presence.",
             "tactics": "Vine Snakes schwächen Charaktere über mehrere Bewegungsphasen. He Is Not Ready behindert Piloten oder Training. Setze Visage Of The Emperor erst ein, wenn du den beidseitigen Force-Verlust tragen kannst."
           },
@@ -1873,7 +2123,27 @@
               "id": "Dark:264",
               "count": 2
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Die Prüfung der Höhle",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:918",
+              "Dark:2717",
+              "Dark:1115",
+              "Dark:2721",
+              "Dark:2912",
+              "Dark:9",
+              "Dark:2355",
+              "Dark:1279"
+            ],
+            "start": "Dark:2446",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Wähle für Kreaturen passende Habitate. Failure At The Cave braucht einen gegnerischen Apprentice auf Dagobah; ohne dieses Ziel setzt du auf Force-Druck und eigenständige Boden-Presence.",
+            "main": "Vine Snakes schwächen Charaktere über mehrere Bewegungsphasen. He Is Not Ready behindert Piloten oder Training. Setze Visage Of The Emperor erst ein, wenn du den beidseitigen Force-Verlust tragen kannst.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1883,7 +2153,7 @@
             "cover": "Dark:1538"
           },
           "strategy": {
-            "start": "Beginne bei Raithal und ergänze ein Death-Star- oder Executor-Site für Subas Truppenvorteile.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Suba macht Trooper am richtigen Site kostenlos und stärker. Raithal verbessert ihre Destiny, benötigt aber Schutz vor gegnerischer Besetzung.",
             "tactics": "Commander Nemet verhindert gegnerische Reacts am eigenen Ort. Precision Targeting trennt Treffer von der Bezahlung von Attrition. Apology Accepted kann einen überlebenden Imperialen nach einer Niederlage in Aktivierung umwandeln."
           },
@@ -2001,7 +2271,27 @@
               "id": "Dark:264",
               "count": 4
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Imperiale Patrouille",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:501",
+              "Dark:1934",
+              "Dark:121",
+              "Dark:1538",
+              "Dark:634",
+              "Dark:1061",
+              "Dark:2600",
+              "Dark:538"
+            ],
+            "start": "Dark:2446",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Suba macht Trooper am richtigen Site kostenlos und stärker. Raithal verbessert ihre Destiny, benötigt aber Schutz vor gegnerischer Besetzung.",
+            "main": "Commander Nemet verhindert gegnerische Reacts am eigenen Ort. Precision Targeting trennt Treffer von der Bezahlung von Attrition. Apology Accepted kann einen überlebenden Imperialen nach einer Niederlage in Aktivierung umwandeln.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -2011,7 +2301,7 @@
             "cover": "Dark:1245"
           },
           "strategy": {
-            "start": "Beginne am Docking Bay 94 und stationiere die Jagddroiden vor dem ersten Angriff.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Mos Eisley. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "4-LOM darf auch ohne eigene Ability Battles führen. Mit Zuckuss kann er Charaktere aus Used Piles in Lost verschieben; IG-88 trägt zwei unterschiedliche Waffen.",
             "tactics": "Wähle Ziele vor dem Feuern der Pulse Cannon sorgfältig aus. Neural Inhibitor setzt Charakterwerte zeitweise auf null, statt den Gegner zu treffen. Persönliche Schiffe bilden eine zweite Front."
           },
@@ -2117,7 +2407,25 @@
               "id": "Dark:264",
               "count": 3
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Droiden auf Menschenjagd",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:9",
+              "Dark:2912",
+              "Dark:1245",
+              "Dark:1244",
+              "Dark:1682",
+              "Dark:2600"
+            ],
+            "start": "Dark:2465",
+            "opening": "Beginne bei •Tatooine: Mos Eisley. 4-LOM darf auch ohne eigene Ability Battles führen. Mit Zuckuss kann er Charaktere aus Used Piles in Lost verschieben; IG-88 trägt zwei unterschiedliche Waffen.",
+            "main": "Wähle Ziele vor dem Feuern der Pulse Cannon sorgfältig aus. Neural Inhibitor setzt Charakterwerte zeitweise auf null, statt den Gegner zu treffen. Persönliche Schiffe bilden eine zweite Front.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         }
       ]
     }

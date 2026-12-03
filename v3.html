@@ -418,6 +418,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
     <div id="launchActions" class="launch-actions" hidden>
       <p id="launchSummary" class="launch-summary" aria-live="polite"></p>
       <div id="launchBotStyle" class="launch-bot-style" hidden>
+        <label for="botStrength">Gegner</label><select id="botStrength"><option value="4" selected>Strategischer Gegner · Deckplan</option><option value="3">Lerngegner · bisherige Strategie</option></select><small class="hint">Der strategische Gegner plant Besatzung und Aufbau. Beide sehen keine verdeckten gegnerischen Karten.</small>
         <label for="botPlayStyle">Bot-Spielstil</label>
         <select id="botPlayStyle" aria-describedby="botStyleHint"></select>
         <small id="botStyleHint" class="hint" aria-live="polite"></small>
@@ -617,7 +618,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 </dialog>
 <script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script>
 const german=['Aktivieren','Kontrolle','Ausspielen','Kampf','Bewegung','Nachziehen'];
-const trainerVersion='3.0.0-preview.6';
+const trainerVersion='3.0.0-preview.7';
 const lessonCompleteMessage='Übung abgeschlossen. Du kannst die Partie weiterspielen oder die Übung neu starten.';
 let supplementalCatalog=[];
 const cardBackUrls={
@@ -1189,7 +1190,7 @@ function showStarterDeck(side,id,format=launchFormat()){
  const strategy=deck.strategy;
  el('starterDeckStrategy').hidden=!strategy;
  el('starterDeckStrategySteps').innerHTML=strategy?[
-  ['Startort',strategy.start],['Erste Züge',strategy.opening],['Schlüsselzüge',strategy.tactics],
+  ['Startort',strategy.start],...(deck.botPlan?[['Bot-Aufbauplan',deck.botPlan.opening],['Hauptplan',deck.botPlan.main],['Ausweichplan',deck.botPlan.fallback]]:[['Erste Züge',strategy.opening],['Schlüsselzüge',strategy.tactics]]),
  ].map(([heading,step])=>'<dt>'+heading+'</dt><dd>'+escapeHTML(step)+'</dd>').join(''):'';
  const list=el('starterDeckCards');
  list.innerHTML=[...counts].map(([card,count])=>{
@@ -2796,8 +2797,8 @@ function parseSavedGame(value){
      saved.commands.length>30000||
      !Number.isInteger(saved.seed)||saved.seed<0||saved.seed>4294967295||typeof saved.trainingBattle!=='boolean'||
      (saved.cardRulesVersion!==undefined&&(!Number.isInteger(saved.cardRulesVersion)||saved.cardRulesVersion<0||saved.cardRulesVersion>latestCardRulesVersion))||
-     (saved.botStrategyVersion!==undefined&&![0,1,2,latestBotStrategyVersion].includes(saved.botStrategyVersion))||
-     (saved.botStrategyVersion===latestBotStrategyVersion?!PremiereBot.isStyle(saved.botPlayStyle):saved.botPlayStyle!==undefined)||
+     (saved.botStrategyVersion!==undefined&&![0,1,2,3,latestBotStrategyVersion].includes(saved.botStrategyVersion))||
+     (saved.botStrategyVersion>=3?!PremiereBot.isStyle(saved.botPlayStyle):saved.botPlayStyle!==undefined)||
      (saved.lesson!==undefined&&(!lesson||(saved.playerSide??'Light')!==(lesson.side??'Light')||
       lesson.fixedSeed&&saved.seed!==lesson.seed))||
      (saved.playerSide!==undefined&&!PremiereGame.sides.includes(saved.playerSide))||
@@ -2889,7 +2890,7 @@ function startNewGame(seed,trainingBattle=false,key,keepLauncher=false){
  const {light,dark}=choices;
  const decks=fixed?.decks??{light:light.deck,dark:dark.deck};
  const definition=fixed?.definition??{schema:1,decks:{Light:light.definition,Dark:dark.definition}};
- const botVersion=key||keepLauncher?2:latestBotStrategyVersion;
+ const botVersion=key||keepLauncher?2:Number(el('botStrength').value)||latestBotStrategyVersion;
  const style=el('botPlayStyle').value||'balanced';
  el('showBotHand').checked=false;
  if(!beginSavedScenario(matchSeed,trainingBattle,decks,undefined,botVersion,key,side,style,format))return false;
@@ -2897,7 +2898,7 @@ function startNewGame(seed,trainingBattle=false,key,keepLauncher=false){
  activateSave({version:saveVersion,cardRevision:REVISION,cardRulesVersion:currentGame().cardRulesVersion,botStrategyVersion:currentGame().botStrategyVersion,
   seed:currentGame().seed,trainingBattle,playerSide:side,decks:definition,commands:[],playFormat:format,
   ...([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat].includes(format)?{expansionRevision:REVISION}:{}),...(key?{lesson:key}:{}),
-  ...(botVersion===latestBotStrategyVersion?{botPlayStyle:style}:{})});
+  ...(botVersion>=3?{botPlayStyle:style}:{})});
  activeSaveStored=false;
  launchOpen=keepLauncher;
  presentGame();
@@ -2948,7 +2949,7 @@ function syncScenarioControls(saved){
  selectPlayFormat(saved.playFormat??premiereFormat);
  el('gameSeed').value=String(saved.seed);
  el('trainingBattle').checked=saved.trainingBattle;
- el('botPlayStyle').value=saved.botPlayStyle??'balanced';
+ el('botPlayStyle').value=saved.botPlayStyle??'balanced';el('botStrength').value=String(saved.botStrategyVersion===3?3:4);
  for(const side of Object.keys(sideName)){
   const id=deckId(currentGame().starterDecks[side]);
   deckSelector(side).value=deckChoices[side].some(({deck})=>deckId(deck)===id)?id:'starter';

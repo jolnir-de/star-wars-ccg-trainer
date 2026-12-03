@@ -11,7 +11,7 @@
             "description": "Tarkin hält die Korridore des Todessterns mit Sturmtruppen, Blastern und Wachposten."
           },
           "strategy": {
-            "start": "Beginne im Death Star War Room für Force oder im Detention Block Corridor, wenn du direkt einen Haftort sichern willst. Lege passende Todesstern-Sites daneben.",
+            "start": "Bevorzugter geprüfter Einstieg: •Death Star: War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Sichere einen Korridor mit Tarkin und Sturmtruppen. Rüste bei Gelegenheit einen geeigneten Schützen mit Imperial Blaster aus.",
             "tactics": "Verstärke benachbarte Sites und nutze Force Drains, wenn du freie Korridore kontrollierst. Halte zur Verteidigung Force für Blaster und den nächsten Deploy frei."
           },
@@ -237,7 +237,25 @@
               "id": "Dark:2901",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Imperiale Garnison",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:1264",
+              "Dark:634",
+              "Dark:1061",
+              "Dark:1027",
+              "Dark:406",
+              "Dark:934"
+            ],
+            "start": "Dark:682",
+            "opening": "Beginne bei •Death Star: War Room. Sichere einen Korridor mit Tarkin und Sturmtruppen. Rüste bei Gelegenheit einen geeigneten Schützen mit Imperial Blaster aus.",
+            "main": "Verstärke benachbarte Sites und nutze Force Drains, wenn du freie Korridore kontrollierst. Halte zur Verteidigung Force für Blaster und den nächsten Deploy frei.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         }
       ]
     },
@@ -250,7 +268,7 @@
             "description": "Die Tantive IV eröffnet den Kampf im Orbit. X-wings und Rebel Trooper sichern weitere Schauplätze."
           },
           "strategy": {
-            "start": "Wähle Dantooine für günstigere Jäger. Yavin 4 ist eine Alternative, wenn dort deine Flotte und die zugehörigen Sites zusammenspielen sollen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Yavin 4: Docking Bay. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Die Tantive IV lässt sich auch an einem System ohne eigene Presence und Force-Icons ausspielen. Bringe sie früh ins Spiel, wenn du 5 Force für den Deploy aufbringen kannst.",
             "tactics": "Nutze Wedge Antilles in Red 2, repariere Ionenschäden mit R5-D4 und halte Force für den nächsten Deploy oder ein Battle frei. Corellia kann Falcon und Tantive IV als React ins Spiel bringen."
           },
@@ -476,7 +494,26 @@
               "id": "Light:259",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Korvette und Jäger",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:2418",
+              "Light:2786",
+              "Light:2059",
+              "Light:2003",
+              "Light:2057",
+              "Light:2060",
+              "Light:2063"
+            ],
+            "start": "Light:2853",
+            "opening": "Beginne bei •Yavin 4: Docking Bay. Die Tantive IV lässt sich auch an einem System ohne eigene Presence und Force-Icons ausspielen. Bringe sie früh ins Spiel, wenn du 5 Force für den Deploy aufbringen kannst.",
+            "main": "Nutze Wedge Antilles in Red 2, repariere Ionenschäden mit R5-D4 und halte Force für den nächsten Deploy oder ein Battle frei. Corellia kann Falcon und Tantive IV als React ins Spiel bringen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -485,7 +522,7 @@
             "description": "Aliens aus der Cantina und die Lars-Familie halten Tatooine mit Landspeedern und Utility Belts."
           },
           "strategy": {
-            "start": "Beginne auf Lars’ Moisture Farm, wenn du mit der Lars-Familie und Luke spielen willst. Obi-Wan’s Hut ist eine Alternative für einen günstigen Einsatz von Obi-Wan.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Obi-Wan's Hut. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Platziere Beru, Owen oder Luke im SoroSuub V-35 Landspeeder, damit er frei fahren kann. Stelle eine zweite Figur an einer Nachbar-Site auf, damit du zwischen den Orten wechseln kannst.",
             "tactics": "Rüste einen Speeder mit Sensor Panel aus und nutze Radar Scanner mit Scanner Techs. Het Nkik und die Jawa Ion Gun machen gegnerischen Droiden und Sturmtruppen das Leben schwer."
           },
@@ -703,7 +740,27 @@
               "id": "Light:942",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Tatooines Verbündete",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Light:2307",
+              "Light:2222",
+              "Light:2011",
+              "Light:2174",
+              "Light:1136",
+              "Light:1373",
+              "Light:1377",
+              "Light:1803"
+            ],
+            "start": "Light:2471",
+            "opening": "Beginne bei •Tatooine: Obi-Wan's Hut. Platziere Beru, Owen oder Luke im SoroSuub V-35 Landspeeder, damit er frei fahren kann. Stelle eine zweite Figur an einer Nachbar-Site auf, damit du zwischen den Orten wechseln kannst.",
+            "main": "Rüste einen Speeder mit Sensor Panel aus und nutze Radar Scanner mit Scanner Techs. Het Nkik und die Jawa Ion Gun machen gegnerischen Droiden und Sturmtruppen das Leben schwer.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Jawa bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -712,7 +769,7 @@
             "description": "Rüste Red 5 oder Gold 2 vor dem Anflug mit Proton Torpedoes aus. Luke und Tiree sind passende Piloten."
           },
           "strategy": {
-            "start": "Briefing Room oder Massassi War Room bauen die Einsatzleitung auf. Dantooine liefert zusätzliche Force.",
+            "start": "Bevorzugter geprüfter Einstieg: •Yavin 4: Massassi War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Rüste Red 5 oder Gold 2 vor dem Anflug mit Proton Torpedoes aus. Luke und Tiree sind passende Piloten.",
             "tactics": "Rebel Techs verstärken Attack Run kumulativ. Gold 2 kann einen getroffenen Jäger retten, All Clear entfernt einen einzelnen TIE. Light Squadrons bleiben außerhalb der Trench."
           },
@@ -866,7 +923,27 @@
               "id": "Light:2067",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Trench-Staffel",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:2061",
+              "Light:1047",
+              "Light:1962",
+              "Light:2611",
+              "Light:2050",
+              "Light:169",
+              "Light:2908",
+              "Light:2057"
+            ],
+            "start": "Light:2859",
+            "opening": "Beginne bei •Yavin 4: Massassi War Room. Rüste Red 5 oder Gold 2 vor dem Anflug mit Proton Torpedoes aus. Luke und Tiree sind passende Piloten.",
+            "main": "Rebel Techs verstärken Attack Run kumulativ. Gold 2 kann einen getroffenen Jäger retten, All Clear entfernt einen einzelnen TIE. Light Squadrons bleiben außerhalb der Trench.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -875,7 +952,7 @@
             "description": "Ein Sandcrawler mit Fahrer und Loading Bay bietet einen eigenen Innenraum. Binary verbessert Forfeit und RA-7 verteilt Waffen."
           },
           "strategy": {
-            "start": "Baue an zusammenhängenden Tatooine-Sites eine Droidenbasis auf.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Docking Bay 94. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Ein Sandcrawler mit Fahrer und Loading Bay bietet einen eigenen Innenraum. Binary verbessert Forfeit und RA-7 verteilt Waffen.",
             "tactics": "Die Suction Tube verlegt Characters auf Used oder in den zugehörigen Innenraum. Ein Spy oder Leader erfüllt Cell 2187. Fire Extinguisher schützt Droiden und Schiff."
           },
@@ -1033,7 +1110,27 @@
               "id": "Light:2307",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Sandcrawler-Rettungsteam",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:2161",
+              "Light:2006",
+              "Light:385",
+              "Light:943",
+              "Light:2060",
+              "Light:1050",
+              "Light:1593",
+              "Light:1495"
+            ],
+            "start": "Light:2447",
+            "opening": "Beginne bei •Tatooine: Docking Bay 94. Ein Sandcrawler mit Fahrer und Loading Bay bietet einen eigenen Innenraum. Binary verbessert Forfeit und RA-7 verteilt Waffen.",
+            "main": "Die Suction Tube verlegt Characters auf Used oder in den zugehörigen Innenraum. Ein Spy oder Leader erfüllt Cell 2187. Fire Extinguisher schützt Droiden und Schiff.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Jawa bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1042,7 +1139,7 @@
             "description": "Sichere Orte mit Premiere-Characters und den neuen Verbündeten. Halte Force für Antworten zurück."
           },
           "strategy": {
-            "start": "Beginne in der Cantina oder an einer benachbarten Tatooine-Site.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Cantina. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Sichere Orte mit Premiere-Characters und den neuen Verbündeten. Halte Force für Antworten zurück.",
             "tactics": "Brainiac reagiert auf Hände und Force-Icons. Am Hologameboard wird Destiny zum Spielwert. Interrupt-Fänger begrenzen wiederholte Störaktionen."
           },
@@ -1200,7 +1297,25 @@
               "id": "Light:2110",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Cantina und Hologame",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:319",
+              "Light:1803",
+              "Light:394",
+              "Light:1593",
+              "Light:1098",
+              "Light:1495"
+            ],
+            "start": "Light:2440",
+            "opening": "Beginne bei •Tatooine: Cantina. Sichere Orte mit Premiere-Characters und den neuen Verbündeten. Halte Force für Antworten zurück.",
+            "main": "Brainiac reagiert auf Hände und Force-Icons. Am Hologameboard wird Destiny zum Spielwert. Interrupt-Fänger begrenzen wiederholte Störaktionen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Kal'Falnl C'ndros bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1209,7 +1324,7 @@
             "description": "Leia und getarnte Spione stören gegnerische Drains; Han und Chewbacca sichern den Einsatz und befreien Gefangene."
           },
           "strategy": {
-            "start": "Beginne im Massassi War Room für Force oder bei Docking Bay 327 für den Einsatz auf dem Todesstern. Leia und Momaw können als Spione auch ohne eigene Icons beim Gegner ausspielen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Yavin 4: Massassi War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Baue Force auf und sichere eine Site mit Leia, Han und Troopern. Undercover nimmt einen Spion aus dem Battle und blockiert gegnerische Drains; zum Kämpfen oder Befreien muss er seine Tarnung vorher aufgeben. Halte mindestens einen aktiven Spion bereit.",
             "tactics": "Spiele Cell 2187 auf eine Death-Star-Site und bringe den außerhalb des Todessterns bestimmten Spion oder Anführer dorthin. I’m Here To Rescue You braucht dagegen einen aktiven Spion am Detention Block Corridor und Gefangene dort; die andere Variante hebt Spice Mines Of Kessel auf. Ohne Gefangene gewinnst du über Site-Kontrolle, Sabotage und Drains. Alternatives To Fighting kann eine eingeschlossene Schiffsbesatzung zu einer Docking Bay befreien."
           },
@@ -1371,7 +1486,27 @@
               "id": "Light:1872",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Rettungsteam 2187",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:2673",
+              "Light:385",
+              "Light:1229",
+              "Light:2151",
+              "Light:100",
+              "Light:95",
+              "Light:394",
+              "Light:1495"
+            ],
+            "start": "Light:2859",
+            "opening": "Beginne bei •Yavin 4: Massassi War Room. Baue Force auf und sichere eine Site mit Leia, Han und Troopern. Undercover nimmt einen Spion aus dem Battle und blockiert gegnerische Drains; zum Kämpfen oder Befreien muss er seine Tarnung vorher aufgeben. Halte mindestens einen aktiven Spion bereit.",
+            "main": "Spiele Cell 2187 auf eine Death-Star-Site und bringe den außerhalb des Todessterns bestimmten Spion oder Anführer dorthin. I’m Here To Rescue You braucht dagegen einen aktiven Spion am Detention Block Corridor und Gefangene dort; die andere Variante hebt Spice Mines Of Kessel auf. Ohne Gefangene gewinnst du über Site-Kontrolle, Sabotage und Drains. Alternatives To Fighting kann eine eingeschlossene Schiffsbesatzung zu einer Docking Bay befreien.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1380,7 +1515,7 @@
             "description": "Han, Chewbacca und die Falcon sichern einen langen Kessel Run; Korvetten und X-wings halten die Route offen."
           },
           "strategy": {
-            "start": "Corellia unterstützt Falcon und Korvetten mit Deploy-Reacts. Der Massassi War Room ist die Force-Alternative, wenn du noch keine vollständige Schiffsbesatzung hast.",
+            "start": "Bevorzugter geprüfter Einstieg: •Yavin 4: Massassi War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Bringe Han oder Chewbacca als Piloten auf die Falcon. Ergänze danach den zweiten passenden Piloten und einen Quad Laser Cannon. Korvetten mit permanentem Piloten können bereits ein System besetzen; setze zusätzliche Piloten für mehr Power ein.",
             "tactics": "Ein Kessel Run von Corellia nach Kessel hat Distanz 7. Die Falcon kann mit ihrer normalen Hyperspeed nicht direkt so weit springen: nutze Yavin 4 als Zwischenstation und plane Force für Hin- und Rückweg ein. Der Ziel-Schmuggler muss beim Ausspielen an einem anderen System sein; erst die Rückkehr nach Corellia bringt die Retrieval. Corellian Slip verteidigt gegen Tallon Roll. Opfere den Rückweg nicht für einen ungünstigen Kampf."
           },
@@ -1530,7 +1665,27 @@
               "id": "Light:1872",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Corellianische Eskorte",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:394",
+              "Light:1971",
+              "Light:1429",
+              "Light:529",
+              "Light:534",
+              "Light:1677",
+              "Light:530",
+              "Light:2059"
+            ],
+            "start": "Light:2859",
+            "opening": "Beginne bei •Yavin 4: Massassi War Room. Bringe Han oder Chewbacca als Piloten auf die Falcon. Ergänze danach den zweiten passenden Piloten und einen Quad Laser Cannon. Korvetten mit permanentem Piloten können bereits ein System besetzen; setze zusätzliche Piloten für mehr Power ein.",
+            "main": "Ein Kessel Run von Corellia nach Kessel hat Distanz 7. Die Falcon kann mit ihrer normalen Hyperspeed nicht direkt so weit springen: nutze Yavin 4 als Zwischenstation und plane Force für Hin- und Rückweg ein. Der Ziel-Schmuggler muss beim Ausspielen an einem anderen System sein; erst die Rückkehr nach Corellia bringt die Retrieval. Corellian Slip verteidigt gegen Tallon Roll. Opfere den Rückweg nicht für einen ungünstigen Kampf.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •••Corellian bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -1539,7 +1694,7 @@
             "description": "Die Cantina-Band verteuert benachbarte Drains, verändert Destiny und gewinnt verlorene Force durch Figrins Wetten zurück."
           },
           "strategy": {
-            "start": "Beginne in der Cantina für die Musiker oder in Obi-Wan’s Hut beziehungsweise im Massassi War Room für eine vorsichtigere Force-Basis. Lege Tatooine-Sites nebeneinander.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Obi-Wan's Hut. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Bringe Ickabel mit anderen Musikern zusammen: gegnerische Drains an angrenzenden Sites kosten dann zusätzliche Force. Halte die einzigartigen Musiker verteilt in deiner Hand bereit, statt mehrere Exemplare derselben Figur gleichzeitig ausspielen zu wollen. Traffic Control recycelt überschüssige Kopien.",
             "tactics": "Besetze Clak’dor VII mit einer Korvette oder einem bemannten X-wing, damit Bith-Karten höhere Destiny-Werte liefern. Figrin kann dann mit seinen Wetten Retrieval erzielen; nach The Bith Shuffle lässt Nalan die obersten Karten des gemischten Stapels ansehen. Doikk erhöht die Battle-Destiny-Hürde für beide Seiten: rechne deine Ability vor einem Kampf mit ein und nutze Luke oder Obi-Wan als Absicherung."
           },
@@ -1681,7 +1836,26 @@
               "id": "Light:1081",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Bith-Ensemble",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:2625",
+              "Light:2838",
+              "Light:2514",
+              "Light:1803",
+              "Light:530",
+              "Light:394",
+              "Light:1593"
+            ],
+            "start": "Light:2471",
+            "opening": "Beginne bei •Tatooine: Obi-Wan's Hut. Bringe Ickabel mit anderen Musikern zusammen: gegnerische Drains an angrenzenden Sites kosten dann zusätzliche Force. Halte die einzigartigen Musiker verteilt in deiner Hand bereit, statt mehrere Exemplare derselben Figur gleichzeitig ausspielen zu wollen. Traffic Control recycelt überschüssige Kopien.",
+            "main": "Besetze Clak’dor VII mit einer Korvette oder einem bemannten X-wing, damit Bith-Karten höhere Destiny-Werte liefern. Figrin kann dann mit seinen Wetten Retrieval erzielen; nach The Bith Shuffle lässt Nalan die obersten Karten des gemischten Stapels ansehen. Doikk erhöht die Battle-Destiny-Hürde für beide Seiten: rechne deine Ability vor einem Kampf mit ein und nutze Luke oder Obi-Wan als Absicherung.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         }
       ],
       "Dark": [
@@ -1692,7 +1866,7 @@
             "description": "Tarkin, Shann Childsen und IT-O sichern den Todesstern. Mosep zwingt den Gegner bei passenden Force Drains an sein Reserve Deck."
           },
           "strategy": {
-            "start": "Beginne im War Room oder im Detention Block Corridor, um zuerst die Korridore zu sichern. Das Death Star System ist die Alternative für einen frühen Raumaufbau. Bei diesem Startort beginnt Light Side.",
+            "start": "Bevorzugter geprüfter Einstieg: •Death Star: War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Setze Shann Childsen in einem der beiden Haftbereiche ein. Halte IT-O im Detention Block bereit, wenn Gefangene dort deinen Force Drain verstärken.",
             "tactics": "Sichere Docking Bay 327 für den Traktorstrahl. Mit der Devastator ist Ralltiir ein günstiger Ausgangspunkt für Bewegung. Halte Monnok bereit, wenn der Gegner viele Handkarten spart."
           },
@@ -1943,7 +2117,26 @@
               "id": "Dark:1275",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Imperiale Garnison",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:1340",
+              "Dark:723",
+              "Dark:1697",
+              "Dark:634",
+              "Dark:1061",
+              "Dark:406",
+              "Dark:2613"
+            ],
+            "start": "Dark:682",
+            "opening": "Beginne bei •Death Star: War Room. Setze Shann Childsen in einem der beiden Haftbereiche ein. Halte IT-O im Detention Block bereit, wenn Gefangene dort deinen Force Drain verstärken.",
+            "main": "Sichere Docking Bay 327 für den Traktorstrahl. Mit der Devastator ist Ralltiir ein günstiger Ausgangspunkt für Bewegung. Halte Monnok bereit, wenn der Gegner viele Handkarten spart.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Lt. Pol Treidum bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1952,7 +2145,7 @@
             "description": "Tusken Raiders kämpfen mit Banthas und Gaderffii-Stöcken. Die Cantina liefert Verstärkung für den Boden."
           },
           "strategy": {
-            "start": "Beginne bei Jundland Wastes für frühe Kämpfe an Außen-Sites. Cantina ist die Alternative, wenn du zuerst Aliens ausspielen willst.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Mos Eisley. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Bring Tusken Raider und Bantha in dieselbe Region. Ein Gaderffii Stick auf einem Tusken Raider ist eine Möglichkeit, schon bei der Kampferöffnung einzugreifen.",
             "tactics": "Lass einen Bantha für einen React bereit und nutze die günstigeren Stormtrooper für weniger umkämpfte Sites. Dr. Evazan kann bei passenden Treffern zusätzlichen Druck machen."
           },
@@ -2126,7 +2319,27 @@
               "id": "Dark:1831",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Überfall im Jundland",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Dark:2648",
+              "Dark:191",
+              "Dark:1002",
+              "Dark:2355",
+              "Dark:768",
+              "Dark:1445",
+              "Dark:741",
+              "Dark:1958"
+            ],
+            "start": "Dark:2465",
+            "opening": "Beginne bei •Tatooine: Mos Eisley. Bring Tusken Raider und Bantha in dieselbe Region. Ein Gaderffii Stick auf einem Tusken Raider ist eine Möglichkeit, schon bei der Kampferöffnung einzugreifen.",
+            "main": "Lass einen Bantha für einen React bereit und nutze die günstigeren Stormtrooper für weniger umkämpfte Sites. Dr. Evazan kann bei passenden Treffern zusätzlichen Druck machen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Jawa bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2135,7 +2348,7 @@
             "description": "Installiere den Superlaser vor der Bewegung. Gunners verstärken Commence Primary Ignition und TIEs verteidigen die Trench."
           },
           "strategy": {
-            "start": "Death Star startet bei Parsec 0; die War Room oder Conference Room beginnen die Besatzung.",
+            "start": "Bevorzugter geprüfter Einstieg: •Death Star: War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Installiere den Superlaser vor der Bewegung. Gunners verstärken Commence Primary Ignition und TIEs verteidigen die Trench.",
             "tactics": "Umkreise ein Planetensystem, bevor du CPI spielst. Seine Site-Zahl kostet zusätzlich Force. Eine TIE Squadron zählt als drei TIEs und kann nicht als einzelner TIE durch All Clear bewegt werden."
           },
@@ -2293,7 +2506,26 @@
               "id": "Dark:2595",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Todesstern-Kommando",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:2378",
+              "Dark:508",
+              "Dark:723",
+              "Dark:634",
+              "Dark:2596",
+              "Dark:247",
+              "Dark:249"
+            ],
+            "start": "Dark:682",
+            "opening": "Beginne bei •Death Star: War Room. Installiere den Superlaser vor der Bewegung. Gunners verstärken Commence Primary Ignition und TIEs verteidigen die Trench.",
+            "main": "Umkreise ein Planetensystem, bevor du CPI spielst. Seine Site-Zahl kostet zusätzlich Force. Eine TIE Squadron zählt als drei TIEs und kann nicht als einzelner TIE durch All Clear bewegt werden.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -2302,7 +2534,7 @@
             "description": "Fange Characters und gib sie einer Trooper-Eskorte. Hypo nutzt einen Captive present für Information oder Drain-Bonus."
           },
           "strategy": {
-            "start": "Kessel ist das Ziel; Death-Star-Korridore bieten Haft und Trooper-Basen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Death Star: War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Fange Characters und gib sie einer Trooper-Eskorte. Hypo nutzt einen Captive present für Information oder Drain-Bonus.",
             "tactics": "Tractor Beam hält Schiffe mit eingeschlossener Besatzung. Besieged trennt die Kampfgruppen. We Have A Prisoner fängt nach dem Forfeit; Spice Mines beendet die Eskorte auf Kessel."
           },
@@ -2476,7 +2708,27 @@
               "id": "Dark:2429",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Kessel-Gefangenentransport",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:1200",
+              "Dark:2620",
+              "Dark:223",
+              "Dark:2754",
+              "Dark:723",
+              "Dark:1291",
+              "Dark:1061",
+              "Dark:60"
+            ],
+            "start": "Dark:682",
+            "opening": "Beginne bei •Death Star: War Room. Fange Characters und gib sie einer Trooper-Eskorte. Hypo nutzt einen Captive present für Information oder Drain-Bonus.",
+            "main": "Tractor Beam hält Schiffe mit eingeschlossener Besatzung. Besieged trennt die Kampfgruppen. We Have A Prisoner fängt nach dem Forfeit; Spice Mines beendet die Eskorte auf Kessel.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Davin Felth bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -2485,7 +2737,7 @@
             "description": "Underworld-Characters stören die Rebellen. Hem Dazon sammelt Salz und Greedo bedroht Schmuggler."
           },
           "strategy": {
-            "start": "Bluffs lockt mit verdeckten Karten; Docking Bay und War Room sichern Force.",
+            "start": "Bevorzugter geprüfter Einstieg: •Death Star: War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Underworld-Characters stören die Rebellen. Hem Dazon sammelt Salz und Greedo bedroht Schmuggler.",
             "tactics": "Dark Waters ermöglicht Dianoga weitere Habitate: beachte Pflichtangriffe auch auf eigene Figuren. Bluffs verstärkt Drains, kann aber in deiner Deploy Phase aufgedeckt werden."
           },
@@ -2735,7 +2987,27 @@
               "id": "Dark:1815",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Bluffs und Schatten",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Dark:1126",
+              "Dark:1073",
+              "Dark:729",
+              "Dark:634",
+              "Dark:1061",
+              "Dark:60",
+              "Dark:1027",
+              "Dark:406"
+            ],
+            "start": "Dark:682",
+            "opening": "Beginne bei •Death Star: War Room. Underworld-Characters stören die Rebellen. Hem Dazon sammelt Salz und Greedo bedroht Schmuggler.",
+            "main": "Dark Waters ermöglicht Dianoga weitere Habitate: beachte Pflichtangriffe auch auf eigene Figuren. Bluffs verstärkt Drains, kann aber in deiner Deploy Phase aufgedeckt werden.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Dathcha bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2744,7 +3016,7 @@
             "description": "Getarnte Droiden blockieren Drains, während Garindan Verstärkung holt und Scanning Crew die gegnerische Hand angreift."
           },
           "strategy": {
-            "start": "Der Death Star War Room sorgt für Force. Beginne bei Docking Bay 94, wenn Garindan und deine Kampfgruppe früh auf Tatooine eingreifen sollen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Death Star: War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Sichere eine Site mit Motti, Yularen und Troopern. 5D6-RA-7 erhält am selben Ort mit Motti oder Yularen zusätzliche Power. Tarnung blockiert Drains, ersetzt aber keine eigene Presence für Kontrolle. U-3PO ist bereits Undercover und sollte zunächst allein einen gegnerischen Drain stören.",
             "tactics": "Garindan senkt bei einem starken gegnerischen Rebel deine Imperial-Deploy-Kosten und kann angrenzende Imperials heranführen. Nutze Informant für kostenlose Reacts neben einem getarnten Spion. Hyperwave Scan schützt Scanning Crew vor Sense und bestraft Hände ab 13 Karten; Monnok kann große Hände ebenfalls reduzieren. U-3PO erhöht in einem Battle die Light-Side-Power: plane ihn nicht als Verstärkung für deine eigene Kampfgruppe ein."
           },
@@ -2878,7 +3150,27 @@
               "id": "Dark:891",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Imperiales Spionagenetz",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:12",
+              "Dark:2659",
+              "Dark:2672",
+              "Dark:1011",
+              "Dark:1308",
+              "Dark:1198",
+              "Dark:2176",
+              "Dark:2216"
+            ],
+            "start": "Dark:682",
+            "opening": "Beginne bei •Death Star: War Room. Sichere eine Site mit Motti, Yularen und Troopern. 5D6-RA-7 erhält am selben Ort mit Motti oder Yularen zusätzliche Power. Tarnung blockiert Drains, ersetzt aber keine eigene Presence für Kontrolle. U-3PO ist bereits Undercover und sollte zunächst allein einen gegnerischen Drain stören.",
+            "main": "Garindan senkt bei einem starken gegnerischen Rebel deine Imperial-Deploy-Kosten und kann angrenzende Imperials heranführen. Nutze Informant für kostenlose Reacts neben einem getarnten Spion. Hyperwave Scan schützt Scanning Crew vor Sense und bestraft Hände ab 13 Karten; Monnok kann große Hände ebenfalls reduzieren. U-3PO erhöht in einem Battle die Light-Side-Power: plane ihn nicht als Verstärkung für deine eigene Kampfgruppe ein.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Stormtrooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2887,7 +3179,7 @@
             "description": "Die drei schwarzen TIEs bilden mit passenden Piloten und Reserve Pilots eine bewegliche Eskorte für die Devastator."
           },
           "strategy": {
-            "start": "Ralltiir senkt die Deploy-Kosten deiner Capital Ships und erlaubt der Devastator kostenlose Hin- und Rückbewegungen. Der War Room ist die sichere Force-Alternative.",
+            "start": "Bevorzugter geprüfter Einstieg: •Death Star: War Room. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Spiele zunächst einen TIE mit passendem Piloten aus. Black 2 mit DS-61-2, Black 3 mit DS-61-3 und Black 4 mit DS-61-4 ergänzen sich; ein Reserve Pilot kann stattdessen einen der drei TIEs unterstützen und Battle Destiny ermöglichen. Unbemannte TIEs zunächst in der Hand halten.",
             "tactics": "Black 4 kann mit Pilot zu einem Battle mit einem anderen TIE reagieren, neben Black 2 oder Black 3 sogar kostenlos. Halte passende Besatzung und Force zurück. Genau zwei eigene Schiffe auf Kiffex bringen einen Power-Bonus; ein drittes Schiff beendet ihn. R3-T6 stärkt ein Capital Ship, während Tractor Beam gegnerische Schiffe nach einem Battle festsetzen kann. Berechne vor Tallon Roll die sichtbaren Werte und halte Evader für Verluste bereit."
           },
@@ -3025,7 +3317,27 @@
               "id": "Dark:1282",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Schwarze Eskorte",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:247",
+              "Dark:790",
+              "Dark:249",
+              "Dark:791",
+              "Dark:250",
+              "Dark:792",
+              "Dark:2094",
+              "Dark:1999"
+            ],
+            "start": "Dark:682",
+            "opening": "Beginne bei •Death Star: War Room. Spiele zunächst einen TIE mit passendem Piloten aus. Black 2 mit DS-61-2, Black 3 mit DS-61-3 und Black 4 mit DS-61-4 ergänzen sich; ein Reserve Pilot kann stattdessen einen der drei TIEs unterstützen und Battle Destiny ermöglichen. Unbemannte TIEs zunächst in der Hand halten.",
+            "main": "Black 4 kann mit Pilot zu einem Battle mit einem anderen TIE reagieren, neben Black 2 oder Black 3 sogar kostenlos. Halte passende Besatzung und Force zurück. Genau zwei eigene Schiffe auf Kiffex bringen einen Power-Bonus; ein drittes Schiff beendet ihn. R3-T6 stärkt ein Capital Ship, während Tractor Beam gegnerische Schiffe nach einem Battle festsetzen kann. Berechne vor Tallon Roll die sichtbaren Werte und halte Evader für Verluste bereit.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •DS-61-3 bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -3034,7 +3346,7 @@
             "description": "Jawas und Reegesk verwerten verlorene Ausrüstung; Sandcrawler und ihr Innenraum bilden einen geschützten Stützpunkt."
           },
           "strategy": {
-            "start": "Beginne im Jawa Camp oder bei Docking Bay 94 und erweitere deine Tatooine-Reihe. Der Droid Junkheap ist keine freie Starting Location: spiele ihn später an deinen Sandcrawler.",
+            "start": "Bevorzugter geprüfter Einstieg: •Tatooine: Jawa Camp. Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Bringe günstige Jawas und einen Sandcrawler ins Spiel. Droid Junkheap gibt deinen Jawas im Innenraum mehr Forfeit; seine Figuren sind vom Außengelände getrennt. Erweitere draußen eine echte Kampfgruppe mit Troopern und Felth, statt dich nur auf niedriges Jawa-Power zu verlassen.",
             "tactics": "Reegesk kann für verlorene Force passende Fahrzeuge, Droiden, Waffen oder Devices aus dem gegnerischen Lost Pile übernehmen. Restraining Bolt und Caller ermöglichen zusätzlichen Droidendiebstahl. Magnetic Suction Tube versetzt Figuren in den Innenraum oder auf die Used Pile ihres Besitzers. Dathcha und Jawa Pack benötigen Force von beiden Spielern; spare sie für passende Gelegenheiten. Beim Jawa-Blaster kann Destiny 0 Waffe und Schützen kosten."
           },
@@ -3180,7 +3492,27 @@
               "id": "Dark:1770",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Jawa-Schrottmarkt",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Dark:1372",
+              "Dark:2160",
+              "Dark:2075",
+              "Dark:2099",
+              "Dark:347",
+              "Dark:1618",
+              "Dark:643",
+              "Dark:1378"
+            ],
+            "start": "Dark:2454",
+            "opening": "Beginne bei •Tatooine: Jawa Camp. Bringe günstige Jawas und einen Sandcrawler ins Spiel. Droid Junkheap gibt deinen Jawas im Innenraum mehr Forfeit; seine Figuren sind vom Außengelände getrennt. Erweitere draußen eine echte Kampfgruppe mit Troopern und Felth, statt dich nur auf niedriges Jawa-Power zu verlassen.",
+            "main": "Reegesk kann für verlorene Force passende Fahrzeuge, Droiden, Waffen oder Devices aus dem gegnerischen Lost Pile übernehmen. Restraining Bolt und Caller ermöglichen zusätzlichen Droidendiebstahl. Magnetic Suction Tube versetzt Figuren in den Innenraum oder auf die Used Pile ihres Besitzers. Dathcha und Jawa Pack benötigen Force von beiden Spielern; spare sie für passende Gelegenheiten. Beim Jawa-Blaster kann Destiny 0 Waffe und Schützen kosten.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Dathcha bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         }
       ]
     }

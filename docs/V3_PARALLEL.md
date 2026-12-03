@@ -1,6 +1,6 @@
 # V2 erhalten, V3 parallel entwickeln
 
-V2.19.3 unter `v2.html` bleibt die stabile Spielvariante. `v3.html` ist die gekennzeichnete Entwicklungsversion `3.0.0-preview.6`, mit [nachvollziehbaren Force-Drain-Berechnungen](V3_FORCE_DRAIN.md) sowie [Power- und Ability-Erklärungen](V3_COMBAT.md). Die in [V3_TODO.md](../V3_TODO.md) beschriebenen Verbesserungen entstehen anschließend ausschließlich in V3. Der Deckeditor ist zuletzt eingeordnet.
+V2.19.3 unter `v2.html` bleibt die stabile Spielvariante. `v3.html` ist die gekennzeichnete Entwicklungsversion `3.0.0-preview.7`, mit [nachvollziehbaren Force-Drain-Berechnungen](V3_FORCE_DRAIN.md) sowie [Power- und Ability-Erklärungen](V3_COMBAT.md). Die in [V3_TODO.md](../V3_TODO.md) beschriebenen Verbesserungen entstehen anschließend ausschließlich in V3. Der Deckeditor ist zuletzt eingeordnet.
 
 V3 ergänzt die [übersichtliche Kampfansicht](V3_BATTLE.md) mit erklärten Waffenangriffen, kurzen abschaltbaren Animationen und einem gespeicherten Ergebnis: Der Gegner bezahlt automatisch; erst du schließt den Kampf mit „Kampf abschließen“. Immunität und Forfeit zeigen ihre einzelnen Quellkarten, Grenzen und Aufhebungen; „Forfeit erklären“ ist vor einer angebotenen Zahlung verfügbar.
 
@@ -37,6 +37,8 @@ V2.19.3 und V3 `3.0.0-preview.1` wurden als gemeinsames Release **fe66650262f795
 - Es wurden nur 54 neue beziehungsweise geänderte Dateien einschließlich Manifest übertragen. Vorheriger Stand privat gesichert: `/.local/swccg-backups/starwarsccg-before-v3-preview-20261128T150439.tar.gz`, SHA-256 `33086d64ea1f32bc851a4cedc7cbc5e379acb8433491fe0b2eb44abef38e96e4`, Rechte 600. Bestehende Hash-Dateien bleiben erhalten.
 - Private Drucktext-/Git-Pfade sind nicht abrufbar. V2 und V3 enthalten dieselben **16 unterschiedlichen öffentlichen Premiere-Drucktexte**; keine der 308 privaten Transkriptionen wurde ergänzt. Das interne V2-Prüfsummenverzeichnis wird nicht ausgeliefert.
 
-Die Parallelbasis ist damit abgeschlossen. Die in V3_TODO.md ab Abschnitt 1 aufgeführten Spielverbesserungen bleiben offen und werden anschließend in V3 entwickelt; der Deckeditor kommt zuletzt.
+Die Parallelbasis ist damit abgeschlossen. Den aktuellen Umsetzungsstand der weiteren Spielverbesserungen führt V3_TODO.md; der Deckeditor bleibt zuletzt.
 
 Die V3-Kostenansicht erklärt jetzt Ausspiel- und Bewegungspreise aus den bestehenden Rechenwegen. [Bedienung und Abgrenzung](V3_COSTS.md).
+
+V3 ergänzt [96 konkrete Deckpläne und den wählbaren strategischen Gegner](V3_DECKS_BOT.md). Lerngegner, bestehende Spielstile und gespeicherte Partien behalten ihre bisherige Strategie.

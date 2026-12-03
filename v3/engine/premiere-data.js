@@ -282,6 +282,8 @@ const PremiereData = (() => {
     const startingIndices = starts.flatMap(card => cards.flatMap((copy, index) => copy === card ? [index] : []));
     if (format !== undefined && !startingIndices.length) throw error('Mindestens eine Starting Location erforderlich.');
     const deck = {cards, startingIndices};
+    if(definition.botPlan!==undefined){const p=definition.botPlan;if(p?.version!==1||!['ground','space'].includes(p.domain)||!['ground','space','vehicles','training','capture','drain'].includes(p.focus)||!Array.isArray(p.keyCards)||p.keyCards.length>8||p.keyCards.some(id=>!ids.has(id))||!definition.startingLocations.includes(p.start)||!['name','opening','main','fallback'].every(k=>typeof p[k]==='string'&&p[k].trim()))throw error('Ungültiger Bot-Deckplan');deck.botPlan={version:1,domain:p.domain,focus:p.focus,keyCards:[...p.keyCards],start:p.start,name:p.name,opening:p.opening,main:p.main,fallback:p.fallback};}
+
     if (definition.strategy !== undefined) {
       const fields = ['start', 'opening', 'tactics'];
       if (!fields.every(field => typeof definition.strategy?.[field] === 'string' && definition.strategy[field].trim())) {

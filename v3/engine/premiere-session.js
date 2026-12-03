@@ -7670,7 +7670,7 @@ function cardForfeitValueAt(card,side,slot){
  if(card.asleep)return F.set(0,card.v3SleepSource??card,'Schläft: Forfeit 0',card);
  const base=isHoloUnit(card)?printedBattleDestiny(card):card.battleForfeit??(activeCardRules(card,'brainiac').length?state.botHand.length:activeCardRules(card,'septoid').length?card.septoidForfeit??7:(card.forfeit??null)===null?null:card.forfeit*tonnikaFactor(card));
  if(!Number.isFinite(base))return F.add(null,card,'Kein gültiger Forfeit-Wert');
- const printed=card.forfeit??0;F.add(printed,card,'Gedruckter Forfeit');if(base!==printed)F.add(base-printed,card,isHoloUnit(card)?'Hologram: Destiny als Forfeit':card.battleForfeit!==undefined?'Ersetzter Forfeit-Wert':activeCardRules(card,'brainiac').length?'Brainiac: Handkartenzahl':activeCardRules(card,'septoid').length?'Septoid: gewählter Forfeit':'Tonnika Sisters: gedruckter Wert verdoppelt');
+ const printed=card.forfeit??0;F.add(printed,card,Number.isFinite(card.forfeit)?'Gedruckter Forfeit':'Grundwert: Rechenstart 0 für variablen Forfeit');if(base!==printed)F.add(base-printed,card,isHoloUnit(card)?'Hologram: Destiny als Forfeit':card.battleForfeit!==undefined?'Ersetzter Forfeit-Wert':activeCardRules(card,'brainiac').length?'Brainiac: Handkartenzahl':activeCardRules(card,'septoid').length?'Septoid: gewählter Forfeit':'Tonnika Sisters: gedruckter Wert verdoppelt');
  const loc=state.locations[slot];
  let modifier=F.add(card.battleForfeitModifier??0,card,'Gespeicherter Kampfmodifikator')+(hothEnabled()?hothForfeit(card,side,slot):0)+registeredLocationModifier('forfeit',card,side,slot)+deviceCharacterModifier(card,loc,'forfeit')+falconModificationBonus(card,slot,'forfeit');
  modifier+=kashyyykCrewBonus(card,slot,'forfeit');

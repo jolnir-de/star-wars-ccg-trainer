@@ -11,7 +11,7 @@
             "cover": "Light:1466"
           },
           "strategy": {
-            "start": "Sichere zunächst eine Site für Lando und ein zweites Einkommen. Spiele Bespin und den Stadtsektor erst, wenn du sie auch besetzen kannst.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Tibanna Gas Miners aktivieren zusätzliche Force; Beldon’s Eye verdoppelt diese Aktivierung und macht ihren Deploy an Stadt-Sites kostenlos. Halte Kebyc bei deinen Sites, bevor du aus den Wolken drainst.",
             "tactics": "Miners addieren den Drain-Bonus nicht mehrfach. Verteile sie für Einkommen, behalte aber genug Presence gegen den nächsten Angriff. Lando wird stärker, je mehr Cloud-City-Locations du kontrollierst."
           },
@@ -219,7 +219,27 @@
               "id": "Light:377",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Landos Gasgeschäft",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:2592",
+              "Light:217",
+              "Light:1419",
+              "Light:1466",
+              "Light:394",
+              "Light:360",
+              "Light:1593",
+              "Light:2640"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Tibanna Gas Miners aktivieren zusätzliche Force; Beldon’s Eye verdoppelt diese Aktivierung und macht ihren Deploy an Stadt-Sites kostenlos. Halte Kebyc bei deinen Sites, bevor du aus den Wolken drainst.",
+            "main": "Miners addieren den Drain-Bonus nicht mehrfach. Verteile sie für Einkommen, behalte aber genug Presence gegen den nächsten Angriff. Lando wird stärker, je mehr Cloud-City-Locations du kontrollierst.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -229,7 +249,7 @@
             "cover": "Light:1562"
           },
           "strategy": {
-            "start": "Starte an einer Stadt-Site mit Scomp link. Lobot darf ausschließlich als React deployen; plane deine Eröffnung zunächst mit Troopern und dem Wrist Comlink.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Lobot macht Cloud City Troopers an derselben Stadt-Site kostenlos und stärker. Ein Comlink auf einem Charakter erlaubt ihnen, bei passendem Antwortfenster zur bedrohten Site zu reagieren.",
             "tactics": "Halte Force für Reacts frei und bündele die Verteidigung am Scomp link. Gehe erst nach einem erfolgreichen Abwehrkampf zu benachbarten Sites über."
           },
@@ -437,7 +457,25 @@
               "id": "Light:1042",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Lobots Stadtwache",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:1562",
+              "Light:436",
+              "Light:360",
+              "Light:1593",
+              "Light:1466",
+              "Light:2640"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Lobot macht Cloud City Troopers an derselben Stadt-Site kostenlos und stärker. Ein Comlink auf einem Charakter erlaubt ihnen, bei passendem Antwortfenster zur bedrohten Site zu reagieren.",
+            "main": "Halte Force für Reacts frei und bündele die Verteidigung am Scomp link. Gehe erst nach einem erfolgreichen Abwehrkampf zu benachbarten Sites über.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -447,7 +485,7 @@
             "cover": "Light:1593"
           },
           "strategy": {
-            "start": "Wähle eine Site, an der Luke oder Leia früh Presence sichern können. Vermeide zunächst Vader, bis eine passende Waffe oder Antwort bereitliegt.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Courage Of A Skywalker erhöht die Power, entfernt aber Immunität und den Ability-Beitrag zur Battle Destiny. Luke’s Blaster nimmt dem Ziel zeitweise Immunität.",
             "tactics": "Glancing Blow und Higher Ground entscheiden enge Duelle; benutze sie im richtigen Fenster. Mit Obi-Wan und seinem Lichtschwert kannst du einem regulären oder Epic Duel begegnen."
           },
@@ -651,7 +689,27 @@
               "id": "Light:749",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Skywalkers Mut",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:578",
+              "Light:259",
+              "Light:1042",
+              "Light:1593",
+              "Light:1803",
+              "Light:394",
+              "Light:1943",
+              "Light:360"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Courage Of A Skywalker erhöht die Power, entfernt aber Immunität und den Ability-Beitrag zur Battle Destiny. Luke’s Blaster nimmt dem Ziel zeitweise Immunität.",
+            "main": "Glancing Blow und Higher Ground entscheiden enge Duelle; benutze sie im richtigen Fenster. Mit Obi-Wan und seinem Lichtschwert kannst du einem regulären oder Epic Duel begegnen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -661,7 +719,7 @@
             "cover": "Light:360"
           },
           "strategy": {
-            "start": "Beginne bodennah und beschaffe den Falcon samt Pilot. Captain Han darf auf dem Falcon, Hoth oder Cloud City deployen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Captain Han auf dem Falcon liefert zusätzliche Battle Destiny und Maneuver. Punch It! ist eine defensive Antwort bei einem System; Lando und Leia ergänzen die Crew.",
             "tactics": "Nutze den Falcon als mobile Verstärkung. Schau vor einem Start durch Wolken auf den legalen Weg und behalte Force für Hans gegnerischen Destiny-Neuzug."
           },
@@ -865,7 +923,25 @@
               "id": "Light:433",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Falcon-Rettungskommando",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:1966",
+              "Light:360",
+              "Light:1677",
+              "Light:2838",
+              "Light:332",
+              "Light:394"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Captain Han auf dem Falcon liefert zusätzliche Battle Destiny und Maneuver. Punch It! ist eine defensive Antwort bei einem System; Lando und Leia ergänzen die Crew.",
+            "main": "Nutze den Falcon als mobile Verstärkung. Schau vor einem Start durch Wolken auf den legalen Weg und behalte Force für Hans gegnerischen Destiny-Neuzug.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -875,7 +951,7 @@
             "cover": "Light:592"
           },
           "strategy": {
-            "start": "Stelle einen Droiden an eine geschützte Site; C-3PO trägt Hindsight, R2-D2 nutzt R-unit-Devices. Ein Alien mit Ability unter 3 kann Cyborg Construct tragen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Hero Of A Thousand Devices und Hopping Mad suchen passende Unterstützung. Der Cyborg-Speicher schützt bis zu drei Karten, auf Lobot sechs, und erlaubt das Spielen wie aus der Hand.",
             "tactics": "Droiden erzeugen meist keine Presence. Sichere sie mit Charakteren, bevor du Devices installierst; beim Verlust des Speichers gehen gelagerte Karten in deinen Used Pile."
           },
@@ -1091,7 +1167,27 @@
               "id": "Light:749",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Droiden im Untergrund",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:1132",
+              "Light:1157",
+              "Light:1562",
+              "Light:394",
+              "Light:360",
+              "Light:1593",
+              "Light:1466",
+              "Light:2640"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Hero Of A Thousand Devices und Hopping Mad suchen passende Unterstützung. Der Cyborg-Speicher schützt bis zu drei Karten, auf Lobot sechs, und erlaubt das Spielen wie aus der Hand.",
+            "main": "Droiden erzeugen meist keine Presence. Sichere sie mit Charakteren, bevor du Devices installierst; beim Verlust des Speichers gehen gelagerte Karten in deinen Used Pile.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1101,7 +1197,7 @@
             "cover": "Light:2631"
           },
           "strategy": {
-            "start": "Bringe einen Gambler, Smuggler oder Thief an Cloud City. Beginne Sabacc erst mit mindestens zwei Karten in beiden Reserve Decks und ausreichend Life Force.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Lando verändert seinen Sabacc-Gesamtwert um 1; Wild cards und Klone werden getrennt gewählt. Treva kann über gegnerische Käufe zusätzlichen Nachschub ermöglichen.",
             "tactics": "Passen ist endgültig. Ziele auf 11, prüfe den Einsatz und spiele danach mit der zurückkehrenden normalen Hand weiter. Eine perfekte erste Zweierhand gewinnt doppelt."
           },
@@ -1297,7 +1393,24 @@
               "id": "Light:261",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Sabacc und Schmuggler",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:2631",
+              "Light:394",
+              "Light:360",
+              "Light:1593",
+              "Light:1466"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Lando verändert seinen Sabacc-Gesamtwert um 1; Wild cards und Klone werden getrennt gewählt. Treva kann über gegnerische Käufe zusätzlichen Nachschub ermöglichen.",
+            "main": "Passen ist endgültig. Ziele auf 11, prüfe den Einsatz und spiele danach mit der zurückkehrenden normalen Hand weiter. Eine perfekte erste Zweierhand gewinnt doppelt.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1307,7 +1420,7 @@
             "cover": "Light:2779"
           },
           "strategy": {
-            "start": "Sichere eine Stadt-Site und spiele Weather Vane als Rettungsnetz aus. Halte mindestens einen flugfähigen Transporter samt Kapazität bereit.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Ventilation Shaft, Desperate Reach und Fall Of The Legend bewahren Charaktere im passenden Fenster. Captive Pursuit und Captive Fury können bewachte Gefangene befreien.",
             "tactics": "Auf Weather Vane kann nur ein Charakter hängen. Ein neuer Ankömmling kostet den bisherigen; rette ihn rechtzeitig. Unbewachte Carbonit-Gefangene werden durch Kontrolle frei."
           },
@@ -1487,7 +1600,27 @@
               "id": "Light:2217",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Flucht aus der Wolkenstadt",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:717",
+              "Light:923",
+              "Light:377",
+              "Light:376",
+              "Light:2779",
+              "Light:394",
+              "Light:360",
+              "Light:1593"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Ventilation Shaft, Desperate Reach und Fall Of The Legend bewahren Charaktere im passenden Fenster. Captive Pursuit und Captive Fury können bewachte Gefangene befreien.",
+            "main": "Auf Weather Vane kann nur ein Charakter hängen. Ein neuer Ankömmling kostet den bisherigen; rette ihn rechtzeitig. Unbewachte Carbonit-Gefangene werden durch Kontrolle frei.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1497,7 +1630,7 @@
             "cover": "Light:332"
           },
           "strategy": {
-            "start": "Baue Bespin mit dem Stadtsektor auf und bemanne Bright Hope oder Redemption. Haven gehört an ein ausdrücklich genanntes System, beispielsweise Yavin 4.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: Platform 327 (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Bright Hope zieht Piloten und Passagiere durch die Wolken. Redemption setzt medizinische Droiden und Bacta-Patienten günstig ein; Cloud Cars ergänzen die Patrol.",
             "tactics": "Wolkenbewegung kostet normalerweise 1 Force für bis zu zwei Sektoren. Landen ist nur vom niedrigsten, der Systemwechsel nur vom höchsten Sektor erlaubt."
           },
@@ -1697,7 +1830,26 @@
               "id": "Light:717",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Hoffnung über Bespin",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:332",
+              "Light:2073",
+              "Light:426",
+              "Light:394",
+              "Light:360",
+              "Light:1593",
+              "Light:1466"
+            ],
+            "start": "Light:455",
+            "opening": "Beginne bei •Cloud City: Platform 327 (Docking Bay). Bright Hope zieht Piloten und Passagiere durch die Wolken. Redemption setzt medizinische Droiden und Bacta-Patienten günstig ein; Cloud Cars ergänzen die Patrol.",
+            "main": "Wolkenbewegung kostet normalerweise 1 Force für bis zu zwei Sektoren. Landen ist nur vom niedrigsten, der Systemwechsel nur vom höchsten Sektor erlaubt.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit Rebel Trooper bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         }
       ],
       "Dark": [
@@ -1709,7 +1861,7 @@
             "cover": "Dark:287"
           },
           "strategy": {
-            "start": "Beginne mit Boba Fett und seinem Gewehr an einer Site. Halte Gefängnis und einen Transportweg bereit, bevor du Bounty an einen Rebellen legst.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: East Platform (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "We Have A Prisoner und passende Trefferfenster sichern Gefangene. Binders lässt einen geeigneten Jäger weitere Gefangene eskortieren; Slave I transportiert ihn.",
             "tactics": "Bounty zahlt nur, wenn der ursprünglich zugreifende Bounty Hunter selbst liefert. Boba erhöht den Auszahlungswert; ein verlorener oder ausgetauschter Eskorteur unterbricht den Plan."
           },
@@ -1897,7 +2049,27 @@
               "id": "Dark:2603",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Fetts Kopfgeldjagd",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:2754",
+              "Dark:243",
+              "Dark:2278",
+              "Dark:316",
+              "Dark:287",
+              "Dark:634",
+              "Dark:355",
+              "Dark:409"
+            ],
+            "start": "Dark:447",
+            "opening": "Beginne bei •Cloud City: East Platform (Docking Bay). We Have A Prisoner und passende Trefferfenster sichern Gefangene. Binders lässt einen geeigneten Jäger weitere Gefangene eskortieren; Slave I transportiert ihn.",
+            "main": "Bounty zahlt nur, wenn der ursprünglich zugreifende Bounty Hunter selbst liefert. Boba erhöht den Auszahlungswert; ein verlorener oder ausgetauschter Eskorteur unterbricht den Plan.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Jerrol Blendin bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -1907,7 +2079,7 @@
             "cover": "Dark:879"
           },
           "strategy": {
-            "start": "Sichere eine Site mit Vader, bevor du Epic Duel auslegst. Behalte sein Lichtschwert und The Circle Is Now Complete für einen passenden Obi-Wan.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: East Platform (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Epic Duel ist eine optionale Alternative zum regulären Duell. Focused Attack und Glancing-Blow-Antworten verändern die Destiny; Vader’s Cape stärkt seine Battle Destiny.",
             "tactics": "Ein verlorenes Epic Duel entfernt die Figur aus dem Spiel und verursacht zusätzliche Force-Verluste. Prüfe Ability, Lichtschwert und Antwortkarten, bevor du es auslöst."
           },
@@ -2107,7 +2279,27 @@
               "id": "Dark:520",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Vaders Entscheidung",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:879",
+              "Dark:94",
+              "Dark:964",
+              "Dark:2699",
+              "Dark:634",
+              "Dark:287",
+              "Dark:355",
+              "Dark:409"
+            ],
+            "start": "Dark:447",
+            "opening": "Beginne bei •Cloud City: East Platform (Docking Bay). Epic Duel ist eine optionale Alternative zum regulären Duell. Focused Attack und Glancing-Blow-Antworten verändern die Destiny; Vader’s Cape stärkt seine Battle Destiny.",
+            "main": "Ein verlorenes Epic Duel entfernt die Figur aus dem Spiel und verursacht zusätzliche Force-Verluste. Prüfe Ability, Lichtschwert und Antwortkarten, bevor du es auslöst.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Jerrol Blendin bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2117,7 +2309,7 @@
             "cover": "Dark:614"
           },
           "strategy": {
-            "start": "Baue langsam Kontrolle über den Bespin-Stadtsektor und drei Cloud-City-Sites auf. Vermeide Drains aus ungeschützten Einzelfiguren.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: East Platform (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Dark Deal verstärkt Drains, solange seine Kontrollbedingungen bestehen. Tibanna-Miner und Cloud Cars liefern Einkommen und Präsenz; Imperial Decree kann gegnerische eigene Drain-Boni ausschalten.",
             "tactics": "Verteile erst nach gesicherter Verteidigung. Verliert eine benötigte Location ihre Kontrolle, bricht der Deal; Luftunterstützung aus dem Stadtsektor stärkt die Bodenkämpfe."
           },
@@ -2325,7 +2517,26 @@
               "id": "Dark:1116",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Ein dunkler Deal",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:614",
+              "Dark:425",
+              "Dark:1268",
+              "Dark:634",
+              "Dark:287",
+              "Dark:355",
+              "Dark:409"
+            ],
+            "start": "Dark:447",
+            "opening": "Beginne bei •Cloud City: East Platform (Docking Bay). Dark Deal verstärkt Drains, solange seine Kontrollbedingungen bestehen. Tibanna-Miner und Cloud Cars liefern Einkommen und Präsenz; Imperial Decree kann gegnerische eigene Drain-Boni ausschalten.",
+            "main": "Verteile erst nach gesicherter Verteidigung. Verliert eine benötigte Location ihre Kontrolle, bricht der Deal; Luftunterstützung aus dem Stadtsektor stärkt die Bodenkämpfe.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Jerrol Blendin bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2335,7 +2546,7 @@
             "cover": "Dark:1465"
           },
           "strategy": {
-            "start": "Setze Lando an einer sicheren Stadt-Site ein und behalte die Hand für Sabacc und Interrupt-Antworten flexibel.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: East Platform (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Sabacc kann wertvolle Waffen, Devices oder Fighter als Einsatz gewinnen. Projective Telepathy zwingt den Gegner im passenden Fenster zu zahlen oder seine Aktion abzubrechen.",
             "tactics": "Der gegnerische Light-Lando darf diese Version ablösen. Spiele deshalb nicht alle Ressourcen allein auf Lando und sichere einen zweiten Presence-Träger."
           },
@@ -2527,7 +2738,25 @@
               "id": "Dark:2603",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Landos falsches Spiel",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:1957",
+              "Dark:1465",
+              "Dark:634",
+              "Dark:287",
+              "Dark:355",
+              "Dark:409"
+            ],
+            "start": "Dark:447",
+            "opening": "Beginne bei •Cloud City: East Platform (Docking Bay). Sabacc kann wertvolle Waffen, Devices oder Fighter als Einsatz gewinnen. Projective Telepathy zwingt den Gegner im passenden Fenster zu zahlen oder seine Aktion abzubrechen.",
+            "main": "Der gegnerische Light-Lando darf diese Version ablösen. Spiele deshalb nicht alle Ressourcen allein auf Lando und sichere einen zweiten Presence-Träger.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Jerrol Blendin bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2537,7 +2766,7 @@
             "cover": "Dark:379"
           },
           "strategy": {
-            "start": "Sichere die Carbonite Chamber und bringe Ugnaughts, Ugloste und die Console dorthin. Erst danach lohnt ein riskanter Gefangenen-Transport.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: East Platform (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Carbon-Freezing benötigt einen gefangenen Rebellen; Ugnaughts, Ugloste, Console und Chamber verändern die Destiny. All Too Easy reagiert auf Luke, der gerade getroffen werden würde.",
             "tactics": "Ein gefrorener Gefangener hat Power und Ability 0. Bewache ihn und halte die Chamber unter Kontrolle; der Gegner kann Freeze dort bei eigener Kontrolle abbrechen."
           },
@@ -2737,7 +2966,27 @@
               "id": "Dark:2770",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Karbonit-Protokoll",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:379",
+              "Dark:2662",
+              "Dark:2661",
+              "Dark:87",
+              "Dark:634",
+              "Dark:287",
+              "Dark:355",
+              "Dark:409"
+            ],
+            "start": "Dark:447",
+            "opening": "Beginne bei •Cloud City: East Platform (Docking Bay). Carbon-Freezing benötigt einen gefangenen Rebellen; Ugnaughts, Ugloste, Console und Chamber verändern die Destiny. All Too Easy reagiert auf Luke, der gerade getroffen werden würde.",
+            "main": "Ein gefrorener Gefangener hat Power und Ability 0. Bewache ihn und halte die Chamber unter Kontrolle; der Gegner kann Freeze dort bei eigener Kontrolle abbrechen.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Jerrol Blendin bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2747,7 +2996,7 @@
             "cover": "Dark:1320"
           },
           "strategy": {
-            "start": "Sichere Security Tower und einen geeigneten Eskorteur. IT-O hilft beim Druck auf Gefangene, kann selbst aber keine Presence ersetzen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: East Platform (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Interrogation Array, Sonic Bombardment und Aiiii! nutzen geeignete ungefrorene Gefangene. Special Delivery belohnt die Übergabe; Vader’s Bounty verlangt den ursprünglichen Jäger.",
             "tactics": "Gefrorene Gefangene sind keine Verhörziele. Bewache die Türme, damit der Gegner keine Gefangenen befreit und Lando nicht aus dem Security Tower sucht."
           },
@@ -2939,7 +3188,27 @@
               "id": "Dark:2770",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Die Schatten des Turms",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:1320",
+              "Dark:2306",
+              "Dark:2323",
+              "Dark:2697",
+              "Dark:634",
+              "Dark:287",
+              "Dark:1537",
+              "Dark:355"
+            ],
+            "start": "Dark:447",
+            "opening": "Beginne bei •Cloud City: East Platform (Docking Bay). Interrogation Array, Sonic Bombardment und Aiiii! nutzen geeignete ungefrorene Gefangene. Special Delivery belohnt die Übergabe; Vader’s Bounty verlangt den ursprünglichen Jäger.",
+            "main": "Gefrorene Gefangene sind keine Verhörziele. Bewache die Türme, damit der Gegner keine Gefangenen befreit und Lando nicht aus dem Security Tower sucht.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Jerrol Blendin bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         },
         {
           "theme": {
@@ -2949,7 +3218,7 @@
             "cover": "Dark:1817"
           },
           "strategy": {
-            "start": "Baue Bespin und einen Wolkensektor auf. Obsidian 7 und 8 sind dort günstiger und stärker; Cloud Cars besetzen den Luftraum.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: East Platform (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Atmospheric Assault und Fighter Cover verändern Battles in Wolken; TIE Sentry Ships erlaubt passende React-Verstärkung. Piloten ergänzen Schiffe ohne ausreichende Besatzung.",
             "tactics": "Clouds senkt Power und Maneuver von Starships, nicht Cloud Cars. Achte auf den legalen Weg durch die Wolken und halte Force für Reaktionen auf Drains bereit."
           },
@@ -3141,7 +3410,27 @@
               "id": "Dark:1957",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Obsidian-Patrouille",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:162",
+              "Dark:2603",
+              "Dark:425",
+              "Dark:1817",
+              "Dark:634",
+              "Dark:1818",
+              "Dark:2596",
+              "Dark:287"
+            ],
+            "start": "Dark:447",
+            "opening": "Beginne bei •Cloud City: East Platform (Docking Bay). Atmospheric Assault und Fighter Cover verändern Battles in Wolken; TIE Sentry Ships erlaubt passende React-Verstärkung. Piloten ergänzen Schiffe ohne ausreichende Besatzung.",
+            "main": "Clouds senkt Power und Maneuver von Starships, nicht Cloud Cars. Achte auf den legalen Weg durch die Wolken und halte Force für Reaktionen auf Drains bereit.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Jerrol Blendin bezahlbare Presence an einem legalen Ort auf. Suche ein bemanntes Schiff oder eine bezahlbare Kombination mit Pilot; spare bis dahin Force und halte eine sichere Bodenposition."
+          }
         },
         {
           "theme": {
@@ -3151,7 +3440,7 @@
             "cover": "Dark:355"
           },
           "strategy": {
-            "start": "Beginne am Scomp link und sichere eine benachbarte Site. Bewil und Retwin liefern Werkzeuge gegen gegnerische Technik statt blind anzugreifen.",
+            "start": "Bevorzugter geprüfter Einstieg: •Cloud City: East Platform (Docking Bay). Diese Wahl wurde mit getrennten Starthand-Stichproben für Aufbau und Besatzung geprüft. Bei einer Kollision erneut legal wählen.",
             "opening": "Restricted Access verteuert das Überschreiten einer mobilen Kante. Chasm Walkway, Weather Vane und gezielte Verlagerungen verändern, wo Figuren nach einem Treffer landen.",
             "tactics": "Behalte Force für Retwins Fähigkeit und Antwort-Interrupts. Prüfe Ziele und Kosten; nicht jede Karte lässt sich allein durch eine höhere Power überwinden."
           },
@@ -3347,7 +3636,25 @@
               "id": "Dark:2603",
               "count": 1
             }
-          ]
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Bewils Korridorfalle",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:2101",
+              "Dark:355",
+              "Dark:634",
+              "Dark:287",
+              "Dark:409",
+              "Dark:1537"
+            ],
+            "start": "Dark:447",
+            "opening": "Beginne bei •Cloud City: East Platform (Docking Bay). Restricted Access verteuert das Überschreiten einer mobilen Kante. Chasm Walkway, Weather Vane und gezielte Verlagerungen verändern, wo Figuren nach einem Treffer landen.",
+            "main": "Behalte Force für Retwins Fähigkeit und Antwort-Interrupts. Prüfe Ziele und Kosten; nicht jede Karte lässt sich allein durch eine höhere Power überwinden.",
+            "fallback": "Fehlt die Schlüsselkombination, baue mit •Trooper Jerrol Blendin bezahlbare Presence an einem legalen Ort auf. Ziehe bei klarer Unterlegenheit zurück und verstärke einen sicheren Ort. Für teure einsatzfähige Karten Force über Züge ansparen."
+          }
         }
       ]
     }

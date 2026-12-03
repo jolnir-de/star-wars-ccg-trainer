@@ -15,13 +15,14 @@ const PremiereBot = (() => {
   const isStyle = style => typeof style === 'string' && Object.hasOwn(styles, style);
   const profile = view => isStyle(view.style) ? styles[view.style] : styles.balanced;
 
-  function startingLocation(cards, options, fraction, side = 'Dark') {
+  function startingLocation(cards, options, fraction, side = 'Dark', plan) {
+    const preferred=plan?.start?options.flatMap((c,i)=>c?.id===plan.start?[i]:[]):[];if(preferred.length)return preferred[Math.floor(fraction*preferred.length)];
     const ships = cards.filter(card => card.type === 'Starship').length;
     const ground = cards.filter(card => card.type === 'Character' || card.type === 'Vehicle').length;
     const own = side.toLowerCase(), rival = side === 'Dark' ? 'light' : 'dark';
     const score = location => !location ? -Infinity : 2 * (location.icons[own] ?? 0) - (location.icons[rival] ?? 0) * 0.5 +
       (location.subType === 'System' ? Math.min(ships, 12) * 0.22 : Math.min(ground, 18) * 0.1) +
-      (location.locationTags?.includes('Exterior') ? 0.25 : 0);
+      (location.locationTags?.includes('Exterior') ? 0.25 : 0)+(plan?(location.deploySupport??0)*.35+Number(location.id===plan.start)*1.2:0);
     const strongest = Math.max(...options.map(score));
     const tied = options.flatMap((location, index) => score(location) === strongest ? [index] : []);
     return tied[Math.floor(fraction * tied.length)];
@@ -118,7 +119,7 @@ const PremiereBot = (() => {
     }
   }
 
-  function score(view, action) {
+  function legacyScore(view, action) {
     const site = view.sites[action.site];
     if (view.debt) return damage(view, action);
     switch (action.kind) {
@@ -162,6 +163,54 @@ const PremiereBot = (() => {
     }
   }
 
+  // Version 4 receives only the scalar player projection, never live state or piles.
+  function score(view,action){
+    const base=legacyScore(view,action);if(!view.plan)return base;
+    const site=view.sites[action.site],from=view.sites[action.from],plan=view.plan;
+    const key=plan.keyCards.includes(action.card?.id),mode=String(action.mode??'');
+    const spending=['deploy','deployWithPilot','equip','deployDevice','deployTableEffect','deployLocationEffect','move','transport','battle'].includes(action.kind);
+    const keep=(view.hand.length<4?2:0)+profile(view).responseReserve+(view.phase<4&&view.sites.some(s=>s?.own&&s.rival)?1:0);
+    let points=(action.kind==='unitReserveSearch'?2.5+(action.effectValue??0)-cost(view,action,keep):base)+(spending?cost(view,action)-cost(view,action,keep):0);
+    if(['deploy','deployWithPilot'].includes(action.kind)){
+      if(action.unpowered&&!action.crewFollowUp)return -Infinity;
+      if(site?.rival&&site.margin+action.unitPower<-3&&!action.crewFollowUp)return -Infinity;
+      points+=key?2:0;
+      points+=action.domain===plan.domain?1.1:0;
+      if(view.sites.filter(s=>s?.own&&!s.rival).length>0&&site?.own&&!site.rival&&!site.threatened)points-=2.2;
+      if(action.crewFollowUp)points+=1.2;
+    }
+    if(action.kind==='battle'){
+      if(!site?.ownKnown||!site.rivalKnown)return -Infinity;
+      const downside=Math.max(0,site.rivalPower+3*site.rivalDraws-site.ownPower);
+      if(site.margin<1+profile(view).battleThreshold||downside>site.ownForfeit+2)return -Infinity;
+      points-=downside*.7+Number(site.rivalImmune&&site.margin<4)*2;
+    }
+    if(action.kind==='move'||action.kind==='transport'){
+      if(action.unpowersCarrier)return -Infinity;
+      if(action.from!==action.to&&site?.rival&&site.margin+action.unitPower<-2)return -Infinity;
+      if(action.from!==action.to&&from?.rival&&from.margin<-2&&site?.rivalKnown&&!site.rival)points+=4.5;
+      if(action.leavesControl&&!from?.rival&&site?.own&&!site.rival)points-=3;
+      if(site?.rivalKnown&&!site.rival&&!site.own&&action.bringsPresence)points+=1.2;
+      points+=action.deliveryGain??0;
+      if(action.from===action.to&&action.carrierGain>0)points+=2;
+    }
+    if(action.kind==='draw'){
+      if(view.life<=3)return -1;
+      const desired=view.sites.some(s=>s?.own)?5:view.needsDeployAccess&&!(view.extraDraws>0)?Math.max(8,view.hand.length+1):8;
+      if(view.savingForCost>view.force&&view.hand.some(c=>c.type==='Character'||c.type==='Starship')&&view.hand.length>=5)return -1;
+      return view.hand.length<desired&&!savingForResponses(view)?2: -1;
+    }
+    if(['takeFromReserve','finishCardInformation'].includes(action.kind)&&action.card){
+      points+=key?3:0;
+      if(view.hand.filter(unit).length<2&&unit(action.card))points+=2;
+      if(view.plan.domain==='space'&&action.card.pilot)points+=1;
+    }
+    if(['retrieve','searchReserve','unitReserveSearch'].includes(action.kind))points+=1;
+    if(action.kind==='hothAction'&&plan.focus==='training'&&/testAttempt|testDeploy|unitSearch/.test(mode))points+=2;
+    if(action.kind==='custody'||action.kind==='prisonerTransfer')points+=['deliver','imprison'].includes(mode)?2:0;
+    return points;
+  }
+
   function choose(view, actions, required = false) {
     let best = null, bestScore = required ? -Infinity : 0;
     for (const action of actions) {
@@ -184,8 +233,9 @@ const PremiereBot = (() => {
         if (profile(view).controlBonus && guardsControl(site, action.unitPower)) return 'Deploy verstärkt einen kontrollierten Ort in Reichweite gegnerischer Einheiten.';
         if (site?.rival) return 'Deploy verstärkt die eigene Seite an einem umkämpften Ort.';
         if (site?.ownKnown && site.rivalKnown && !site.own && action.bringsPresence) return 'Deploy bringt eigene Presence an einen freien Ort.';
-        return 'Deploy baut die eigene Stellung aus.';
+        return view.plan?'Deploy folgt dem Deckplan „'+view.plan.name+'“: '+(view.plan.keyCards.includes(action.card?.id)?'Schlüsselkarte aufbauen.':'einsatzfähige Presence und Besatzung sichern.'):'Deploy baut die eigene Stellung aus.';
       case 'move': case 'transport': case 'moveSeeker':
+        if(view.plan&&view.sites[action.from]?.margin<-2&&!site?.rival)return 'Rückzug: Einheit aus einem klar unterlegenen Kampfgebiet sichern.';
         if (action.from === action.to) return 'Besatzung angepasst. Die Änderung verbessert den Einsatz der Einheit.';
         if (site?.rival) return 'Bewegung verstärkt einen umkämpften Ort.';
         if (site?.ownKnown && site.rivalKnown && !site.own && action.bringsPresence) return 'Bewegung erschließt einen freien Ort für eigene Presence.';
@@ -221,7 +271,7 @@ const PremiereBot = (() => {
     return '';
   }
 
-  return {startingLocation, choose, styles, isStyle, explain, explainPass};
+  return {startingLocation, choose, score, styles, isStyle, explain, explainPass};
 })();
 
 if (typeof module !== 'undefined') module.exports = PremiereBot;

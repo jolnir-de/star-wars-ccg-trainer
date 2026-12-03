@@ -1,0 +1,19 @@
+import {harness} from './v3-drain-harness.mjs';
+export function matchHarness(){return harness([],true);}
+export function playBotMatch(h,pair,{seed=913,player='Light',style='balanced',maxSteps=2200,timeout=600000,onProgress=()=>{}}={}){h.set('qaMatchTick',onProgress);h.set('qaMatch',{pair,seed,player,style,maxSteps});return JSON.parse(h.run(`(()=>{
+ const q=qaMatch,{pair}=q,format=pair.Light.format,decks={light:pair.Light.deck,dark:pair.Dark.deck};
+ if(!start(q.seed,true,false,decks,35,4,q.player,q.style,format))throw Error('start failed');
+ const chooseStart=()=>{const offers=legalActions(null,playerSide()),preferred=decks[playerSide().toLowerCase()].botPlan?.start,choice=offers.find(a=>a.card?.id===preferred)??offers[0];if(!choice||!performAction(choice))throw Error('start choice failed');};chooseStart();for(let i=0;setupDecks.revealed.collision;i++){if(i>30)throw Error('collision loop');requestAction('retrySetup',playerSide());chooseStart();}if(!requestAction('beginGame',playerSide()))throw Error('begin failed');
+ const stats={seed:q.seed,format,light:pair.Light.id,dark:pair.Dark.id,player:q.player,style:q.style,steps:0,battles:0,drains:0,deploys:0,crew:0,searches:0,missions:0},inventory=()=>{const seen=new Set(),ids=[];function visit(o,k){if(!o||typeof o!=='object'||seen.has(o)||k==='starterDecks')return;seen.add(o);if(o.instanceId)ids.push(o.instanceId);for(const [key,v]of Object.entries(o))visit(v,key);}visit(state);return ids;};
+ for(;stats.steps<q.maxSteps&&!state.gameWinner;stats.steps++){
+  const ids=inventory();if(ids.length!==120||new Set(ids).size!==120)throw Error('Inventory '+ids.length+' '+stats.steps);
+  if(stats.steps%250===0)qaMatchTick({seed:q.seed,steps:stats.steps,phase:state.phase,turn:state.turn});
+  const count=state.game.actions.length;
+  if(V3Battle.blocks()){const a=legalActions(state,playerSide()).find(a=>a.kind==='battleReview');if(!a||!performAction(a))throw Error('review failed');continue;}
+  const own=legalActions(state,playerSide()),rival=legalActions(state,botSide()),forced=!!(PremiereGame.responseWindow(state.game)||state.pendingCardView||state.pendingForceLoss||state.pendingReserveSearch||state.game.timing.pending||state.automatedPending||state.pendingCustody?.length||battleSession||(state.botTurn&&state.phase===4&&own.some(a=>['passSpyMovement','skipSeekerMove'].includes(a.kind))));
+  if(!forced&&state.botTurn){if(!botNextStep())throw Error('bot stalled '+JSON.stringify({step:stats.steps,phase:state.phase,turn:state.turn,botTurn:state.botTurn,active:state.activeSide,side:botSide(),offers:rival.map(a=>({kind:a.kind,args:a.args})),planned:choosePlannedBotAction(rival)}));}
+  else{const actor=own.length?playerSide():botSide(),offers=own.length?own:rival,prior=state.game.playerSide,version=state.game.botStrategyVersion;let a;try{state.game.playerSide=PremiereGame.otherSide(actor);if(actor===q.player)state.game.botStrategyVersion=3;a=forced?botPromptAction(offers):choosePlannedBotAction(offers);}finally{state.game.playerSide=prior;state.game.botStrategyVersion=version;}a??=offers.find(a=>a.kind==='advance')??offers.find(a=>a.kind==='activate')??offers[0];if(!a||!performAction(a))throw Error('no action '+stats.steps+' '+actor+' '+state.phase+' '+state.pendingCardView?.mode+' '+offers.map(a=>a.kind));}
+  for(const a of state.game.actions.slice(count)){if(a.kind==='battle')stats.battles++;if(a.kind==='drain')stats.drains++;if(['deploy','deployWithPilot'].includes(a.kind))stats.deploys++;if(a.kind==='transport')stats.crew++;if(['retrieve','searchReserve','unitReserveSearch'].includes(a.kind))stats.searches++;if(a.kind==='hothAction')stats.missions++;}
+ }
+ const ids=inventory();if(ids.length!==120||new Set(ids).size!==120)throw Error('Final inventory');stats.winner=state.gameWinner;stats.turn=state.turn;stats.cards=ids.length;return JSON.stringify(stats);
+})()`,timeout));}

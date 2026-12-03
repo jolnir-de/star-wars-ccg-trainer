@@ -16,14 +16,14 @@ weaponShot=function(weapon,host,target,defense){
 };
 withShipWeaponResponse=function(frame,finish){
  if(!cloudCityEnabled()||frame.kind!=='weaponTarget'||frame.shot?.weapon.id!=='Light:1603'||!ccPersona(frame.shot.host,'Luke'))return ccWeaponBase.response(frame,finish);
- return ccWeaponBase.response(frame,answer=>{if(!answer?.cancelled)frame.shot.target.cloudCityNoImmunityThrough=state.game.timing.turn;finish(answer);});
+ return ccWeaponBase.response(frame,answer=>{if(!answer?.cancelled){frame.shot.target.cloudCityNoImmunityThrough=state.game.timing.turn;frame.shot.target.v3ImmunityZeroSource=V3Battle.ref(frame.shot.weapon);}finish(answer);});
 };
 applyWeaponResult=function(shot,side,slot,...args){
  const result=ccWeaponBase.result(shot,side,slot,...args);
  if(cloudCityEnabled()&&['Light:428','Dark:427'].includes(shot.weapon?.id)&&['hit','zero'].includes(shot.effect)&&ccEntry(shot.target))shot.target.cloudCityHitCannotAttrition=true;
  return result;
 };
-battleImmunity=function(side,card,slot,...args){return cloudCityEnabled()&&card.cloudCityNoImmunityThrough>=state.game.timing.turn?0:ccWeaponBase.immunity(side,card,slot,...args);};
+battleImmunity=function(side,card,slot,...args){return cloudCityEnabled()&&card.cloudCityNoImmunityThrough>=state.game.timing.turn?V3Protection.set(0,card.v3ImmunityZeroSource??combatSource('Light:1603'),'Waffe hebt Immunität auf'):ccWeaponBase.immunity(side,card,slot,...args);};
 battleDamageAction=function(side,kind,args){
  const x=battleSession,card=kind==='battleForfeit'&&x?.participants[side]?.[args[0]],debt=x?.damage?.debt[side];
  const keep=cloudCityEnabled()&&card&&debt?.hits.includes(card)&&(card.cloudCityHitCannotAttrition||ccEffects('Light:583').length)?debt.attrition:null;

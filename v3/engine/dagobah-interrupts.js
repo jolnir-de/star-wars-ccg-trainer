@@ -91,7 +91,7 @@ function dagoSettleInterrupt(frame,parent){
  if(frame.cancelled){finishPileInterrupt(frame);return;}
  const {side,entry,mode}=frame,enemy=PremiereGame.otherSide(side),own=dagoOwn(side),rival=dagoOwn(enemy),kind=mode.slice(5),done=()=>finishPileInterrupt(frame);
  if(kind==='starshipLevitation'){drawDestinySeries(side,'starshipLevitation',1,0,draws=>{if(draws.length&&PremiereBattle.total(draws)<dagoHighest(side))dagoSearch(side,frame.card,'used',card=>card.type==='Starship',done);else done();});return;}
- if(kind==='doubleMod'){state.dagobahDoubleModTurn=state.game.timing.turn;done();return;}
+ if(kind==='doubleMod'){state.dagobahDoubleModTurn=state.game.timing.turn;state.v3DoubleModSource=V3Battle.ref(frame.card);done();return;}
  if(kind==='search'){
   const filters={any:()=>true,droidDevice:card=>card.subType==='Droid'||card.type==='Device'||card.id==='Light:2352',effect:card=>card.type==='Effect',imperialVisage:card=>card.subType==='Imperial'||card.id==='Dark:2721',interrupt:card=>card.type==='Interrupt',pilotError:card=>['collision!','egregious pilot error'].includes(dagoTitle(card)),darkForces:card=>dagoTitle(card)==='dark forces',yoda:card=>card.id==='Light:2865'};
   dagoSearch(side,frame.card,frame.pileName,filters[frame.filter],()=>{if(frame.retrieval)queueRuleResponse({kind:'dagobahRetrieved',side,amount:1});done();});return;
@@ -133,13 +133,13 @@ function dagoSettleInterrupt(frame,parent){
  if(kind==='saberUsed'){const host=entry.card;host.weapons.splice(host.weapons.indexOf(frame.weapon),1);dagoOwn(frame.weapon.owner??entry.side).used.push(frame.weapon);done();return;}
  if(['relocateShip','noCave','moveCreature','hurl'].includes(kind)){
   const target=entry??dagoEntry(frame.target),owner=target.side;if(detachTableCard(owner,target.slot,target.card))dagoOwn(owner).board[frame.to].push(target.card);
-  if(kind==='noCave'){const slug=dagoSlugForCave(DagobahRules.cave(state.locations[frame.to])?frame.to:target.slot);if(slug)slug.card.dagobahMouthClosed=false;if(target.card.occupants?.some(entry=>PremiereUnits.hasSkill(entry.card,'smuggler'))){target.card.dagobahCaveImmunityUntil=dagoDeadline(side);target.card.dagobahAsteroidProtectionUntil=dagoDeadline(side);target.card.dagobahAsteroidProtection=5;}}
+  if(kind==='noCave'){const slug=dagoSlugForCave(DagobahRules.cave(state.locations[frame.to])?frame.to:target.slot);if(slug)slug.card.dagobahMouthClosed=false;if(target.card.occupants?.some(entry=>PremiereUnits.hasSkill(entry.card,'smuggler'))){target.card.dagobahCaveImmunityUntil=dagoDeadline(side);target.card.v3ImmunitySource=V3Battle.ref(frame.card);target.card.dagobahAsteroidProtectionUntil=dagoDeadline(side);target.card.dagobahAsteroidProtection=5;}}
   if(kind==='hurl'&&parent)parent.hurled=true;done();return;
  }
  if(kind==='crazyDestiny'){entry.card.dagobahCrazyDestiny={side,turn:state.game.timing.turn};done();return;}
  if(kind==='lostRelay'){entry.card.dagobahLostRelayTurn=state.game.timing.turn;done();return;}
  if(kind==='pilotError'){drawDestinySeries(side,'pilotError',1,0,draws=>{if(draws.length&&PremiereBattle.total(draws)-1<frame.targets.length)for(const target of frame.targets)target.card.dagobahDisabledUntil=dagoDeadline(side);done();});return;}
- if(kind==='attackPosition'){entry.card.dagobahMovingToAttackTurn=state.game.timing.turn;entry.card.dagobahNoMoveUntil=state.game.timing.turn;done();return;}
+ if(kind==='attackPosition'){entry.card.dagobahMovingToAttackTurn=state.game.timing.turn;entry.card.v3ImmunitySource=V3Battle.ref(frame.card);entry.card.dagobahNoMoveUntil=state.game.timing.turn;done();return;}
  if(kind==='cancelLandingClaw'){const host=dagoUnits().find(unit=>unit.card.attachments?.includes(entry.card));if(host){dagoReleaseClaw(host.card);host.card.attachments.splice(host.card.attachments.indexOf(entry.card),1);loseOwnedCard(entry.card,entry.card.owner??entry.card.side);}done();return;}
  if(kind==='addAttrition'){(battleSession.attritionDestiny??={Light:0,Dark:0})[side]++;done();return;}
  if(kind==='reduceAttrition'){(battleSession.dagobahAttritionRelief??={Light:0,Dark:0})[side]+=frame.amount;if(battleSession.damage?.debt?.[side])battleSession.damage.debt[side].attrition=Math.max(0,battleSession.damage.debt[side].attrition-frame.amount);done();return;}

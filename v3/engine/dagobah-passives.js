@@ -52,11 +52,11 @@ dagoPowerModifier=function(card,side,slot){
  if(dagoEffects('Light:2089').some(effect=>effect.host===card||effect.target===card))value+=combatTerm(-( 4 ),combatSource('Light:2089'),'Karten-Spieltext','modifierPower');
  return value;
 };
-hothForfeit=function(card,side,slot){let value=dagoPassiveBase.forfeit(card,side,slot);if(!dagobahEnabled())return value;if(characterTraits(card).includes('ugnaught'))for(const [site,loc] of state.locations.entries()){if(loc?.id==='Light:113'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,side,site,cardAbility)===true)value+=2;if(loc?.id==='Dark:112'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true)value--;}
- if(card.subType==='Imperial'&&dagoEffects('Light:2089').some(effect=>effect.host===card||effect.target===card))value-=4;
+hothForfeit=function(card,side,slot){let value=dagoPassiveBase.forfeit(card,side,slot);if(!dagobahEnabled())return value;if(characterTraits(card).includes('ugnaught'))for(const [site,loc] of state.locations.entries()){if(loc?.id==='Light:113'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,side,site,cardAbility)===true)value+=V3Forfeit.add(2,loc,'Kontrolliertes Bespin: Ugnaught-Bonus',site);if(loc?.id==='Dark:112'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true)value+=V3Forfeit.add(-1,loc,'Gegner kontrolliert Bespin: Ugnaught-Abzug',site);}
+ if(card.subType==='Imperial'&&dagoEffects('Light:2089').some(effect=>effect.host===card||effect.target===card))value+=V3Forfeit.add(-4,dagoEffects('Light:2089').find(effect=>effect.host===card||effect.target===card)?.card,'Restraining Order: Imperial-Forfeit -4');
  return value;
 };
-cardForfeitValueAt=((before)=>function(card,side,slot){return dagobahEnabled()&&dagoSetZeroForfeit(card,side,slot)?0:before(card,side,slot);})(cardForfeitValueAt);
+cardForfeitValueAt=((before)=>function(card,side,slot){return dagobahEnabled()&&dagoSetZeroForfeit(card,side,slot)?V3Forfeit.set(0,v3DagoForfeitSource(card,side,slot),'Gegnerischer Pilot am Ort: Forfeit 0',card):before(card,side,slot);})(cardForfeitValueAt);
 battleDamageOptions=function(side){const options=dagoPassiveBase.damageOptions(side);if(!dagobahEnabled())return options;const needa=activeBattleUnits(side).find(card=>card.id==='Dark:366'&&dagoText(card));return needa?options.filter(option=>option.kind!=='battleForfeit'||option.card===needa||option.card.type!=='Character'||option.hit):options;};
 battleDamageAction=function(side,kind,args){
  const x=battleSession,card=kind==='battleForfeit'&&x?.participants[side]?.[args[0]],debt=x?.damage?.debt[side],retain=dagobahEnabled()&&card&&debt?.hits.includes(card)&&dagoEffects('Dark:1934').length?debt.attrition:null;
@@ -130,7 +130,7 @@ dagoUnitOptions=function(side){
  for(const [index,entry] of dagoUnits().entries())if(entry.side===side&&entry.card.id==='Dark:366'&&!entry.unavailable&&dagoText(entry.card))for(const [target,effect] of effects.entries())if(dagoNeedaTarget(effect,entry.card,side))out.push(dagoOption(entry.card,'needaRetarget',[index,target],effect.card.name+' auf Needa umlenken',{resolve(){const original=Number.isInteger(effect.site)?state.locationEffects[effect.site].find(e=>e.card===effect.card):effect;if(original.card.migTarget)original.card.migTarget=entry.card;else original.target=entry.card;return true;}}));
  return out;
 };
-falconModificationBonus=function(card,slot){const amount=dagoFurther.falcon(card,slot);return dagobahEnabled()&&state.dagobahDoubleModTurn===state.game.timing.turn?amount*2:amount;};
+falconModificationBonus=function(card,slot,channel='craftPower'){const amount=dagoFurther.falcon(card,slot,channel);return dagobahEnabled()&&state.dagobahDoubleModTurn===state.game.timing.turn?amount+combatTerm(amount,state.v3DoubleModSource??combatSource('Light:1550'),'Schiffsmodifikation verdoppelt',channel):amount;};
 craftStats=function(card,slot,...rest){const stats=dagoFurther.stats(card,slot,...rest);if(dagobahEnabled()&&state.dagobahDoubleModTurn===state.game.timing.turn){const modifiers=(card.attachments??[]).filter(effect=>effect.id==='Light:2325');for(const effect of modifiers){const rule=effect.hullStat;if(rule==='armor'&&Number.isFinite(stats.armor))stats.armor+=V3CombatTrace.term('armor',2,effect,'Zusätzliche Schiffsmodifikation');else if(Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',2,effect,'Zusätzliche Schiffsmodifikation');}}return stats;};
 moveCharacterFor=function(side,from,index,to,kind){
  const card=dagoOwn(side).board[from]?.[index];
@@ -473,3 +473,5 @@ groupRelocationOptions=function(side){const offers=dagoRelocationHooks.group(sid
 
 const dagoRevolutionBefore=revolutionOptions;
 revolutionOptions=function(side,index){return dagoRevolutionBefore(side,index).filter(slot=>!dagobahEnabled()||state.locations[slot]?.id!=='Dark:2343');};
+
+function v3DagoForfeitSource(card,side,slot){const record=(state.dagobahForfeitSuppression??[]).find(record=>record.target===card.instanceId&&dagoUnits().some(e=>e.card.instanceId===record.source&&e.side!==side&&e.slot===slot&&!e.unavailable&&dagoText(e.card)&&PremiereLocations.presentAt(e,slot)));return record?dagoUnits().find(e=>e.card.instanceId===record.source)?.card:null;}

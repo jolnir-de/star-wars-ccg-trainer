@@ -19,7 +19,7 @@ V3 wird parallel zu V2 entwickelt. V2.19.3 bleibt unter `v2.html` der Standard; 
 - [x] Power und Ability aus den tatsächlichen Rechenschritten erklären: Einheiten, Besatzung, Standorte, globale Quellen, Überschreibungen, Kampfteilnahme und gespeicherte Power-Feststellung. V2/V3 oben auf der Startseite direkt verlinken. [Details](docs/V3_COMBAT.md).
 - [x] Ausspiel- und Bewegungskosten aus den vorhandenen Rechenwegen erklären: Grundkosten, Rabatte, Aufschläge, Quellen, Grenzen, Pilot/Transport, Reacts und getrennte Jawa-Zahlung. [Details](docs/V3_COSTS.md).
 - [x] Waffenabläufe und Attrition aus den tatsächlichen Rechenschritten erklären; übersichtliche Kampfsegmente, abschaltbare Animationen und gespeichertes Ergebnis mit gegnerischen Verlusten bis „Kampf abschließen“. [Details und Quellenumfang](docs/V3_BATTLE.md).
-- [ ] Die verbliebenen Einzelquellen für Erweiterungs-Immunität sowie Forfeit-Modifikatoren ergänzen; tatsächliche Grenzen/Werte werden bereits angezeigt.
+- [x] Einzelquellen für Erweiterungs-Immunität und Forfeit-Modifikatoren ergänzen: Grenzen, nicht kumulative Beiträge, Geräte, Piloten, Jedi-Tests, Aufhebungen, Ersatzwerte und tatsächliche Zahlungen mit anklickbaren Quellkarten.
 - [x] Kombinationen, aufgehobene positive Boni, negative Modifikatoren, beide Spielseiten und Fortsetzen während einer Antwort prüfen.
 
 ## 2. Vorhandene Decks und Bot-Pläne verbessern

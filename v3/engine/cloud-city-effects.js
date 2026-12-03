@@ -91,7 +91,7 @@ cardPowerModifier=function(card,side,slot,present){let value=ccEffectBase.power(
  return value;
 };
 hothBattlePower=function(side,slot){return ccEffectBase.total(side,slot)+(cloudCityEnabled()&&CloudCityRules.city(state.locations[slot])&&ccEffects('Dark:614',side).length?combatTerm(4,ccEffects('Dark:614',side)[0].card,'Globaler Cloud-City-Bonus','teamPower'):0);};
-battleImmunity=function(side,card,slot,...args){if(cloudCityEnabled()){if(card.cloudCityChasmTurn===state.game.timing.turn)return 0;if(card.attachments?.some(effect=>effect.id==='Dark:2699'&&ccText(effect)))return Math.max(5,ccEffectBase.immunity(side,card,slot,...args));}return ccEffectBase.immunity(side,card,slot,...args);};
+battleImmunity=function(side,card,slot,...args){if(cloudCityEnabled()){if(card.cloudCityChasmTurn===state.game.timing.turn)return V3Protection.set(0,card.v3ImmunityZeroSource??card.v3AbilityPowerSource??combatSource('Light:392'),'Chasm: Immunität aufgehoben');if(card.attachments?.some(effect=>effect.id==='Dark:2699'&&ccText(effect)))return V3Protection.max(ccEffectBase.immunity(side,card,slot,...args),5,card.attachments.find(e=>e.id==='Dark:2699'&&ccText(e)),'Angelegter Effect: Immunität < 5');}return ccEffectBase.immunity(side,card,slot,...args);};
 PremiereUnits.textSuppressed=function(card){return ccEffectBase.text(card)||cloudCityEnabled()&&!!card?.attachments?.some(effect=>effect.id==='Dark:1210'&&!ccEffectBase.text(effect));};
 let ccDestinySuppression=null;
 cardAbility=function(card){return cloudCityEnabled()&&ccDestinySuppression?.has(card)?V3CombatTrace.fixed('ability',card.ability??0,0,card,'Ability während Destiny-Modifikation ausgesetzt'):ccEffectBase.ability(card);};
@@ -103,7 +103,7 @@ battleDestinyDrawCount=function(side,slot,ability,...rest){
 
  return draws;
 };
-cardForfeitValueAt=function(card,side,slot,...args){if(cloudCityEnabled()&&ccEffects('Dark:1201').some(effect=>effect.host===card&&ccUnits().some(entry=>ccPersona(entry.card,'Vader')&&entry.slot===slot&&!entry.unavailable)))return 0;return ccEffectBase.forfeit(card,side,slot,...args);};
+cardForfeitValueAt=function(card,side,slot,...args){if(cloudCityEnabled()&&ccEffects('Dark:1201').some(effect=>effect.host===card&&ccUnits().some(entry=>ccPersona(entry.card,'Vader')&&entry.slot===slot&&!entry.unavailable)) )return V3Forfeit.set(0,ccEffects('Dark:1201').find(effect=>effect.host===card)?.card,'Im Bann von Vader: Forfeit 0',card);return ccEffectBase.forfeit(card,side,slot,...args);};
 forceDrainEffects=function(side,slot){const plan=ccEffectBase.drain(side,slot);if(!plan||!cloudCityEnabled())return plan;const effect=ccEffects('Dark:614',side)[0],rows=CloudCityRules.city(state.locations[slot])&&effect&&!dagoCompleted(PremiereGame.otherSide(side),1)?[V3DrainTrace.term('modifier',2,effect.card,'Globaler Bonus an Cloud-City-Sites')]:[],result=V3DrainTrace.modify(plan,rows);return ccDecree(PremiereGame.otherSide(side))?{...result,modifier:Math.min(0,result.modifier)}:result;};
 hothMovementAllowed=function(side,card,from,to,kind){if(!ccEffectBase.move(side,card,from,to,kind)||!cloudCityEnabled())return !cloudCityEnabled()?ccEffectBase.move(side,card,from,to,kind):false;return !ccEffects('Dark:972').some(effect=>effect.target===card&&to!==effect.site&&ccPlanet(state.locations[to])!==ccPlanet(state.locations[effect.site]));};
 travelOptions=function(card,side,from,to,react=false){
@@ -151,7 +151,7 @@ function ccAutomaticDestiny(side,draw,next){
  const duplicate=ccUnits().find(match)??state.locations.filter(Boolean).map(card=>({card})).find(match)??ccAllEffects().find(match);
  if(!duplicate){next();return;}V3Battle.drawChange(draw,0,ccEffects('Light:392')[0]?.card??ccEffects('Dark:48')[0]?.card,'Chasm / Abyss: Destiny ersetzt durch 0');draw.modifier=0;draw.cloudCityChasm=true;loseOwnedCard(draw.card,side,'destiny');
  if(duplicate.card.type!=='Character'){next();return;}
- duplicate.card.cloudCityChasmTurn=state.game.timing.turn;const owner=duplicate.side??ccOwner(duplicate.card);
+ duplicate.card.cloudCityChasmTurn=state.game.timing.turn;duplicate.card.v3ImmunityZeroSource=V3Battle.ref(ccEffects('Light:392')[0]?.card??ccEffects('Dark:48')[0]?.card);const owner=duplicate.side??ccOwner(duplicate.card);
  ccChoose(owner,draw.card,'Chasm',[{args:['force'],label:'2 Force verlieren'},{args:['character'],card:duplicate.card,label:duplicate.card.name+' verlieren'}],choice=>{if(choice.args[0]==='character'){loseTableCard(owner,duplicate.slot,duplicate.card);next();}else dagoLoss(owner,2,'Chasm / Abyss',next);});
 }
 const ccDestinySettle=PremiereBattle.settle;

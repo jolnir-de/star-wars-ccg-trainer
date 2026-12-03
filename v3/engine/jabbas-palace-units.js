@@ -2,7 +2,7 @@
 const jpAmbassadors=[['Light:1012','saurin',0,2],['Light:1014','snivvian',0,2],['Light:784','kitonak',0,2],['Light:2156','yarkora',2,2],['Light:2247','ishi tib',2,2],['Light:2420','elom',1,1],['Light:1660','musician',0,3],['Dark:1342','whiphid',0,2],['Dark:1862','gamorrean',0,2],['Dark:1928','skrilling',2,1]];
 const jpUnitBase={power:cardPowerModifier,forfeit:cardForfeitValueAt,cost:crewDeployCost,allowed:characterLocationAllowed,stats:craftStats,immunity:battleImmunity,draws:battleDestinyDrawCount,traits:characterTraits,move:hothMovementAllowed,travel:travelOptions,unique:cardUniquenessLimit,escort:PremiereUnits.canEscort,drain:forceDrainEffects,generation:forceFromLocations,text:PremiereUnits.textSuppressed,ability:cardAbility,battleCost:battleInitiationCost};
 function jpTrait(card,trait){return trait==='musician'?characterTraits(card).includes(trait):jpSpecies(card,trait);}
-function jpAmbassadorBonus(card,side,stat){let bonus=0;for(const [id,trait,power,forfeit]of jpAmbassadors)if(card.id!==id&&jpTrait(card,trait)&&jpAtAudience(side,id))bonus+=stat==='power'?combatTerm(power,combatSource(id),'Botschafter in der Audience Chamber'):forfeit;return bonus;}
+function jpAmbassadorBonus(card,side,stat){let bonus=0;for(const [id,trait,power,forfeit]of jpAmbassadors)if(card.id!==id&&jpTrait(card,trait)&&jpAtAudience(side,id))bonus+=stat==='power'?combatTerm(power,combatSource(id),'Botschafter in der Audience Chamber'):V3Forfeit.add(forfeit,v3AudienceSource(side,id),'Botschafter in der Audience Chamber');return bonus;}
 function jpDefending(side,slot){return battleSession?.site===slot&&battleSession.initiator!==side;}
 function jpLocationCost(card,side,loc){
  const slot=state.locations.indexOf(loc);let change=0;
@@ -83,21 +83,21 @@ cardPowerModifier=function(card,side,slot,...args){
 };
 cardForfeitValueAt=function(card,side,slot,...args){let value=jpUnitBase.forfeit(card,side,slot,...args);if(!jpEnabled()||!Number.isFinite(value))return value;
  value+=jpAmbassadorBonus(card,side,'forfeit');const loc=state.locations[slot],planet=sitePlanet(loc),same=PremiereGame.sides.flatMap(s=>ccPresent(s,slot));
- if(card.jpForfeitZeroTurn===state.game.timing.turn)return 0;
- value+=card.jpForfeitTurn===state.game.timing.turn?card.jpForfeitBonus??0:0;
- if(['Light:387','Light:962','Light:1339'].includes(card.id)&&jpAtAudience(side,{'Light:387':'Light:1406','Light:962':'Light:730','Light:1339':'Light:1690'}[card.id]))value+=2;
- if(['Dark:49','Dark:122','Dark:393'].includes(card.id)&&jpAtAudience(side,{'Dark:49':'Dark:1720','Dark:122':'Dark:1922','Dark:393':'Dark:878'}[card.id]))value++;
- if(card.id==='Dark:2628'&&(same.some(c=>jpSpecies(c,'wookiee'))||jpAtAudience(side,'Dark:290')))value++;
- if(card.id==='Dark:1780'&&jpDefending(side,slot)&&jpPalace(loc))value+=2;
- if(card.id==='Dark:2804'&&PremiereLocations.conditions(state,slot,side).night)value+=2;
- if(card.id==='Light:1861'&&(planet==='hoth'||/dining room$/.test(jpTitle(loc))))value+=2;
- if(jpSpecies(card,'tusken raider')&&jpAtAudience(side,'Dark:2488'))value+=2;
- if(jpSpecies(card,'corellian')&&jpAtAudience(side,'Light:1890'))value+=JabbasPalaceRules.nonunique(card)?2:1;
- if(card.type==='Character'&&PremiereUnits.hasSkill(card,'pilot'))value-=2*jpAll(PremiereGame.otherSide(side),'Light:2263').filter(e=>e.slot===slot).length;
- if(card.subType==='Alien'&&card.uniquenessLimit===1&&jpUnits().some(e=>e.slot===slot&&e.card.id==='Light:1945'&&e.card.captured&&side!==e.card.owner))value-=2;
- if(card.subType==='Alien'&&jpAtAudience(side,'Dark:1346')&&card.id!=='Dark:1346')value++;
- if(loc?.id==='Light:1358'&&side===jpSource(slot,'Dark')&&card.id==='Dark:1009')value++;
- return Math.max(0,value);
+ if(card.jpForfeitZeroTurn===state.game.timing.turn)return V3Forfeit.set(0,card.v3ForfeitZeroSource??card,'Fähigkeit setzt Forfeit auf 0',card);
+ value+=card.jpForfeitTurn===state.game.timing.turn?V3Forfeit.penalties(card):0;
+ if(['Light:387','Light:962','Light:1339'].includes(card.id)&&jpAtAudience(side,{'Light:387':'Light:1406','Light:962':'Light:730','Light:1339':'Light:1690'}[card.id]))value+=V3Forfeit.add(2,v3AudienceSource(side,{'Light:387':'Light:1406','Light:962':'Light:730','Light:1339':'Light:1690'}[card.id]),'Unterstützung in Audience Chamber');
+ if(['Dark:49','Dark:122','Dark:393'].includes(card.id)&&jpAtAudience(side,{'Dark:49':'Dark:1720','Dark:122':'Dark:1922','Dark:393':'Dark:878'}[card.id]))value+=V3Forfeit.add(1,v3AudienceSource(side,{'Dark:49':'Dark:1720','Dark:122':'Dark:1922','Dark:393':'Dark:878'}[card.id]),'Unterstützung in Audience Chamber');
+ if(card.id==='Dark:2628'&&(same.some(c=>jpSpecies(c,'wookiee'))||jpAtAudience(side,'Dark:290'))){V3Forfeit.condition(same.find(c=>jpSpecies(c,'wookiee'))??v3AudienceSource(side,'Dark:290'),'Wookiee am Ort oder Bubo in Audience Chamber');value+=V3Forfeit.add(1,card,'Eigener Spieltext mit Wookiee / Bubo');}
+ if(card.id==='Dark:1780'&&jpDefending(side,slot)&&jpPalace(loc))value+=V3Forfeit.add(2,card,'Verteidigt eine Palace-Site');
+ if(card.id==='Dark:2804'&&PremiereLocations.conditions(state,slot,side).night)value+=V3Forfeit.add(2,card,'Nighttime: eigener Forfeit-Bonus');
+ if(card.id==='Light:1861'&&(planet==='hoth'||/dining room$/.test(jpTitle(loc))))value+=V3Forfeit.add(2,card,'Eigener Bonus auf Hoth / im Dining Room');
+ if(jpSpecies(card,'tusken raider')&&jpAtAudience(side,'Dark:2488'))value+=V3Forfeit.add(2,v3AudienceSource(side,'Dark:2488'),'Tusken-Unterstützung in Audience Chamber');
+ if(jpSpecies(card,'corellian')&&jpAtAudience(side,'Light:1890'))value+=V3Forfeit.add(JabbasPalaceRules.nonunique(card)?2:1,v3AudienceSource(side,'Light:1890'),'Corellian-Unterstützung in Audience Chamber');
+ if(card.type==='Character'&&PremiereUnits.hasSkill(card,'pilot'))for(const e of jpAll(PremiereGame.otherSide(side),'Light:2263').filter(e=>e.slot===slot))value+=V3Forfeit.add(-2,e.card,'Pilot-Abzug am Ort');
+ if(card.subType==='Alien'&&card.uniquenessLimit===1&&jpUnits().some(e=>e.slot===slot&&e.card.id==='Light:1945'&&e.card.captured&&side!==e.card.owner))value+=V3Forfeit.add(-2,jpUnits().find(e=>e.slot===slot&&e.card.id==='Light:1945'&&e.card.captured&&side!==e.card.owner)?.card,'Gefangener am Ort: Alien-Abzug');
+ if(card.subType==='Alien'&&jpAtAudience(side,'Dark:1346')&&card.id!=='Dark:1346')value+=V3Forfeit.add(1,v3AudienceSource(side,'Dark:1346'),'Jabba in Audience Chamber');
+ if(loc?.id==='Light:1358'&&side===jpSource(slot,'Dark')&&card.id==='Dark:1009')value+=V3Forfeit.add(1,loc,'Standortbonus für Giran');
+ return V3Forfeit.floor(value);
 };
 craftStats=function(card,slot,...args){const stats=jpUnitBase.stats(card,slot,...args);if(!jpEnabled())return stats;
  for(const {card:crew,role}of card.occupants??[])if(stats.powered&&PremiereUnits.active(crew)&&!crew.asleep&&jpLive(crew)){
@@ -111,12 +111,12 @@ craftStats=function(card,slot,...args){const stats=jpUnitBase.stats(card,slot,..
  return stats;
 };
 battleImmunity=function(side,card,slot,...args){let value=jpUnitBase.immunity(side,card,slot,...args);if(!jpEnabled()||!jpLive(card))return value;
- if(['Light:1945','Dark:188'].includes(card.id))value=Math.max(value,3);if(card.id==='Dark:1346')value=Math.max(value,4);
- if(card.id==='Light:784')value=Math.max(value,jpAll(side).filter(e=>characterTraits(e.card).includes('musician')).length);
- if(card.id==='Light:1447')value=Math.max(value,ccPresent(side,slot).filter(c=>characterTraits(c).includes('musician')).length);
- if(jpAt(side,slot,'Light:128')&&ccPresent(side,slot).some(c=>jpTitle(c)==='vaporator'))value=Math.max(value,3);
- if(state.locations[slot]?.id==='Light:1354'&&side===jpSource(slot,'Dark')&&card.subType==='Alien'&&characterTraits(card).includes('leader'))return Infinity;
- if(card.weapons?.some(w=>w.id==='Dark:764'&&jpLive(w)))value=Math.max(value,5);
+ if(['Light:1945','Dark:188'].includes(card.id))value=V3Protection.max(value,3,card,'Eigener Jabba-Spieltext');if(card.id==='Dark:1346')value=V3Protection.max(value,4,card,'Eigener Jabba-Spieltext');
+ if(card.id==='Light:784')value=V3Protection.max(value,jpAll(side).filter(e=>characterTraits(e.card).includes('musician')).length,card,'Anzahl eigener Musiker auf dem Tisch');
+ if(card.id==='Light:1447')value=V3Protection.max(value,ccPresent(side,slot).filter(c=>characterTraits(c).includes('musician')).length,card,'Anzahl eigener Musiker am Ort');
+ if(jpAt(side,slot,'Light:128')&&ccPresent(side,slot).some(c=>jpTitle(c)==='vaporator'))value=V3Protection.max(value,3,v3PublicSource('Light:128',side,slot),'Vaporator mit Dote am Ort');
+ if(state.locations[slot]?.id==='Light:1354'&&side===jpSource(slot,'Dark')&&card.subType==='Alien'&&characterTraits(card).includes('leader'))return V3Protection.set(Infinity,state.locations[slot],'Site schützt Alien-Leader vollständig');
+ if(card.weapons?.some(w=>w.id==='Dark:764'&&jpLive(w)))value=V3Protection.max(value,5,card.weapons.find(w=>w.id==='Dark:764'&&jpLive(w)),'Angelegte Waffe: Immunität < 5');
  return value;
 };
 characterTraits=function(card){const out=jpUnitBase.traits(card);if(jpEnabled()&&card.id==='Dark:1862'&&jpEntry(card)&&ccPresent(ccOwner(card),jpEntry(card).slot).some(c=>c!==card&&jpSpecies(c,'gamorrean')))return [...new Set([...out,'leader'])];return out;};

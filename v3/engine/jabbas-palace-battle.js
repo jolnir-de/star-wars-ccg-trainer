@@ -57,5 +57,5 @@ hothDestinyTriggers=function(side,draw,next,kind){
  const bg=jpHas(side,'Light:230')&&jpHologram(draw.card)&&['battle','weapon'].includes(kind);
  if(bg)jpChoose(side,jpAll(side,'Light:230')[0].card,'HoloDestiny',[{args:[0],label:'Destiny unverändert'},{args:[2],label:'Destiny +2'}],choice=>{V3Battle.drawChange(draw,draw.value+choice.args[0],jpAll(side,'Light:230')[0].card,'Hologramm: gewählter Destiny-Bonus');jpBattleBase.triggers(side,draw,next,kind);});else jpBattleBase.triggers(side,draw,next,kind);
 };
-battleImmunity=function(side,card,slot,...args){if(jpEnabled()&&ccEffects('Light:1218',side).some(e=>e.host===card)&&sitePlanet(state.locations[slot])==='tatooine')return Infinity;return jpBattleBase.immunity(side,card,slot,...args);};
+battleImmunity=function(side,card,slot,...args){if(jpEnabled()&&ccEffects('Light:1218',side).some(e=>e.host===card)&&sitePlanet(state.locations[slot])==='tatooine')return V3Protection.set(Infinity,ccEffects('Light:1218',side).find(e=>e.host===card).card,'Effect auf Tatooine: vollständige Immunität');return jpBattleBase.immunity(side,card,slot,...args);};
 cardPowerModifier=function(card,...args){let n=jpBattleBase.power(card,...args);if(jpEnabled()&&card.jpMindscan?.battle===ccBattleKey())n+=combatTerm(card.jpMindscan.power,card,'Bane Malar: kopierte Power');return n;};

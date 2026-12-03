@@ -23,7 +23,7 @@ cardPowerModifier=function(card,...args){return jpWithMindscans(()=>jpMindscanBa
 const jpMindscanTraits=characterTraits;
 characterTraits=function(card){return card?.jpPrintedTraits??jpMindscanTraits(card);};
 const jpMindscanImmunity=battleImmunity;
-battleImmunity=function(side,card,...args){const value=jpWithMindscans(()=>jpMindscanImmunity(side,card,...args));return jpEnabled()&&(card.id==='Dark:188'||card.jpRuleOriginalId==='Dark:188')?Math.max(3,value):value;};
+battleImmunity=function(side,card,...args){const value=jpWithMindscans(()=>jpMindscanImmunity(side,card,...args));return jpEnabled()&&(card.id==='Dark:188'||card.jpRuleOriginalId==='Dark:188')?V3Protection.max(value,3,card,'Bane Malar: eigener Mindestschutz < 3'):value;};
 const jpMindscanForfeit=cardForfeitValueAt,jpMindscanMove=hothMovementAllowed;
 cardForfeitValueAt=function(...args){return jpWithMindscans(()=>jpMindscanForfeit(...args));};
 hothMovementAllowed=function(...args){return jpWithMindscans(()=>jpMindscanMove(...args));};

@@ -110,12 +110,12 @@ function hothFreeDeploy(card,side) {
 }
 function hothForfeit(card,side,slot) {
  let bonus=0;
- if(card.type==='Character'&&sitePlanet(state.locations[slot])==='hoth'&&card.attachments?.some(item=>item.id==='Light:1165'&&!PremiereUnits.textSuppressed(item)))bonus++;
+ if(card.type==='Character'&&sitePlanet(state.locations[slot])==='hoth'&&card.attachments?.some(item=>item.id==='Light:1165'&&!PremiereUnits.textSuppressed(item)))bonus+=V3Forfeit.add(1,card.attachments.find(e=>e.id==='Light:1165'&&!PremiereUnits.textSuppressed(e)),'Hoth Survival Gear');
  if(PremiereUnits.bountyHunter(card)&&state.locations.some((_,site)=>PremiereLocations.ruleAt(state,site,PremiereGame.otherSide(side),'hothHunterForfeit')&&
-   PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true))bonus-=2;
+   PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true))bonus+=V3Forfeit.add(-2,state.locations.find((_,site)=>PremiereLocations.ruleAt(state,site,PremiereGame.otherSide(side),'hothHunterForfeit')&&PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true),'Kontrollierte Hoth-Site: Bounty-Hunter-Abzug');
  if(card.type==='Character'&&card.id!=='Light:498'&&/rogue squadron/i.test(card.lore??'')&&
    ['pilot','gunner'].some(trait=>PremiereUnits.hasSkill(card,trait)||characterTraits(card).includes(trait))&&
-   sitePlanet(state.locations[slot])==='hoth'&&PremiereLocations.entries(state,side).some(entry=>entry.slot===slot&&!entry.unavailable&&entry.card.id==='Light:498'&&!PremiereUnits.textSuppressed(entry.card)))bonus++;
+   sitePlanet(state.locations[slot])==='hoth'&&PremiereLocations.entries(state,side).some(entry=>entry.slot===slot&&!entry.unavailable&&entry.card.id==='Light:498'&&!PremiereUnits.textSuppressed(entry.card)))bonus+=V3Forfeit.add(1,v3PublicSource('Light:498',side,slot,e=>!e.unavailable&&!PremiereUnits.textSuppressed(e.card)),'Rogue-Squadron-Unterstützung auf Hoth');
  return bonus;
 }
 function hothBattlePower(side,slot){
@@ -139,9 +139,9 @@ function hothDrainModifier(side,slot){return V3DrainTrace.sum(hothDrainTerms(sid
 function hothImmunity(side,card,slot,limit) {
  if(card.hothDeltaTurn===state.game.timing.turn)return V3Protection.set(Infinity,card.v3DeltaPowerSource??card,'Delta Squadron: Attrition-Immunität');
  if(card.id==='Light:2004')return limit;
- if(PremiereUnits.capital(card)&&card.occupants?.some(entry=>entry.card.id==='Light:2004'&&PremiereUnits.active(entry.card)&&!PremiereUnits.textSuppressed(entry.card)))limit=V3Protection.max(limit,3,card.occupants?.find(e=>e.card.id==='Light:2004')?.card,'R5-M2 im Capital Ship');
+ if(PremiereUnits.capital(card)&&card.occupants?.some(entry=>entry.card.id==='Light:2004'&&PremiereUnits.active(entry.card)&&!PremiereUnits.textSuppressed(entry.card)))limit=V3Protection.max(limit,3,card.occupants?.find(e=>e.card.id==='Light:2004'&&PremiereUnits.active(e.card)&&!PremiereUnits.textSuppressed(e.card))?.card,'R5-M2 im Capital Ship');
  if(card.attachments?.some(item=>item.id==='Light:811'&&!PremiereUnits.textSuppressed(item))&&isSite(state.locations[slot])&&sitePlanet(state.locations[slot]))limit=V3Protection.max(limit,3,card.attachments?.find(e=>e.id==='Light:811'),'Angelegter Schutz-Effect');
- if(card.id==='Light:1665'&&hothEffects('Light:889',side).some(effect=>sitePlanet(state.locations[effect.site])===(sitePlanet(state.locations[slot])??locationGroup(state.locations[slot]))))limit=V3Protection.max(limit,3,hothEffects('Light:889',side)[0]?.card,'Unterstützung an verwandtem Planeten');
+ if(card.id==='Light:1665'&&hothEffects('Light:889',side).some(effect=>sitePlanet(state.locations[effect.site])===(sitePlanet(state.locations[slot])??locationGroup(state.locations[slot]))))limit=V3Protection.max(limit,3,hothEffects('Light:889',side).find(effect=>sitePlanet(state.locations[effect.site])===(sitePlanet(state.locations[slot])??locationGroup(state.locations[slot])))?.card,'Unterstützung an verwandtem Planeten');
  if(card.attachments?.some(item=>item.id==='Dark:692'&&!PremiereUnits.textSuppressed(item))&&limit>0)limit=V3Protection.max(limit,limit+2,card.attachments?.find(e=>e.id==='Dark:692'),'Angelegter Effect: Immunitätsgrenze +2');
  return limit;
 }

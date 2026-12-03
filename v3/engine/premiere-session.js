@@ -770,16 +770,16 @@ function astromechShipRules(card,slot){
  });
 }
 
-function kashyyykCrewBonus(card,slot){
+function kashyyykCrewBonus(card,slot,channel='craftPower'){
  if(card.type!=='Starship'||(currentGame()?.cardRulesVersion??latestCardRulesVersion)<28)return 0;
  const side=card.controller??card.owner??card.side;
  const rule=side&&PremiereLocations.ruleAt(state,slot,side,'kashyyykCrew');
- return rule&&card.occupants?.some(({card:crew})=>PremiereUnits.active(crew)&&!excludedAtBattle(crew,slot)&&characterTraits(crew).includes('wookiee'))?combatTerm(rule.amount,state.locations[slot],'Kashyyyk: Wookiee-Besatzung','craftPower',slot):0;
+ return rule&&card.occupants?.some(({card:crew})=>PremiereUnits.active(crew)&&!excludedAtBattle(crew,slot)&&characterTraits(crew).includes('wookiee'))?combatTerm(rule.amount,state.locations[slot],'Kashyyyk: Wookiee-Besatzung',channel,slot):0;
 }
 
-function falconModificationBonus(card,slot){
+function falconModificationBonus(card,slot,channel='craftPower'){
  if(card.id!=='Light:1677'||!card.occupants?.some(({card,role})=>role==='pilot'&&PremiereUnits.active(card)&&!excludedAtBattle(card,slot)&&/^(han solo|lando calrissian|chewbacca)$/.test(locationTitle(card))))return 0;
- const sources=(card.attachments??[]).flatMap(effect=>activeCardRules(effect,'falconModification').map(rule=>({effect,amount:rule.amount}))),amount=Math.max(0,...sources.map(s=>s.amount));return combatTerm(amount,sources.find(s=>s.amount===amount)?.effect,'Falcon-Modifikation','craftPower');
+ const sources=(card.attachments??[]).flatMap(effect=>activeCardRules(effect,'falconModification').map(rule=>({effect,amount:rule.amount}))),amount=Math.max(0,...sources.map(s=>s.amount));return combatTerm(amount,sources.find(s=>s.amount===amount)?.effect,'Falcon-Modifikation',channel);
 }
 
 function movementRestriction(card){
@@ -1454,30 +1454,30 @@ function matchesRegisteredTarget(card,target){
 function registeredLocationModifier(event,card,side,slot){
  const version=currentGame()?.cardRulesVersion??latestCardRulesVersion;
  return PremiereLocations.ruleEntriesAt(state,slot,side,event).filter(({rule})=>version>=(rule.since??(rule.legacy?0:1))&&matchesRegisteredTarget(card,rule.targets))
-  .reduce((sum,{rule,card:source,slot:at,via})=>sum+(event==='power'?combatTerm(rule.amount,source,'Standort-Spieltext','modifierPower',at):rule.amount),0);
+  .reduce((sum,{rule,card:source,slot:at,via})=>sum+(event==='power'||event==='forfeit'?combatTerm(rule.amount,source,'Standort-Spieltext',event==='forfeit'?'forfeit':'modifierPower',at):rule.amount),0);
 }
 
-function deviceCharacterModifier(card,loc){
+function deviceCharacterModifier(card,loc,channel='modifierPower'){
  const region=loc?(isSite(loc)?sitePlanet(loc):isSystem(loc)?locationGroup(loc):null):null;
  const devices=(card.attachments??[]).flatMap(device=>activeCardRules(device,'device').map(rule=>({device,bonus:rule.bonus}))),bonuses=new Set(devices.map(d=>d.bonus));
- return (bonuses.has('tatooine-belt')&&region==='tatooine'?combatTerm(2,devices.find(d=>d.bonus==='tatooine-belt').device,'Belt auf Tatooine'):0)+(bonuses.has('stormtrooper-belt')?combatTerm(region==='death star'?2:1,devices.find(d=>d.bonus==='stormtrooper-belt').device,'Stormtrooper Belt'):0);
+ return (bonuses.has('tatooine-belt')&&region==='tatooine'?combatTerm(2,devices.find(d=>d.bonus==='tatooine-belt').device,'Belt auf Tatooine',channel):0)+(bonuses.has('stormtrooper-belt')?combatTerm(region==='death star'?2:1,devices.find(d=>d.bonus==='stormtrooper-belt').device,'Stormtrooper Belt',channel):0);
 }
 
-function registeredCharacterModifier(event,card,slot){
+function registeredCharacterModifier(event,card,slot,channel='modifierPower'){
  const region=sitePlanet(state.locations[slot]);
  if(!region||card.type!=='Character')return 0;
  const rules=activeCardRules(card,event);
  if(!rules.length)return 0;
  return rules.reduce((total,rule)=>{
-  if(rule.outsideRegion)return total+(region!==rule.outsideRegion?combatTerm(rule.amount,card,'Spieltext außerhalb der Region'):0);
+  if(rule.outsideRegion)return total+(region!==rule.outsideRegion?combatTerm(rule.amount,card,'Spieltext außerhalb der Region',channel):0);
   if(rule.companions){
    const companion=PremiereGame.sides.some(side=>PremiereLocations.entries(state,side).some(entry=>
     entry.slot===slot&&!entry.unavailable&&rule.companions.includes(entry.card.id)))||
     PremiereLocations.effectsAt(state,slot).some(effect=>rule.companions.includes(effect.card.id));
-   return total+(companion?combatTerm(rule.amount,card,'Spieltext mit Begleitkarte'):0);
+   return total+(companion?combatTerm(rule.amount,card,'Spieltext mit Begleitkarte',channel):0);
   }
   if(rule.eachPresent&&PremiereLocations.present(state,card,slot)){
-   return total+combatTerm(rule.amount*PremiereGame.sides.flatMap(side=>PremiereLocations.presentCards(state,side,slot)).filter(unit=>unit!==card&&matchesRegisteredTarget(unit,rule.eachPresent)).length,card,'Spieltext je anwesender Karte');
+   return total+combatTerm(rule.amount*PremiereGame.sides.flatMap(side=>PremiereLocations.presentCards(state,side,slot)).filter(unit=>unit!==card&&matchesRegisteredTarget(unit,rule.eachPresent)).length,card,'Spieltext je anwesender Karte',channel);
   }
   return total;
  },0);
@@ -3585,7 +3585,7 @@ function settleDarkHours(card,site){
   drawDestinySeries(side,'darkHours',1,0,draws=>{
    const destiny=draws.find(draw=>!draw.cancelled)?.value;
    if(Number.isFinite(destiny)&&destiny>cardAbility(target)){
-    target.asleep=true;
+    target.asleep=true;target.v3SleepSource=V3Battle.ref(card);
     (state.sleepingCharacters??=new Map()).set(target,through);
     log(target.name+' schläft durch '+card.name+'.');
    }
@@ -3775,14 +3775,14 @@ function wearingUtinniGear(card,mission){
  return !!card?.attachments?.some(item=>locationEffectRule(item)?.mission===mission);
 }
 
-function utinniGearBonus(card,slot){
+function utinniGearBonus(card,slot,channel='modifierPower'){
  const source=mission=>card.attachments?.find(item=>locationEffectRule(item)?.mission===mission);
- return (wearingUtinniGear(card,'plastoid-armor')?combatTerm(2,source('plastoid-armor'),'Plastoid Armor'):0)+(wearingUtinniGear(card,'breath-mask')&&sitePlanet(state.locations[slot])==='tatooine'?combatTerm(2,source('breath-mask'),'Breath Mask auf Tatooine'):0);
+ return (wearingUtinniGear(card,'plastoid-armor')?combatTerm(2,source('plastoid-armor'),'Plastoid Armor',channel):0)+(wearingUtinniGear(card,'breath-mask')&&sitePlanet(state.locations[slot])==='tatooine'?combatTerm(2,source('breath-mask'),'Breath Mask auf Tatooine',channel):0);
 }
 
-function lukeUtinniPenalty(card){
+function lukeUtinniPenalty(card,channel='modifierPower'){
  if(!targetedUtinniEffects(card).some(effect=>effect.card.id==='Dark:1599'))return 0;
- const value=locationTitle(card)==='luke skywalker'?3:1;combatTerm(-value,targetedUtinniEffects(card).find(effect=>effect.card.id==='Dark:1599')?.card,'Luke-Utinni-Abzug');return value;
+ const value=locationTitle(card)==='luke skywalker'?3:1;combatTerm(-value,targetedUtinniEffects(card).find(effect=>effect.card.id==='Dark:1599')?.card,'Luke-Utinni-Abzug',channel);return value;
 }
 
 function juriDestination(loc){
@@ -3857,9 +3857,9 @@ function lateralDamage(card){
  return card.type==='Starship'&&targetedUtinniEffects(card).some(effect=>effect.card.id==='Dark:1480');
 }
 
-function tacticalPenalty(card){
+function tacticalPenalty(card,channel='tacticalPower'){
  if(!targetedUtinniEffects(card).some(effect=>effect.card.id==='Dark:2397'))return 0;
- const value=locationTitle(card)==='leia organa'?3:2;combatTerm(-value,targetedUtinniEffects(card).find(effect=>effect.card.id==='Dark:2397')?.card,'Tactical-Effect','tacticalPower');return value;
+ const value=locationTitle(card)==='leia organa'?3:2;combatTerm(-value,targetedUtinniEffects(card).find(effect=>effect.card.id==='Dark:2397')?.card,'Tactical-Effect',channel);return value;
 }
 
 function lateralRepairOptions(side){
@@ -7514,8 +7514,8 @@ function applyWeaponResult(shot,opponent,slot){
  }else if(shot.effect==='destroy'||!x){
   loseTableCard(opponent,slot,target);
  }else{
-  if(Number.isFinite(shot.forfeitReplacement))(x.droidHitForfeits??=new Map()).set(target,shot.forfeitReplacement);
-  if(shot.effect==='zero')(x.zeroForfeit??=[]).push(target);
+  if(Number.isFinite(shot.forfeitReplacement)){(x.droidHitForfeits??=new Map()).set(target,shot.forfeitReplacement);target.v3ForfeitReplacementSource=V3Battle.ref(shot.v3RedirectSource??shot.weapon);}
+  if(shot.effect==='zero'){(x.zeroForfeit??=[]).push(target);target.v3WeaponForfeitZeroSource=V3Battle.ref(shot.weapon);}
   const roots=PremiereGame.zones(state,opponent).board[slot];
   const index=roots.indexOf(target);
   const hits=((x.hitUnits??={Light:[],Dark:[]})[opponent]);
@@ -7607,11 +7607,11 @@ function battleImmunity(side,card,slot=battleSession.site,members=activeBattleUn
   !excludedAtBattle(entry.card,slot)).map(entry=>locationTitle(entry.card));
  if(!PremiereUnits.textSuppressed(card)&&craftStats(card,slot).powered){
   const pilotRules=activeCardRules(card,'pilotAttritionImmunity').filter(rule=>pilots.some(name=>name===rule.pilot||name.startsWith(rule.pilot+' ')||hothEnabled()&&rule.persona&&name.includes(rule.persona)));
-  for(const rule of pilotRules)limit=V3Protection.max(limit,rule.below,card,'Schiffsregel: passender Pilot');
+  for(const rule of pilotRules){V3Protection.condition((card.occupants??[]).find(e=>e.role==='pilot'&&PremiereUnits.active(e.card)&&!excludedAtBattle(e.card,slot)&&(locationTitle(e.card)===rule.pilot||locationTitle(e.card).startsWith(rule.pilot+' ')||hothEnabled()&&rule.persona&&locationTitle(e.card).includes(rule.persona)))?.card,'Passender Pilot als Voraussetzung');limit=V3Protection.max(limit,rule.below,card,'Schiffsregel: passender Pilot');}
   if(card.id==='Light:1677'&&pilots.some(name=>/^(han solo|chewbacca|lando calrissian)$/.test(name)))limit=V3Protection.max(limit,5,card,'Passender Pilot im Falcon');
-  if(card.id==='Dark:2700'&&pilots.includes('darth vader'))limit=V3Protection.max(limit,4,card.occupants?.find(e=>locationTitle(e.card)==='darth vader')?.card,'Vader als Pilot');
+  if(card.id==='Dark:2700'&&pilots.includes('darth vader'))limit=V3Protection.max(limit,4,card.occupants?.find(e=>e.role==='pilot'&&PremiereUnits.active(e.card)&&!excludedAtBattle(e.card,slot)&&locationTitle(e.card)==='darth vader')?.card,'Vader als Pilot');
   if(PremiereUnits.capital(card)&&card.occupants?.some(entry=>entry.card.id==='Dark:1989'&&PremiereUnits.active(entry.card)&&
-    !PremiereUnits.textSuppressed(entry.card)&&!excludedAtBattle(entry.card,slot)))limit=V3Protection.max(limit,3,card.occupants?.find(e=>e.card.id==='Dark:1989')?.card,'R1-G4 im Capital Ship');
+    !PremiereUnits.textSuppressed(entry.card)&&!excludedAtBattle(entry.card,slot)))limit=V3Protection.max(limit,3,card.occupants?.find(e=>e.card.id==='Dark:1989'&&PremiereUnits.active(e.card)&&!PremiereUnits.textSuppressed(e.card)&&!excludedAtBattle(e.card,slot))?.card,'R1-G4 im Capital Ship');
   for(const rule of astromechShipRules(card,slot))limit=V3Protection.max(limit,rule.below??0,rule.v3Source,'Astromech-Spieltext');
  }
  if(card.id==='Dark:12'&&rules.night&&!PremiereUnits.textSuppressed(card))return V3Protection.set(Infinity,card,'Eigener Spieltext unter Nighttime Conditions');
@@ -7628,7 +7628,7 @@ function battleImmunity(side,card,slot=battleSession.site,members=activeBattleUn
   PremiereUnits.active(unit)&&!PremiereUnits.textSuppressed(unit);
  if((card.type==='Vehicle'||isDroid(card))&&(board?.[slot]??[]).some(mechanic))limit=V3Protection.max(limit,2,(board?.[slot]??[]).find(mechanic),'Mechaniker am Ort');
  if(PremiereUnits.fighter(card)&&isPlanetSystem(site)&&state.locations.some((loc,index)=>loc&&sitePlanet(loc)===locationGroup(site)&&
-   PremiereLocations.conditions(state,index,side).dockingBay&&(board?.[index]??[]).some(mechanic)))limit=V3Protection.max(limit,3,PremiereLocations.entries(state,side).find(e=>mechanic(e.card))?.card,'Mechaniker an zugehöriger Docking Bay');
+   PremiereLocations.conditions(state,index,side).dockingBay&&(board?.[index]??[]).some(mechanic)))limit=V3Protection.max(limit,3,PremiereLocations.entries(state,side).find(e=>mechanic(e.card)&&sitePlanet(state.locations[e.slot])===locationGroup(site)&&PremiereLocations.conditions(state,e.slot,side).dockingBay)?.card,'Mechaniker an zugehöriger Docking Bay');
  if(version>=15&&(card.type==='Vehicle'||isDroid(card)||PremiereUnits.fighter(card))){
   const allied=PremiereLocations.entries(state,side);
   if(card.type==='Vehicle'||isDroid(card)){
@@ -7643,7 +7643,7 @@ function battleImmunity(side,card,slot=battleSession.site,members=activeBattleUn
  const devices=PremiereLocations.effectsAt(state,slot);
  if(version>=14){
   const tooex=matchesRegisteredTarget(card,'rebel-or-alien')&&tooexNightRule(side,slot,'nighttimeRebelAlienImmunity');
-  if(tooex&&devices.some(effect=>activeCardRules(effect.card,'activationDraw').length))limit=V3Protection.max(limit,tooex.below,costUnit(side,slot,'nighttimeRebelAlienImmunity')??combatSource('Light:2'),'Tooex und Aktivierungs-Gerät bei Nighttime');
+  if(tooex&&devices.some(effect=>activeCardRules(effect.card,'activationDraw').length)){V3Protection.condition(devices.find(effect=>activeCardRules(effect.card,'activationDraw').length)?.card,'Aktivierungs-Gerät als Voraussetzung bei Nighttime');limit=V3Protection.max(limit,tooex.below,v3PublicSource('Light:2',side,slot,e=>!e.unavailable&&!PremiereUnits.textSuppressed(e.card))??combatSource('Light:2'),'Tooex und Aktivierungs-Gerät bei Nighttime');}
  }else if(rules.night&&characterTraits(card).some(trait=>/rebel|alien/.test(trait))&&members.some(unit=>unit.id==='Light:2'&&!PremiereUnits.textSuppressed(unit))&&
     devices.some(effect=>effect.card.id==='Light:1196'))limit=V3Protection.max(limit,3,combatSource('Light:2'),'Nighttime-Schutz mit Tooex');
  return hothEnabled()?hothImmunity(side,card,slot,limit):limit;
@@ -7654,72 +7654,42 @@ function battleAttritionProtection(side,card,site,members){
  const carriers=members.filter(host=>PremiereUnits.enclosed(host)&&PremiereLocations.aboard(state,card,host));
  const protectedBy=[card,...carriers];
  return {below:Math.max(...protectedBy.map(unit=>V3Protection.scope(unit,()=>battleImmunity(side,unit,site,members)))),
-  atThree:sitePlanet(state.locations[site])==='tatooine'&&protectedBy.some(unit=>wearingUtinniGear(unit,'breath-mask'))};
+  atThree:sitePlanet(state.locations[site])==='tatooine'&&protectedBy.some(unit=>{const worn=wearingUtinniGear(unit,'breath-mask');if(worn)V3Protection.condition(unit.attachments?.find(e=>locationEffectRule(e)?.mission==='breath-mask'),'Breath Mask: zusätzlich immun gegen genau 3 Attrition');return worn;})};
 }
 
 function battleForfeitValue(card,side,ignoreWeaponHit=false){
  const replacement=battleSession.droidHitForfeits?.get(card);
- if(Number.isFinite(replacement))return replacement;
- if(!ignoreWeaponHit&&battleSession.zeroForfeit?.includes(card)||lateralDamage(card))return 0;
+ if(Number.isFinite(replacement))return V3Forfeit.set(replacement,card.v3ForfeitReplacementSource??card,'Umgeleiteter Treffer: ersetzter Forfeit',card);
+ if(!ignoreWeaponHit&&battleSession.zeroForfeit?.includes(card)||lateralDamage(card))return V3Forfeit.set(0,lateralDamage(card)?targetedUtinniEffects(card).find(e=>e.card.id==='Dark:1480')?.card:card.v3WeaponForfeitZeroSource??card,'Waffen- / Lateral-Damage-Wirkung: Forfeit 0',card);
  return cardForfeitValueAt(card,side,battleSession.site);
 }
 
 function cardForfeitValueAt(card,side,slot){
- if(hothEnabled()&&card.hothForfeitZero)return 0;
- if(card.asleep)return 0;
+ const F=V3Forfeit;
+ if(hothEnabled()&&card.hothForfeitZero)return F.set(0,card.v3ForfeitZeroSource??card,'You Have Failed Me: Forfeit 0',card);
+ if(card.asleep)return F.set(0,card.v3SleepSource??card,'Schläft: Forfeit 0',card);
  const base=isHoloUnit(card)?printedBattleDestiny(card):card.battleForfeit??(activeCardRules(card,'brainiac').length?state.botHand.length:activeCardRules(card,'septoid').length?card.septoidForfeit??7:(card.forfeit??null)===null?null:card.forfeit*tonnikaFactor(card));
- if(!Number.isFinite(base))return null;
+ if(!Number.isFinite(base))return F.add(null,card,'Kein gültiger Forfeit-Wert');
+ const printed=card.forfeit??0;F.add(printed,card,Number.isFinite(card.forfeit)?'Gedruckter Forfeit':'Grundwert: Rechenstart 0 für variablen Forfeit');if(base!==printed)F.add(base-printed,card,isHoloUnit(card)?'Hologram: Destiny als Forfeit':card.battleForfeit!==undefined?'Ersetzter Forfeit-Wert':activeCardRules(card,'brainiac').length?'Brainiac: Handkartenzahl':activeCardRules(card,'septoid').length?'Septoid: gewählter Forfeit':'Tonnika Sisters: gedruckter Wert verdoppelt');
  const loc=state.locations[slot];
- let modifier=(card.battleForfeitModifier??0)+(hothEnabled()?hothForfeit(card,side,slot):0)+registeredLocationModifier('forfeit',card,side,slot)+deviceCharacterModifier(card,loc)+falconModificationBonus(card,slot);
- modifier+=kashyyykCrewBonus(card,slot);
- if(card.remoteBonus&&card.remoteBonus.turn===state.game?.timing.turn&&card.remoteBonus.stat==='forfeit')modifier++;
- if(card.type==='Character'&&!isDroid(card)&&isSite(loc)&&PremiereGame.sides.some(actor=>PremiereLocations.entries(state,actor).some(entry=>
-  !entry.unavailable&&!entry.card.switchedOff&&activeCardRules(entry.card,'binaryForfeit').length&&
-  (entry.slot===slot||adjacentSites(entry.slot,slot)))))modifier+=2;
- if(card.type==='Character'&&characterTraits(card).includes('wookiee')&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=28){
-  for(const [site,location] of state.locations.entries()){
-   if(location?.id!=='Dark:1412')continue;
-   for(const actor of PremiereGame.sides){
-    const rule=PremiereLocations.ruleAt(state,site,actor,'kashyyykForfeit');
-    if(rule&&PremiereLocations.control(state,actor,site,cardAbility)===true)modifier-=rule.amount;
-   }
-  }
- }
- modifier+=registeredCharacterModifier('characterForfeit',card,slot);
- if(card.type==='Character'&&isSite(loc)&&squadTrooper(card,side)&&PremiereLocations.presentCards(state,side,slot).some(unit=>unit!==card&&activeCardRules(unit,'squadLeader').length))modifier++;
+ let modifier=F.add(card.battleForfeitModifier??0,card,'Gespeicherter Kampfmodifikator')+(hothEnabled()?hothForfeit(card,side,slot):0)+registeredLocationModifier('forfeit',card,side,slot)+deviceCharacterModifier(card,loc,'forfeit')+falconModificationBonus(card,slot,'forfeit');
+ modifier+=kashyyykCrewBonus(card,slot,'forfeit');
+ if(card.remoteBonus&&card.remoteBonus.turn===state.game?.timing.turn&&card.remoteBonus.stat==='forfeit')modifier+=F.add(1,card.remoteBonus.source??card,'Remote: Forfeit +1');
+ const binary=card.type==='Character'&&!isDroid(card)&&isSite(loc)&&PremiereGame.sides.flatMap(actor=>PremiereLocations.entries(state,actor)).find(entry=>!entry.unavailable&&!entry.card.switchedOff&&activeCardRules(entry.card,'binaryForfeit').length&&(entry.slot===slot||adjacentSites(entry.slot,slot)));
+ if(binary)modifier+=F.add(2,binary.card,'Binary Droid am Ort / angrenzend');
+ if(card.type==='Character'&&characterTraits(card).includes('wookiee')&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=28){for(const [site,location]of state.locations.entries()){if(location?.id!=='Dark:1412')continue;for(const actor of PremiereGame.sides){const rule=PremiereLocations.ruleAt(state,site,actor,'kashyyykForfeit');if(rule&&PremiereLocations.control(state,actor,site,cardAbility)===true)modifier+=F.add(-rule.amount,location,'Kontrolliertes Kashyyyk: Wookiee-Abzug',site);}}}
+ modifier+=registeredCharacterModifier('characterForfeit',card,slot,'forfeit');
+ if(card.type==='Character'&&isSite(loc)&&squadTrooper(card,side)){const source=PremiereLocations.presentCards(state,side,slot).find(unit=>unit!==card&&activeCardRules(unit,'squadLeader').length);if(source)modifier+=F.add(1,source,'Squad Leader');}
  const region=sitePlanet(loc);
- if(card.type==='Character'&&['tatooine','hoth'].includes(region)&&PremiereLocations.findEntry(state,card)?.slot===slot){
-  const owner=region==='tatooine'?side:PremiereGame.otherSide(side);
-  const garouf=siteEntries(slot).find(entry=>entry.side===owner&&activeCardRules(entry.card,'garoufForfeit').length);
-  if(garouf&&!garoufSuspended(garouf.card,slot))modifier+=region==='tatooine'?1:-1;
- }
- if(isSite(loc)&&card.type==='Character'&&!characterTraits(card).includes('leader')&&
-    PremiereLocations.entries(state,side).some(entry=>entry.slot===slot&&!entry.unavailable&&entry.card!==card&&
-     activeCardRules(entry.card,'commanderForfeit').some(rule=>rule.faction===card.subType)))modifier++;
- if(isArtoo(card)){
-  const entry=PremiereLocations.findEntry(state,card);
-  if(entry&&!entry.unavailable)modifier+=PremiereGame.sides.flatMap(actor=>
-   PremiereLocations.presentCards(state,actor,PremiereLocations.physicalPlace(entry)).flatMap(unit=>activeCardRules(unit,'artooForfeit')))[0]?.amount??0;
- }
- if((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=12&&card.type==='Character'&&PremiereUnits.hasSkill(card,'pilot')){
-  modifier+=pilotForfeitModifier(card,slot);
- }
- const version=currentGame()?.cardRulesVersion??latestCardRulesVersion;
- const exterior=version>=14?isSite(loc)&&loc.locationTags?.includes('Exterior'):isExteriorPlanetSite(loc);
- if(version>=19&&matchesRegisteredTarget(card,'jawa')){
-  modifier+=Math.max(0,...(state.tableEffects??[]).filter(effect=>effect.target===side)
-   .flatMap(({card})=>activeCardRules(card,'globalJawaForfeit').map(rule=>rule.amount)));
- }
- if(exterior&&matchesRegisteredTarget(card,'jawa')){
-  const present=PremiereGame.sides.flatMap(actor=>PremiereLocations.presentCards(state,actor,slot));
-  if(version>=14)modifier+=present.flatMap(unit=>activeCardRules(unit,'jawaForfeit'))[0]?.amount??0;
-  else{
-   const crawlers=present.filter(PremiereUnits.crawler).length;
-   modifier+=version===0?crawlers:Math.min(crawlers,1);
-  }
- }
+ if(card.type==='Character'&&['tatooine','hoth'].includes(region)&&PremiereLocations.findEntry(state,card)?.slot===slot){const owner=region==='tatooine'?side:PremiereGame.otherSide(side),garouf=siteEntries(slot).find(entry=>entry.side===owner&&activeCardRules(entry.card,'garoufForfeit').length);if(garouf&&!garoufSuspended(garouf.card,slot))modifier+=F.add(region==='tatooine'?1:-1,garouf.card,'Garouf am Ort: '+region);}
+ if(isSite(loc)&&card.type==='Character'&&!characterTraits(card).includes('leader')){const source=PremiereLocations.entries(state,side).find(entry=>entry.slot===slot&&!entry.unavailable&&entry.card!==card&&activeCardRules(entry.card,'commanderForfeit').some(rule=>rule.faction===card.subType));if(source)modifier+=F.add(1,source.card,'Commander am Ort');}
+ if(isArtoo(card)){const entry=PremiereLocations.findEntry(state,card);if(entry&&!entry.unavailable){const source=PremiereGame.sides.flatMap(actor=>PremiereLocations.presentCards(state,actor,PremiereLocations.physicalPlace(entry))).find(unit=>activeCardRules(unit,'artooForfeit').length);if(source)modifier+=F.add(activeCardRules(source,'artooForfeit')[0].amount,source,'Artoo-Unterstützung');}}
+ if((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=12&&card.type==='Character'&&PremiereUnits.hasSkill(card,'pilot'))modifier+=pilotForfeitModifier(card,slot);
+ const version=currentGame()?.cardRulesVersion??latestCardRulesVersion,exterior=version>=14?isSite(loc)&&loc.locationTags?.includes('Exterior'):isExteriorPlanetSite(loc);
+ if(version>=19&&matchesRegisteredTarget(card,'jawa')){const sources=(state.tableEffects??[]).filter(effect=>effect.target===side).flatMap(({card})=>activeCardRules(card,'globalJawaForfeit').map(rule=>({card,amount:rule.amount}))),amount=Math.max(0,...sources.map(e=>e.amount));modifier+=F.add(amount,sources.find(e=>e.amount===amount)?.card,'Stärkster globaler Jawa-Bonus (nicht kumulativ)');}
+ if(exterior&&matchesRegisteredTarget(card,'jawa')){const present=PremiereGame.sides.flatMap(actor=>PremiereLocations.presentCards(state,actor,slot));if(version>=14){const source=present.find(unit=>activeCardRules(unit,'jawaForfeit').length);if(source)modifier+=F.add(activeCardRules(source,'jawaForfeit')[0].amount,source,'Jawa-Unterstützung an Exterior-Site');}else{const crawlers=present.filter(PremiereUnits.crawler);modifier+=F.add(version===0?crawlers.length:Math.min(crawlers.length,1),crawlers[0],'Sandcrawler: älterer Regelstand');}}
  modifier+=warRoomForfeitModifier(card,version);
- return Math.max(0,base+modifier-tacticalPenalty(card)+utinniGearBonus(card,slot)-lukeUtinniPenalty(card));
+ return F.floor(base+modifier-tacticalPenalty(card,'forfeit')+utinniGearBonus(card,slot,'forfeit')-lukeUtinniPenalty(card,'forfeit'));
 }
 
 function garoufSuspended(card,slot){
@@ -7735,9 +7705,9 @@ function warRoomForfeitModifier(card,version){
    PremiereCardRules.effects(location,'warRoomForfeit').filter(rule=>PremiereLocations.printedSide(state,slot,side)===rule.printedSide);
   if(!rules.length||PremiereLocations.control(state,side,slot,cardAbility)!==true||
      !PremiereLocations.presentCards(state,side,slot).some(unit=>characterTraits(unit).includes('leader')))continue;
-  modifier+=rules.filter(rule=>matchesRegisteredTarget(card,rule.targets)).reduce((sum,rule)=>sum+rule.amount,0);
+  modifier+=rules.filter(rule=>matchesRegisteredTarget(card,rule.targets)).reduce((sum,rule)=>sum+V3Forfeit.add(rule.amount,location,'Kontrollierter War Room mit Leader',slot),0);
  }
- return modifier&&version>=25&&!PremiereLocations.findEntry(state,card)?0:modifier;
+ return modifier&&version>=25&&!PremiereLocations.findEntry(state,card)?modifier+V3Forfeit.add(-modifier,null,'Kein War-Room-Bonus außerhalb des Tisches'):modifier;
 }
 
 function pilotForfeitModifier(card,slot){
@@ -7749,8 +7719,8 @@ function pilotForfeitModifier(card,slot){
  const sources=PremiereGame.sides.flatMap(player=>PremiereLocations.entries(state,player))
   .filter(entry=>entry.card!==card&&!entry.unavailable&&entry.slot===slot);
  return sources.reduce((sum,{card:source})=>sum+
-  activeCardRules(source,'squadronForfeit').filter(rule=>belongs(rule.squadron)).reduce((bonus,rule)=>bonus+rule.amount,0)+
-  (card.subType==='Rebel'&&isSystem(state.locations[slot])?(activeCardRules(source,'rebelPilotForfeit')[0]?.amount??0):0),0);
+  activeCardRules(source,'squadronForfeit').filter(rule=>belongs(rule.squadron)).reduce((bonus,rule)=>bonus+V3Forfeit.add(rule.amount,source,'Squadron-Pilot am Ort'),0)+
+  (card.subType==='Rebel'&&isSystem(state.locations[slot])?V3Forfeit.add(activeCardRules(source,'rebelPilotForfeit')[0]?.amount??0,source,'Rebel-Pilot am System'):0),0);
 }
 
 function prepareDamageSegment(){
@@ -7768,7 +7738,7 @@ function prepareDamageSegment(){
    const key=entry.side.toLowerCase(),other=PremiereGame.otherSide(entry.side).toLowerCase();
    if(result[key+'Total']<=result[other+'Total']){
     log(card.name+' · You Have Failed Me: Forfeit 0; '+(card.id==='Dark:62'?'aus dem Spiel entfernt.':'sofort verloren.'));
-    card.hothForfeitZero=true;loseTableCard(entry.side,entry.slot,card);
+    card.hothForfeitZero=true;card.v3ForfeitZeroSource=V3Battle.ref(x.v3FailedLeaderSources?.[card.instanceId]??card);loseTableCard(entry.side,entry.slot,card);
     if(card.id==='Dark:62'){const lost=PremiereGame.zones(state,entry.side).lost,at=lost.indexOf(card);if(at>=0)(state.outOfPlay??=[]).push(lost.splice(at,1)[0]);}
    }
   }
@@ -7789,6 +7759,7 @@ function prepareDamageSegment(){
  x.segment='damage';
  const initial=Object.fromEntries(PremiereGame.sides.map(side=>[side,{...debt[side]}]));
  x.damage={result,power,debt,initial,priority:x.initiator,passes:0};
+ x.v3Forfeits=Object.fromEntries(PremiereGame.sides.map(side=>[side,activeBattleUnits(side).map(card=>V3Forfeit.quote(card,side,x.site,true))]));
  V3Battle.damageReady(x);
 }
 
@@ -8390,7 +8361,7 @@ function resolveResponsePass(side){
    if(shot&&entry&&!entry.unavailable&&entry.slot===frame.site){
     const defense=wearingUtinniGear(frame.target,'plastoid-armor')?5:PremiereWeapons.defense(frame.target,cardAbility(frame.target));
     const redirected=weaponShot(shot.weapon,shot.host,frame.target,defense);
-    if(redirected)Object.assign(shot,redirected,{target:frame.target,forfeitReplacement:frame.originalForfeit});
+    if(redirected)Object.assign(shot,redirected,{target:frame.target,forfeitReplacement:frame.originalForfeit,v3RedirectSource:V3Battle.ref(frame.card)});
    }
    PremiereGame.zones(state,frame.side).used.push(frame.card);
   }else if(frame.interrupt==='nobleSacrifice'){
@@ -10138,7 +10109,7 @@ function performAnhCharacter(side,...args){
   }
   case 'suction':
    drawDestinySeries(side,'suction',1,0,draws=>{if(draws[0]?.value>cardAbility(option.target))state.pendingCardView={mode:'suctionDestination',side,target:option.target,host:option.host,card,shown:[]};});break;
-  case 'remote':option.target.remoteBonus={stat:args[3],turn:state.game.timing.turn};break;
+  case 'remote':option.target.remoteBonus={stat:args[3],turn:state.game.timing.turn,source:V3Battle.ref(option.card)};break;
   case 'cancelSeeker':{const entry=PremiereLocations.findEntry(state,option.target);if(entry)loseTableCard(entry.side,entry.slot,entry.card);break;}
   case 'squad':{
    const row=PremiereGame.zones(state,side).board[site];

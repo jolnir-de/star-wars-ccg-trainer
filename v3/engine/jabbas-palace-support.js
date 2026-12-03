@@ -62,10 +62,10 @@ function jpBattleInitiated(){
 const jpBeginBattle=beginBattleResponses;
 beginBattleResponses=function(...args){jpBattleInitiated();return jpBeginBattle(...args);};
 initiateBattleFor=function(...args){const result=jpSupportBase.battle(...args);if(result)jpBattleInitiated();return result;};
-battleImmunity=function(side,card,slot,...args){if(jpEnabled()&&card.id==='Dark:1362'&&state.locations.some((loc,i)=>loc?.hostInstanceId===card.instanceId&&loc.id==='Dark:1364'&&PremiereLocations.occupy(state,side,i,cardAbility)===true))return Infinity;return jpSupportBase.immunity(side,card,slot,...args);};
+battleImmunity=function(side,card,slot,...args){if(jpEnabled()&&card.id==='Dark:1362'&&state.locations.some((loc,i)=>loc?.hostInstanceId===card.instanceId&&loc.id==='Dark:1364'&&PremiereLocations.occupy(state,side,i,cardAbility)===true))return V3Protection.set(Infinity,state.locations.find((loc,i)=>loc?.hostInstanceId===card.instanceId&&loc.id==='Dark:1364'&&PremiereLocations.occupy(state,side,i,cardAbility)===true),'Besetztes Passenger Deck schützt das Schiff');return jpSupportBase.immunity(side,card,slot,...args);};
 cardPowerModifier=function(card,side,slot,...args){let value=jpSupportBase.power(card,side,slot,...args);if(jpEnabled()){
  if(card.type==='Character'&&card.attachments?.some(c=>c.id==='Light:2157')&&jpAtAudience(side,'Light:1012'))value+=combatTerm(1,combatSource('Light:1012'),'Leesub-Sirln-Unterstützung');
  if(isHoloUnit(card)&&jpAll(side,'Light:230').some(e=>jpControl(side,e.slot))&&isHoloSite(state.locations[slot]))value+=combatTerm(1,jpAll(side,'Light:230').find(e=>jpControl(side,e.slot)).card,'Holosite-Unterstützung');
  if(jpAtAudience(side,'Dark:214')&&jpSpecies(card,'rodian'))value+=combatTerm(2,combatSource('Dark:214'),'Beedo unterstützt Rodians');
  }return value;};
-cardForfeitValueAt=function(card,side,slot,...args){let value=jpSupportBase.forfeit(card,side,slot,...args);if(jpEnabled()&&card.attachments?.some(c=>c.id==='Light:2157')&&jpAtAudience(side,'Light:1012'))value++;return value;};
+cardForfeitValueAt=function(card,side,slot,...args){let value=jpSupportBase.forfeit(card,side,slot,...args);if(jpEnabled()&&card.attachments?.some(c=>c.id==='Light:2157')&&jpAtAudience(side,'Light:1012'))value+=V3Forfeit.add(1,card.attachments.find(c=>c.id==='Light:2157'),'Angelegtes Gerät mit Botschafter in Audience Chamber');return value;};

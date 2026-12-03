@@ -25,7 +25,7 @@ function dagoUnitOptions(side){
   if(card.id==='Dark:2739')search(unit=>/tractor beam/.test(dagoTitle(unit))||['Dark:1869','Dark:223'].includes(unit.id));
   if(card.id==='Light:2865'&&card.attachments?.some(effect=>effect.id==='Light:2873'))search(unit=>/levitation/.test(dagoTitle(unit)),0,1);
   if(card.id==='Dark:2912'&&battleSession&&activeBattleUnits(side).includes(card)&&!PremiereGame.wasUsed(state.game,'battle',key))all.forEach((target,i)=>{
-   if(target.slot===entry.slot&&!target.unavailable&&target.card.subType==='Alien'&&cardAbility(target.card)<3)add(entry,index,'zuckussForfeit',target.card.name+' · Forfeit 0',1,()=>{target.card.dagobahForfeitZeroTurn=turn;PremiereGame.useOnce(state.game,'battle',key);return true;},{args:[i],target:target.card});
+   if(target.slot===entry.slot&&!target.unavailable&&target.card.subType==='Alien'&&cardAbility(target.card)<3)add(entry,index,'zuckussForfeit',target.card.name+' · Forfeit 0',1,()=>{target.card.dagobahForfeitZeroTurn=turn;target.card.v3ForfeitZeroSource=V3Battle.ref(entry.card);PremiereGame.useOnce(state.game,'battle',key);return true;},{args:[i],target:target.card});
   });
   if(card.id==='Dark:9'&&battleSession&&activeBattleUnits(side).includes(card)&&activeBattleUnits(side).some(unit=>unit.id==='Dark:2912')&&!PremiereGame.wasUsed(state.game,'battle',key))for(const pileSide of PremiereGame.sides){
    const pile=dagoOwn(pileSide).used;if(pile.some(unit=>unit.type==='Character'))add(entry,index,'lomUsed','Character aus '+pileSide+' Used in Lost legen',1,()=>{PremiereGame.useOnce(state.game,'battle',key);dagoPrompt(side,card,'LomUsed',pile.filter(unit=>unit.type==='Character').map((unit,i)=>({args:[i],card:unit,label:unit.name})),choice=>{pile.splice(pile.indexOf(choice.card),1);dagoOwn(choice.card.owner??pileSide).lost.push(choice.card);state.pendingCardView=null;return true;});return true;},{args:[pileSide]});
@@ -84,16 +84,17 @@ function dagoCraftStats(card,slot,stats){
  return stats;
 }
 function dagoImmunity(side,card,slot){
- if(card.id==='Light:2865'&&dagoText(card)||card.attachments?.some(effect=>effect.id==='Light:2872'&&dagoText(effect)))return Infinity;
- let value=!dagoText(card)?0:card.id==='Light:2304'?4:card.id==='Dark:906'?12:card.id==='Dark:2912'?3:0;
- if(card.id==='Dark:1524'&&dagoText(card))value=dagoUnits().filter(entry=>entry.side!==side&&entry.slot===slot&&!entry.unavailable&&entry.card.subType==='Alien'&&PremiereLocations.presentAt(entry,slot)).length;
+ if(card.id==='Light:2865'&&dagoText(card)||card.attachments?.some(effect=>effect.id==='Light:2872'&&dagoText(effect)))return V3Protection.set(Infinity,card.id==='Light:2865'?card:card.attachments.find(e=>e.id==='Light:2872'&&dagoText(e)),'Yoda / Walking Stick: vollständige Immunität');
+ let value=V3Protection.term(!dagoText(card)?0:card.id==='Light:2304'?4:card.id==='Dark:906'?12:card.id==='Dark:2912'?3:0,card,'Eigener Dagobah-Spieltext');
+ if(card.id==='Dark:1524'&&dagoText(card))value=V3Protection.set(dagoUnits().filter(entry=>entry.side!==side&&entry.slot===slot&&!entry.unavailable&&entry.card.subType==='Alien'&&PremiereLocations.presentAt(entry,slot)).length,card,'Gegnerische Aliens am Ort');
+ const failed=dagoEffects('Dark:918')[0];if(failed)for(const test of card.attachments??[])if(test.dagobahJediTest===4||test.dagobahJediTest===5)V3Protection.suppressed(test,test.dagobahJediTest===4?3:4,failed.card,'Jedi-Test-Immunität ausgesetzt');
  const pilots=(card.occupants??[]).filter(entry=>entry.role==='pilot'&&dagoText(entry.card)).map(entry=>entry.card.id);
- if(card.id==='Dark:176'&&pilots.includes('Dark:366')||card.id==='Dark:1185'&&pilots.includes('Dark:308'))value=Math.max(value,4);
- if(card.id==='Dark:1967'&&pilots.includes('Dark:700')||card.id==='Dark:1244'&&pilots.includes('Dark:1245')||card.id==='Dark:1682'&&pilots.includes('Dark:2912'))value=Math.max(value,3);
- if(pilots.some(pilot=>dagoEntry((card.occupants??[]).find(entry=>entry.card.id===pilot)?.card)?.card.attachments?.some(device=>device.id==='Light:2037')))value=Math.max(value,0);
- if(card.attachments?.some(device=>device.id==='Light:155'&&dagoText(device))&&(card.occupants??[]).some(entry=>dagoText(entry.card)&&isDroid(entry.card)&&(entry.card.navComputer||/^r[1-9]-/i.test(dagoTitle(entry.card))||entry.card.characteristics?.some(trait=>['astromech','r-unit'].includes(trait))))&&pilots.length)value=Math.max(value,(card.occupants??[]).some(entry=>entry.role==='pilot'&&dagoText(entry.card)&&PremiereUnits.matchingPilot(card,entry.card,true))?6:3);
- if(!dagoEffects('Dark:918').length&&card.attachments?.some(test=>test.dagobahJediTest===4))value=Math.max(value,3);
- if(!dagoEffects('Dark:918').length&&card.attachments?.some(test=>test.dagobahJediTest===5))value=Math.max(value,4);
- if(card.dagobahMovingToAttackTurn===state.game.timing.turn||card.dagobahCaveImmunityUntil>=state.game.timing.turn)value=Infinity;
+ if(card.id==='Dark:176'&&pilots.includes('Dark:366')||card.id==='Dark:1185'&&pilots.includes('Dark:308'))value=V3Protection.max(value,4,(card.occupants??[]).find(e=>e.role==='pilot'&&pilots.includes(e.card.id)&&e.card.id===(card.id==='Dark:176'?'Dark:366':'Dark:308'))?.card,'Passender Pilot: Immunität < 4');
+ if(card.id==='Dark:1967'&&pilots.includes('Dark:700')||card.id==='Dark:1244'&&pilots.includes('Dark:1245')||card.id==='Dark:1682'&&pilots.includes('Dark:2912'))value=V3Protection.max(value,3,(card.occupants??[]).find(e=>e.role==='pilot'&&e.card.id===({'Dark:1967':'Dark:700','Dark:1244':'Dark:1245','Dark:1682':'Dark:2912'}[card.id]))?.card,'Passender Pilot: Immunität < 3');
+ if(pilots.some(pilot=>dagoEntry((card.occupants??[]).find(entry=>entry.card.id===pilot)?.card)?.card.attachments?.some(device=>device.id==='Light:2037')))value=V3Protection.max(value,0,card,'Pilot im Flight Suit: keine zusätzliche Immunität');
+ if(card.attachments?.some(device=>device.id==='Light:155'&&dagoText(device))&&(card.occupants??[]).some(entry=>dagoText(entry.card)&&isDroid(entry.card)&&(entry.card.navComputer||/^r[1-9]-/i.test(dagoTitle(entry.card))||entry.card.characteristics?.some(trait=>['astromech','r-unit'].includes(trait))))&&pilots.length)value=V3Protection.max(value,(card.occupants??[]).some(entry=>entry.role==='pilot'&&dagoText(entry.card)&&PremiereUnits.matchingPilot(card,entry.card,true))?6:3,card.attachments.find(e=>e.id==='Light:155'&&dagoText(e)),'Astromech Translator mit Droide und Pilot');
+ if(!dagoEffects('Dark:918').length&&card.attachments?.some(test=>test.dagobahJediTest===4))value=V3Protection.max(value,3,card.attachments.find(e=>e.dagobahJediTest===4),'Jedi-Test 4');
+ if(!dagoEffects('Dark:918').length&&card.attachments?.some(test=>test.dagobahJediTest===5))value=V3Protection.max(value,4,card.attachments.find(e=>e.dagobahJediTest===5),'Jedi-Test 5');
+ if(card.dagobahMovingToAttackTurn===state.game.timing.turn||card.dagobahCaveImmunityUntil>=state.game.timing.turn)value=V3Protection.set(Infinity,card.v3ImmunitySource??combatSource(card.dagobahMovingToAttackTurn===state.game.timing.turn?'Light:1708':'Light:2574'),'Zeitweiliger Schutz nach Bewegung / Höhle');
  return value;
 }

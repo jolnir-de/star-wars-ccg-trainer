@@ -35,12 +35,12 @@ placeLocationCard=function(side,card,position){const result=dagoTimingBase.place
 convertLocation=function(side,...args){const result=dagoTimingBase.convert(side,...args);if(result&&dagobahEnabled()){const records=state.dagobahLocationsDeployed??={},record=records[side];records[side]={turn:state.game.timing.turn,count:(record?.turn===state.game.timing.turn?record.count:0)+1};}return result;};
 movementRestriction=function(card){if(dagobahEnabled()&&(card.dagobahMeditationUntil||card.dagobahNoMoveUntil>=state.game.timing.turn||card.dagobahDisabledUntil>=state.game.timing.turn))return 'Diese Karte darf sich momentan nicht bewegen.';return dagoTimingBase.restrict(card);};
 hothForfeit=function(card,side,slot){let value=dagoTimingBase.forfeit(card,side,slot);if(!dagobahEnabled())return value;
- if(card.dagobahForfeitZeroTurn===state.game.timing.turn||card.dagobahNeuralUntil>=state.game.timing.turn)return -(card.forfeit??0);
- if(card.dagobahDebuffTurn===state.game.timing.turn)value--;
+ if(card.dagobahForfeitZeroTurn===state.game.timing.turn||card.dagobahNeuralUntil>=state.game.timing.turn)return value+V3Forfeit.add(-(card.forfeit??0)-value,card.v3ForfeitZeroSource??card.v3PowerZeroSource??card,'Dagobah: Forfeit-Abzug / Nullsetzung');
+ if(card.dagobahDebuffTurn===state.game.timing.turn)value+=V3Forfeit.add(-1,card.v3DebuffSource??card,'Pulswaffe: Forfeit -1');
 
- if(squadTrooper(card,side)&&dagoUnits().some(entry=>entry.side===side&&entry.slot===slot&&entry.card.id==='Dark:1538'&&!entry.unavailable))value++;
+ if(squadTrooper(card,side)&&dagoUnits().some(entry=>entry.side===side&&entry.slot===slot&&entry.card.id==='Dark:1538'&&!entry.unavailable))value+=V3Forfeit.add(1,v3PublicSource('Dark:1538',side,slot,e=>!e.unavailable),'Trooper-Unterstützung am Ort');
 
- for(const [site,loc] of state.locations.entries())if(squadTrooper(card,side)&&loc?.id==='Light:2014'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true)value--;
+ for(const [site,loc] of state.locations.entries())if(squadTrooper(card,side)&&loc?.id==='Light:2014'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true)value+=V3Forfeit.add(-1,loc,'Kontrollierter Standort: Trooper-Abzug',site);
  return value;
 };
 hothBattlePower=function(side,slot){let value=dagoTimingBase.battlePower(side,slot);if(!dagobahEnabled())return value;const present=PremiereLocations.presentCards(state,side,slot);if(isSite(state.locations[slot])&&present.some(card=>card.id==='Dark:9'&&dagoText(card)))value+=combatTerm(Math.min(present.filter(card=>card.subType==='Alien').length,present.filter(isDroid).length),present.find(c=>c.id==='Dark:9'&&dagoText(c)),'Alien-/Droiden-Paare','teamPower',slot);return value;};

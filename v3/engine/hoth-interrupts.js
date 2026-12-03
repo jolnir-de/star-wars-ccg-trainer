@@ -263,7 +263,7 @@ function settleHothInterrupt(frame,parent) {
  if(mode==='weaponBonus'){if(parent?.shot===frame.shot){frame.shot.hothDestinyBonus=(frame.shot.hothDestinyBonus??0)+frame.amount;(frame.shot.v3HothDestinySources??=[]).push(V3Battle.row(frame.amount,frame.card,'Interrupt: Bonus je Waffen-Destiny'));}done();return;}
  if(mode==='tractorBonus'){if(parent)parent.hothDestinyBonus=(parent.hothDestinyBonus??0)+frame.amount;done();return;}
  if(mode==='delta'){for(const target of frame.targets){target.hothDeltaTurn=state.game.timing.turn;target.v3DeltaPowerSource=V3CombatTrace.ref(frame.card);}done();return;}
- if(mode==='failedLeader'){(battleSession.hothFailedLeaders??=[]).push(frame.target);done();return;}
+ if(mode==='failedLeader'){(battleSession.hothFailedLeaders??=[]).push(frame.target);(battleSession.v3FailedLeaderSources??={})[frame.target.instanceId]=V3Battle.ref(frame.card);done();return;}
  if(mode==='fallBack') {
   for(const target of frame.targets)if(relocateCharacter(side,target,frame.to))hothMoved(side,target.card,target.slot,frame.to);
   if(parent)PremiereGame.cancelResponse(state.game,parent);

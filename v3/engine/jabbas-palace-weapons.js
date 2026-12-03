@@ -17,7 +17,7 @@ weaponShot=function(weapon,host,target,defense){
  }
  const shot=jpWeaponBase.shot(weapon,host,target,defense);if(shot&&jpEnabled()&&shot.effect==='capture'&&ccOwner(host)!=='Dark')return null;if(shot&&jpEnabled()&&weapon.id==='Dark:119'&&battleSession?.usedWeapons?.includes(weapon))V3Battle.change(shot,'cost',2,weapon,'Erneutes Feuern: reduzierte Kosten');return shot;
 };
-applyWeaponResult=function(shot,side,slot,...args){if(jpEnabled()&&shot.effect==='jpForfeit'){shot.target.jpForfeitTurn=state.game.timing.turn;shot.target.jpForfeitBonus=(shot.target.jpForfeitBonus??0)-2;return true;}return jpWeaponBase.apply(shot,side,slot,...args);};
+applyWeaponResult=function(shot,side,slot,...args){if(jpEnabled()&&shot.effect==='jpForfeit'){shot.target.jpForfeitTurn=state.game.timing.turn;shot.target.jpForfeitBonus=(shot.target.jpForfeitBonus??0)-2;(shot.target.v3ForfeitPenalties??=[]).push({source:V3Battle.ref(shot.weapon),value:-2});return true;}return jpWeaponBase.apply(shot,side,slot,...args);};
 cardPowerModifier=function(card,...args){let value=jpWeaponBase.power(card,...args);if(jpEnabled())value+=(card.weapons??[]).filter(w=>jpLive(w)&&['Light:2714','Dark:2713','Dark:1008'].includes(w.id)).reduce((n,w)=>n+combatTerm(1,w,'Angelegte Waffe'),0);return value;};
 PremiereWeapons.defense=function(card,...args){if(jpEnabled()&&card.set==='6'&&card.type==='Creature')return card.id==='Dark:2021'?5:card.id==='Dark:339'?5:4;return jpWeaponBase.defense(card,...args);};
 battleDestinyDrawCount=function(side,slot,...args){const count=jpWeaponBase.draws(side,slot,...args);if(count||!jpEnabled())return count;return ccPresent(side,slot).some(c=>c.weapons?.some(w=>w.id==='Dark:1008'&&jpLive(w)))?1:0;};

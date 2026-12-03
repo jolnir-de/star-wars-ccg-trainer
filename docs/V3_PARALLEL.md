@@ -1,8 +1,8 @@
 # V2 erhalten, V3 parallel entwickeln
 
-V2.19.3 unter `v2.html` bleibt die stabile Spielvariante. `v3.html` ist die gekennzeichnete Entwicklungsversion `3.0.0-preview.5`, mit [nachvollziehbaren Force-Drain-Berechnungen](V3_FORCE_DRAIN.md) sowie [Power- und Ability-Erklärungen](V3_COMBAT.md). Die in [V3_TODO.md](../V3_TODO.md) beschriebenen Verbesserungen entstehen anschließend ausschließlich in V3. Der Deckeditor ist zuletzt eingeordnet.
+V2.19.3 unter `v2.html` bleibt die stabile Spielvariante. `v3.html` ist die gekennzeichnete Entwicklungsversion `3.0.0-preview.6`, mit [nachvollziehbaren Force-Drain-Berechnungen](V3_FORCE_DRAIN.md) sowie [Power- und Ability-Erklärungen](V3_COMBAT.md). Die in [V3_TODO.md](../V3_TODO.md) beschriebenen Verbesserungen entstehen anschließend ausschließlich in V3. Der Deckeditor ist zuletzt eingeordnet.
 
-V3 ergänzt die [übersichtliche Kampfansicht](V3_BATTLE.md) mit erklärten Waffenangriffen, kurzen abschaltbaren Animationen und einem gespeicherten Ergebnis: Der Gegner bezahlt automatisch; erst du schließt den Kampf mit „Kampf abschließen“.
+V3 ergänzt die [übersichtliche Kampfansicht](V3_BATTLE.md) mit erklärten Waffenangriffen, kurzen abschaltbaren Animationen und einem gespeicherten Ergebnis: Der Gegner bezahlt automatisch; erst du schließt den Kampf mit „Kampf abschließen“. Immunität und Forfeit zeigen ihre einzelnen Quellkarten, Grenzen und Aufhebungen; „Forfeit erklären“ ist vor einer angebotenen Zahlung verfügbar.
 
 ## Technische Grenze
 

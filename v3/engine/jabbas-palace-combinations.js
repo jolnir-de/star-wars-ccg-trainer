@@ -21,12 +21,12 @@ settleHothEffect=function(frame){
  const effect={card:frame.card,target:frame.host??frame.side,...(frame.host?{host:frame.host}:{})};if(frame.jpPlastoid){frame.card.type='Effect';frame.card.jpDisguise=true;}
  if(frame.host)(frame.host.attachments??=[]).push(frame.card);(state.tableEffects??=[]).push(effect);
 };
-utinniGearBonus=function(card,slot){let value=jpComboBase.gear(card,slot);if(jpEnabled()&&card.attachments?.some(c=>c.id==='Light:2646')&&jpDoallyn(ccOwner(card))&&sitePlanet(state.locations[slot])==='tatooine')value+=2;return value;};
+utinniGearBonus=function(card,slot,channel='modifierPower'){let value=jpComboBase.gear(card,slot,channel);if(jpEnabled()&&card.attachments?.some(c=>c.id==='Light:2646')&&jpDoallyn(ccOwner(card))&&sitePlanet(state.locations[slot])==='tatooine')value+=combatTerm(2,card.attachments.find(c=>c.id==='Light:2646'),'Angelegtes Gerät mit Doallyn auf Tatooine',channel);return value;};
 cardForfeitValueAt=function(card,side,slot,...args){let n=jpComboBase.forfeit(card,side,slot,...args);if(jpEnabled()&&jpSpecies(card,'jawa')){
   const effects=ccEffects(side==='Light'?'Light:1380':'Dark:1378',side),leader=jpHas(side,side==='Light'?'Light:1408':'Dark:2817');
   // The original rule grants one non-cumulative point. A leader makes the
   // effect double and cumulative, so add only the difference here.
-  if(effects.length&&leader)n+=effects.length*2-1;
+  if(effects.length&&leader)n+=effects.reduce((n,e)=>n+V3Forfeit.add(2,e.card,'Jawa-Effect verdoppelt und kumulativ mit Leader'),V3Forfeit.add(-1,effects[0].card,'Einfacher Effect-Bonus bereits berücksichtigt'));if(effects.length&&leader)V3Forfeit.condition(v3PublicSource(side==='Light'?'Light:1408':'Dark:2817',side),'Jawa-Leader erlaubt kumulatives Forfeit');
  }return n;
 };
 characterTraits=function(card){const out=jpComboBase.traits(card);return jpEnabled()&&card.attachments?.some(c=>c.id==='Light:1913')?[...new Set([...out,'spy'])]:out;};

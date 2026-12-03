@@ -11,7 +11,7 @@ weaponShot=function(weapon,host,target,defense){
  if(cloudCityEnabled()&&CloudCityRules.car(target)&&CloudCityRules.cloud(state.locations[ccEntry(target)?.slot]))actual={...target,type:'Starship',subType:'Starfighter: Cloud Car'};
  const shot=ccWeaponBase.shot(weapon,host,actual,defense);
  if(shot&&actual!==target)shot.target=target;
- if(shot&&cloudCityEnabled()&&weapon.id==='Dark:293'&&battleSession?.usedWeapons?.includes(weapon))shot.cost=1;
+ if(shot&&cloudCityEnabled()&&weapon.id==='Dark:293'&&battleSession?.usedWeapons?.includes(weapon))V3Battle.change(shot,'cost',1,weapon,'Erneutes Feuern: reduzierte Kosten');
  return shot;
 };
 withShipWeaponResponse=function(frame,finish){

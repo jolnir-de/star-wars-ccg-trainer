@@ -43,7 +43,7 @@ dagoCraftStats=function(card,slot,stats){
  if(card.id==='Dark:2598'&&card.dagobahBombingRun!==undefined&&battleSession?.site===slot)stats.power+=combatTerm(2,card,'Karten-Spieltext','craftPower');
  if(card.id==='Dark:906'&&state.locations.some((loc,site)=>loc?.id==='Dark:908'&&PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,site).some(unit=>unit.subType==='Imperial'&&characterTraits(unit).includes('leader')))))stats.power+=combatTerm(state.locations.filter(loc=>/^executor:/.test(dagoTitle(loc))).length,card,'Karten-Spieltext','craftPower');
  if(card.dagobahDisabledUntil>=state.game.timing.turn)stats.power=V3CombatTrace.reset('craftPower',0,card,'Vorübergehend deaktiviert: Power 0');
- if(dagoEffects('Dark:1221').some(effect=>effect.host===card)&&Number.isFinite(stats.maneuver)){const frame=PremiereGame.responseWindow(state.game);if(frame?.target===card&&frame.interrupt==='tractorBeam'||frame?.shot?.target===card&&/ion/i.test(frame.shot.weapon.name))stats.maneuver=Math.max(0,stats.maneuver-2);}
+ if(dagoEffects('Dark:1221').some(effect=>effect.host===card)&&Number.isFinite(stats.maneuver)){const frame=PremiereGame.responseWindow(state.game);if(frame?.target===card&&frame.interrupt==='tractorBeam'||frame?.shot?.target===card&&/ion/i.test(frame.shot.weapon.name))stats.maneuver+=V3CombatTrace.term('maneuver',Math.max(0,stats.maneuver-2)-stats.maneuver,dagoEffects('Dark:1221').find(e=>e.host===card)?.card,'Ziel-Effect: Maneuver-Abzug');}
  return stats;
 };
 dagoPowerModifier=function(card,side,slot){
@@ -131,7 +131,7 @@ dagoUnitOptions=function(side){
  return out;
 };
 falconModificationBonus=function(card,slot){const amount=dagoFurther.falcon(card,slot);return dagobahEnabled()&&state.dagobahDoubleModTurn===state.game.timing.turn?amount*2:amount;};
-craftStats=function(card,slot,...rest){const stats=dagoFurther.stats(card,slot,...rest);if(dagobahEnabled()&&state.dagobahDoubleModTurn===state.game.timing.turn){const modifiers=(card.attachments??[]).filter(effect=>effect.id==='Light:2325');for(const effect of modifiers){const rule=effect.hullStat;if(rule==='armor'&&Number.isFinite(stats.armor))stats.armor+=2;else if(Number.isFinite(stats.maneuver))stats.maneuver+=2;}}return stats;};
+craftStats=function(card,slot,...rest){const stats=dagoFurther.stats(card,slot,...rest);if(dagobahEnabled()&&state.dagobahDoubleModTurn===state.game.timing.turn){const modifiers=(card.attachments??[]).filter(effect=>effect.id==='Light:2325');for(const effect of modifiers){const rule=effect.hullStat;if(rule==='armor'&&Number.isFinite(stats.armor))stats.armor+=V3CombatTrace.term('armor',2,effect,'Zusätzliche Schiffsmodifikation');else if(Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',2,effect,'Zusätzliche Schiffsmodifikation');}}return stats;};
 moveCharacterFor=function(side,from,index,to,kind){
  const card=dagoOwn(side).board[from]?.[index];
  if(!dagobahEnabled()||!card?.occupants?.some(entry=>entry.role==='claw'))return dagoFurther.move(side,from,index,to,kind);
@@ -377,7 +377,7 @@ settleTractorBeam=function(frame){
  if(!dagobahEnabled())return dagoTractorHooks.settle(frame);
  drawDestinySeries(frame.side,'tractorBeam',frame.holder?1:2,(frame.hothDestinyBonus??0)+(frame.holder?.id==='Dark:2657'?1:0),draws=>{
   const {card,target,bay,site}=frame,entry=dagoEntry(target),stats=craftStats(target,site);
-  if(dagoEffects('Dark:1221').some(effect=>effect.host===target)&&Number.isFinite(stats.maneuver))stats.maneuver=Math.max(0,stats.maneuver-2);
+  if(dagoEffects('Dark:1221').some(effect=>effect.host===target)&&Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',Math.max(0,stats.maneuver-2)-stats.maneuver,dagoEffects('Dark:1221').find(e=>e.host===target)?.card,'Ziel-Effect: Maneuver-Abzug');
   const defense=PremiereWeapons.defense(target,cardAbility(target),stats);
   dagoTargetTotal(frame.side,target,PremiereBattle.total(draws),total=>{
    if(entry?.slot!==site||entry.unavailable||!Number.isFinite(defense)||!Number.isFinite(total)||total<=defense||!(frame.holder?frame.holder.attachments?.includes(card):deathStarTractorBeams(bay).length))return;
@@ -392,8 +392,8 @@ settleTractorBeam=function(frame){
 
 const dagoCombatHooks={detachment:detachmentAttrition,ability:cardAbility,complete:dagoCompleteJedi,continuous:dagoJediContinuous};
 detachmentAttrition=function(site,side){let amount=dagoCombatHooks.detachment(site,side);if(!dagobahEnabled()||!battleSession)return amount;const opponent=PremiereGame.otherSide(side);
- if(isSite(state.locations[site])&&activeBattleUnits(opponent).some(card=>card.id==='Dark:308'&&dagoText(card)))amount++;
- if(battleSession.initiator===opponent&&fearPowerAtSite(opponent,site)>0&&dagoUnits().some(entry=>entry.card.id==='Dark:1542'&&!entry.unavailable&&dagoText(entry.card)))amount++;
+ if(isSite(state.locations[site])&&activeBattleUnits(opponent).some(card=>card.id==='Dark:308'&&dagoText(card)))amount+=V3CombatTrace.term('attrition',1,activeBattleUnits(opponent).find(c=>c.id==='Dark:308'&&dagoText(c)),'Boba Fett im Kampf');
+ if(battleSession.initiator===opponent&&fearPowerAtSite(opponent,site)>0&&dagoUnits().some(entry=>entry.card.id==='Dark:1542'&&!entry.unavailable&&dagoText(entry.card)))amount+=V3CombatTrace.term('attrition',1,dagoUnits().find(e=>e.card.id==='Dark:1542'&&!e.unavailable&&dagoText(e.card))?.card,'Fear-Unterstützung beim Angriff');
  return amount;
 };
 function dagoTrainingRecord(card){return (state.dagobahTrainingRecords??[]).find(record=>record.personas.some(persona=>(card.personas?.length?card.personas:[dagoTitle(card)]).some(name=>name.toLowerCase()===persona)));}

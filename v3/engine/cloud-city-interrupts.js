@@ -83,9 +83,9 @@ function ccSettleInterrupt(frame,parent){
  if(mode==='payOrCancel'){const choices=[{args:['cancel'],label:'Aktion abbrechen'}];if(forceBudget(enemy)>=2)choices.unshift({args:['pay'],label:'2 Force verwenden'});ccChoose(enemy,card,'PayOrCancel',choices,choice=>{if(choice.args[0]==='pay')spendForce(enemy,2);else PremiereGame.cancelResponse(state.game,parent);done();});return;}
  if(mode==='freezeBonus'){parent.bonus=(parent.bonus??0)+2;done();return;}
  if(mode==='impressive'){drawDestinySeries(side,'impressive',1,cardAbility(target),draws=>{if(draws.length&&PremiereBattle.total(draws)>7){PremiereGame.cancelResponse(state.game,parent);const entry=ccEntry(target);if(target.captured&&entry&&detachTableCard(entry.side,entry.slot,target))rallyCaptive(target,entry.slot);target.cloudCityHiddenTurn=state.game.timing.turn;}done();});return;}
- if(mode==='dodge'){parent.shot.cloudCityEachPenalty=(parent.shot.cloudCityEachPenalty??0)-3;done();return;}
- if(mode==='weaponPlus'){parent.shot.bonus+=3;done();return;}
- if(mode==='swingMiss'){drawDestinySeries(side,'swingAndMiss',1,0,draws=>{if(draws.length)parent.shot.bonus-=PremiereBattle.total(draws);done();});return;}
+ if(mode==='dodge'){parent.shot.cloudCityEachPenalty=(parent.shot.cloudCityEachPenalty??0)-3;parent.shot.v3EachPenaltySource=V3Battle.ref(card);done();return;}
+ if(mode==='weaponPlus'){V3Battle.change(parent.shot,'bonus',parent.shot.bonus+3,card,'Interrupt: Waffen-Gesamtbonus');done();return;}
+ if(mode==='swingMiss'){drawDestinySeries(side,'swingAndMiss',1,0,draws=>{if(draws.length)V3Battle.change(parent.shot,'bonus',parent.shot.bonus-PremiereBattle.total(draws),card,'Interrupt: Abzug anhand gezogener Destiny');done();});return;}
  if(mode==='scoundrel'){const choices=[{args:['loss'],label:'2 Force verlieren'}];const options=baseBattleWeaponOptions(enemy).filter(shot=>shot.weapon===parent.shot.weapon&&shot.target!==parent.shot.target);for(const [i,shot]of options.entries())choices.unshift({args:['target',i],shot,card:shot.target,label:'Neues Ziel: '+shot.target.name});ccChoose(enemy,card,'Scoundrel',choices,choice=>{if(choice.args[0]==='loss')dagoLoss(enemy,2,card.name,done);else{parent.shot.target=choice.shot.target;parent.shot.defense=choice.shot.defense;done();}});return;}
  if(mode==='killHit'){const entry=ccEntry(target);if(entry)loseTableCard(entry.side,entry.slot,target);done();return;}
  if(mode==='shieldHit'){parent.shield=target;done();return;}
@@ -126,6 +126,6 @@ movementRestriction=function(card){return cloudCityEnabled()&&card.cloudCityClas
 excludedFromCurrentBattle=function(card){return cloudCityEnabled()&&(card.cloudCityClashUntil>=state.game.timing.turn||card.cloudCityHiddenTurn===state.game.timing.turn)||ccInterruptBase.excluded(card);};
 PremiereUnits.landspeedCost=function(...args){return ccInterruptBase.land(...args);};
 PremiereLocations.conditions=function(position,slot,side){const value=ccInterruptBase.conditions(position,slot,side);return cloudCityEnabled()&&position===state&&state.cloudCityScompOff?.[slot]===state.game.timing.turn?{...value,scompLink:false}:value;};
-hothWeaponDestiny=function(side,shot){return ccInterruptBase.weapon(side,shot)+(cloudCityEnabled()?shot.cloudCityEachPenalty??0:0);};
+hothWeaponDestiny=function(side,shot){return ccInterruptBase.weapon(side,shot)+v3WeaponTerm(cloudCityEnabled()?shot.cloudCityEachPenalty??0:0,shot.v3EachPenaltySource,'Interrupt: Abzug je Waffen-Destiny');};
 battleImmunity=function(side,card,slot,...args){return cloudCityEnabled()&&(card.cloudCityNoImmunityBattleKey&&card.cloudCityNoImmunityBattleKey===ccBattleKey())?0:cloudCityEnabled()&&card.cloudCityTrooperTurn===state.game.timing.turn?Infinity:ccInterruptBase.immunity(side,card,slot,...args);};
 cardPowerModifier=function(card,side,slot,present){return ccInterruptBase.power(card,side,slot,present)+(cloudCityEnabled()&&card.cloudCityTrooperTurn===state.game.timing.turn?combatTerm(2,combatSource('Dark:2633'),'Trooper Assault'):0);};

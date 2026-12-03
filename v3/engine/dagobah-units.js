@@ -79,7 +79,7 @@ function dagoCraftStats(card,slot,stats){
  if(stats.powered&&pilots.some(entry=>entry.card.id==='Dark:501'&&dagoText(entry.card))){stats.power+=combatTerm(1,pilots.find(e=>e.card.id==='Dark:501'&&dagoText(e.card)).card,'Pilot unterstützt Power','craftPower');if(Number.isFinite(stats.maneuver))stats.maneuver++;}
  const mynocks=(card.attachments??[]).filter(creature=>creature.attachedParasite&&dagoTitle(creature)==='mynock').length;stats.power+=combatTerm(Math.max(0,stats.power-2*mynocks)-stats.power,(card.attachments??[]).find(creature=>creature.attachedParasite&&dagoTitle(creature)==='mynock'),'Mynocks: Abzug, mindestens Power 0','craftPower');if(Number.isFinite(stats.hyperspeed))stats.hyperspeed=Math.max(0,stats.hyperspeed-2*mynocks);
 
- if(card.id==='Dark:1244'&&pilots.some(entry=>entry.card.id==='Dark:1245'))stats.maneuver=(stats.maneuver??0)+3;
+ if(card.id==='Dark:1244'&&pilots.some(entry=>entry.card.id==='Dark:1245'))stats.maneuver=(stats.maneuver??0)+V3CombatTrace.term('maneuver',3,pilots.find(e=>e.card.id==='Dark:1245')?.card,'Passender Pilot: Maneuver +3');
  if(card.dagobahMovingToAttackTurn===state.game.timing.turn&&pilots.some(entry=>entry.card.characteristics?.includes('corellian')))stats.power+=combatTerm(2,combatSource('Light:1708'),'Moving To Attack Position','craftPower');
  return stats;
 }

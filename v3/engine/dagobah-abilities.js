@@ -54,7 +54,7 @@ hothResponseOptions=function(side,window){
 hothRespond=function(side,option,window){
  if(!dagobahEnabled()||!option.ability?.startsWith('dago:'))return dagoAbilityBase.respond(side,option,window);
  spendForce(side,option.cost??0);
- if(option.ability==='dago:testThree'){window.draw.value=Math.max(0,window.draw.value-1);window.dagobahTestThree=true;window.passes=0;window.priority=PremiereGame.otherSide(side);}
+ if(option.ability==='dago:testThree'){V3Battle.drawChange(window.draw,Math.max(0,window.draw.value-1),option.card,'Jedi-Test 3: gegnerische Destiny -1, mindestens 0');window.dagobahTestThree=true;window.passes=0;window.priority=PremiereGame.otherSide(side);}
  else{PremiereGame.cancelResponse(state.game,window);settleCancelledResponse(state.game);}
  return true;
 };

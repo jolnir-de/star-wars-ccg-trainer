@@ -31,13 +31,13 @@ ccResponseProviders.push((side,window)=>{
   if(debt)debt.hits=debt.hits.filter(c=>c!==target);
   loseTableCard(side,site,giran.card,false,true);
  });
- if(window.kind==='weaponTarget'&&!window.jpJawaAimed&&window.shot?.host?.id==='Light:1988'&&window.side===side&&/jawa/i.test(window.shot.weapon.name))for(const n of [1,2,3])out.push(jpOption(window.shot.host,'jawaAim',[n],'Gesamte Waffen-Destiny +'+n,()=>{window.jpJawaAimed=true;window.shot.bonus+=n;ccAnswer(side,window);return true;}));
+ if(window.kind==='weaponTarget'&&!window.jpJawaAimed&&window.shot?.host?.id==='Light:1988'&&window.side===side&&/jawa/i.test(window.shot.weapon.name))for(const n of [1,2,3])out.push(jpOption(window.shot.host,'jawaAim',[n],'Gesamte Waffen-Destiny +'+n,()=>{window.jpJawaAimed=true;V3Battle.change(window.shot,'bonus',window.shot.bonus+n,window.shot.host,'Jawa: gewählter Gesamtbonus');ccAnswer(side,window);return true;}));
  if(window.kind==='destiny'&&window.draw&&x&&isSystem(state.locations[x.site]))for(const [i,e]of all.entries()){
   const factor=typeof jpVulFactor==='function'?jpVulFactor(side):1,cost=2*factor;
   if(e.side!==side||e.slot!==x.site||e.unavailable||e.card.id!=='Light:2730'||window.draw.value!==2*factor||e.card.jpVulBattle===ccBattleKey()&&(e.card.jpVulCount??0)>=2*factor||forceBudget(side)<cost)continue;
-  out.push(jpOption(e.card,'vulDestiny',[i],'Destiny '+(2*factor)+' um '+(2*factor)+' erhöhen ('+cost+' Force)',()=>{spendForce(side,cost);if(e.card.jpVulBattle!==ccBattleKey())e.card.jpVulCount=0;e.card.jpVulBattle=ccBattleKey();e.card.jpVulCount++;window.draw.value+=2*factor;ccAnswer(side,window);return true;},{cost}));
+  out.push(jpOption(e.card,'vulDestiny',[i],'Destiny '+(2*factor)+' um '+(2*factor)+' erhöhen ('+cost+' Force)',()=>{spendForce(side,cost);if(e.card.jpVulBattle!==ccBattleKey())e.card.jpVulCount=0;e.card.jpVulBattle=ccBattleKey();e.card.jpVulCount++;V3Battle.drawChange(window.draw,window.draw.value+2*factor,e.card,'Vul Tazaene: gewählte Destiny-Erhöhung');ccAnswer(side,window);return true;},{cost}));
  }
- if(window.kind==='destiny'&&window.side===side&&window.purpose==='battle'&&window.draw.value===3&&x)for(const [i,e]of all.entries())if(e.side===side&&e.slot===x.site&&!e.unavailable&&e.card.id==='Dark:2077'&&(e.card.jpReeBattle!==ccBattleKey()||(e.card.jpReeCount??0)<3)&&forceBudget(side)>=3)out.push(jpOption(e.card,'reeDestiny',[i],'Battle Destiny 3 um 3 erhöhen',()=>{spendForce(side,3);if(e.card.jpReeBattle!==ccBattleKey())e.card.jpReeCount=0;e.card.jpReeBattle=ccBattleKey();e.card.jpReeCount++;window.draw.value+=3;ccAnswer(side,window);return true;},{cost:3}));
+ if(window.kind==='destiny'&&window.side===side&&window.purpose==='battle'&&window.draw.value===3&&x)for(const [i,e]of all.entries())if(e.side===side&&e.slot===x.site&&!e.unavailable&&e.card.id==='Dark:2077'&&(e.card.jpReeBattle!==ccBattleKey()||(e.card.jpReeCount??0)<3)&&forceBudget(side)>=3)out.push(jpOption(e.card,'reeDestiny',[i],'Battle Destiny 3 um 3 erhöhen',()=>{spendForce(side,3);if(e.card.jpReeBattle!==ccBattleKey())e.card.jpReeCount=0;e.card.jpReeBattle=ccBattleKey();e.card.jpReeCount++;V3Battle.drawChange(window.draw,window.draw.value+3,e.card,'Ree-Yees: Destiny +3');ccAnswer(side,window);return true;},{cost:3}));
  return out;
 });
 const jpBattleBase={ability:battleCardAbility,attrition:battleAttritionAgainst,draws:battleDestinyDrawCount,before:ccBeforeBattleCard,triggers:hothDestinyTriggers,immunity:battleImmunity,power:cardPowerModifier};
@@ -48,14 +48,14 @@ ccBeforeBattleCard=function(side,draw,substitute){if(jpEnabled()&&battleSession?
 hothDestinyTriggers=function(side,draw,next,kind){
  if(!jpEnabled()||draw.cancelled)return jpBattleBase.triggers(side,draw,next,kind);const site=battleSession?.site;
  if(kind==='battle'){
-  if(ccEffects('Light:25',PremiereGame.otherSide(side)).length&&ccPresent(side,site).some(c=>c.subType==='Alien'))draw.value=Math.max(0,draw.value-2);
-  if(jpAll(side,'Light:1964').some(e=>sitePlanet(state.locations[e.slot])==='bespin')&&jpSpecies(draw.card,'miner'))draw.value+=4;
-  if(jpAll(side,'Dark:2589').some(e=>e.slot===site)&&ccPresent(side,site).some(c=>ccPersona(c,'Lieutenant Tanbris'))&&isSystem(state.locations[site]))draw.value+=2;
-  const artoo=jpAll(PremiereGame.otherSide(side),'Light:136').find(e=>jpBattleground(e.slot)&&jpAll(e.side).some(other=>ccPersona(other.card,'C-3PO')&&jpSame(e.card,other.card))&&sitePlanet(state.locations[e.slot])===sitePlanet(state.locations[site]));if(artoo)draw.value=Math.max(0,draw.value-1);
+  if(ccEffects('Light:25',PremiereGame.otherSide(side)).length&&ccPresent(side,site).some(c=>c.subType==='Alien'))V3Battle.drawChange(draw,Math.max(0,draw.value-2),ccEffects('Light:25',PremiereGame.otherSide(side))[0]?.card,'Gegnerischer Effect: Destiny -2, mindestens 0');
+  if(jpAll(side,'Light:1964').some(e=>sitePlanet(state.locations[e.slot])==='bespin')&&jpSpecies(draw.card,'miner'))V3Battle.drawChange(draw,draw.value+4,jpAll(side,'Light:1964').find(e=>sitePlanet(state.locations[e.slot])==='bespin')?.card,'Miner: Destiny +4');
+  if(jpAll(side,'Dark:2589').some(e=>e.slot===site)&&ccPresent(side,site).some(c=>ccPersona(c,'Lieutenant Tanbris'))&&isSystem(state.locations[site]))V3Battle.drawChange(draw,draw.value+2,jpAll(side,'Dark:2589').find(e=>e.slot===site)?.card,'Unterstützung mit Tanbris: Destiny +2');
+  const artoo=jpAll(PremiereGame.otherSide(side),'Light:136').find(e=>jpBattleground(e.slot)&&jpAll(e.side).some(other=>ccPersona(other.card,'C-3PO')&&jpSame(e.card,other.card))&&sitePlanet(state.locations[e.slot])===sitePlanet(state.locations[site]));if(artoo)V3Battle.drawChange(draw,Math.max(0,draw.value-1),artoo.card,'Artoo: Destiny -1, mindestens 0');
   if(jpAll(PremiereGame.otherSide(side),'Dark:2159').some(e=>e.slot===site||adjacentSites(e.slot,site))){if(draw.value%2===0){if(forceBudget(side)>=1)spendForce(side,1);}else{const used=jpOwn(side).used,index=used.indexOf(draw.card);if(index>=0){used.splice(index,1);jpOwn(side).lost.push(draw.card);}}}
  }
  const bg=jpHas(side,'Light:230')&&jpHologram(draw.card)&&['battle','weapon'].includes(kind);
- if(bg)jpChoose(side,jpAll(side,'Light:230')[0].card,'HoloDestiny',[{args:[0],label:'Destiny unverändert'},{args:[2],label:'Destiny +2'}],choice=>{draw.value+=choice.args[0];jpBattleBase.triggers(side,draw,next,kind);});else jpBattleBase.triggers(side,draw,next,kind);
+ if(bg)jpChoose(side,jpAll(side,'Light:230')[0].card,'HoloDestiny',[{args:[0],label:'Destiny unverändert'},{args:[2],label:'Destiny +2'}],choice=>{V3Battle.drawChange(draw,draw.value+choice.args[0],jpAll(side,'Light:230')[0].card,'Hologramm: gewählter Destiny-Bonus');jpBattleBase.triggers(side,draw,next,kind);});else jpBattleBase.triggers(side,draw,next,kind);
 };
 battleImmunity=function(side,card,slot,...args){if(jpEnabled()&&ccEffects('Light:1218',side).some(e=>e.host===card)&&sitePlanet(state.locations[slot])==='tatooine')return Infinity;return jpBattleBase.immunity(side,card,slot,...args);};
 cardPowerModifier=function(card,...args){let n=jpBattleBase.power(card,...args);if(jpEnabled()&&card.jpMindscan?.battle===ccBattleKey())n+=combatTerm(card.jpMindscan.power,card,'Bane Malar: kopierte Power');return n;};

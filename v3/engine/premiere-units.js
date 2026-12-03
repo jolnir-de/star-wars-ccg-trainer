@@ -128,7 +128,7 @@ const PremiereUnits = (() => {
     const combatMotor = combat(card) && (permanentAbility !== null || pilots.length > 0);
     const effectiveMotor = motor || combatMotor || creatureVehicle(card);
     const powered = effectiveMotor && !landed && active(card) && !card.disabled && !card.crashed;
-    let power = trace.term('craftPower',card.power??0,card,'Grundwert Fahrzeug / Schiff'), maneuver = card.maneuver, hyperspeed = card.hyperspeed, landspeed = card.landspeed;
+    let power = trace.term('craftPower',card.power??0,card,'Grundwert Fahrzeug / Schiff'), maneuver = trace.term('maneuver',card.maneuver,card,'Gedruckter Maneuver-Wert'), hyperspeed = card.hyperspeed, landspeed = card.landspeed;
     if(permanentAbility!==null&&card.subType==='Shuttle'&&!Number.isFinite(landspeed))landspeed=card.id==='Light:1298'?4:3;
     const ability = trace.term('craftAbility',permanentAbility??0,card,'Permanenter Pilot');
     const navComputer = !!card.navComputer&&!card.attachments?.some(item=>item.id==='Dark:1238'&&!textSuppressed(item)) ||
@@ -154,10 +154,10 @@ const PremiereUnits = (() => {
       if (Number.isFinite(maneuver) && match) {
         const suited=pilot.attachments?.some(device=>device.id==='Light:2037'&&!textSuppressed(device));
         const bonus=suited?Math.min(match[1],Math.max(0,2-flightSuitManeuver)):match[1];
-        maneuver+=bonus;if(suited)flightSuitManeuver+=bonus;
+        maneuver+=trace.term('maneuver',bonus,suited?pilot.attachments.find(d=>d.id==='Light:2037'&&!textSuppressed(d)):pilot,'Pilot / Fluganzug');if(suited)flightSuitManeuver+=bonus;
       }
-      if (Number.isFinite(maneuver) && pilot.id === 'Dark:1539' && fighter(card)) maneuver--;
-      if(Number.isFinite(maneuver)&&pilot.id==='Light:2128')maneuver++;
+      if (Number.isFinite(maneuver) && pilot.id === 'Dark:1539' && fighter(card)) maneuver+=trace.term('maneuver',-1,pilot,'Pilot: Maneuver-Abzug');
+      if(Number.isFinite(maneuver)&&pilot.id==='Light:2128')maneuver+=trace.term('maneuver',1,pilot,'Pilot: Maneuver-Bonus');
       if (Number.isFinite(hyperspeed) && pilot.id === 'Dark:502' && card.id === 'Dark:723') hyperspeed++;
     }
     let hothR5Applied=false;
@@ -167,26 +167,26 @@ const PremiereUnits = (() => {
       const r1 = occupant.id === 'Dark:1989' && capital(card);
       const r4 = driveDroids.has(occupant.id) && card.type === 'Vehicle' && !bantha(card);
       if (r1 || r2 || r4) power+=trace.term('craftPower',1,occupant,'Droiden-Besatzung');
-      if ((r2 || r4) && Number.isFinite(maneuver)) maneuver++;
+      if ((r2 || r4) && Number.isFinite(maneuver)) maneuver+=trace.term('maneuver',1,occupant,'Droiden-Besatzung');
       if ((r1 || r2) && Number.isFinite(hyperspeed)) hyperspeed++;
       if(occupant.id==='Light:2004'&&capital(card)&&!hothR5Applied){hothR5Applied=true;power+=trace.term('craftPower',1,occupant,'R5-M2 in Capital Ship');if(Number.isFinite(hyperspeed))hyperspeed++;}
       if (r4 && Number.isFinite(landspeed)) landspeed++;
     }
     if (powered && (card.attachments??[]).some(device=>['Light:997','Dark:996'].includes(device.id))) {
       power+=trace.term('craftPower',1,(card.attachments??[]).find(device=>['Light:997','Dark:996'].includes(device.id)),'Fusion Generator Supply Tanks');
-      if (Number.isFinite(maneuver)) maneuver++;
+      if (Number.isFinite(maneuver)) maneuver+=trace.term('maneuver',1,(card.attachments??[]).find(d=>['Light:997','Dark:996'].includes(d.id)),'Fusion Generator Supply Tanks');
       if (Number.isFinite(hyperspeed)) hyperspeed++;
     }
     if(card.ionDamage){
-      if (Number.isFinite(maneuver)) maneuver=0;
+      if (Number.isFinite(maneuver)) maneuver=trace.reset('maneuver',0,card.v3IonSource??card,'Ionenschaden: Maneuver 0');
       if (Number.isFinite(hyperspeed)) hyperspeed=0;
     }
     const pilotAbility = pilots.reduce((sum, pilot) => sum + trace.term('craftAbility',pilot.ability??0,pilot,'Ability des eingesetzten Piloten'), 0);
-    let armor=card.ionDamage&&Number.isFinite(card.armor)?0:card.armor;
+    let armor=trace.term('armor',card.armor,card,'Gedruckter Armor-Wert');if(card.ionDamage&&Number.isFinite(card.armor))armor=trace.reset('armor',0,card.v3IonSource??card,'Ionenschaden: Armor 0');
     if(powered&&Number.isFinite(armor)){
-      if(card.id==='Dark:267'&&pilots.some(pilot=>pilot.id==='Dark:1029'&&!textSuppressed(pilot)))armor++;
-      if(card.id==='Dark:2657'&&pilots.some(pilot=>pilot.id==='Dark:1521'&&!textSuppressed(pilot)))armor++;
-      if(card.attachments?.some(item=>item.id==='Dark:692'&&!textSuppressed(item)))armor+=2;
+      if(card.id==='Dark:267'&&pilots.some(pilot=>pilot.id==='Dark:1029'&&!textSuppressed(pilot)))armor+=trace.term('armor',1,pilots.find(p=>p.id==='Dark:1029'&&!textSuppressed(p)),'Pilot: Armor-Bonus');
+      if(card.id==='Dark:2657'&&pilots.some(pilot=>pilot.id==='Dark:1521'&&!textSuppressed(pilot)))armor+=trace.term('armor',1,pilots.find(p=>p.id==='Dark:1521'&&!textSuppressed(p)),'Pilot: Armor-Bonus');
+      if(card.attachments?.some(item=>item.id==='Dark:692'&&!textSuppressed(item)))armor+=trace.term('armor',2,card.attachments.find(d=>d.id==='Dark:692'&&!textSuppressed(d)),'Angelegter Effect: Armor +2');
     }
     if(combat(card)&&/\bAT-AT\b/.test(card.subType)&&Number.isFinite(landspeed))landspeed=Math.min(1,landspeed);
     if(!powered)trace.reset('craftPower',0,card,landed?'Gelandet: Power 0':card.crashed?'Abgestürzt: Power 0':card.disabled?'Deaktiviert: Power 0':'Ohne einsatzbereiten Piloten / Fahrer: Power 0');

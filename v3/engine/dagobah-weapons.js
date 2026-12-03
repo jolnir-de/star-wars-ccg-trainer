@@ -12,7 +12,7 @@ const dagoWeaponBase={shot:weaponShot,range:hothWeaponInRange,options:battleWeap
 weaponShot=function(weapon,host,target,defense){
  const shot=dagoWeaponBase.shot(weapon,host,target,defense);if(!shot||!dagobahEnabled())return shot;
  if(['Dark:1249','Dark:1251'].includes(weapon.id)&&isDroid(target))return null;
- if(weapon.id==='Dark:1249')shot.defense=cardAbility(target);
+ if(weapon.id==='Dark:1249')V3Battle.change(shot,'defense',cardAbility(target),weapon,'Neural Inhibitor: Vergleich mit Ability');
  if(weapon.id==='Dark:704'&&host.id==='Dark:700')shot.effect='zero';
  if(weapon.id==='Dark:1961'&&host.dagobahBombingRun===undefined)return null;
  return shot;
@@ -24,10 +24,10 @@ function dagoSiteDistance(from,to){
  return Math.abs(sites.indexOf(from)-sites.indexOf(to));
 }
 hothWeaponInRange=function(weapon,from,to,place=from){return dagobahEnabled()&&weapon.id==='Dark:11'?place===from&&(from===to||isExteriorPlanetSite(state.locations[to])&&dagoSiteDistance(from,to)<=2):dagoWeaponBase.range(weapon,from,to,place);};
-hothWeaponDestiny=function(side,shot){return dagoWeaponBase.destiny(side,shot)+(dagobahEnabled()&&/blaster rifle|artillery/i.test(shot.weapon.name+' '+shot.weapon.subType)&&shot.host.attachments?.some(card=>card.id==='Light:1926'&&dagoText(card))?1:0);};
+hothWeaponDestiny=function(side,shot){return dagoWeaponBase.destiny(side,shot)+(dagobahEnabled()&&/blaster rifle|artillery/i.test(shot.weapon.name+' '+shot.weapon.subType)&&shot.host.attachments?.some(card=>card.id==='Light:1926'&&dagoText(card))?v3WeaponTerm(1,shot.host.attachments.find(card=>card.id==='Light:1926'&&dagoText(card)),'Angelegtes Waffen-Device'):0);};
 battleWeaponOptions=function(side,timing='weapons',battle=battleSession,budget){
  const choices=dagoWeaponBase.options(side,timing,battle,budget);if(!dagobahEnabled())return choices;
- return choices.map(shot=>shot.weapon.id==='Dark:11'?{...shot,bonus:shot.bonus-dagoSiteDistance(shot.from,shot.targetSlot)+(shot.weapon.attachments?.some(card=>activeCardRules(card,'blasterScope').length)?1:0)}:shot);
+ return choices.map(shot=>shot.weapon.id==='Dark:11'?v3AlterShot(v3AlterShot(shot,{bonus:shot.bonus-dagoSiteDistance(shot.from,shot.targetSlot)},shot.weapon,'Entfernung: -1 pro Site'),{bonus:shot.bonus-dagoSiteDistance(shot.from,shot.targetSlot)+(shot.weapon.attachments?.some(card=>activeCardRules(card,'blasterScope').length)?1:0)},shot.weapon.attachments?.find(card=>activeCardRules(card,'blasterScope').length),'Blaster Scope'):shot);
 };
 // Pulse Cannon chooses its complete target group before paying or drawing.
 shootWeapon=function(side,shot,complete){
@@ -35,22 +35,23 @@ shootWeapon=function(side,shot,complete){
  const candidates=weaponTargets(PremiereGame.otherSide(side),shot.targetSlot,false).filter(entry=>['Character','Creature'].includes(entry.card.type)&&!isDroid(entry.card)&&entry.place===shot.targetSlot),chosen=[shot.target];
  const fire=()=>{state.pendingCardView=null;spendForce(side,chosen.length);markWeaponFired(shot);let at=0;
   const next=()=>{if(at>=chosen.length){afterCharacterFires(side,shot.host,shot.from,complete);return;}const target=chosen[at++],entry=dagoEntry(target);if(!entry){next();return;}
-   const individual={...shot,target,targetSlot:entry.slot,defense:PremiereWeapons.defense(target,cardAbility(target),craftStats(target,entry.slot)),cost:0};
-   withShipWeaponResponse({kind:'weaponTarget',side,shot:individual,site:entry.slot},frame=>{if(frame?.cancelled){next();return;}drawDestinySeries(side,'weapon',1,weaponDestinyModifier(side,individual),draws=>dagoResolveWeapon(side,individual,draws.length?PremiereBattle.total(draws)-1:null,draws,next));});
+   const individual={...shot,v3Shot:V3Battle.clone(shot.v3Shot),v3GroupPayment:{total:chosen.length,targets:chosen.length},target,targetSlot:entry.slot,defense:PremiereWeapons.defense(target,cardAbility(target),craftStats(target,entry.slot)),cost:0};
+   withShipWeaponResponse({kind:'weaponTarget',side,shot:individual,site:entry.slot},frame=>{if(frame?.cancelled){v3CancelWeapon(side,individual);next();return;}drawDestinySeries(side,'weapon',1,weaponDestinyModifier(side,individual),draws=>dagoResolveWeapon(side,individual,draws.length?PremiereBattle.total(draws)-1:null,draws,next));});
   };next();return true;
  };
  const show=()=>{const remaining=candidates.filter(entry=>!chosen.includes(entry.card));if(!remaining.length||chosen.length>=forceBudget(side))return fire();dagoPrompt(side,shot.weapon,'PulseTargets',remaining.map((entry,i)=>({args:[i],card:entry.card,label:entry.card.name+' hinzunehmen'})).concat({args:['fire'],label:chosen.length+' Ziele · '+chosen.length+' Force · feuern'}),choice=>{if(choice.args[0]==='fire')return fire();chosen.push(choice.card);show();return true;});};show();
 };
 function dagoResolveWeapon(side,shot,total,draws,complete){
+ v3RecordWeaponDraws(shot,draws);
  const value=draws.find(draw=>!draw.cancelled)?.value,entry=dagoEntry(shot.target),slot=entry?.slot??shot.targetSlot;
  const record=hit=>{if(battleSession)recordBattleShot(battleSession,side,shot,total,shot.defense,hit);};
- if(shot.effect==='dagobahMortar'){
+ if(shot.effect==='dagobahMortar'){shot.v3Comparisons={mode:'destinyMatch',value};
   if(value===0){const host=dagoEntry(shot.host);if(host)loseTableCard(host.side,host.slot,host.card);record(false);complete();return;}
   const targets=Number.isFinite(value)?dagoUnits().filter(entry=>entry.slot===slot&&!entry.unavailable&&PremiereLocations.presentAt(entry,slot)&&PremiereBattle.printedDestiny(entry.card)===value):[];
   if(!targets.length){record(false);complete();return;}
   dagoPrompt(side,shot.weapon,'Mortar',targets.map((target,i)=>({args:[i],card:target.card,label:target.card.name+' verlieren'})),choice=>{const target=dagoEntry(choice.card);if(target)loseTableCard(target.side,target.slot,target.card);state.pendingCardView=null;record(true);complete();return true;});return;
  }
- if(shot.effect==='dagobahBombs'){
+ if(shot.effect==='dagobahBombs'){shot.v3Comparisons={mode:'destinyMatch',value};
   if(Number.isFinite(value))for(const target of dagoUnits().slice())if(target.slot===slot&&!target.unavailable&&PremiereLocations.presentAt(target,slot)&&['Character','Starship','Vehicle'].includes(target.card.type)&&target.card.dagobahBombingRun===undefined&&!target.carriers.some(card=>card.dagobahBombingRun!==undefined)&&PremiereBattle.printedDestiny(target.card)===value&&dagoEntry(target.card))loseTableCard(target.side,slot,target.card);
   record(Number.isFinite(value));complete();return;
  }
@@ -76,7 +77,7 @@ weaponShot=function(weapon,host,target,defense){
  if(dagobahEnabled()&&dagoRogueRecord(target)){
   if(weapon.subType!=='Starship')return null;
   const shot=PremiereWeapons.shot(weapon,host,{...target,type:'Starship',subType:'',armor:3},cardAbility(host),3);
-  return shot?{...shot,defense:3,effect:'dagobahRogue'}:null;
+  return shot?V3Battle.shot({...shot,defense:3,effect:'dagobahRogue'},weapon,host,target):null;
  }
  return dagoSpecialWeapons.shot(weapon,host,target,defense);
 };

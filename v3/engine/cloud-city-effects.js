@@ -149,7 +149,7 @@ function ccAutomaticDestiny(side,draw,next){
  if(draw.cancelled||draw.cloudCityChasm||!Number.isFinite(draw.value)||draw.card.uniquenessLimit!==1||!['Light:392','Dark:48'].some(id=>ccEffects(id).length)){next();return;}
  const match=entry=>entry.card.uniquenessLimit===1&&ccTitle(entry.card)===ccTitle(draw.card);
  const duplicate=ccUnits().find(match)??state.locations.filter(Boolean).map(card=>({card})).find(match)??ccAllEffects().find(match);
- if(!duplicate){next();return;}draw.value=0;draw.modifier=0;draw.cloudCityChasm=true;loseOwnedCard(draw.card,side,'destiny');
+ if(!duplicate){next();return;}V3Battle.drawChange(draw,0,ccEffects('Light:392')[0]?.card??ccEffects('Dark:48')[0]?.card,'Chasm / Abyss: Destiny ersetzt durch 0');draw.modifier=0;draw.cloudCityChasm=true;loseOwnedCard(draw.card,side,'destiny');
  if(duplicate.card.type!=='Character'){next();return;}
  duplicate.card.cloudCityChasmTurn=state.game.timing.turn;const owner=duplicate.side??ccOwner(duplicate.card);
  ccChoose(owner,draw.card,'Chasm',[{args:['force'],label:'2 Force verlieren'},{args:['character'],card:duplicate.card,label:duplicate.card.name+' verlieren'}],choice=>{if(choice.args[0]==='character'){loseTableCard(owner,duplicate.slot,duplicate.card);next();}else dagoLoss(owner,2,'Chasm / Abyss',next);});

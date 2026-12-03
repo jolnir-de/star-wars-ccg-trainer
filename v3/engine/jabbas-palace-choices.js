@@ -1,10 +1,10 @@
 'use strict';
 const jpChoiceBase={draw:drawDestinySeries,usedLoss:moveUsedPileLosses};
-drawDestinySeries=function(side,purpose,count,modifier,complete){
+drawDestinySeries=function(side,purpose,count,modifier,complete,modifierRows=[]){
  return jpChoiceBase.draw(side,purpose,count,modifier,draws=>{
   if(!jpEnabled()||purpose!=='battle'||draws.filter(d=>!d.cancelled).length<=2){complete(draws);return;}
   withShipWeaponResponse({kind:'jpBattleDraws',side,site:battleSession?.site,draws},()=>complete(draws));
- });
+ },modifierRows);
 };
 jpInterruptProviders.push(({card,side,window,offer})=>{
  if(card.id!=='Dark:2831'||window?.kind!=='jpBattleDraws'||window.side===side||window.draws.filter(d=>!d.cancelled).length<=2)return;

@@ -1,10 +1,11 @@
 'use strict';
+function dagoTests(card){const attached=card?.attachments?.filter(c=>c.dagobahJediTest)??[];return typeof seCompletedTests==='function'?[...attached,...seCompletedTests(card)]:attached;}
 const dagoJediCards=()=>dagoUnits().filter(entry=>!entry.unavailable&&entry.card.type==='Character');
 const dagoTrainingRevision=()=>state.game.cardRulesVersion>=35;
 const dagoTrainingSites=()=>state.locations.filter(loc=>isSite(loc)&&DagobahRules.dagobah(loc)&&!loc.genericLimit).length;
-function dagoCompleted(side,number){if(dagoEffects('Dark:918').length)return false;return dagoJediCards().filter(entry=>entry.side===side).some(entry=>entry.card.attachments?.some(card=>card.dagobahJediTest===number&&!PremiereUnits.textSuppressed(card)));}
+function dagoCompleted(side,number){if(dagoEffects('Dark:918').length)return false;return dagoJediCards().filter(entry=>entry.side===side).some(entry=>dagoTests(entry.card).some(card=>card.dagobahJediTest===number&&!PremiereUnits.textSuppressed(card)));}
 function dagoJediTargets(side,number,site){
- const own=dagoJediCards().filter(entry=>entry.side===side),pending=(state.tableEffects??[]).filter(effect=>DagobahRules.testNumber(effect.card));
+ const own=dagoJediCards().filter(entry=>entry.side===side),pending=(state.tableEffects??[]).filter(effect=>!effect.seCompletedTest&&DagobahRules.testNumber(effect.card));
  const mentors=own.filter(entry=>DagobahRules.dagobah(state.locations[entry.slot])&&cardAbility(entry.card)>2&&!entry.card.dagobahApprentice);
  const pairs=[];
  for(const mentor of mentors)for(const apprentice of own.concat(number===1?dagoOwn(side).hand.filter(card=>card.type==='Character').map(card=>({card,slot:site,inHand:true,side})):[])){
@@ -12,7 +13,7 @@ function dagoJediTargets(side,number,site){
   if(dagoTrainingRevision()&&DagobahRules.jedi(apprentice.card))continue;
   if(pending.some(effect=>effect.apprentice===apprentice.card||effect.mentor===mentor.card&&effect.apprentice!==apprentice.card||dagoTrainingRevision()&&effect.mentor===apprentice.card))continue;
   if(!dagoTrainingRevision()&&own.some(entry=>entry.card!==apprentice.card&&entry.card.dagobahMentorId===mentor.card.instanceId))continue;
-  const tests=apprentice.card.attachments?.filter(card=>card.dagobahJediTest)??[];
+  const tests=dagoTests(apprentice.card);
   if(tests.some(card=>card.dagobahJediTest===number)||number>1&&!tests.some(card=>card.dagobahJediTest===number-1))continue;
   if(number===1&&!apprentice.inHand&&apprentice.slot!==site)continue;
   const cost=apprentice.inHand?crewDeployCost(apprentice.card,side,state.locations[site]):0;
@@ -98,7 +99,7 @@ function dagoJediExchange(side,source){
  dagoPrompt(side,source,'TestExchange',choices,choice=>{state.pendingCardView=null;if(choice.args[0]!=='done'){const test=tests[choice.args[0]],card=z.hand[choice.args[1]];z.lost[z.lost.indexOf(test)]=card;z.hand[choice.args[1]]=test;}return true;});
 }
 function dagoJediContinuous(){
- for(const effect of (state.tableEffects??[]).slice())if(DagobahRules.testNumber(effect.card)){
+ for(const effect of (state.tableEffects??[]).slice())if(!effect.seCompletedTest&&DagobahRules.testNumber(effect.card)){
   const a=dagoEntry(effect.apprentice),m=dagoEntry(effect.mentor);
   if(!a||!m||(dagoTrainingRevision()?DagobahRules.jedi(effect.apprentice):/Jedi/.test(effect.apprentice.subType))){state.tableEffects.splice(state.tableEffects.indexOf(effect),1);loseOwnedCard(effect.card,effect.card.owner??effect.card.side);}
  }
@@ -107,11 +108,12 @@ function dagoJediTiming(event,tasks){
  const side=state.activeSide,turn=state.game.timing.turn;
  if(event==='turn:start')state.dagobahTurnActivity={[side]:{turn}};
  if(event==='phase:start'&&state.phase===1)state.dagobahTrainingWindow=turn;
- if(event==='phase:start'&&state.phase===4)for(const effect of state.tableEffects??[])if(DagobahRules.testNumber(effect.card)===2&&(effect.card.owner??effect.card.side)===side)tasks.push(done=>{
+ if(event==='phase:start'&&state.phase===4)for(const effect of state.tableEffects??[])if(!effect.seCompletedTest&&DagobahRules.testNumber(effect.card)===2&&(effect.card.owner??effect.card.side)===side)tasks.push(done=>{
   const choices=state.locations.flatMap((loc,to)=>adjacentSites(effect.site,to)?[{args:[to],label:loc.name}]:[]).concat({args:['done'],label:'Jedi-Test nicht versetzen'});
   dagoPrompt(PremiereGame.otherSide(effect.card.owner??effect.card.side),effect.card,'MoveTest',choices,choice=>{if(choice.args[0]!=='done')effect.site=choice.args[0];state.pendingCardView=null;done();return true;});
  });
  if(event==='turn:end')for(const effect of (state.tableEffects??[]).slice()){
+  if(effect.seCompletedTest)continue;
   const n=DagobahRules.testNumber(effect.card),activity=state.dagobahTurnActivity?.[side];
   if(n===5&&effect.meditation&&effect.apprentice.dagobahMeditationUntil<=turn&&dagoJediCanFinishMeditation(effect,side))tasks.push(done=>{dagoCompleteJedi(effect);if(state.pendingCardView)(state.hothDeferred??=[]).push(done);else done();});
   if(n===3&&!activity?.battle&&!activity?.drain&&!activity?.test&&dagoJediCanAttempt(effect,side))tasks.push(done=>{
@@ -133,7 +135,7 @@ performAction=function(action,...rest){
 };
 const dagoDrawBefore=drawDestinySeries;
 drawDestinySeries=function(side,kind,count,modifier,complete,modifierRows=[]){
- const source=dagobahEnabled()&&!dagoEffects('Dark:918').length&&dagoJediCards().filter(entry=>entry.side===side).flatMap(entry=>entry.card.attachments??[]).find(card=>card.dagobahJediTest===5&&card.support?.length);
+ const source=dagobahEnabled()&&!dagoEffects('Dark:918').length&&dagoJediCards().filter(entry=>entry.side===side).flatMap(entry=>dagoTests(entry.card)).find(card=>card.dagobahJediTest===5&&card.support?.length);
  if(!source||count<=0)return dagoDrawBefore(side,kind,count,modifier,complete,modifierRows);
  const collected=[];
  const next=()=>{if(collected.length>=count){complete(collected);return;}

@@ -4,7 +4,7 @@ function ccInterruptOptions(side,window=null){
  const out=[],own=ccOwn(side),enemy=PremiereGame.otherSide(side),all=ccUnits(),turn=state.game.timing.turn,active=state.activeSide===side;
  const add=(card,index,mode,args,label,extra={})=>{const cost=extra.cost??0;if(cost<=forceBudget(side))out.push({card,index,mode:'cc:'+mode,choice:[index,'cc:'+mode,...args],label:card.name+' · '+label,cost,rule:{pile:extra.pile??(card.subType==='Used'?'Used':'Lost')},...extra});};
  own.hand.forEach((card,index)=>{
-  if(!['5','6'].includes(card.set)||card.type!=='Interrupt'||ccOwner(card)!==side)return;
+  if(!(['5','6'].includes(card.set)||card.set==='7'&&typeof seEnabled==='function'&&seEnabled())||card.type!=='Interrupt'||ccOwner(card)!==side)return;
   if(window){
    const shot=window.shot,target=shot?.target,targetOwner=target&&(ccEntry(target)?.side??ccOwner(target));
    if(card.id==='Light:2393'&&window.card?.id==='Dark:1701'&&window.hothEffect)add(card,index,'cancel',[],'Mostly Armless beim Ausspielen aufheben');
@@ -109,7 +109,7 @@ function ccSettleInterrupt(frame,parent){
  if(['vaneUsed','vaneSite','loseVane'].includes(mode)){frame.vane.support.splice(frame.vane.support.indexOf(target),1);if(mode==='loseVane')loseOwnedCard(target,ccOwner(target));else if(mode==='vaneUsed')ccOwn(ccOwner(target)).used.push(target);else{ccOwn(side).board[frame.to].push(target);target.dagobahNoMoveUntil=state.game.timing.turn;}done();return;}
  if(mode==='toVane'){ccToWeatherVane(entry.card,entry.slot);done();return;}
  if(mode==='relocate'){if(detachTableCard(entry.side,entry.slot,entry.card))ccOwn(entry.side).board[frame.to].push(entry.card);done();return;}
- if(mode==='offEdge'){drawDestinySeries(side,'offTheEdge',1,0,draws=>{if(!draws.length){done();return;}const delta=PremiereBattle.total(draws)-(PremiereBattle.printedDestiny(entry.card)??0);if(delta>0){PremiereGame.retrieveForce(state,side,delta);done();}else if(delta<0)dagoLoss(side,-delta,card.name,done);else{loseTableCard(side,entry.slot,entry.card);done();}});return;}
+ if(mode==='offEdge'){drawDestinySeries(side,'offTheEdge',1,0,draws=>{if(!draws.length){done();return;}const delta=PremiereBattle.total(draws)-(PremiereBattle.printedDestiny(entry.card)??0);if(delta>0){PremiereGame.retrieveForce(state,side,delta,()=>done());}else if(delta<0)dagoLoss(side,-delta,card.name,done);else{loseTableCard(side,entry.slot,entry.card);done();}});return;}
  if(mode==='blockScomp'){(state.cloudCityScompOff??={})[frame.site]=state.game.timing.turn;done();return;}
  if(mode==='forceLoss'){dagoLoss(enemy,frame.amount,card.name,done);return;}
  if(mode==='insult'){target.cloudCityInsultTurn=state.game.timing.turn;done();return;}

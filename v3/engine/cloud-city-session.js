@@ -1,5 +1,5 @@
 'use strict';
-const cloudCityEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=33&&[CloudCityRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace'].includes(currentGame()?.playFormat);
+const cloudCityEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=33&&[CloudCityRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'].includes(currentGame()?.playFormat);
 const ccProviders=[],ccTiming=[],ccContinuousProviders=[],ccResponseProviders=[];
 const ccUnits=()=>hothAllUnits();
 const ccOwn=side=>PremiereGame.zones(state,side);

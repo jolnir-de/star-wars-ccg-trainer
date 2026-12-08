@@ -96,6 +96,7 @@ const PremiereLocations = (() => {
   function control(state, side, slot, ability) {
     const own = presence(state, side, slot, ability), enemy = presence(state, opposite(side), slot, ability);
     if (own === false || enemy === true) return false;
+    if(own===true&&enemy===false&&typeof seOperativeControl==='function'&&!seOperativeControl(state,side,slot,ability))return false;
     return own === true && enemy === false ? true : null;
   }
 

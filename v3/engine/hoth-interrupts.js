@@ -170,7 +170,8 @@ function announceHothInterrupt(side,option,window=null,paid=false) {
  }
  if(option.lossCost&&!paid) {state.hothPayingInterrupt=option.card;hothForceLoss(side,option.lossCost,'hothInterruptCost',()=>{delete state.hothPayingInterrupt;announceHothInterrupt(side,option,window,true);});return true;}
  const own=PremiereGame.zones(state,side),index=own.hand.indexOf(option.card);if(index<0)return false;
- own.hand.splice(index,1);spendForce(side,option.cost);
+ if(typeof sePayInterruptCardCost==='function'&&!sePayInterruptCardCost(side,option))return false;
+ own.hand.splice(own.hand.indexOf(option.card),1);spendForce(side,option.cost);
  const frame={...option,side,kind:'interrupt',interrupt:'hoth',duringBattle:!window&&!!battleSession};
  (state.hothResolvingInterrupts??=[]).push(frame);
  log(side+' spielt '+option.label+'.');

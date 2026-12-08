@@ -1,5 +1,5 @@
 'use strict';
-const jpEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=34&&currentGame()?.playFormat===JabbasPalaceRules.FORMAT;
+const jpEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=34&&[JabbasPalaceRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'].includes(currentGame()?.playFormat);
 const jpTitle=JabbasPalaceRules.title,jpPalace=JabbasPalaceRules.palace,jpDesert=JabbasPalaceRules.desert,jpSpecies=JabbasPalaceRules.species;
 const jpLive=card=>ccText(card),jpOwn=ccOwn,jpUnits=ccUnits,jpEntry=ccEntry,jpAt=ccAt,jpControl=ccControl;
 const jpAll=(side,id)=>jpUnits().filter(e=>!e.unavailable&&(!side||e.side===side)&&(!id||e.card.id===id)&&jpLive(e.card));
@@ -18,7 +18,7 @@ function jpStartingInterrupts(complete){
  // Starting Interrupt is chosen, then shuffle and deal only after both resolve.
  for(const side of PremiereGame.sides){const own=jpOwn(side);own.deck.push(...own.hand.splice(0));}
  const chosen={};state.jpStarting=true;
- const select=i=>{if(i===2){resolve(0);return;}const side=PremiereGame.sides[i],cards=jpOwn(side).deck.filter(c=>['Light:2543','Dark:2651'].includes(c.id));if(!cards.length){chosen[side]=null;select(i+1);return;}
+ const select=i=>{if(i===2){resolve(0);return;}const side=PremiereGame.sides[i],cards=jpOwn(side).deck.filter(c=>['Light:2543','Dark:2651'].includes(c.id)||typeof seStartingInterrupt==='function'&&seStartingInterrupt(c,side));if(!cards.length){chosen[side]=null;select(i+1);return;}
   jpChoose(side,cards[0]??{name:'Starting Interrupt'},'StartingSelect',[{args:['pass'],label:'Keinen Starting Interrupt spielen'},...cards.map(c=>({args:[c.instanceId],card:c,label:c.name+' als Starting Interrupt'}))],choice=>{chosen[side]=choice.card??null;select(i+1);},{botChoice:offers=>offers.find(o=>o.card)??offers[0]});
  };
  const order=[state.activeSide,PremiereGame.otherSide(state.activeSide)];
@@ -30,6 +30,7 @@ function jpStartingInterrupts(complete){
  select(0);
 }
 function jpStartingEffects(side,source,done){
+ if(typeof seStartingInterrupt==='function'&&seStartingInterrupt(source,side))return seStartingEffects(side,source,done);
  const options=jpDeployOptions(side,source,'deck',card=>card.type==='Effect'&&!/use \d+ force to deploy/i.test(card.gametext??''),{}).filter(option=>option.cost===0);
  if(!options.length){done();return;}
  jpChoose(side,source,'StartingEffect',options.map((option,i)=>({args:[i],card:option.card,label:option.label,option})),choice=>{choice.option.resolve(side);done();});

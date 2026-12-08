@@ -24,7 +24,7 @@ function ccEpicDuel(frame){
  const finish=(winner,fallen=[])=>{delete state.cloudCityDuel;queueRuleResponse({kind:'cloudCityDuelEnd',side,winner,site,participants:duel.participants,fallen});loseOwnedCard(frame.card,side);if(frame.duringBattle&&battleSession?.weaponTurn===side)finishWeaponAction(side,false);};
  withShipWeaponResponse({kind:'cloudCityDuelBegin',side,card:frame.card,site,duel},()=>{
   drawDestinySeries('Dark','cloudCityDuel',(frame.epic?2:0)+duel.extra.Dark,frame.epic&&ownLightsaber(vader)?1:0,dark=>drawDestinySeries('Light','cloudCityDuel',(frame.epic?2:0)+duel.extra.Light,frame.epic&&ownLightsaber(target)?1:0,light=>{
-   const base=(card,side)=>frame.epic?cardAbility(card):Math.max(0,(card.power??0)+cardPowerModifier(card,side,site)-tacticalPenalty(card))+(ownLightsaber(card)?2:0);
+   const base=(card,side)=>(frame.epic?cardAbility(card):Math.max(0,(card.power??0)+cardPowerModifier(card,side,site)-tacticalPenalty(card))+(ownLightsaber(card)?2:0))+(typeof seDuelBonus==='function'?seDuelBonus(card,side,site):0);
    const d=(PremiereBattle.total(dark)??0)+base(vader,'Dark'),l=(PremiereBattle.total(light)??0)+base(target,'Light');log((frame.epic?'Epic Duel':'Duell')+' · Dark '+d+' / Light '+l+'.');
    if(d===l){finish(null);return;}
    if(!frame.epic){const loser=d<l?vader:target,winner=d<l?'Light':'Dark';loseTableCard(PremiereGame.otherSide(winner),site,loser,true);finish(winner,[loser]);return;}

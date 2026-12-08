@@ -23,7 +23,7 @@ const costSet=(value,source,label,site)=>V3CostTrace.set(value,source,label,site
 const costLocation=(slot,side,event)=>V3CostTrace.active()?(PremiereLocations.ruleEntriesAt(state,slot,side,event)[0]?.card??state.locations[slot]):null;
 const costUnit=(side,slot,event)=>V3CostTrace.active()?PremiereLocations.entries(state,side).find(e=>e.slot===slot&&!e.unavailable&&activeCardRules(e.card,event).length)?.card:null;
 const costFreeSource=(card,side)=>state.hothFreeDeploys?.find(r=>r.side===side&&r.title===locationTitle(card)&&r.turn===state.game.timing.turn)?.source??null;
-const costPilot=(pilot,side,loc)=>pilot?V3CostTrace.scope(pilot,'Pilot separat ausspielen',()=>crewDeployCost(pilot,side,loc)):0;
+const costPilot=(pilot,side,loc,host)=>pilot?V3CostTrace.scope(pilot,'Pilot separat ausspielen',()=>{const cost=crewDeployCost(pilot,side,loc);return typeof seCrewCostForHost==='function'?seCrewCostForHost(pilot,host,side,cost):cost;}):0;
 function costQuoteFor(action,relax=true){
  if(!state?.game||!action)return null;if(action.gameId!==undefined&&action.gameId!==state.game.id||action.revision!==undefined&&action.revision!==state.game.revision)return null;
  const side=action.side??playerSide(),old=quotingForce;let option;

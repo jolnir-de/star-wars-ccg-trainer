@@ -465,7 +465,7 @@ function hothCheckpoint(event,next) {
  hothContinuous();
  if(event==='phase:start'&&state.phase===1) {
   for(const effect of [...hothEffects('Light:1241',side),...hothEffects('Dark:1240',side)])tasks.push(done=>{
-   const destination=HothRules.stormStep(state,effect.site,effect.direction);
+   const destination=typeof seStationarySandwhirl==='function'&&seStationarySandwhirl(effect)?effect.site:HothRules.stormStep(state,effect.site,effect.direction);
    const old=(state.locationEffects?.[effect.site]??[]).find(item=>item.card===effect.card);
    if(!old){done();return;}
    if(destination.lost)hothCancelEffect(effect);

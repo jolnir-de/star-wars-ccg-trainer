@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "sourceRevision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "referenceRevision": "fa00ed8fcb7a9d39d62b8962339770186730264b",
+  "corrections": [
+    {
+      "id": "Light:329",
+      "kind": "public-reference-clarification",
+      "note": "Belegter Wortlaut für die aktive Regel; der festgeschriebene Rohdatensatz bleibt erhalten.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/light/Card7_007.java",
+      "rawTextSha256": "5171a0bd6926d8cdea658b668927619ec9c8943bd8a8fba4e1f7035c653f4a89",
+      "activeText": "Adds 2 to power of anything he pilots. When piloting Red 8 during battle, adds one destiny to total power only. When at Raithal system, adds 1 to each of your Force drains there."
+    },
+    {
+      "id": "Light:1900",
+      "kind": "public-reference-clarification",
+      "note": "Belegter Wortlaut für die aktive Regel; der festgeschriebene Rohdatensatz bleibt erhalten.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/light/Card7_153.java",
+      "rawTextSha256": "087b2a6bd838a257cad0f33ebc23a3be63ec87af67d11a07355abb8c0cbcbeef",
+      "activeText": "Power +1 at Coruscant or Bespin. May add 1 driver and 1 passenger. May deploy or move as a 'react.' At cloud sectors, may move and be targeted by weapons like a starfighter."
+    },
+    {
+      "id": "Light:2036",
+      "kind": "public-reference-clarification",
+      "note": "Belegter Wortlaut für die aktive Regel; der festgeschriebene Rohdatensatz bleibt erhalten.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/light/Card7_073.java",
+      "rawTextSha256": "0461182344060177949185073e4a47fd155d7726fb02d1f4beb231e214879802",
+      "activeText": "Deploy on your side of table. Once per turn, you may cancel a Force drain by placing here from hand any non-unique starfighter. Starfighters may deploy from here as if from hand (if Effect canceled by opponent, any starfighters here may immediately deploy for free.)"
+    },
+    {
+      "id": "Light:2317",
+      "kind": "public-reference-clarification",
+      "note": "Belegter Wortlaut für die aktive Regel; der festgeschriebene Rohdatensatz bleibt erhalten.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/light/Card7_126.java",
+      "rawTextSha256": "44c927a6832d063b3f064e0ce243b34e6ddaace095deba780ee6f3edee6a157f",
+      "activeText": "Light: Your docking bay transit from here requires 2 Force. Your starfighters deploy -1 (or -2 if freighter) here. May not be deployed to Bespin, Dagobah, Endor, Hoth or Yavin 4. Dark: Your docking bay transit from here requires 3 Force. Your pilots deploy +1 here. May not be deployed to Bespin, Dagobah, Endor, Hoth or Yavin 4."
+    },
+    {
+      "id": "Dark:2316",
+      "kind": "public-reference-clarification",
+      "note": "Belegter Wortlaut für die aktive Regel; der festgeschriebene Rohdatensatz bleibt erhalten.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/dark/Card7_289.java",
+      "rawTextSha256": "134d594bcceb6577b2ec2150592f66f9cc79f7e76cbb0e68fad810aea9641925",
+      "activeText": "Dark: Your docking bay transit from here requires 2 Force. Your starfighters deploy -1 (or -2 if freighter) here. May not deploy to Bespin, Dagobah, Endor, Hoth or Yavin 4. Light: Your docking bay transit from here requires 3 Force. Your pilots deploy +1 here. May not deploy to Bespin, Dagobah, Endor, Hoth or Yavin 4."
+    },
+    {
+      "id": "Dark:194",
+      "kind": "public-reference-clarification",
+      "note": "Belegter Wortlaut für die aktive Regel; der festgeschriebene Rohdatensatz bleibt erhalten.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/dark/Card7_221.java",
+      "rawTextSha256": "18c9fd1bae5b4cb6cd1496fe964795691c5f47217a9508da0538eac4f34c3574",
+      "activeText": "Deploy on an exterior Tatooine site. Specify starting direction. During your control phase, moves to next adjacent site (reversing direction as necessary). During battle here, if your tusken raider or bantha here may add one battle destiny."
+    },
+    {
+      "id": "Light:655",
+      "kind": "public-reference-clarification",
+      "note": "Belegter Wortlaut für die aktive Regel; der festgeschriebene Rohdatensatz bleibt erhalten.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/light/Card7_117.java",
+      "rawTextSha256": "71c79e0d865bc2a441b5bfd7c3377ad69c6818c8f596931b3a36615d55f85832",
+      "activeText": "Light: Deploy if Death Star Plans completed and and Death Star system not on table. If 'blown away,' Dark Side loses an additional 8 Force. Dark: X = parsec of current position (starts at 0). Immune to Revolution. You may move Death Star (hyperspeed = 1)."
+    },
+    {
+      "id": "Dark:413",
+      "kind": "public-reference-clarification",
+      "note": "Belegter Wortlaut für die aktive Regel; der festgeschriebene Rohdatensatz bleibt erhalten.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/dark/Card7_170.java",
+      "rawTextSha256": "86b142c3a7a1d29c5e96ae6b642da973b566aa921590180c0099c99a41698121",
+      "activeText": "While on Cloud City, adds 4 to destiny of each of your miners drawn for battle destiny and adds 1 to your Force drains at related cloud sectors where you have a miner or refinery (adds 2 if both)."
+    },
+    {
+      "id": "Dark:20",
+      "kind": "public-reference-clarification",
+      "note": "Boni gelten gemäß den öffentlich implementierten InPlayData-Bedingungen erst nach Zerstörung und Versetzen; lost ist ein Tippfehler für lose.",
+      "sourceUrl": "https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/src/gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set7/dark/Card7_219.java",
+      "rawTextSha256": "8aed33b841547ada92c7efbaab087574a03c8bdd2a0bcae73d4ea71ea1f28bba",
+      "activeText": "If Obi-Wan not on table, deploy on Yavin 4 or Hoth system. If system 'Blown away,' relocate to opponent's side of table: Rebels and Rebel starships are deploy +8 and lose immunity to attrition. Canceled if Obi-Wan is deployed. (Immune to Alter.)"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "edition": "special-edition",
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "inputHashes": {
+    "Light.json": "bff27dcde1cad712c6fce6f3fddc17d062bf25ade60a2720ccc5977adcb38c32",
+    "Dark.json": "e153c31cf67846e4536581e59c4975dc6e9d7cc6abf5a4bc6170bedae3163539"
+  },
+  "preparedAt": "2026-12-08",
+  "playable": false,
+  "physicalCards": 324,
+  "bySide": {
+    "Light": 162,
+    "Dark": 162
+  },
+  "objectives": 10,
+  "faces": 334,
+  "translationJobs": 324,
+  "candidateFormat": "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition",
+  "candidateSets": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "candidatePoolSize": 1512,
+  "files": {
+    "cards.json": "d5e05f5f62e912a36d3dee17f933e97fd399e3cbbef0b847fb2523d3f37c1e27",
+    "translation-jobs.json": "473983ff5646e3464e139f24cd1326b899fc92091922112a319ca365687b0f8e",
+    "rule-review.json": "8c558fed7d604865a7a6a8fb25c5f703c2fc7b7d791ec9914da626af84588c67"
+  }
+}

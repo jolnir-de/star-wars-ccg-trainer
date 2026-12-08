@@ -89,3 +89,5 @@ V2 lädt Kartenbilder von den im Datensatz hinterlegten URLs. Für die öffentli
 V3 erklärt zusätzlich [Ausspiel- und Bewegungskosten](docs/V3_COSTS.md) mit Grundkosten, Rabatten, Aufschlägen und Quellkarten. V2 bleibt die unveränderte stabile Spielversion.
 
 V3 ergänzt [96 konkrete Deckpläne und den wählbaren strategischen Gegner](docs/V3_DECKS_BOT.md). Lerngegner, bestehende Spielstile und gespeicherte Partien behalten ihre bisherige Strategie.
+
+Special Edition ist mit 324 Karten einschließlich zehn doppelseitiger Objectives zur nächsten V3-Einbindung vorbereitet. Die Erweiterung ist noch nicht spielbar freigegeben. [Daten, Regelplan und JOLNIR-Übergabe](preparations/special-edition/README.md).

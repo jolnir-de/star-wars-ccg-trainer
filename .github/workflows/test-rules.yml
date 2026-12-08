@@ -25,6 +25,7 @@ jobs:
           node scripts/import_premiere.mjs --edition jabbas-palace --check
           node scripts/import-collectors.mjs --check
           node scripts/build-deck-overview.mjs --check
+          node scripts/prepare-special-edition.mjs --check
       - name: Run all tests
         run: node --test
       - name: Install the pinned browser test dependency

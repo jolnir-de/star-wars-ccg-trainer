@@ -1,0 +1,3634 @@
+{
+  "schema": 1,
+  "edition": "special-edition",
+  "status": "not-implemented",
+  "cards": [
+    {
+      "id": "Light:76",
+      "name": "Air-2 Racing Swoop",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:81",
+      "name": "Alderaan Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:88",
+      "name": "•All Wings Report In",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:115",
+      "name": "Anoat Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:118",
+      "name": "•Antilles Maneuver",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:145",
+      "name": "ASP-707 (Ayesspee)",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:340",
+      "name": "B-wing Attack Fighter",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:187",
+      "name": "•Balanced Attack",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:219",
+      "name": "•Ben Kenobi",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:313",
+      "name": "Bothan Spy",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:314",
+      "name": "•Bothawui",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:315",
+      "name": "Bothawui Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:329",
+      "name": "•Bren Quersey",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:337",
+      "name": "•Bron Burs",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:349",
+      "name": "•Camie",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:417",
+      "name": "Clak'dor VII Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:429",
+      "name": "•Cloud City Celebration",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:440",
+      "name": "•Cloud City: Casino",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:443",
+      "name": "•Cloud City: Core Tunnel",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:446",
+      "name": "•Cloud City: Downtown Plaza",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:454",
+      "name": "•Cloud City: North Corridor",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:462",
+      "name": "•Cloud City: West Gallery",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:474",
+      "name": "•Colonel Feyn Gospic",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:506",
+      "name": "•Commander Wedge Antilles",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:528",
+      "name": "Corellia Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:531",
+      "name": "•Corellian Engineering Corporation",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:559",
+      "name": "•Coruscant",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:562",
+      "name": "•Coruscant Celebration",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:5468",
+      "name": "Dantooine Base Operations / More Dangerous Than You Realize",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:627",
+      "name": "•Darklighter Spin",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:655",
+      "name": "•Death Star",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:674",
+      "name": "•Death Star: Detention Block Corridor",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources",
+        "captives"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:683",
+      "name": "•Debnoli",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:711",
+      "name": "<>Desert",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:718",
+      "name": "•Desperate Tactics",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:732",
+      "name": "•Direct Assault",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:739",
+      "name": "Disruptor Pistol",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:748",
+      "name": "•Docking And Repair Facilities",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:760",
+      "name": "Don't Tread On Me",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:766",
+      "name": "•Down With The Emperor!",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:772",
+      "name": "•Draw Their Fire",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:778",
+      "name": "•••Droid Merchant",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:810",
+      "name": "Echo Base Trooper Rifle",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:829",
+      "name": "•Elyhek Rue",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:875",
+      "name": "•Entrenchment",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:928",
+      "name": "<>Farm",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:947",
+      "name": "•Firin Morett",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:948",
+      "name": "•First Aid",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:975",
+      "name": "<>Forest",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1024",
+      "name": "•General McQuarrie",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1048",
+      "name": "•Gold 3",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1049",
+      "name": "•Gold 4",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1051",
+      "name": "•Gold 6",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1056",
+      "name": "•Goo Nee Tay",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1082",
+      "name": "•Grondorn Muse",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1109",
+      "name": "•Harc Seff",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1111",
+      "name": "•Harvest",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1133",
+      "name": "•Heroes Of Yavin",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1134",
+      "name": "Heroic Sacrifice",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:5576",
+      "name": "Hidden Base / Systems Will Slip Through Your Fingers",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1147",
+      "name": "•Hit And Run",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1149",
+      "name": "•Hol Okand",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1164",
+      "name": "•Hoth Sentry",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1261",
+      "name": "Imperial Atrocity",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1296",
+      "name": "•Incom Corporation",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1297",
+      "name": "Incom Engineer",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1325",
+      "name": "Intruder Missile",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:5614",
+      "name": "•It's Not My Fault!",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1396",
+      "name": "•Joh Yowza",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1400",
+      "name": "<>Jungle",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1410",
+      "name": "•Kalit's Sandcrawler",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1415",
+      "name": "Kashyyyk Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1432",
+      "name": "•Ketwol",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1437",
+      "name": "Kiffex Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1443",
+      "name": "Kirdo III Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1451",
+      "name": "•Koensayr Manufacturing",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1474",
+      "name": "•Lando's Blaster Rifle",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1490",
+      "name": "•Legendary Starfighter",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1502",
+      "name": "•Leia's Blaster Rifle",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1530",
+      "name": "•Lieutenant Lepira",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1531",
+      "name": "•Lieutenant Naytaan",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1540",
+      "name": "•Lieutenant Tarn Mison",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1564",
+      "name": "•Local Defense",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:5691",
+      "name": "Local Uprising / Liberation",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1628",
+      "name": "•Major Palo Torshan",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1641",
+      "name": "Maneuvering Flaps",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1661",
+      "name": "•Mechanical Failure",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1662",
+      "name": "•Meditation",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1663",
+      "name": "Medium Bulk Freighter",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1666",
+      "name": "•Melas",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:5740",
+      "name": "Mind What You Have Learned / Save You It Can",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1687",
+      "name": "Moisture Farmer",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1760",
+      "name": "•Neb Dulo",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1775",
+      "name": "•Nick Of Time",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1829",
+      "name": "•Old Times",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1833",
+      "name": "•On Target",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1858",
+      "name": "Organized Attack",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1900",
+      "name": "Patrol Craft",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1927",
+      "name": "Portable Scanner",
+      "type": "Device",
+      "status": "not-reviewed",
+      "tags": [
+        "device",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1931",
+      "name": "•Power Pivot",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1933",
+      "name": "•Precise Hit",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1947",
+      "name": "•Princess Organa",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1996",
+      "name": "•R3-A2 (Arthree-Aytoo)",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:1998",
+      "name": "•R3-T2 (Arthree-Teetoo)",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2018",
+      "name": "Ralltiir Freighter Captain",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2020",
+      "name": "Ralltiir Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2024",
+      "name": "Rapid Fire",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2031",
+      "name": "Rebel Ambush",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2036",
+      "name": "•Rebel Fleet",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2058",
+      "name": "•Red 10",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2064",
+      "name": "•Red 7",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2065",
+      "name": "•Red 8",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2066",
+      "name": "•Red 9",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2083",
+      "name": "•Rendezvous Point",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:5866",
+      "name": "Rescue The Princess / Sometimes I Amaze Even Myself",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources",
+        "captives",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2115",
+      "name": "•Roche",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2122",
+      "name": "•Rogue 4",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2132",
+      "name": "Ronto",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2144",
+      "name": "•Ryle Torsyn",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2244",
+      "name": "•S-foils",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2168",
+      "name": "Sandspeeder",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2185",
+      "name": "•Scrambled Transmission",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2189",
+      "name": "Scurrier",
+      "type": "Creature",
+      "status": "not-reviewed",
+      "tags": [
+        "creature"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2228",
+      "name": "•Sergeant Edian",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2230",
+      "name": "•Sergeant Hollis",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2280",
+      "name": "•Slayn & Korpil Facilities",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2282",
+      "name": "•Slight Weapons Malfunction",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2310",
+      "name": "•Soth Petikkin",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2315",
+      "name": "<>Spaceport City",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "spaceport-adjacency",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2317",
+      "name": "<>Spaceport Docking Bay",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "spaceport-adjacency"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2321",
+      "name": "<>Spaceport Street",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "spaceport-adjacency"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2332",
+      "name": "•Spiral",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2342",
+      "name": "•Star Destroyer!",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2348",
+      "name": "•Stay Sharp!",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2349",
+      "name": "•Steady Aim",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2380",
+      "name": "•Suppressive Fire",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2391",
+      "name": "<>Swamp",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2396",
+      "name": "T-47 Battle Formation",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2433",
+      "name": "•Tatooine Celebration",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2436",
+      "name": "•Tatooine: Anchorhead",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2437",
+      "name": "•Tatooine: Beggar's Canyon",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2453",
+      "name": "•Tatooine: Jabba's Palace",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2457",
+      "name": "•Tatooine: Jawa Canyon",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2476",
+      "name": "•Tatooine: Tosche Station",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2486",
+      "name": "•Tawss Khaa",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2536",
+      "name": "•The Planet That It's Farthest From",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2548",
+      "name": "•Thedit",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2557",
+      "name": "•Theron Nett",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2566",
+      "name": "•They're Tracking Us",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2594",
+      "name": "Tibrin Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2612",
+      "name": "•TK-422",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "captives"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2639",
+      "name": "•Trooper Sabacc",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2663",
+      "name": "•Uh-oh!",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2692",
+      "name": "•Uutkik",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2776",
+      "name": "•Weapons Display",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2815",
+      "name": "•Wise Advice",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2822",
+      "name": "Wookiee",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2832",
+      "name": "Wrist Comlink",
+      "type": "Device",
+      "status": "not-reviewed",
+      "tags": [
+        "device",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2839",
+      "name": "X-wing Assault Squadron",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2840",
+      "name": "X-wing Laser Cannon",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2850",
+      "name": "Yavin 4 Trooper",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Light:2856",
+      "name": "•Yavin 4: Massassi Headquarters",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:3",
+      "name": "2X-7KPR (Tooex)",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:14",
+      "name": "•A Bright Center To The Universe",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:20",
+      "name": "•A Day Long Remembered",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:33",
+      "name": "•A Real Hero",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:77",
+      "name": "•Ak-rev",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:82",
+      "name": "Alert My Star Destroyer!",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:86",
+      "name": "All Power To Weapons",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:114",
+      "name": "Anoat Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:194",
+      "name": "••Bantha Herd",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:201",
+      "name": "•Barquin D'an",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:254",
+      "name": "•Blast Points",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:281",
+      "name": "•Blown Clear",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:286",
+      "name": "•Boba Fett",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:295",
+      "name": "•Boelo",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:310",
+      "name": "•Bossk In Hound's Tooth",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "named-permanent-pilot",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:320",
+      "name": "•Brangus Glee",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:6161",
+      "name": "Carbon Chamber Testing / My Favorite Decoration",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "captives",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:413",
+      "name": "•Chyler",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:431",
+      "name": "•Cloud City Occupation",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:439",
+      "name": "•Cloud City: Casino",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:445",
+      "name": "•Cloud City: Downtown Plaza",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:451",
+      "name": "•Cloud City: Interrogation Room",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources",
+        "captives"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:456",
+      "name": "•Cloud City: Port Town District",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:460",
+      "name": "•Cloud City: Upper Walkway",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:461",
+      "name": "•Cloud City: West Gallery",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:479",
+      "name": "•••Combat Cloud Car",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:6178",
+      "name": "•Come Here You Big Coward",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:526",
+      "name": "•Coordinated Attack",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:542",
+      "name": "•Corporal Grenwick",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:549",
+      "name": "•Corporal Prescott",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:557",
+      "name": "Corulag Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:558",
+      "name": "•Coruscant",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:565",
+      "name": "•Coruscant: Docking Bay",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:570",
+      "name": "•Coruscant: Imperial City",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:571",
+      "name": "•Coruscant: Imperial Square",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:576",
+      "name": "Counter Surprise Assault",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:596",
+      "name": "•Dagobah",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:610",
+      "name": "Dantooine Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:637",
+      "name": "•Darth Vader, Dark Lord Of The Sith",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:653",
+      "name": "•••Death Squadron Star Destroyer",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:656",
+      "name": "•Death Star Assault Squadron",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:671",
+      "name": "•Death Star: Detention Block Control Room",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:710",
+      "name": "<>Desert",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:712",
+      "name": "•Desilijic Tattoo",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:720",
+      "name": "•Destroyed Homestead",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:724",
+      "name": "Dewback",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:738",
+      "name": "Disruptor Pistol",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:750",
+      "name": "•Dodo Bodonawieedo",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:770",
+      "name": "•Dr. Evazan's Sawed-off Blaster",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:773",
+      "name": "•Dreaded Imperial Starfleet",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:798",
+      "name": "•••Dune Walker",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:881",
+      "name": "Eriadu Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:909",
+      "name": "•Executor: Docking Bay",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:935",
+      "name": "•Feltipern Trevagg's Stun Rifle",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "captives",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:945",
+      "name": "•Firepower",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:950",
+      "name": "•First Strike",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:956",
+      "name": "Flare-S Racing Swoop",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:959",
+      "name": "•Flawless Marksmanship",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:961",
+      "name": "••Floating Refinery",
+      "type": "Device",
+      "status": "not-reviewed",
+      "tags": [
+        "device"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:965",
+      "name": "•Fondor",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:974",
+      "name": "<>Forest",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1015",
+      "name": "•Gela Yeens",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1072",
+      "name": "•Greeata",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1122",
+      "name": "Heavy Fire Zone",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1155",
+      "name": "•Homing Beacon",
+      "type": "Device",
+      "status": "not-reviewed",
+      "tags": [
+        "device",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:6361",
+      "name": "Hunt Down And Destroy The Jedi / Their Fire Has Gone Out Of The Universe",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1191",
+      "name": "•Hunting Party",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "captives",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1204",
+      "name": "•I Can't Shake Him!",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1239",
+      "name": "•Iasa, The Traitor Of Jawa Canyon",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1252",
+      "name": "IM4-099 (Eyeemmfour)",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:6399",
+      "name": "Imperial Occupation / Imperial Control",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1280",
+      "name": "Imperial Propaganda",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1295",
+      "name": "•In Range",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "captives",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1324",
+      "name": "Intruder Missile",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:6426",
+      "name": "ISB Operations / Empire's Sinister Agents",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1344",
+      "name": "•Jabba",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1348",
+      "name": "•Jabba's Influence",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1365",
+      "name": "•Jabba's Space Cruiser",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1367",
+      "name": "•Jabba's Through With You",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1368",
+      "name": "•Jabba's Twerps",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1399",
+      "name": "<>Jungle",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1414",
+      "name": "Kashyyyk Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1428",
+      "name": "Kessel Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1436",
+      "name": "Kiffex Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1452",
+      "name": "•Krayt Dragon",
+      "type": "Creature",
+      "status": "not-reviewed",
+      "tags": [
+        "creature",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1457",
+      "name": "•Kuat",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1458",
+      "name": "•Kuat Drive Yards",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1560",
+      "name": "Lobel",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1561",
+      "name": "•Lobot",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1612",
+      "name": "•Lyn Me",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1632",
+      "name": "Makurth",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1653",
+      "name": "•Masterful Move",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1751",
+      "name": "Nal Hutta Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1762",
+      "name": "•Nebit",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1772",
+      "name": "•Niado Duegad",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1783",
+      "name": "•No Bargain",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1837",
+      "name": "•One-Arm",
+      "type": "Creature",
+      "status": "not-reviewed",
+      "tags": [
+        "creature"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1850",
+      "name": "•Oppressive Enforcement",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1855",
+      "name": "Ord Mantell Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1863",
+      "name": "•OS-72-1 In Obsidian 1",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "named-permanent-pilot",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1864",
+      "name": "•OS-72-10",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1865",
+      "name": "•OS-72-2 In Obsidian 2",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "named-permanent-pilot",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1876",
+      "name": "Outer Rim Scout",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1882",
+      "name": "Overwhelmed",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1899",
+      "name": "Patrol Craft",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1912",
+      "name": "•Planetary Subjugation",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1923",
+      "name": "•Ponda Baba's Hold-out Blaster",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1940",
+      "name": "•Pride Of The Empire",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1969",
+      "name": "•Put All Sections On Alert",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:1991",
+      "name": "•R2-A5 (Artoo-Ayfive)",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2015",
+      "name": "Raithal Operative",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "operative",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:6589",
+      "name": "Ralltiir Operations / In The Hands Of The Empire",
+      "type": "Objective",
+      "status": "not-reviewed",
+      "tags": [
+        "objective",
+        "objective-setup-and-flip",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2025",
+      "name": "•Rappertunie",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2034",
+      "name": "•Rebel Base Occupation",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2080",
+      "name": "•Relentless Pursuit",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2085",
+      "name": "•Rendili",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2086",
+      "name": "•Rendili StarDrive",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2107",
+      "name": "•Return To Base",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2116",
+      "name": "Rock Wart",
+      "type": "Creature",
+      "status": "not-reviewed",
+      "tags": [
+        "creature"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2131",
+      "name": "Ronto",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2136",
+      "name": "•RR'uruurrr",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2145",
+      "name": "•Rystall",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2154",
+      "name": "•Sacrifice",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2169",
+      "name": "Sandtrooper",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2172",
+      "name": "•Sarlacc",
+      "type": "Creature",
+      "status": "not-reviewed",
+      "tags": [
+        "creature",
+        "captives",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2196",
+      "name": "•Secret Plans",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2223",
+      "name": "Sentinel-Class Landing Craft",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2233",
+      "name": "•Sergeant Major Bursk",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2235",
+      "name": "•Sergeant Major Enfield",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2236",
+      "name": "•Sergeant Merril",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2237",
+      "name": "•Sergeant Narthax",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2239",
+      "name": "•Sergeant Torent",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2246",
+      "name": "SFS L-s9.3 Laser Cannons",
+      "type": "Weapon",
+      "status": "not-reviewed",
+      "tags": [
+        "weapon",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:6640",
+      "name": "•Short-range Fighters",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2264",
+      "name": "•Sienar Fleet Systems",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2314",
+      "name": "<>Spaceport City",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "spaceport-adjacency",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2316",
+      "name": "<>Spaceport Docking Bay",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "spaceport-adjacency"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2318",
+      "name": "<>Spaceport Prefect's Office",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "spaceport-adjacency",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2320",
+      "name": "<>Spaceport Street",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "spaceport-adjacency"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2362",
+      "name": "•Strategic Reserves",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2382",
+      "name": "Surface Defense",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2390",
+      "name": "<>Swamp",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "generic-location",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2394",
+      "name": "Swoop Mercenary",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2395",
+      "name": "•Sy Snootles",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2427",
+      "name": "•Tarkin's Bounty",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect",
+        "captives",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2434",
+      "name": "•Tatooine Occupation",
+      "type": "Effect",
+      "status": "not-reviewed",
+      "tags": [
+        "effect"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2456",
+      "name": "•Tatooine: Jawa Canyon",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2460",
+      "name": "•Tatooine: Krayt Dragon Pass",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location",
+        "force-drain-sources",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2485",
+      "name": "•Tauntaun Skull",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2562",
+      "name": "•They're Coming In Too Fast!",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2567",
+      "name": "•They've Shut Down The Main Reactor",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2599",
+      "name": "TIE Defender Mark I",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "timing-and-responses"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2638",
+      "name": "•Trooper Sabacc",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2668",
+      "name": "•Umpass-stay",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2685",
+      "name": "•URoRRuR'R'R's Bantha",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2681",
+      "name": "•Ur'Ru'r",
+      "type": "Character",
+      "status": "not-reviewed",
+      "tags": [
+        "character",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2704",
+      "name": "•Vader's Personal Shuttle",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2712",
+      "name": "•Vengeance",
+      "type": "Starship",
+      "status": "not-reviewed",
+      "tags": [
+        "starship",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2731",
+      "name": "•Wakeelmui",
+      "type": "Location",
+      "status": "not-reviewed",
+      "tags": [
+        "location"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2743",
+      "name": "•Watch Your Back!",
+      "type": "Interrupt",
+      "status": "not-reviewed",
+      "tags": [
+        "interrupt",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2818",
+      "name": "•Wittin's Sandcrawler",
+      "type": "Vehicle",
+      "status": "not-reviewed",
+      "tags": [
+        "vehicle",
+        "battle-math"
+      ],
+      "tests": []
+    },
+    {
+      "id": "Dark:2821",
+      "name": "•••Womp Rat",
+      "type": "Creature",
+      "status": "not-reviewed",
+      "tags": [
+        "creature",
+        "battle-math"
+      ],
+      "tests": []
+    }
+  ]
+}

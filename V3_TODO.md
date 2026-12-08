@@ -69,4 +69,4 @@ Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem 
 - [x] Getrenntes V3-Format mit 324 Karten, zehn Objectives und dem Pool Premiere bis Special Edition (1.512 Karten) implementieren; V2 unverändert erhalten.
 - [x] Je acht zusätzliche 60-Karten-Themendecks mit Cover, Strategie und Bot-Plan bereitstellen; alle SE-Karten über die Decks verfügbar machen.
 - [x] SE-Kartenregeln, deutsche Erklärungen und beide Objective-Seiten in Aktionen, Karten-Popup und Autosave integrieren.
-- [ ] Abschließende Gesamtprüfungen und Veröffentlichung des geprüften Releasekandidaten bestätigen. [Prüfstand](docs/SPECIAL_EDITION_V3.md)
+- [x] Abschließende Gesamtprüfungen und Veröffentlichung auf www.starwarsccg.de mit öffentlicher Abnahme bestätigen. [Prüfstand](docs/SPECIAL_EDITION_V3.md)

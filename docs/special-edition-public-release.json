@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "implementationCommit": "8a0f2b47171e2a66c75ae9770f57356023ffd283",
+  "pullRequest": 111,
+  "publicUrl": "https://www.starwarsccg.de/v3.html",
+  "revision": "a922252fe0e2fe5c",
+  "variants": {
+    "v2": {
+      "version": "2.19.3",
+      "entry": "v2.html",
+      "status": "stable"
+    },
+    "v3": {
+      "version": "3.0.0-preview.8",
+      "entry": "v3.html",
+      "status": "preview"
+    }
+  },
+  "verifiedFiles": 195,
+  "publicFiles": 194,
+  "stableV2Hash": "74897f86de2c2ee1577e64f41c7316a1f9b0118c33c920c2d7fc8520e6c53f7b",
+  "pages": [
+    "index.html",
+    "v2.html",
+    "v3.html",
+    "editionen.html",
+    "anleitungen/index.html",
+    "anleitungen/schnellstart.html",
+    "anleitungen/spielzug.html",
+    "anleitungen/kampf.html",
+    "anleitungen/a-new-hope.html",
+    "anleitungen/hoth.html",
+    "anleitungen/dagobah.html",
+    "anleitungen/cloud-city.html",
+    "anleitungen/jabbas-palace.html"
+  ],
+  "redirects": [
+    {
+      "url": "http://www.starwarsccg.de/",
+      "status": 301
+    },
+    {
+      "url": "http://starwarsccg.de/",
+      "status": 301
+    },
+    {
+      "url": "https://starwarsccg.de/",
+      "status": 301
+    }
+  ],
+  "protectedPaths": [
+    {
+      "path": "/.htaccess",
+      "status": 403
+    },
+    {
+      "path": "/.git/config",
+      "status": 403
+    },
+    {
+      "path": "/local-print-texts.json",
+      "status": 403
+    },
+    {
+      "path": "/data/premiere-drucktexte-lokal.json",
+      "status": 403
+    },
+    {
+      "path": "/v3/v2-baseline.json",
+      "status": 404
+    }
+  ],
+  "gzip": true,
+  "immutableV3Assets": true,
+  "uniquePublicPrintTexts": 16,
+  "uploadedFiles": 26,
+  "stableSourceFiles": 116,
+  "stablePublishedFiles": 84,
+  "browserChecks": {
+    "light": true,
+    "dark": true,
+    "themeDecksPerSide": 8,
+    "pendingSetupReplay": true,
+    "objectiveFaces": true,
+    "resumeBothSides": true,
+    "unchangedV2Save": true
+  },
+  "ci": {
+    "url": "https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/48045179970",
+    "commit": "8a0f2b47171e2a66c75ae9770f57356023ffd283",
+    "nodeTests": 1232,
+    "browserTests": 15,
+    "result": "success",
+    "githubPages": "success"
+  }
+}

@@ -1,6 +1,6 @@
 # Special Edition in V3
 
-Stand: 8. Dezember 2026. Geprüfter Releasekandidat **3.0.0-preview.8**, Regelstand **36**, Release **a922252fe0e2fe5c**. Die Veröffentlichung steht noch aus.
+Stand: 8. Dezember 2026. Veröffentlicht: **3.0.0-preview.8**, Regelstand **36**, Release **a922252fe0e2fe5c** auf [www.starwarsccg.de/v3.html](https://www.starwarsccg.de/v3.html).
 
 Entwicklungsbranch: codex/v3-special-edition; Basis: codex/prepare-special-edition-20261208 (a9ef09e). V2 bleibt auf 2.19.3. Kein main-Push, Force-Push oder automatischer Merge.
 
@@ -35,15 +35,15 @@ V3-Autosaves verwenden weiter ihren eigenen Browser-Schlüssel und deterministis
 
 ## Prüfstand
 
-- [x] 110 gezielte SE-Regressionstests bestanden; eine weitere Kostenprüfung ist im abschließenden Gesamtlauf enthalten.
+- [x] Gezielte SE-Regressionen zu allen Mechanikgruppen einschließlich Kosten, Mehrfachkopien, Konvertierungen und MWHL/Test 5 bestanden.
 - [x] Alle 16 tatsächlichen Deckaufbauten: acht Handkarten pro Seite, 120 unterschiedliche physische Karten, keine offene Aufbauentscheidung.
 - [x] Sechs Katalog-/Deckprüfungen, Sammlerprüfung, beide Deckübersichten und die unveränderte Vorbereitungssicherung bestanden.
 - [x] Alle 116 gesperrten V2-Quellprüfsummen unverändert.
 - [x] 12.288 Starthände und 48 vollständige Partien der bisherigen 96 Decks am aktuellen Quellstand bestanden. Keine Regression bei den leeren Starthänden; alle Partien enden mit 120 Karten.
 - [x] Acht vollständige SE-Partien mit allen 16 Decks am finalen Quellstand bestanden (363–945 Aktionen); alle enden regulär mit 120 Karten. [Ergebnisse und Quell-Prüfsumme](special-edition-matches.json).
 - [x] Alle 15 Browserabläufe bestanden: 14 im Gesamtlauf; der dort wegen 180 Sekunden Testlast abgebrochene Startseitencheck bestand anschließend separat in 39,9 Sekunden. Die SE-Prüfung mit beiden Spielseiten bestand erneut in 29,6 Sekunden.
-- [x] Node-Gesamtlauf: 1.231 Tests erfasst, 1.230 direkt bestanden. Die veraltete Versions-/Gesamtbudget-Erwartung wurde für die siebte Edition aktualisiert; danach 4/4 Isolationsprüfungen bestanden. Zusätzlich 7/7 Retrieval-Nachprüfungen einschließlich des neuen Wind-Chimes-Falls bestanden.
-- [ ] Geprüftes Release, Commit, Push, Draft-PR und ALL-INKL-Veröffentlichung mit öffentlicher Funktionskontrolle.
+- [x] Frischer GitHub-Gesamtlauf: **1.232/1.232 Node-Tests** und **15/15 Browserprüfungen** bestanden. Lokal zusätzlich Isolations- und Retrieval-Nachprüfungen bestanden. [Erfolgreicher Workflow](https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/48045179970).
+- [x] Implementierung in Commit 8a0f2b4 gesichert und gepusht; [Draft-PR #111](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/111) gegen den bisherigen Entwicklungsstand. Release auf ALL-INKL veröffentlicht und öffentlich geprüft.
 
 ## Quellen und private Drucktexte
 
@@ -52,3 +52,11 @@ V3-Autosaves verwenden weiter ihren eigenen Browser-Schlüssel und deterministis
 Die Vorbereitung unter preparations/special-edition bleibt ein unveränderter, nicht für V2 freigegebener Quelldatensatz. Die Spielfreigabe in V3 erfolgt getrennt über v3/data und Regelstand 36.
 
 Genau 16 Premiere-Drucktexte sind öffentlich. Die übrigen 308 privaten Texte und privaten Prüfdateien wurden weder gelesen noch übernommen. Die SE-Übersetzungsentwürfe von JOLNIR waren ein gesonderter Auftrag mit ausschließlich öffentlichen SE-Quellen; sie wurden vor Übernahme gegengelesen.
+
+## Öffentliche Abnahme
+
+Am 8. Dezember 2026 wurde ausschließlich das geprüfte Release a922252fe0e2fe5c veröffentlicht. 26 geänderte Dateien einschließlich Manifest wurden übertragen; ältere Hash-Dateien bleiben erhalten. Alle 195 Manifest-Dateien sind auf dem Server per SHA-256 identisch, 194 öffentlich abrufbare Dateien auch per HTTPS. Die .htaccess bleibt geschützt. Alle 13 HTML-Seiten, drei HTTPS-/www-Weiterleitungen, gzip und unveränderliche Hash-Caches sind geprüft.
+
+Die öffentliche Browserprüfung startete SE-Objective-Partien mit Light und Dark Side, prüfte je acht Decks und die Kartenansicht, setzte eine offene Aufbauentscheidung nach Reload fort und verglich danach beide wieder aufgenommenen Partien. Der V2-Spielstand blieb unverändert. V2.19.3 und seine 84 veröffentlichten Spieldateien sind bytegleich erhalten. Weiterhin genau 16 öffentliche Premiere-Drucktexte; private Drucktext-, Prüf- und Git-Pfade sind nicht abrufbar.
+
+Vorheriger Stand 66188c23cc03713e gesichert unter /.local/swccg-backups/starwarsccg-before-v3-se-20261208T105944.tar.gz, SHA-256 6d6df50c35dee28a9ffff512059522bea89720ad050327b45b1ec6803853482c, Dateirechte 600. [Abnahmeprotokoll](special-edition-public-release.json). Der Push-Workflow einschließlich aller Node- und Browserprüfungen sowie der zusätzlichen GitHub-Pages-Veröffentlichung ist ebenfalls erfolgreich. Keine offenen öffentlichen Abnahmefehler bekannt.

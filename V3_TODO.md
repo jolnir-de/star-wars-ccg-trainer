@@ -63,3 +63,10 @@ Abnahme: 96 Deckpläne, 12.288 reproduzierbare Starthände und 48 vollständig b
 - [ ] Erst nach den Verbesserungen am Spiel, den vorhandenen Decks und der Lernführung: eigene 60-Karten-Decks mit Filtern, Regelprüfung, Speichern und Import/Export bearbeiten.
 
 Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem Laptop. Genau 16 geprüfte Premiere-Drucktexte sind öffentlich; die V3-Katalogkopie enthält dieselben freigegebenen Texte und keine zusätzlichen Transkriptionen.
+
+## Special Edition – zusätzlich beauftragte Erweiterung
+
+- [x] Getrenntes V3-Format mit 324 Karten, zehn Objectives und dem Pool Premiere bis Special Edition (1.512 Karten) implementieren; V2 unverändert erhalten.
+- [x] Je acht zusätzliche 60-Karten-Themendecks mit Cover, Strategie und Bot-Plan bereitstellen; alle SE-Karten über die Decks verfügbar machen.
+- [x] SE-Kartenregeln, deutsche Erklärungen und beide Objective-Seiten in Aktionen, Karten-Popup und Autosave integrieren.
+- [ ] Abschließende Gesamtprüfungen und Veröffentlichung des geprüften Releasekandidaten bestätigen. [Prüfstand](docs/SPECIAL_EDITION_V3.md)

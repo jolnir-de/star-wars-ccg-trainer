@@ -583,7 +583,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
   </section>
   <div id="catalogEditionBox" class="catalog-search" hidden>
     <label for="catalogEdition">Edition</label> <select id="catalogEdition">
-      <option value="1">Premiere</option><option value="2">A New Hope</option><option value="3">Hoth</option><option value="4">Dagobah</option><option value="5">Cloud City</option><option value="6">Jabba’s Palace</option>
+      <option value="1">Premiere</option><option value="2">A New Hope</option><option value="3">Hoth</option><option value="4">Dagobah</option><option value="5">Cloud City</option><option value="6">Jabba’s Palace</option><option value="7">Special Edition</option>
     </select>
   </div>
   <label id="catalogSearchBox" class="catalog-search" hidden>Karte suchen <input id="catalogSearch" type="search"></label>
@@ -618,7 +618,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 </dialog>
 <script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script>
 const german=['Aktivieren','Kontrolle','Ausspielen','Kampf','Bewegung','Nachziehen'];
-const trainerVersion='3.0.0-preview.7';
+const trainerVersion='3.0.0-preview.8';
 const lessonCompleteMessage='Übung abgeschlossen. Du kannst die Partie weiterspielen oder die Übung neu starten.';
 let supplementalCatalog=[];
 const cardBackUrls={
@@ -634,6 +634,7 @@ let aNewHopeCatalog=null,aNewHopeLoad=null,aNewHopeLoadFailed=false;
 let hothCatalog=null,hothLoad=null,hothLoadFailed=false;
 let dagobahCatalog=null,dagobahLoad=null,dagobahLoadFailed=false,dagobahFormatLoad=null;
 let cloudCityCatalog=null,cloudCityLoad=null,cloudCityLoadFailed=false,cloudCityFormatLoad=null;
+let specialEditionCatalog=null,specialEditionLoad=null,specialEditionLoadFailed=false,specialEditionFormatLoad=null;
 let jabbasPalaceCatalog=null,jabbasPalaceLoad=null,jabbasPalaceLoadFailed=false,jabbasPalaceFormatLoad=null;
 const sameOffer=(option,kind,args)=>option.kind===kind&&option.args.length===args.length&&option.args.every((arg,i)=>arg===args[i]);
 const findOffer=(available,kind,...args)=>available.find(option=>sameOffer(option,kind,args));
@@ -903,9 +904,9 @@ const sideName={light:'Light',dark:'Dark'};
 const deckSelector=side=>el('select'+sideName[side]+'Deck');
 const deckId=deck=>deck?.theme?.id??'starter';
 const deckName=deck=>deck?.theme?.name??'Premiere-Starterdeck';
-const premiereFormat='premiere',mixedFormat='premiere-a-new-hope',hothFormat='premiere-a-new-hope-hoth',dagobahFormat='premiere-a-new-hope-hoth-dagobah',cloudCityFormat='premiere-a-new-hope-hoth-dagobah-cloud-city',jabbasPalaceFormat='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace';
+const premiereFormat='premiere',mixedFormat='premiere-a-new-hope',hothFormat='premiere-a-new-hope-hoth',dagobahFormat='premiere-a-new-hope-hoth-dagobah',cloudCityFormat='premiere-a-new-hope-hoth-dagobah-cloud-city',jabbasPalaceFormat='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace',specialEditionFormat='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition';
 const launchFormat=()=>el('playFormat').value||premiereFormat;
-const formatName=format=>format===jabbasPalaceFormat?'Premiere + A New Hope + Hoth + Dagobah + Cloud City + Jabba’s Palace':format===cloudCityFormat?'Premiere + A New Hope + Hoth + Dagobah + Cloud City':format===dagobahFormat?'Premiere + A New Hope + Hoth + Dagobah':format===hothFormat?'Premiere + A New Hope + Hoth':format===mixedFormat?'Premiere + A New Hope':'Premiere';
+const formatName=format=>format===specialEditionFormat?'Premiere bis Special Edition':format===jabbasPalaceFormat?'Premiere + A New Hope + Hoth + Dagobah + Cloud City + Jabba’s Palace':format===cloudCityFormat?'Premiere + A New Hope + Hoth + Dagobah + Cloud City':format===dagobahFormat?'Premiere + A New Hope + Hoth + Dagobah':format===hothFormat?'Premiere + A New Hope + Hoth':format===mixedFormat?'Premiere + A New Hope':'Premiere';
 let launchDeckSources=null,hothFormatLoad=null,launchDeckOverview={},launchDeckRequest=0,launchDeckMessage='';
 const hothDeckCovers={},hothScriptLoads=new Map();
 function ensureHothCatalog(){
@@ -988,6 +989,25 @@ async function ensureJabbasPalaceFormat(){
   return true;
  })().finally(()=>jabbasPalaceFormatLoad=null);return jabbasPalaceFormatLoad;
 }
+async function ensureSpecialEditionCatalog(){
+ if(specialEditionCatalog)return specialEditionCatalog;
+ if(!specialEditionLoad)specialEditionLoad=readLocalJson('v3/data/special-edition.json').then(payload=>specialEditionCatalog=readCatalog(payload,PremiereData.SPECIAL_EDITION)).finally(()=>specialEditionLoad=null);
+ return specialEditionLoad;
+}
+async function ensureSpecialEditionFormat(){
+ if(formatDeckChoices?.[specialEditionFormat])return true;
+ if(specialEditionFormatLoad)return specialEditionFormatLoad;
+ specialEditionFormatLoad=(async()=>{
+  await ensureJabbasPalaceFormat();
+  const [cards,decks]=await Promise.all([ensureSpecialEditionCatalog(),readLocalJson('v3/data/special-edition-decks.json')]);
+  for(const path of ["v3/engine/special-edition-rules.js","v3/engine/special-edition-session.js","v3/engine/special-edition-traits.js","v3/engine/special-edition-layout.js","v3/engine/special-edition-objectives.js","v3/engine/special-edition-objective-abilities.js","v3/engine/special-edition-objective-training.js","v3/engine/special-edition-objective-probing.js","v3/engine/special-edition-weapons.js","v3/engine/special-edition-operatives.js","v3/engine/special-edition-craft.js","v3/engine/special-edition-squadrons.js","v3/engine/special-edition-characters.js","v3/engine/special-edition-character-actions.js","v3/engine/special-edition-devices.js","v3/engine/special-edition-locations.js","v3/engine/special-edition-location-actions.js","v3/engine/special-edition-effects.js","v3/engine/special-edition-effect-modifiers.js","v3/engine/special-edition-destiny.js","v3/engine/special-edition-storage.js","v3/engine/special-edition-creatures.js","v3/engine/special-edition-reacts.js","v3/engine/special-edition-interrupts.js","v3/engine/special-edition-battle-interrupts.js","v3/engine/special-edition-retrieval.js","v3/engine/special-edition-interrupt-actions.js","v3/engine/special-edition-battle-actions.js","v3/engine/special-edition-character-support.js","v3/engine/special-edition-character-combinations.js","v3/engine/special-edition-effect-abilities.js","v3/engine/special-edition-death-star.js","v3/engine/special-edition-immediate.js","v3/engine/special-edition-effect-events.js","v3/engine/special-edition-location-support.js","v3/engine/special-edition-craft-support.js","v3/engine/special-edition-character-clauses.js","v3/engine/special-edition-interrupt-support.js","v3/engine/special-edition-effect-policies.js"])await loadHothScript(path);
+  seCatalog=[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...cards];
+  SpecialEditionRules.registerCards(cards);
+  formatDeckChoices[specialEditionFormat]=PremiereData.readFormatDeckChoices(specialEditionFormat,launchDeckSources.deckLists,launchDeckSources.themedLists,decks,seCatalog);
+  for(const definitions of Object.values(decks.formats[specialEditionFormat]))for(const definition of definitions)hothDeckCovers[definition.theme.id]=definition.theme.cover;
+  return true;
+ })().finally(()=>specialEditionFormatLoad=null);return specialEditionFormatLoad;
+}
 async function loadDagobahDecks(){
  const loading=ensureDagobahFormat();renderLaunch();
  try{await loading;renderLaunch();}catch(error){renderLaunch();el('playFormatHint').hidden=false;el('playFormatHint').textContent=error.message+' Bitte erneut versuchen.';}
@@ -1051,7 +1071,7 @@ function launchCover(side,deck){
 
 function launchDeckOptions(format,side){
  const loaded=formatDeckChoices?.[format]?.[side];
- return loaded?loaded.filter(({deck})=>format===premiereFormat||deck.cards.some(card=>card.set===(format===jabbasPalaceFormat?PremiereData.JABBAS_PALACE:format===cloudCityFormat?PremiereData.CLOUD_CITY:format===dagobahFormat?PremiereData.DAGOBAH:format===hothFormat?PremiereData.HOTH:PremiereData.A_NEW_HOPE)))
+ return loaded?loaded.filter(({deck})=>format===premiereFormat||deck.cards.some(card=>card.set===(format===specialEditionFormat?PremiereData.SPECIAL_EDITION:format===jabbasPalaceFormat?PremiereData.JABBAS_PALACE:format===cloudCityFormat?PremiereData.CLOUD_CITY:format===dagobahFormat?PremiereData.DAGOBAH:format===hothFormat?PremiereData.HOTH:PremiereData.A_NEW_HOPE)))
   .map(({deck})=>({id:deckId(deck),name:deckName(deck),cover:launchCover(side,deck)})):launchDeckOverview[format]?.[side]??[];
 }
 
@@ -1064,7 +1084,7 @@ function loadLaunchDeck(format,side,id,complete){
  if(!launchOpen||side!==launchFaction||!launchDeckOverview[format]?.[side]?.some(deck=>deck.id===id))return false;
  const request=++launchDeckRequest;
  launchDeckMessage=formatName(format)+' wird geladen …';el('start').disabled=true;renderLaunch();
- return (format===jabbasPalaceFormat?ensureJabbasPalaceFormat():format===cloudCityFormat?ensureCloudCityFormat():format===dagobahFormat?ensureDagobahFormat():ensureHothFormat()).then(()=>{
+ return (format===specialEditionFormat?ensureSpecialEditionFormat():format===jabbasPalaceFormat?ensureJabbasPalaceFormat():format===cloudCityFormat?ensureCloudCityFormat():format===dagobahFormat?ensureDagobahFormat():ensureHothFormat()).then(()=>{
   if(request!==launchDeckRequest||side!==launchFaction||!launchOpen)return false;
   launchDeckMessage='';renderLaunch();return complete();
  }).catch(error=>{
@@ -1079,7 +1099,7 @@ function renderLaunchSummary(){
  el('viewLaunchDeck').hidden=!!lesson;
  el('launchBotStyle').hidden=!!lesson;
  el('botStyleHint').textContent=(PremiereBot.styles[el('botPlayStyle').value]??PremiereBot.styles.balanced).description;
- el('start').textContent=lesson?'Übung starten':'Startorte wählen';
+ el('start').textContent=lesson?'Übung starten':launchFormat()===specialEditionFormat?'Startkarten wählen':'Startorte wählen';
  if(lesson){
   el('launchSummary').innerHTML='<strong>'+escapeHTML(lesson.title)+'</strong>Vorgefertigte '+(lesson.side??'Light')+'-Side-Ausgangslage';
  }else if(launchFaction){
@@ -1127,12 +1147,12 @@ function renderLaunch(){
  }).join('');
  if(!deckGrid.hidden){
   const side=launchFaction,selected=deckId(selectedDeck(side).deck),selectedFormat=launchFormat();
-  deckGrid.innerHTML=[premiereFormat,mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat].flatMap(format=>{
+  deckGrid.innerHTML=[premiereFormat,mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat].flatMap(format=>{
    const choices=launchDeckOptions(format,side);
    if(!choices?.length)return [];
    const heading='launchDecks-'+format;
    return ['<section class="launch-deck-section" aria-labelledby="'+heading+'" data-deck-format="'+format+'">'
-    +PremiereEditionBanners.heading(format===premiereFormat?'premiere':format===jabbasPalaceFormat?'jabbas-palace':format===cloudCityFormat?'cloud-city':format===dagobahFormat?'dagobah':format===hothFormat?'hoth':'a-new-hope',{headingId:heading,title:format===premiereFormat?'Premiere: Decks':format===jabbasPalaceFormat?'Jabba’s Palace: Deckauswahl':format===cloudCityFormat?'Cloud City: Deckauswahl':format===dagobahFormat?'Dagobah: Deckauswahl':format===hothFormat?'Hoth: Deckauswahl':'A New Hope: Deckauswahl',description:choices.length+' Decks'+(format!==premiereFormat?' · '+formatName(format):'')})
+    +PremiereEditionBanners.heading(format===premiereFormat?'premiere':format===specialEditionFormat?'special-edition':format===jabbasPalaceFormat?'jabbas-palace':format===cloudCityFormat?'cloud-city':format===dagobahFormat?'dagobah':format===hothFormat?'hoth':'a-new-hope',{headingId:heading,title:format===premiereFormat?'Premiere: Decks':format===specialEditionFormat?'Special Edition: Deckauswahl':format===jabbasPalaceFormat?'Jabba’s Palace: Deckauswahl':format===cloudCityFormat?'Cloud City: Deckauswahl':format===dagobahFormat?'Dagobah: Deckauswahl':format===hothFormat?'Hoth: Deckauswahl':'A New Hope: Deckauswahl',description:choices.length+' Decks'+(format!==premiereFormat?' · '+formatName(format):'')})
     +'<div class="launch-deck-grid">'+choices.map(({id,name,cover})=>{
      const pick='chooseLaunchDeck('+JSON.stringify(id)+','+JSON.stringify(format)+')';
      const preview='showStarterDeck('+JSON.stringify(side)+','+JSON.stringify(id)+','+JSON.stringify(format)+')';
@@ -1208,21 +1228,22 @@ function showStarterDeck(side,id,format=launchFormat()){
 
 const aNewHopeSelected=()=>el('catalogEdition').value===PremiereData.A_NEW_HOPE;
 const hothSelected=()=>el('catalogEdition').value===PremiereData.HOTH;
+const specialEditionSelected=()=>el('catalogEdition').value===PremiereData.SPECIAL_EDITION;
 const jabbasPalaceSelected=()=>el('catalogEdition').value===PremiereData.JABBAS_PALACE;
 const cloudCitySelected=()=>el('catalogEdition').value===PremiereData.CLOUD_CITY;
 const dagobahSelected=()=>el('catalogEdition').value===PremiereData.DAGOBAH;
-const visibleCatalog=()=>jabbasPalaceSelected()?jabbasPalaceCatalog:cloudCitySelected()?cloudCityCatalog:dagobahSelected()?dagobahCatalog:hothSelected()?hothCatalog:aNewHopeSelected()?aNewHopeCatalog:catalog;
-const expansionCardStatus=card=>card.set===PremiereData.CLOUD_CITY?'Für Premiere bis Cloud City freigegeben':card.set===PremiereData.DAGOBAH?'Für Premiere bis Dagobah freigegeben':card.set===PremiereData.HOTH?'Für Premiere + A New Hope + Hoth freigegeben':PremiereData.isReleasedExpansionCard(card)?'Für Premiere + A New Hope freigegeben':'Regelprüfung offen';
+const visibleCatalog=()=>specialEditionSelected()?specialEditionCatalog:jabbasPalaceSelected()?jabbasPalaceCatalog:cloudCitySelected()?cloudCityCatalog:dagobahSelected()?dagobahCatalog:hothSelected()?hothCatalog:aNewHopeSelected()?aNewHopeCatalog:catalog;
+const expansionCardStatus=card=>card.set===PremiereData.SPECIAL_EDITION?'V3 · Premiere bis Special Edition':card.set===PremiereData.JABBAS_PALACE?'Für Premiere bis Jabba’s Palace freigegeben':card.set===PremiereData.CLOUD_CITY?'Für Premiere bis Cloud City freigegeben':card.set===PremiereData.DAGOBAH?'Für Premiere bis Dagobah freigegeben':card.set===PremiereData.HOTH?'Für Premiere + A New Hope + Hoth freigegeben':PremiereData.isReleasedExpansionCard(card)?'Für Premiere + A New Hope freigegeben':'Regelprüfung offen';
 
 function renderCatalog(){
- const cards=visibleCatalog(),list=el('starterDeckCards'),expansion=aNewHopeSelected()||hothSelected()||dagobahSelected()||cloudCitySelected()||jabbasPalaceSelected();
- const name=PremiereData.EDITIONS[jabbasPalaceSelected()?PremiereData.JABBAS_PALACE:cloudCitySelected()?PremiereData.CLOUD_CITY:dagobahSelected()?PremiereData.DAGOBAH:hothSelected()?PremiereData.HOTH:expansion?PremiereData.A_NEW_HOPE:PremiereData.EDITION].name;
+ const cards=visibleCatalog(),list=el('starterDeckCards'),expansion=specialEditionSelected()||aNewHopeSelected()||hothSelected()||dagobahSelected()||cloudCitySelected()||jabbasPalaceSelected();
+ const name=PremiereData.EDITIONS[specialEditionSelected()?PremiereData.SPECIAL_EDITION:jabbasPalaceSelected()?PremiereData.JABBAS_PALACE:cloudCitySelected()?PremiereData.CLOUD_CITY:dagobahSelected()?PremiereData.DAGOBAH:hothSelected()?PremiereData.HOTH:expansion?PremiereData.A_NEW_HOPE:PremiereData.EDITION].name;
  const description=el('starterDeckDescription');
  el('starterDeckTitle').textContent=name+'-Kartenkatalog'+(cards?' · '+cards.length+' Karten':'');
  description.hidden=!expansion;
- if(expansion)description.textContent=jabbasPalaceSelected()?'180 Jabba’s-Palace-Karten: Palast-Sites, Starting Interrupts, Wüsten, Gefangene, Sabacc und neue Kreaturen. Einige Texte benötigen Ziele aus späteren Editionen.':cloudCitySelected()?'180 Cloud-City-Karten mit Wolkensektoren, Sabacc, Carbon-Freezing und neuen Antwortfenstern. Karten mit Zielen aus späteren Editionen werden erst mit passenden Zielen nutzbar.':dagobahSelected()?'180 Dagobah-Karten mit Jedi-Tests, Asteroidensektoren und neuen Kreaturen. Manche Texte benötigen bestimmte Ziele oder Karten aus späteren Editionen.':hothSelected()?'Alle 162 Hoth-Karten sind im Hoth-Format integriert. Manche Texte benötigen bestimmte Ziele oder Karten aus späteren Editionen.':'Die Liste zeigt den Stand der Regelfreigabe je Karte.';
+ if(expansion)description.textContent=specialEditionSelected()?'324 Special-Edition-Karten mit Objectives, Operatives, generischen Sites und dem Kartenpool bis einschließlich Special Edition.':jabbasPalaceSelected()?'180 Jabba’s-Palace-Karten: Palast-Sites, Starting Interrupts, Wüsten, Gefangene, Sabacc und neue Kreaturen. Einige Texte benötigen Ziele aus späteren Editionen.':cloudCitySelected()?'180 Cloud-City-Karten mit Wolkensektoren, Sabacc, Carbon-Freezing und neuen Antwortfenstern. Karten mit Zielen aus späteren Editionen werden erst mit passenden Zielen nutzbar.':dagobahSelected()?'180 Dagobah-Karten mit Jedi-Tests, Asteroidensektoren und neuen Kreaturen. Manche Texte benötigen bestimmte Ziele oder Karten aus späteren Editionen.':hothSelected()?'Alle 162 Hoth-Karten sind im Hoth-Format integriert. Manche Texte benötigen bestimmte Ziele oder Karten aus späteren Editionen.':'Die Liste zeigt den Stand der Regelfreigabe je Karte.';
  if(!cards){
-  list.innerHTML=(jabbasPalaceSelected()?jabbasPalaceLoadFailed:cloudCitySelected()?cloudCityLoadFailed:dagobahSelected()?dagobahLoadFailed:hothSelected()?hothLoadFailed:aNewHopeLoadFailed)?'<li>'+name+' konnte nicht geladen werden. Wechsle die Edition, um es erneut zu versuchen.</li>':
+  list.innerHTML=(specialEditionSelected()?specialEditionLoadFailed:jabbasPalaceSelected()?jabbasPalaceLoadFailed:cloudCitySelected()?cloudCityLoadFailed:dagobahSelected()?dagobahLoadFailed:hothSelected()?hothLoadFailed:aNewHopeLoadFailed)?'<li>'+name+' konnte nicht geladen werden. Wechsle die Edition, um es erneut zu versuchen.</li>':
    '<li>'+name+' wird geladen …</li>';
   return;
  }
@@ -1234,6 +1255,7 @@ function renderCatalog(){
 }
 
 function selectCatalogEdition(){
+ if(specialEditionSelected()&&!specialEditionCatalog&&!specialEditionLoad){specialEditionLoadFailed=false;ensureSpecialEditionCatalog().catch(()=>{specialEditionLoadFailed=true;}).finally(()=>{if(specialEditionSelected()&&!el('catalogEditionBox').hidden&&el('starterDeckDialog').open)renderCatalog();});}
  if(jabbasPalaceSelected()&&!jabbasPalaceCatalog&&!jabbasPalaceLoad){jabbasPalaceLoadFailed=false;ensureJabbasPalaceCatalog().catch(()=>{jabbasPalaceLoadFailed=true;}).finally(()=>{if(jabbasPalaceSelected()&&!el('catalogEditionBox').hidden&&el('starterDeckDialog').open)renderCatalog();});}
  if(cloudCitySelected()&&!cloudCityCatalog&&!cloudCityLoad){cloudCityLoadFailed=false;ensureCloudCityCatalog().catch(()=>{cloudCityLoadFailed=true;}).finally(()=>{if(cloudCitySelected()&&!el('catalogEditionBox').hidden&&el('starterDeckDialog').open)renderCatalog();});}
  if(dagobahSelected()&&!dagobahCatalog&&!dagobahLoad){dagobahLoadFailed=false;ensureDagobahCatalog().catch(()=>{dagobahLoadFailed=true;}).finally(()=>{if(dagobahSelected()&&!el('catalogEditionBox').hidden&&el('starterDeckDialog').open)renderCatalog();});}
@@ -1278,7 +1300,7 @@ function inspectCatalogCard(index){
 }
 
 function inspectDeckCard(id){
- const card=catalog.find(entry=>entry.id===id)??aNewHopeCatalog?.find(entry=>entry.id===id)??hothCatalog?.find(entry=>entry.id===id)??dagobahCatalog?.find(entry=>entry.id===id)??cloudCityCatalog?.find(entry=>entry.id===id)??jabbasPalaceCatalog?.find(entry=>entry.id===id)??supplementalCatalog.find(entry=>entry.id===id);
+ const card=catalog.find(entry=>entry.id===id)??aNewHopeCatalog?.find(entry=>entry.id===id)??hothCatalog?.find(entry=>entry.id===id)??dagobahCatalog?.find(entry=>entry.id===id)??cloudCityCatalog?.find(entry=>entry.id===id)??jabbasPalaceCatalog?.find(entry=>entry.id===id)??specialEditionCatalog?.find(entry=>entry.id===id)??supplementalCatalog.find(entry=>entry.id===id);
  if(card)showCardWithStats(card);
 }
 
@@ -1780,10 +1802,12 @@ function cardTextDetails(card){
   :printText?'<h3>Drucktext</h3>'+['Light','Dark'].map(side=>'<p style="white-space:pre-wrap"><b>'+side
    +' Side</b><br>'+escapeHTML(printText[side]||'Feld im Scan leer')+'</p>').join('')
   :card.images?.print?'<p class="hint">Drucktext im Kartenscan · Transkription offen</p>':'';
- const expansion=['2','3','4','5'].includes(card.set);
+ const expansion=['2','3','4','5','6','7'].includes(card.set);
  const guide=expansion&&!PremiereData.isReleasedExpansionCard(card)?null:PremiereLearning.cardGuide(card,PremiereCardRules.entry(card).effects);
  const clarification=card.id==='Dark:87'?'All Too Easy wird gespielt, wenn Luke durch ein Lichtschwert gerade getroffen werden würde. Der Treffer wird durch das Einfrieren ersetzt.':card.id==='Light:442'||card.id==='Dark:441'?'Chasm Walkway ersetzt den bevorstehenden Treffer durch die sofortige Verlagerung zum Weather Vane. Die Figur wird dabei nicht getroffen.':null;
  return (clarification?block('Regelklarstellung',clarification):'')+block('Aktiver Spieltext',(texts.active??card.gametext)||'Kein Spieltext vorhanden')+slip+print
+  +(card.sourceCorrection?'<p class="hint">Öffentlich belegte Regelklarstellung · <a href="'+escapeHTML(card.sourceCorrection.sourceUrl)+'" target="_blank" rel="noopener">Quelle ansehen</a></p>':'')
+  +(card.objectiveFaces?block('0-Seite · Deutsche Erklärung',card.objectiveFaces.front.explanationDe??texts.explanationDe)+block('7-Seite · Deutsche Erklärung',card.objectiveFaces.back.explanationDe??'Siehe Spieltext im Scan'):'')
   +(texts.preErrata?block('Verknüpfte Vor-Errata-Fassung',texts.preErrata):'')
   +(texts.lore?block('Lore',texts.lore):'')
   +(guide?block('Deutsche Erklärung',guide.explanation)+block('Auslösezeitpunkt',guide.timing)+block('Beispiel',guide.example):'')
@@ -1798,14 +1822,18 @@ function displayCardValue(card,field){
  return escapeHTML((field==='ability'?cardAbility(card):card[field])??'–');
 }
 
+let objectiveScans=null;
+function showObjectiveScan(face){const image=el('cardInspectorBody').querySelector('.card-inspector-content > img');if(image&&objectiveScans?.[face])image.src=objectiveScans[face];}
 function showCardDetails(card,details){
+ objectiveScans=card.type==='Objective'&&card.images?.back?{front:card.image,back:card.images.back}:null;
+ if(objectiveScans)details='<p class="inspector-objective-faces"><button type="button" onclick="showObjectiveScan(\'front\')">0-Seite ansehen</button> <button type="button" onclick="showObjectiveScan(\'back\')">7-Seite ansehen</button></p>'+details;
  inspectedLostSide=null;
  inspectedUsedCard=null;
  const dialog=el('cardInspector'),body=el('cardInspectorBody'),selectButton=el('selectInspectorCard');
  el('cardInspectorTitle').textContent=card.name;
  selectButton.hidden=true;
  selectButton.onclick=null;
- const scan=card.images?.print??card.image;
+ const scan=objectiveScans&&card.seFlipped?objectiveScans.back:card.images?.print??card.image;
  const fallback='<p class="inspector-fallback"'+(scan?' hidden':'')+'>'+escapeHTML(card.name)+' · Kartenbild nicht verfügbar</p>';
  const image=scan?'<img src="'+escapeHTML(scan)+'" alt="Kartenscan: '+escapeHTML(card.name)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false">'+fallback:fallback;
  body.innerHTML='<div class="card-inspector-content">'+image+'<div class="card-inspector-copy">'+details+cardTextDetails(card)+'</div></div>';
@@ -1824,7 +1852,7 @@ function showCardWithStats(card,actions=''){
   +'<p>'+stats.map(([label,field])=>label+' '+displayCardValue(card,field)).join(' · ')+'</p>'
   +(card.ionDamage?'<p>Ionenschaden · Verteidigung 0, Hyperspeed 0</p>':'')
   +(card.tableSide?'<p>Auf der '+escapeHTML(card.tableSide)+' Side</p>':'')
-  +(card.cloudCityStored?.length&&(card.owner??card.side)===playerSide()?'<h3>Dein Cyborg-Speicher</h3><ul>'+card.cloudCityStored.map(c=>'<li><button onclick="openCardById(\''+escapeHTML(c.id)+'\')">'+escapeHTML(c.name)+'</button></li>').join('')+'</ul>':'')
+  +(card.cloudCityStored?.length&&card.id!=='Light:1396'&&(card.owner??card.side)===playerSide()?'<h3>Dein Cyborg-Speicher</h3><ul>'+card.cloudCityStored.map(c=>'<li><button onclick="openCardById(\''+escapeHTML(c.id)+'\')">'+escapeHTML(c.name)+'</button></li>').join('')+'</ul>':'')
   +(loadout.length?'<h3>Besatzung und Ausrüstung</h3><ul>'+loadout.map(name=>'<li>'+escapeHTML(name)+'</li>').join('')+'</ul>':'');
  showCardDetails(card,actions+details);
 }
@@ -2516,6 +2544,10 @@ function ongoingEffects(side){
   if(entry.card.type!=='Effect'||isHoloSite(state.locations[entry.slot]))continue;
   add(entry.card,[entry.carriers[0]?.name,state.locations[entry.slot]?.name,PremiereUnits.textSuppressed(entry.card)?'Spieltext derzeit aufgehoben':PremiereCardRules.entry(entry.card).effects.map(rule=>rule.summary).join(' ')].filter(Boolean).join(' · '));
  }
+ if(typeof seEnabled==='function'&&seEnabled()){
+  const objective=seObjective(side);
+  if(objective)add(objective.card,'Objective · '+(objective.outOfPlay?'aus dem Spiel':objective.flipped?'7-Seite aktiv':'0-Seite aktiv')+(objective.planet?' · '+objective.planet:'')+(side===playerSide()&&objective.secretPlanet?' · Deine geheime Basis: '+objective.secretPlanet:''));
+ }
  const barrier=catalog.find(card=>card.id==='Dark:1263');
  if(barrier?.side===side){
   const targets=[...(state.barredCards??[])].filter(([card,turn])=>turn===state.game?.timing.turn&&PremiereLocations.findEntry(state,card)).map(([card])=>card.name);
@@ -2534,7 +2566,7 @@ function renderOngoingEffects(){
  const game=currentGame();
  for(const [side,id,title] of [[playerSide(),'playerEffects','playerEffectsTitle'],[botSide(),'botEffects','botEffectsTitle']]){
   const entries=ongoingEffects(side);
-  el(title).textContent=(side===playerSide()?'Deine Effekte':'Effekte des Gegners')+' · '+side+' Side';
+  el(title).textContent=(side===playerSide()?'Deine Objectives & Effekte':'Objectives & Effekte des Gegners')+' · '+side+' Side';
   el(id).innerHTML=entries.length?entries.map(({card,details},index)=>'<article class="ongoing-effect"><button type="button" aria-haspopup="dialog" aria-label="'+escapeHTML(card.name+' ansehen')+'" onclick="'+escapeHTML('inspectOngoingEffect('+JSON.stringify([side,index,game?.id,game?.revision]).slice(1,-1)+')')+'">'+(card.image?'<img src="'+escapeHTML(card.image)+'" alt="" loading="lazy" decoding="async">':'')+'<strong>'+escapeHTML(card.name)+'</strong></button><p>'+escapeHTML(details||'Ausgelegter Effect · Karte anklicken für Einzelheiten.')+'</p></article>').join(''):'<p class="hint">Keine aktiven Effekte.</p>';
  }
 }
@@ -2789,11 +2821,12 @@ function parseSavedGame(value){
   if(saved?.version!==saveVersion||saved.cardRevision!==REVISION||!Array.isArray(saved.commands)||
      (saved.playFormat!==undefined&&(!Object.hasOwn(PremiereData.PLAY_FORMATS,saved.playFormat)||
       !Number.isInteger(saved.cardRulesVersion)||saved.cardRulesVersion<PremiereData.EXPANSION_RULES_VERSION))||
-     ([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat].includes(saved.playFormat)?saved.expansionRevision!==REVISION||!!lesson:saved.expansionRevision!==undefined)||
+     ([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat].includes(saved.playFormat)?saved.expansionRevision!==REVISION||!!lesson:saved.expansionRevision!==undefined)||
      (saved.playFormat===hothFormat&&saved.cardRulesVersion<PremiereData.HOTH_RULES_VERSION)||
      (saved.playFormat===dagobahFormat&&saved.cardRulesVersion<PremiereData.DAGOBAH_RULES_VERSION)||
      (saved.playFormat===cloudCityFormat&&saved.cardRulesVersion<PremiereData.CLOUD_CITY_RULES_VERSION)||
      (saved.playFormat===jabbasPalaceFormat&&saved.cardRulesVersion<PremiereData.JABBAS_PALACE_RULES_VERSION)||
+     (saved.playFormat===specialEditionFormat&&saved.cardRulesVersion<PremiereData.SPECIAL_EDITION_RULES_VERSION)||
      saved.commands.length>30000||
      !Number.isInteger(saved.seed)||saved.seed<0||saved.seed>4294967295||typeof saved.trainingBattle!=='boolean'||
      (saved.cardRulesVersion!==undefined&&(!Number.isInteger(saved.cardRulesVersion)||saved.cardRulesVersion<0||saved.cardRulesVersion>latestCardRulesVersion))||
@@ -2880,7 +2913,7 @@ function startNewGame(seed,trainingBattle=false,key,keepLauncher=false){
  let matchSeed=lesson?.fixedSeed?lesson.seed:seed??lesson?.seed;
  if(!fixed&&!keepLauncher&&el('autoBotDeck').checked){
   const opponent=PremiereGame.otherSide(side).toLowerCase();
-  const themes=available[opponent].filter(({deck})=>deck.theme&&(format!==hothFormat||deck.cards.some(card=>card.set===PremiereData.HOTH))&&(format!==dagobahFormat||deck.cards.some(card=>card.set===PremiereData.DAGOBAH))&&(format!==cloudCityFormat||deck.cards.some(card=>card.set===PremiereData.CLOUD_CITY))&&(format!==jabbasPalaceFormat||deck.cards.some(card=>card.set===PremiereData.JABBAS_PALACE)));
+  const themes=available[opponent].filter(({deck})=>deck.theme&&(format!==hothFormat||deck.cards.some(card=>card.set===PremiereData.HOTH))&&(format!==dagobahFormat||deck.cards.some(card=>card.set===PremiereData.DAGOBAH))&&(format!==cloudCityFormat||deck.cards.some(card=>card.set===PremiereData.CLOUD_CITY))&&(format!==jabbasPalaceFormat||deck.cards.some(card=>card.set===PremiereData.JABBAS_PALACE))&&(format!==specialEditionFormat||deck.cards.some(card=>card.set===PremiereData.SPECIAL_EDITION)));
   if(themes.length){
    matchSeed??=Math.floor(Math.random()*4294967296);
    const roll=PremiereGame.random({randomState:matchSeed});
@@ -2897,7 +2930,7 @@ function startNewGame(seed,trainingBattle=false,key,keepLauncher=false){
  undoAvailable=false;
  activateSave({version:saveVersion,cardRevision:REVISION,cardRulesVersion:currentGame().cardRulesVersion,botStrategyVersion:currentGame().botStrategyVersion,
   seed:currentGame().seed,trainingBattle,playerSide:side,decks:definition,commands:[],playFormat:format,
-  ...([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat].includes(format)?{expansionRevision:REVISION}:{}),...(key?{lesson:key}:{}),
+  ...([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat].includes(format)?{expansionRevision:REVISION}:{}),...(key?{lesson:key}:{}),
   ...(botVersion>=3?{botPlayStyle:style}:{})});
  activeSaveStored=false;
  launchOpen=keepLauncher;
@@ -2917,8 +2950,8 @@ function replayScenario(saved,commands=saved.commands,verify=true){
  undoAvailable=false;
  try {
   const format=saved.playFormat;
-  if([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat].includes(format)&&!formatDeckChoices?.[format])throw new Error('Erweiterung fehlt');
-  const scenarioCatalog=format===jabbasPalaceFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog]:format===cloudCityFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog]:format===dagobahFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog]:format===hothFormat?[...catalog,...aNewHopeCatalog,...hothCatalog]:format===mixedFormat?[...catalog,...aNewHopeCatalog]:format===premiereFormat?catalog:[...catalog,...supplementalCatalog];
+  if([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat].includes(format)&&!formatDeckChoices?.[format])throw new Error('Erweiterung fehlt');
+  const scenarioCatalog=format===specialEditionFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog]:format===jabbasPalaceFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog]:format===cloudCityFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog]:format===dagobahFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog]:format===hothFormat?[...catalog,...aNewHopeCatalog,...hothCatalog]:format===mixedFormat?[...catalog,...aNewHopeCatalog]:format===premiereFormat?catalog:[...catalog,...supplementalCatalog];
   const decks=readStarterDecks(saved.decks,scenarioCatalog,{format,cardRulesVersion:saved.cardRulesVersion??0});
   if(!beginSavedScenario(saved.seed,saved.trainingBattle,decks,saved.cardRulesVersion??0,saved.botStrategyVersion??0,saved.lesson,
      saved.playerSide,saved.botPlayStyle,format))
@@ -2959,6 +2992,7 @@ function syncScenarioControls(saved){
 function resumeGameFromUI(){
  const saved=resumeCandidate;
  if(!saved)return false;
+ if(saved.playFormat===specialEditionFormat&&!formatDeckChoices?.[specialEditionFormat])return ensureSpecialEditionFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Special Edition konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
  if(saved.playFormat===jabbasPalaceFormat&&!formatDeckChoices?.[jabbasPalaceFormat])return ensureJabbasPalaceFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Jabba’s Palace konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
  if(saved.playFormat===cloudCityFormat&&!formatDeckChoices?.[cloudCityFormat])return ensureCloudCityFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Cloud City konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
  if(saved.playFormat===dagobahFormat&&!formatDeckChoices?.[dagobahFormat])return ensureDagobahFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Dagobah konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
@@ -3045,6 +3079,7 @@ function importScenario(value){
   saveStatus('Die Datei enthält kein unterstütztes Szenario.');
   return false;
  }
+ if(saved.playFormat===specialEditionFormat&&!formatDeckChoices?.[specialEditionFormat])return ensureSpecialEditionFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Special Edition konnte nicht geladen werden.');return false;});
  if(saved.playFormat===jabbasPalaceFormat&&!formatDeckChoices?.[jabbasPalaceFormat])return ensureJabbasPalaceFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Jabba’s Palace konnte nicht geladen werden.');return false;});
  if(saved.playFormat===cloudCityFormat&&!formatDeckChoices?.[cloudCityFormat])return ensureCloudCityFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Cloud City konnte nicht geladen werden.');return false;});
  if(saved.playFormat===dagobahFormat&&!formatDeckChoices?.[dagobahFormat])return ensureDagobahFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Dagobah konnte nicht geladen werden.');return false;});

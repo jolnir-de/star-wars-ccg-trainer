@@ -205,6 +205,7 @@ function loseForceForDrain(side,zone,index){
   choice.args[0]===zone&&(zone!=='hand'||choice.args[1]===index)))return false;
  const card=PremiereGame.loseForce(state,side,zone,index);
  if(!card)return false;
+ if(typeof seEnabled==='function'&&seEnabled()&&pending.reason==='drain')pending.seActualLost=(pending.seActualLost??0)+1;
  if(pending.reason==='drain'&&state.game){
   const marker=state.drainLossTotals??={},turn=state.game.timing.turn,previous=marker[side];
   marker[side]={turn,amount:previous?.turn===turn?previous.amount+1:1};
@@ -265,14 +266,20 @@ function beginForceLoss(payer,amount,terms){
  const input=amount;
  if(terms.reason!=='reegesk')amount=forceLossAfterDoomed(payer,amount);
  const loss=capForceLoss(payer,amount);
- if(terms.reason==='drain')recordDrainLoss(terms,payer,input,amount,loss);
- if(loss>0){
-  state.pendingForceLoss={payer,remaining:loss,amount,...terms};
-  log(payer+' muss '+loss+' Force verlieren.');
-  if(payer===botSide()&&!currentGame()?.executing)botPayDrainLoss();
- }else if(terms.reason==='drain')finishNecklaceDrain(PremiereGame.otherSide(payer),terms.locationIndex);
- publishGame();
- return loss;
+ const finish=(finalLoss=loss,rows=[])=>{
+  if(terms.reason==='drain'){
+   recordDrainLoss(terms,payer,input,amount,loss);
+   const receipt=state.drainExplanations?.find(item=>item.id===terms.drainExplanationId);
+   if(receipt){receipt.loss.rows.push(...rows);receipt.loss.amount=finalLoss;receipt.status=finalLoss?'paying':'complete';}
+  }
+  if(finalLoss>0){
+   state.pendingForceLoss={payer,remaining:finalLoss,amount,...terms};
+   log(payer+' muss '+finalLoss+' Force verlieren.');
+   if(payer===botSide()&&!currentGame()?.executing)botPayDrainLoss();
+  }else if(terms.reason==='drain')finishNecklaceDrain(PremiereGame.otherSide(payer),terms.locationIndex);
+  publishGame();return finalLoss;
+ };
+ return typeof seBeforeForceLoss==='function'?seBeforeForceLoss(payer,loss,terms,finish):finish();
 }
 
 function beggarAt(side){
@@ -450,7 +457,7 @@ function spaceParsec(c){return c.parsec??state.mobileSystems?.[c.id]?.parsec??0}
 function mobileSystemOptions(side){
  if(state.activeSide!==side||state.phase!==4||!state.game||!forceBudget(side))return [];
  return state.locations.flatMap((card,slot)=>{
-  if(!card||(card.owner??card.side)!==side||!activeCardRules(card,'mobileSystem').length||
+  if(!card||(typeof seMobileSystemController==='function'?seMobileSystemController(card):card.owner??card.side)!==side||!activeCardRules(card,'mobileSystem').length||
     PremiereGame.wasUsed(state.game,'turn',card.id))return [];
   const here=spaceParsec(card),orbit=state.mobileSystems?.[card.id]?.orbit??-1;
   const range=locationTitle(card)==='death star'&&PremiereGame.sides.some(actor=>PremiereLocations.entries(state,actor).some(entry=>
@@ -467,7 +474,7 @@ function mobileSystemOptions(side){
 function moveMobileSystem(side,slot,parsec,orbit){
  const choice=mobileSystemOptions(side).find(option=>option.args[0]===slot&&option.args[1]===parsec&&option.args[2]===orbit);
  if(!choice)return false;
- spendForce(side);
+ spendForce(side,choice.cost??1);
  PremiereGame.useOnce(state.game,'turn',choice.card.id);
  (state.mobileSystems??={})[choice.card.id]={parsec,orbit};
  log(choice.label+'.');
@@ -524,9 +531,9 @@ function startingLocationChoices(deck){
  });
 }
 
-const latestCardRulesVersion=35;
+const latestCardRulesVersion=36;
 const hothEnabled=()=>typeof HothRules!=='undefined'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=HothRules.VERSION&&
- (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace'].includes(currentGame().playFormat));
+ (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'].includes(currentGame().playFormat));
 const latestBotStrategyVersion=4;
 const usesBotPlanner=version=>[2,3,latestBotStrategyVersion].includes(version);
 const playerSide=()=>currentGame()?.playerSide??'Light';
@@ -537,7 +544,7 @@ function deploymentSide(card){
  return (currentGame()?.cardRulesVersion??latestCardRulesVersion)>=22?card?.owner??card?.side:card?.side;
 }
 
-function start(seed=Math.floor(Math.random()*4294967296),autoChoose=true,trainingBattle=false,decks=starterDecks,cardRulesVersion=latestCardRulesVersion,
+function start(seed=Math.floor(Math.random()*4294967296),autoChoose=true,trainingBattle=false,decks=starterDecks,cardRulesVersion,
  botStrategyVersion=2,side='Light',botPlayStyle='balanced',playFormat){
  if(!decks||!Number.isInteger(seed)||seed<0||seed>4294967295||!PremiereGame.sides.includes(side)||
     (side==='Dark'&&!usesBotPlanner(botStrategyVersion))||
@@ -546,7 +553,7 @@ function start(seed=Math.floor(Math.random()*4294967296),autoChoose=true,trainin
  const game=PremiereGame.actionState(++nextGameId,seed);
  game.publicHistory=[];
  game.starterDecks=decks;
- game.cardRulesVersion=cardRulesVersion;
+ game.cardRulesVersion=cardRulesVersion??(playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'?36:35);
  game.playFormat=playFormat;
  game.botStrategyVersion=botStrategyVersion;
  if(botStrategyVersion>=3)game.botPlayStyle=botPlayStyle;
@@ -857,7 +864,7 @@ function baseTravelOptions(card,side,from,to,react=false){
  if(card.type==='Starship'){
   const stats=craftStats(card,from,true);
   if(!stats.powered)return [];
-  const range=stats.hyperspeed>0?stats.hyperspeed+registeredLocationModifier('shipDepartureRange',card,side,from):0;
+  const range=stats.hyperspeed>0?stats.hyperspeed+registeredLocationModifier('shipDepartureRange',card,side,from)+(typeof seHyperspeedBonus==='function'?seHyperspeedBonus(card,from,to):0):0;
   const free=[from,to].some(slot=>registeredLocationModifier('shipTravelFree',card,side,slot)>0);
   if(isSpaceSystem(origin)&&isSpaceSystem(destination)&&stats.navComputer&&stats.hyperspeed>0&&
      Math.abs(spaceParsec(origin)-spaceParsec(destination))<=range)options.push(V3CostTrace.move({kind:'Hyperspeed',cost:free?0:1},1,()=>[from,to].flatMap(at=>PremiereLocations.ruleEntriesAt(state,at,side,'shipTravelFree'))[0]?.card,'Standort: Hyperspeed kostenfrei'));
@@ -881,6 +888,7 @@ function baseTravelOptions(card,side,from,to,react=false){
    garindanBenefit(side,to,'imperialMove');
   options.push(V3CostTrace.move({kind:'Landspeed',cost:vehicle?PremiereUnits.landspeedCost(card):free?0:1},vehicle?PremiereUnits.landspeedCost(card):1,()=>free?costUnit(side,to,'imperialMove'):vehicle?card:null,free?'Garindan: Imperial bewegt sich kostenfrei':'Landspeed-Regel',to));
  }
+ if(typeof seLandspeedSurcharge==='function'){const extra=seLandspeedSurcharge(card);if(extra)for(let i=0;i<options.length;i++)if(options[i].kind==='Landspeed')options[i]=V3CostTrace.change(options[i],options[i].cost+extra,card,'Jabba: eigene Landspeed +1 Force');}
  if(!react&&state.phase===1){
   const names=[locationTitle(origin),locationTitle(destination)].sort();
   const mos=locationTitle(origin)==='tatooine: mos eisley'?from:to;
@@ -928,7 +936,7 @@ function moveCharacterFor(side,from,index,to,kind){
  clearJuriAfterMove(card,side,to);
  for(const {card:passenger,role} of card.occupants??[])if(role!=='driver')clearJuriAfterMove(passenger,side,to);
  if(option.kind==='Landspeed')noteMineTraversal(side,from,to,card);
- if(hothEnabled())hothMoved(side,card,from,to);
+ if(hothEnabled())hothMoved(side,card,from,to,option.kind);
  (state.movedThisTurn??=[]).push(card);
  log(side+' bewegt '+card.name+' per '+option.kind+' nach '+state.locations[to].name+' ('+option.cost+' Force).');
  publishGame();return true;
@@ -1054,6 +1062,7 @@ function performTransport(side,...args){
  if(choice.opponentCost)payOpposingJawaCost(side,choice.opponentCost);
  log(side+' · '+choice.label+': '+card.name+' / '+choice.carrier.name+' ('+choice.cost+' Force).');
  if(kind==='deployAboard')openDeploymentReaction(side,[card]);
+ if(kind==='shuttleUp'&&typeof seOnShuttle==='function')seOnShuttle(side,card,host,to);
  return true;
 }
 
@@ -1802,7 +1811,7 @@ function warriorDeployIncrease(card,side){
 function craftDeployCost(card,loc,side,pilot=null){
  if(hothEnabled()&&!hothDeploymentAllowed(card,loc,side))return null;
  const cost=baseCraftDeployCost(card,loc,side,pilot);
- if(cost!==null&&hothEnabled()&&hothFreeDeploy(card,side)){costSet(0,costFreeSource(card,side),'Schiff kostenfrei ausspielen');return costPilot(pilot,side,loc);}
+ if(cost!==null&&hothEnabled()&&hothFreeDeploy(card,side)){costSet(0,costFreeSource(card,side),'Schiff kostenfrei ausspielen');return costPilot(pilot,side,loc,card);}
  return cost===null?null:costFloor(cost+(hothEnabled()?hothDeployModifier(card,side,state.locations.indexOf(loc)):0));
 }
 function baseCraftDeployCost(card,loc,side,pilot=null){
@@ -1837,7 +1846,7 @@ function baseCraftDeployCost(card,loc,side,pilot=null){
   const [rule]=activeCardRules(effect.card,'shipDeployTax');
   return sum+costTerm(rule&&(rule.target==='tie'?PremiereUnits.tie(card):card.navComputer===true)?rule.amount:0,effect.card,'Schiff-Deploy-Aufschlag');
  },0);
- return costFloor(printed+costTerm(-discount,costLocation(slot,side,'shipDeploy'),'Schiff-Deploy-Discount',slot)+sentry+tax)+costPilot(pilot,side,loc);
+ return costFloor(printed+costTerm(-discount,costLocation(slot,side,'shipDeploy'),'Schiff-Deploy-Discount',slot)+sentry+tax)+costPilot(pilot,side,loc,card);
 }
 
 const jawaCosts=new Map([['Light:1373',1],['Light:1136',2],['Dark:1372',1],['Dark:643',2]]);
@@ -3437,7 +3446,7 @@ function initiateAlterLostPileEffect(side,index,effectIndex){
  return true;
 }
 
-const locationEffectRule=card=>activeCardRules(card,'locationEffect')[0];
+const locationEffectRule=card=>{const rule=activeCardRules(card,'locationEffect')[0];return typeof seAdjustedLocationEffectRule==='function'?seAdjustedLocationEffectRule(card,rule):rule;};
 
 function kesselRunBlocked(site){
  const loc=state.locations[site];
@@ -3497,7 +3506,7 @@ function locationEffectOptions(side,index){
   if(rule.rebelPlanners)return locationTitle(loc)==='yavin 4: massassi war room'||PremiereLocations.conditions(state,site,side).dockingBay?
    [{card,cost:rule.cost,args:[index,site],label:card.name+' bei '+loc.name+' (1 Force)'}]:[];
   if(rule.siteDevice)return isSite(loc)&&(!rule.exactSite||locationTitle(loc)===rule.exactSite)&&(!rule.requiredTag||loc.locationTags?.includes(rule.requiredTag))&&
-   (!rule.deployRegion||sitePlanet(loc)===rule.deployRegion)?
+   (!rule.deployRegion||sitePlanet(loc)===rule.deployRegion||typeof seFarmAllows==='function'&&seFarmAllows(card,loc,side))?
    [{card,cost:rule.cost,args:[index,site],label:card.name+' bei '+loc.name+' auslegen ('+rule.cost+' Force)'}]:[];
   if(rule.nightfall)return isPlanetSystem(loc)?[{card,cost:0,args:[index,site],label:loc.name+' · Nachtbedingungen an den Sites'}]:[];
   if(rule.darkHours)return isSite(loc)&&PremiereLocations.conditions(state,site,side).night&&darkHoursTargets(site).length?
@@ -3674,10 +3683,10 @@ function cancelLocationEffect(site,effect){
 
 function retrieveLocationMission(site,effect,count){
  const side=effect.card.owner??effect.card.side;
- for(const card of PremiereGame.retrieveForce(state,side,count??0)){
-  log(side+' holt '+card.name+' mit '+effect.card.name+' zurück.');
- }
- cancelLocationEffect(site,effect);
+ PremiereGame.retrieveForce(state,side,count??0,cards=>{
+  for(const card of cards)log(side+' holt '+card.name+' mit '+effect.card.name+' zurück.');
+  cancelLocationEffect(site,effect);
+ });
 }
 
 function progressKesselRun(site,effect,target){
@@ -3713,7 +3722,7 @@ function progressLocationMissions(){
   for(const effect of [...PremiereLocations.effectsAt(state,site)]){
    const mission=locationEffectRule(effect.card)?.mission;
    if(!mission)continue;
-   if(mission==='dantooine'){if(effect.target?.blownAway||state.mobileSystems?.['Dark:654']?.orbit===site)cancelLocationEffect(site,effect);continue;}
+   if(mission==='dantooine'){if(effect.target?.blownAway||(typeof seDeathStarOrbit==='function'?seDeathStarOrbit():state.mobileSystems?.['Dark:654']?.orbit)===site)cancelLocationEffect(site,effect);continue;}
    if(mission==='spiceMines'){progressSpiceMines(site,effect);continue;}
    if(mission==='cell2187'){progressCell2187(site,effect);continue;}
    if(mission==='kessel-run'&&kesselRunBlocked(site)){cancelLocationEffect(site,effect);continue;}
@@ -4005,8 +4014,9 @@ function settleRetrieval(frame){
 
 function retrieveNamedCard(side,target){
  const {lost}=PremiereGame.zones(state,side);
- const retrieved=PremiereGame.retrieveCard(state,side,lost.indexOf(target));
- if(retrieved)log(side+' holt '+retrieved.name+' in die Used Pile.');
+ PremiereGame.retrieveCard(state,side,lost.indexOf(target),retrieved=>{
+  if(retrieved)log(side+' holt '+retrieved.name+' in die Used Pile.');
+ });
 }
 
 function reserveSearchChoices(frame){
@@ -4738,6 +4748,7 @@ function settlePileInterrupt(frame){
    finishPileInterrupt(frame);
    return;
   case 'findDroids':
+   if(typeof seExaminesPile==='function')seExaminesPile(frame,opponent,'used');
    state.pendingCardView={...view,mode:'usedSearch',shown:rival.used.slice().reverse(),matches:rival.used.filter(isDroid)};
    return;
   case 'cantinaBrawl': {
@@ -4874,7 +4885,7 @@ function emergencyPlacements(side,card,revealed){
   for(const rule of activeCardRules(card,'locationEffect').filter(rule=>rule.siteDevice)){
    for(const [slot,loc] of state.locations.entries()){
     if(loc&&isSite(loc)&&(!rule.requiredTag||loc.locationTags?.includes(rule.requiredTag))&&
-       (!rule.deployRegion||sitePlanet(loc)===rule.deployRegion))options.push({kind:'siteDevice',slot});
+       (!rule.deployRegion||sitePlanet(loc)===rule.deployRegion||typeof seFarmAllows==='function'&&seFarmAllows(card,loc,side)))options.push({kind:'siteDevice',slot});
    }
   }
  }else{
@@ -4976,6 +4987,7 @@ function beruActivationBonus(){
 
 function startUsedPileLoss(view,matches){
  const {opponent,interruptFrame}=view;
+ if(typeof seExaminesPile==='function')seExaminesPile(interruptFrame,opponent,'used');
  const covered=PremiereGame.lostPileFaceDown(state,opponent);
  if(covered&&matches.length)log(opponent+' verliert '+matches.length+' verdeckte Karte(n) aus der Used Pile.');
  else for(const card of matches)log(card.name+' aus der Used Pile von '+opponent+' wird verloren.');
@@ -5418,10 +5430,15 @@ function finishCardInformation(side,...args){
   const [choice,index]=args;
   const {lost}=PremiereGame.zones(state,side);
   if(choice==='recover'){
-   const chosen=reinforcementTargets(frame.interruptFrame)[index],card=PremiereGame.retrieveCard(state,side,lost.indexOf(chosen));
-   if(!card)return false;
-   log(frame.card.name+' holt '+card.name+' zurück.');
-   if(--frame.remaining>0&&reinforcementTargets(frame.interruptFrame).length)return true;
+   const chosen=reinforcementTargets(frame.interruptFrame)[index];
+   if(!chosen||!lost.includes(chosen))return false;
+   state.pendingCardView=null;
+   PremiereGame.retrieveCard(state,side,lost.indexOf(chosen),card=>{
+    if(card)log(frame.card.name+' holt '+card.name+' zurück.');
+    if(card&&--frame.remaining>0&&reinforcementTargets(frame.interruptFrame).length){state.pendingCardView=frame;return;}
+    finishPileInterrupt(frame.interruptFrame);
+   });
+   return true;
   }
   state.pendingCardView=null;
   finishPileInterrupt(frame.interruptFrame);
@@ -5589,6 +5606,7 @@ function resolvePileChoice(frame,choice,index){
   startUsedPileLoss(frame,frame.matches);
   return true;
  }else if(frame.mode==='scavenge'&&choice==='search'){
+  if(typeof seExaminesPile==='function')seExaminesPile(frame.interruptFrame,frame.opponent,'used');
   frame.mode='usedSearch';
   frame.shown=rival.used.slice().reverse();
   frame.matches=rival.used.filter(card=>['Vehicle','Weapon','Device'].includes(card.type));
@@ -6434,7 +6452,7 @@ function deathStarTractorBeams(bay){
 
 function deathStarTractorOptions(side,window){
  const system=state.locations[window.site];
- if(side!=='Dark'||!system||system.id!=='Dark:654'||!state.game||forceBudget(side)<2)return [];
+ if(side!=='Dark'||!system||!(system.id==='Dark:654'||typeof seDeathStarSystem==='function'&&seDeathStarSystem(system))||!state.game||forceBudget(side)<2)return [];
  const bay=state.locations.findIndex(isDockingBay327);
  if(bay<0)return [];
  const targets=PremiereLocations.presentCards(state,'Light',window.site).filter(card=>card.type==='Starship'&&
@@ -6449,11 +6467,14 @@ function tractorShipCrew(ship){
  return (ship.occupants??[]).flatMap(({card})=>card.type==='Character'?[card]:tractorShipCrew(card));
 }
 
-function settleTractorBeam(frame){
+function settleTractorBeam(frame,complete=()=>{}){
  drawDestinySeries(frame.side,'tractorBeam',frame.holder?1:2,hothEnabled()?(frame.hothDestinyBonus??0)+(frame.holder?.id==='Dark:2657'?1:0):0,draws=>{
+  let captured=false;
+  try{
   const {card,target,bay,site}=frame,entry=PremiereLocations.findEntry(state,target);
   const defense=PremiereWeapons.defense(target,cardAbility(target),craftStats(target,site)),total=PremiereBattle.total(draws);
   if(entry?.slot!==site||entry.unavailable||!Number.isFinite(defense)||!Number.isFinite(total)||total<=defense||!(frame.holder?frame.holder.attachments?.includes(card):deathStarTractorBeams(bay).length))return;
+  captured=true;
   if(!tractorShipCrew(target).length){if(typeof dagobahEnabled==='function'&&dagobahEnabled())dagoShipCaptured(target,entry.side);takeStolenTableCard('Dark',card,entry);return;}
   if(!detachTableCard(entry.side,site,target))return;
   if(typeof dagobahEnabled==='function'&&dagobahEnabled())dagoShipCaptured(target,entry.side);
@@ -6462,6 +6483,7 @@ function settleTractorBeam(frame){
   PremiereGame.zones(state,entry.side).board[bay].push(target);
   (state.capturedShips??=[]).push({ship:target,bay,site,side:entry.side,beam:card,holder:frame.holder});
   log(card.name+' hält '+target.name+' an Docking Bay 327 fest.');
+  }finally{complete(captured);}
  });
 }
 
@@ -6828,11 +6850,12 @@ function drawDestinySeries(side,kind,count,modifier,complete,modifierRows=[]){
  function next(replacement=false){
   if(typeof dagobahEnabled==='function'&&dagobahEnabled()&&PremiereGame.isReserveInsert(piles.deck.at(-1))&&['4','5'].includes(piles.deck.at(-1).set)){dagoResolveTop(side,()=>next(replacement));return;}
   if(!replacement&&count--<=0){complete(draws);return;}
-  const performDraw=()=>{
+  const performDraw=(beforeRows=[])=>{
   revealReserveInserts(side);
-  const draw=PremiereBattle.draw(piles,modifier);
+  const actualModifier=modifier+beforeRows.reduce((n,r)=>n+r.value,0);
+  const draw=PremiereBattle.draw(piles,actualModifier);
   if(!draw){complete(draws);return;}
-  V3Battle.drawStart(draw,modifier,modifierRows);
+  V3Battle.drawStart(draw,actualModifier,modifierRows.concat(beforeRows));
   if(typeof dagobahEnabled==='function'&&dagobahEnabled())delete draw.card.dagobahFaceUp;
   if(hothEnabled()&&Number.isFinite(draw.value))V3Battle.drawChange(draw,draw.value+hothDrawModifier(side,draw.card),combatSource('Light:2836'),'Scan-Bonus beim Destiny-Draw');
   revealReserveInserts(side);
@@ -6843,15 +6866,16 @@ function drawDestinySeries(side,kind,count,modifier,complete,modifierRows=[]){
   };
   const frame={kind:'destiny',purpose:kind,side,draw,site:battleSession?.site,finish};
   const resume=()=>{
+   if(typeof seAutomaticDestiny==='function')seAutomaticDestiny(side,kind,draw);
    if((game?.cardRulesVersion??0)>=29&&Number.isFinite(draw.value))v3DrawCombined(draw,[V3Battle.row(clakdorDestinyModifier(draw.card),state.locations.find(c=>c?.id==='Light:416'),'Clakdor VII: Destiny-Modifikator'),V3Battle.row((tonnikaFactor(draw.card)-1)*(draw.card.destiny??0),draw.card,'Tonnika Sisters: gedruckten Destiny-Wert verdoppeln')]);
    if(game&&(battleSession?.segmented||typeof dagobahEnabled==='function'&&dagobahEnabled())&&(PremiereGame.sides.some(actor=>destinyResponses(actor,frame).length)||typeof dagobahEnabled==='function'&&dagobahEnabled()&&hasInterruptResponse(frame)))PremiereGame.openResponse(game,frame);
    else finish(frame);
   };
-  const startDraw=()=>{if(!draw.cloudCityChasm&&(game?.cardRulesVersion??0)>=29&&draw.card.id==='Light:1992')state.pendingCardView={mode:'destinyValue',side,draw,values:[2,5],modifier,shown:[draw.card],publicView:true,resume};else resume();};
+  const startDraw=()=>{if(!draw.cloudCityChasm&&(game?.cardRulesVersion??0)>=29&&draw.card.id==='Light:1992')state.pendingCardView={mode:'destinyValue',side,draw,values:[2,5],modifier:actualModifier,shown:[draw.card],publicView:true,resume};else resume();};
   const automatic=()=>{if(typeof cloudCityEnabled==='function'&&cloudCityEnabled())ccAutomaticDestiny(side,draw,startDraw);else startDraw();};
   if(typeof dagobahEnabled==='function'&&dagobahEnabled())dagoResolveTop(side,automatic);else automatic();
   };
-  if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&kind==='battle')ccBeforeBattleCard(side,performDraw,substitute=>{draws.push(substitute);next();});else performDraw();
+  if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&kind==='battle')ccBeforeBattleCard(side,performDraw,substitute=>{draws.push(substitute);next();});else if(typeof seBeforeDestinyCard==='function')seBeforeDestinyCard(side,kind,performDraw);else performDraw();
  }
  next();
 }
@@ -7088,7 +7112,7 @@ function baseBattleWeaponOptions(side,timing='weapons',x=battleSession,budget){
    if(!PremiereUnits.canUseWeapon(state,host,weapon))return [];
    if((host.type==='Starship'||hothEnabled()&&host.type==='Vehicle')&&!craftStats(host,from).powered)return [];
    const external=from!==x.site;
-   if(external&&!(rule.superlaser&&state.mobileSystems?.[host.id]?.orbit===x.site)&&(!rule.adjacent||place!==from||
+   if(external&&!(typeof seWeaponInRange==='function'&&seWeaponInRange(weapon,from,x.site,place))&&!(rule.superlaser&&state.mobileSystems?.[host.id]?.orbit===x.site)&&(!rule.adjacent||place!==from||
      !(adjacentSites(from,x.site)||hothEnabled()&&hothWeaponInRange(weapon,from,x.site,place))))return [];
    if(!external&&x.segmented&&!x.participants[side].includes(host)&&!rule.projector&&!isLoc(host))return [];
    if(rule.generator&&!PremiereLocations.presentCards(state,side,place).some(unit=>isPowerDroid(unit)||
@@ -7097,7 +7121,8 @@ function baseBattleWeaponOptions(side,timing='weapons',x=battleSession,budget){
     weapon.attachments?.some(device=>activeCardRules(device,'blasterScope').length);
    const scopeTargets=scoped?state.locations.flatMap((loc,slot)=>loc&&adjacentSites(from,slot)?
     weaponTargets(opponent,slot,true).map(entry=>({...entry,slot})):[]):[];
-   return targets.concat(scopeTargets).flatMap(({card:target,index:targetIndex,place:targetPlace,slot=x.site})=>{
+   const galleryTargets=typeof seGalleryTargets==='function'?seGalleryTargets(side,weapon,from,place).flatMap(slot=>slot===x.site?[]:weaponTargets(opponent,slot,true).map(e=>({...e,slot}))):[];
+   return targets.concat(scopeTargets,galleryTargets).flatMap(({card:target,index:targetIndex,place:targetPlace,slot=x.site})=>{
     const scopeExternal=slot!==x.site;
     if(scopeExternal?targetPlace!==slot||state.scopeHits?.includes(target):external?targetPlace!==x.site:targetPlace!==place)return [];
     const defense=laserGateRecord(target)?3:wearingUtinniGear(target,'plastoid-armor')?5:PremiereWeapons.defense(target,cardAbility(target),craftStats(target,slot));
@@ -7204,6 +7229,7 @@ function markWeaponFired(shot){
 
 function recordBattleShot(battle,side,shot,total,defense,hit){
  battle.v3ActiveShot=null;
+ if(hit&&typeof seOnWeaponHit==='function')seOnWeaponHit(side,shot);
  const effects={ion:'Ionenschaden',capture:'Gefangennahme',block:'Waffen blockiert',destroy:'Karte verloren',
   jawaSteal:'Gestohlen',exclude:'Vom Battle ausgeschlossen'};
  (battle.weaponResults??=[]).push({side,weapon:shot.weapon.name,target:shot.target.name,total,defense,
@@ -7229,7 +7255,8 @@ function shootWeapon(side,shot,complete){
    v3RecordWeaponDraws(shot,draws);
    const valid=draws.filter(draw=>!draw.cancelled);
    const automated=PremiereWeapons.projector(shot.weapon)||PremiereWeapons.seeker(shot.weapon);
-   const totalBonus=automated?holocamDestiny(side,shot.from):0;shot.v3TotalRows=automated?nearbyHolocams(side,shot.from).map(e=>V3Battle.row(1,e.card,'Holocam: Bonus auf das gesamte Ergebnis')):[];
+   const cardRows=typeof seWeaponTotalRows==='function'?seWeaponTotalRows(side,shot):[];
+   const totalBonus=(automated?holocamDestiny(side,shot.from):0)+cardRows.reduce((n,row)=>n+row.value,0);shot.v3TotalRows=(automated?nearbyHolocams(side,shot.from).map(e=>V3Battle.row(1,e.card,'Holocam: Bonus auf das gesamte Ergebnis')):[]).concat(cardRows);
    const sum=PremiereBattle.total(draws);let total=valid.length&&sum!==null?Math.max(0,sum+shot.bonus+totalBonus):null;
    const afterShot=()=>afterCharacterFires(side,shot.host,shot.from,complete);
    const finish=()=>{
@@ -8424,6 +8451,7 @@ function resolveResponsePass(side){
    const {used,lost}=PremiereGame.zones(state,frame.side);
    if((game.cardRulesVersion??0)>=33)(state.resolvingInterrupts??=[]).push(frame);
    const complete=cancelled=>{
+    if(cancelled&&typeof seOnCardCanceled==='function')seOnCardCanceled(frame,parent);
     if(state.resolvingInterrupts){state.resolvingInterrupts=state.resolvingInterrupts.filter(item=>item!==frame);if(!state.resolvingInterrupts.length)delete state.resolvingInterrupts;}
     const mixedUsed=hothEnabled()&&frame.card.set==='3'&&frame.card.subType==='Used Or Lost'&&
      !(frame.card.id==='Dark:2645'&&locationTitle(frame.tableEffect?.card??frame.targetEffect?.card??frame.weaponTarget?.card??parent?.card)==='crash site memorial');
@@ -8431,7 +8459,7 @@ function resolveResponsePass(side){
     (dagobahLost||frame.interrupt==='namedCounter'&&frame.card.subType!=='Used'&&!mixedUsed&&!(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&['Light:511','Light:1334','Dark:1116','Dark:2807'].includes(frame.card.id))?lost:used).push(frame.card);
     if(dagobahLost&&cancelled&&frame.counterMode!=='direct')(state.hothDeferred??=[]).push(()=>dagoLoss(frame.side,2,'Do, Or Do Not / There Is No Try'));
     if(cancelled){
-     if(frame.tableEffect)cancelTableEffect(frame.tableEffect);
+     if(frame.tableEffect)cancelTableEffect(frame.tableEffect,frame.side);
      else if(frame.weaponTarget)loseTableCard(frame.weaponTarget.side,frame.weaponTarget.slot,frame.weaponTarget.card);
      else if(frame.targetEffect&&Number.isInteger(frame.site))cancelLocationEffect(frame.site,frame.targetEffect);
      else if(frame.targetEffect)cancelLostPileEffect(frame.targetEffect);
@@ -10194,7 +10222,8 @@ function immediateEffectResponses(side,window){
  if(window.kind!=='interrupt'||window.side===side||window.card?.grabbedBy)return [];
  return PremiereGame.zones(state,side).hand.flatMap((card,index)=>{
   const [rule]=activeCardRules(card,'grabInterrupt');
-  return rule&&withinDeploymentLimit(card,side)&&forceBudget(side)>=rule.cost?[{kind:'grabInterrupt',card,index,rule,cost:rule.cost,args:[index,'grabInterrupt'],
+  const cost=rule&&typeof seImmediateCost==='function'?seImmediateCost(card,side,rule.cost):rule?.cost;
+  return rule&&withinDeploymentLimit(card,side)&&forceBudget(side)>=cost?[{kind:'grabInterrupt',card,index,rule,cost,args:[index,'grabInterrupt'],
    label:card.name+' · '+window.card.name+' festhalten ('+rule.cost+' Force)'}]:[];
  });
 }
@@ -10667,7 +10696,7 @@ function epicActions(side){
   if(deployed&&runEligibleLight(system).some(card=>card.weapons?.some(weapon=>weapon.id==='Light:1962')))actions.push({card:deployed.card,site:trench,system,cost:0,args:['attackRun',trench],label:'Attack Run beginnen · 1–3 Starfighters auswählen'});
  }
  if(side==='Dark'&&state.activeSide===side&&state.phase===1&&system>=0){
-  const target=state.mobileSystems?.['Dark:654']?.orbit,weapon=(state.locationWeapons?.[system]??[]).find(card=>card.id==='Dark:2378');
+  const target=(typeof seDeathStarOrbit==='function'?seDeathStarOrbit():state.mobileSystems?.['Dark:654']?.orbit),weapon=(state.locationWeapons?.[system]??[]).find(card=>card.id==='Dark:2378');
   const blocked=Object.values(state.locationEffects??{}).flat().some(effect=>effect.card.id==='Light:2563');
   const site=target??-1;
   if(weapon&&isPlanetSystem(state.locations[site])&&!blocked&&(!effect||(effect.support??[]).length>=8)){
@@ -10757,6 +10786,7 @@ function fireImmediateWeapon(side,shot,complete){
   if(frame?.cancelled){complete();return;}
   drawDestinySeries(side,'weapon',shot.draws,weaponDestinyModifier(side,shot)+(shot.extraDestiny??0),draws=>{
    const resolve=value=>{const hit=value!==null&&(shot.effect==='exclude'?value+shot.bonus===shot.defense:value+shot.bonus>shot.defense);
+   if(hit&&typeof seOnWeaponHit==='function')seOnWeaponHit(side,shot);
    if(hit){const entry=PremiereLocations.findEntry(state,shot.target),gate=laserGateRecord(shot.target);
     if(gate)cancelLocationEffect(gate.site,gate.effect);
     else if(entry){if(['hit','zero','destroy'].includes(shot.effect)){
@@ -10803,8 +10833,9 @@ function drawIgnition(frame,z,roomBonus){
 }
 function ignitionBonus(){return epicRoomBonus('ignition')+PremiereLocations.entries(state,'Dark').filter(entry=>!entry.unavailable&&sitePlanet(state.locations[entry.slot])==='death star').reduce((sum,entry)=>sum+(activeCardRules(entry.card,'gunnerIgnition').length?2:0),0);}
 function blowAwaySystem(slot){
- const target=state.locations[slot],region=locationGroup(target),sites=planetSites(region),mobile=target.id==='Dark:654';
- const payer=mobile?'Dark':'Light',penalty=mobile||['yavin 4','hoth'].includes(region)?2*[slot,...sites].filter(i=>!hothEnabled()||hothCountsForEpic(i)).reduce((sum,i)=>sum+(PremiereLocations.icons(state,i,payer)??0),0):0;
+ const target=state.locations[slot],region=locationGroup(target),sites=planetSites(region),mobile=target.id==='Dark:654'||typeof seDeathStarSystem==='function'&&seDeathStarSystem(target);
+ const payer=mobile?'Dark':'Light',basePenalty=mobile||['yavin 4','hoth'].includes(region)?2*[slot,...sites].filter(i=>!hothEnabled()||hothCountsForEpic(i)).reduce((sum,i)=>sum+(PremiereLocations.icons(state,i,payer)??0),0):0;
+ const penalty=typeof seBlowAwayPenalty==='function'?seBlowAwayPenalty(target,basePenalty):basePenalty;
  const finish=()=>{
   for(const site of sites){
    if(!state.locations[site])continue;
@@ -10817,7 +10848,7 @@ function blowAwaySystem(slot){
    loseOwnedCard(state.locations[site],state.locations[site].side);state.locations[site]=null;state.locationOrder=boardLocationOrder().filter(i=>i!==site);
   }
   for(const weapon of state.locationWeapons?.[slot]??[])loseOwnedCard(weapon,weapon.side);if(state.locationWeapons)delete state.locationWeapons[slot];
-  for(const effect of [...PremiereLocations.effectsAt(state,slot)])cancelLocationEffect(slot,effect);
+  for(const effect of [...PremiereLocations.effectsAt(state,slot)])if(!(typeof seKeepBlownAwayEffect==='function'&&seKeepBlownAwayEffect(effect,slot)))cancelLocationEffect(slot,effect);
   for(const side of PremiereGame.sides)for(const card of PremiereGame.zones(state,side).board[slot].slice())if(card.type!=='Starship')loseTableCard(side,slot,card,false,false,true,true);
   for(const old of state.convertedLocations?.[slot]??[])loseOwnedCard(old,old.side);if(state.convertedLocations)delete state.convertedLocations[slot];
   target.parsec=spaceParsec(target);target.blownAway=true;target.gameTextCancelled=true;target.icons={light:0,dark:0};target.locationTags=['Space'];

@@ -69,7 +69,7 @@ const HothRules = (() => {
       const pilots=(card.occupants??[]).filter(entry=>entry.role==='pilot'&&live(entry.card));
       if(pilots.length&&pilots.every(entry=>party.includes(entry.card))) {bonus+=2;break;}
     }
-    return bonus;
+    return bonus+(typeof seSearchBonus==='function'?seSearchBonus(state,side,slot,party):0);
   }
   const combat = card => card?.type==='Vehicle'&&/^Combat\b/.test(card.subType??'');
   const atat = card => combat(card)&&/\bAT-AT\b/.test(card.subType);

@@ -62,7 +62,7 @@ hothMoved=function(side,card,from,to,...args){const result=jpEffectBase.moved(si
 openDeploymentReaction=function(side,cards){
  const result=jpEffectBase.deploy(side,cards);if(!jpEnabled())return result;
  for(const card of cards){const e=jpEntry(card);if(!e)continue;
-  if(characterTraits(card).includes('musician'))for(const jess of jpAll(side,'Light:1393'))if(jess.slot===e.slot)PremiereGame.retrieveForce(state,side,1);
+  if(characterTraits(card).includes('musician'))for(const jess of jpAll(side,'Light:1393'))if(jess.slot===e.slot&&(typeof seContributesRetrieval!=='function'||seContributesRetrieval(jess.card)&&seContributesRetrieval(card)))PremiereGame.retrieveForce(state,side,1);
   if(card.type==='Character'&&card.destiny===1)for(const source of jpAll(PremiereGame.otherSide(side),'Light:2507'))activateReserve(source.side,1);
   if(ccPersona(card,'Luke'))for(const effect of ccEffects('Light:1218',side))if(effect.site===e.slot){const original=dagoOriginalEffect(effect);state.locationEffects[effect.site].splice(state.locationEffects[effect.site].indexOf(original),1);delete original.site;original.host=card;original.target=card;(card.attachments??=[]).push(original.card);state.tableEffects.push(original);}
  }return result;

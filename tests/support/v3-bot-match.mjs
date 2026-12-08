@@ -1,8 +1,8 @@
 import {harness} from './v3-drain-harness.mjs';
 export function matchHarness(){return harness([],true);}
-export function playBotMatch(h,pair,{seed=913,player='Light',style='balanced',maxSteps=2200,timeout=600000,onProgress=()=>{}}={}){h.set('qaMatchTick',onProgress);h.set('qaMatch',{pair,seed,player,style,maxSteps});return JSON.parse(h.run(`(()=>{
+export function playBotMatch(h,pair,{seed=913,player='Light',style='balanced',maxSteps=2200,rulesVersion=35,timeout=600000,onProgress=()=>{}}={}){h.set('qaMatchTick',onProgress);h.set('qaMatch',{pair,seed,player,style,maxSteps,rulesVersion});return JSON.parse(h.run(`(()=>{
  const q=qaMatch,{pair}=q,format=pair.Light.format,decks={light:pair.Light.deck,dark:pair.Dark.deck};
- if(!start(q.seed,true,false,decks,35,4,q.player,q.style,format))throw Error('start failed');
+ if(!start(q.seed,true,false,decks,q.rulesVersion,4,q.player,q.style,format))throw Error('start failed');
  const chooseStart=()=>{const offers=legalActions(null,playerSide()),preferred=decks[playerSide().toLowerCase()].botPlan?.start,choice=offers.find(a=>a.card?.id===preferred)??offers[0];if(!choice||!performAction(choice))throw Error('start choice failed');};chooseStart();for(let i=0;setupDecks.revealed.collision;i++){if(i>30)throw Error('collision loop');requestAction('retrySetup',playerSide());chooseStart();}if(!requestAction('beginGame',playerSide()))throw Error('begin failed');
  const stats={seed:q.seed,format,light:pair.Light.id,dark:pair.Dark.id,player:q.player,style:q.style,steps:0,battles:0,drains:0,deploys:0,crew:0,searches:0,missions:0},inventory=()=>{const seen=new Set(),ids=[];function visit(o,k){if(!o||typeof o!=='object'||seen.has(o)||k==='starterDecks')return;seen.add(o);if(o.instanceId)ids.push(o.instanceId);for(const [key,v]of Object.entries(o))visit(v,key);}visit(state);return ids;};
  for(;stats.steps<q.maxSteps&&!state.gameWinner;stats.steps++){

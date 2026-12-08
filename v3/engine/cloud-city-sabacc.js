@@ -1,6 +1,6 @@
 'use strict';
 const ccSabaccEligible=entry=>!entry.unavailable&&entry.card.type==='Character'&&CloudCityRules.city(state.locations[entry.slot])&&['gambler','smuggler','thief'].some(trait=>PremiereUnits.hasSkill(entry.card,trait));
-const ccSabaccWild=card=>typeof jpSabaccWild==='function'&&jpEnabled()&&state.cloudCitySabacc?.jpVariant?jpSabaccWild(card):CloudCityRules.wild(card);
+const ccSabaccWild=card=>!(typeof seCasinoWildBlocked==='function'&&seCasinoWildBlocked(card))&&(typeof jpSabaccWild==='function'&&jpEnabled()&&state.cloudCitySabacc?.jpVariant?jpSabaccWild(card):CloudCityRules.wild(card));
 const ccSabaccClone=card=>typeof jpSabaccClone==='function'&&jpEnabled()&&state.cloudCitySabacc?.jpVariant?jpSabaccClone(card):CloudCityRules.clone(card);
 const ccSabaccGambler=card=>CloudCityRules.gambler(card);
 const ccSabaccValues=(hand,assigned,gambler,side)=>typeof jpSabaccValues==='function'&&jpEnabled()&&(state.cloudCitySabacc?.jpVariant||state.cloudCitySabacc?.players?.[side]?.id==='Light:722')?jpSabaccValues(hand,assigned,gambler,side):CloudCityRules.sabaccValues(hand,assigned,gambler);
@@ -61,7 +61,7 @@ function ccSabaccAssign(index=0){
  const clone=hand.findIndex((card,i)=>ccSabaccClone(card)&&assigned[i]===undefined);
  if(wild>=0||clone>=0){
   const position=wild>=0?wild:clone;
-  let values=wild>=0?(game.jpVariant==='dune'?[0,1,2,3,4,5,6,7]:[1,2,3,4,5,6]):[...new Set(hand.flatMap((card,i)=>ccSabaccClone(card)?[]:[ccSabaccWild(card)?assigned[i]:card.destiny??0]))];
+  let values=wild>=0?(game.jpVariant==='dune'?[0,1,2,3,4,5,6,7]:game.jpVariant==='trooper'?[2,3,4,5,6,7]:[1,2,3,4,5,6]):[...new Set(hand.flatMap((card,i)=>ccSabaccClone(card)?[]:[ccSabaccWild(card)?assigned[i]:card.destiny??0]))];
   if(wild<0&&(!game.jpVariant&&CloudCityRules.gambler(game.players[side])||game.jpVariant==='palace'&&(CloudCityRules.gambler(game.players[side])||ccPersona(game.players[side],'Jabba'))))values=[...new Set([game.jpVariant?4:0,...values])];
   if(wild<0&&!values.length)values=[0];
   if(wild<0&&game.players[side]?.id==='Light:722')values=[...new Set([game.players[side].destiny??0,...values])];

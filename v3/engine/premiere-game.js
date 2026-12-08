@@ -111,16 +111,19 @@ const PremiereGame = (() => {
     return record(moveTop(piles[zone], lost)[0]);
   }
 
-  function retrieveForce(state, side, count) {
+  function retrieveForce(state, side, count, complete) {
     const {lost, used} = zones(state, side);
-    return moveTop(lost, used, count);
+    const cards = moveTop(lost, used, count);
+    complete?.(cards);
+    return cards;
   }
 
-  function retrieveCard(state, side, index) {
+  function retrieveCard(state, side, index, complete) {
     const {lost, used} = zones(state, side);
-    if (!Number.isInteger(index) || !lost[index]) return null;
+    if (!Number.isInteger(index) || !lost[index]) { complete?.(null); return null; }
     const [card] = lost.splice(index, 1);
     used.push(card);
+    complete?.(card);
     return card;
   }
 

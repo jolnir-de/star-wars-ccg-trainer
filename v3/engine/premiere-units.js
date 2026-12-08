@@ -281,7 +281,8 @@ const PremiereUnits = (() => {
     }
   }
 
-  return {active, accepts, add, bantha, bountyHunter, canEscort, canUseWeapon, capital, crawler, enclosed, fighter, hasDock, hasSkill, landspeedCost, matchingBattleDestiny, matchingPilot, trainingPower,
+  function registerExpansion({capacities=[],pilots=[]}={}){for(const [id,spec]of capacities){if(capacity.has(id))throw Error('Capacity already registered: '+id);capacity.set(id,{...spec});}for(const [id,spec]of pilots){if(matchingPilots.has(id))throw Error('Pilot already registered: '+id);matchingPilots.set(id,spec.slice());}}
+  return {registerExpansion,active, accepts, add, bantha, bountyHunter, canEscort, canUseWeapon, capital, crawler, enclosed, fighter, hasDock, hasSkill, landspeedCost, matchingBattleDestiny, matchingPilot, trainingPower,
     canUseDevice,rUnit,recordDeviceUse,recordWeaponUse, remove, restrainingBolt, roles, stats, textSuppressed, tie, tube, usesMultipleWeapons};
 })();
 

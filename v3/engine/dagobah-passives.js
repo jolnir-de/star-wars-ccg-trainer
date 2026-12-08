@@ -24,7 +24,7 @@ loseOwnedCard=function(card,side,source='table',site,forfeited=false){
  if(noDisintegrations)dagoDefer(()=>dagoLoss('Dark',3,'No Disintegrations!',()=>{const hunters=bountyHunters.filter(card=>dagoEntry(card));if(hunters.length&&dagoUnits().some(entry=>/darth vader/.test(dagoTitle(entry.card))))dagoPrompt('Light',card,'NoDisintegrations',hunters.map((hunter,i)=>({args:[i],card:hunter,label:hunter.name+' verlieren'})),choice=>{const entry=dagoEntry(choice.card);state.pendingCardView=null;if(entry)loseTableCard(entry.side,entry.slot,entry.card);return true;});}));
  return result;
 };
-PremiereGame.retrieveForce=function(gameState,side,count){const cards=dagoPassiveBase.retrieve(gameState,side,count);if(dagobahEnabled()&&gameState===state&&cards.length)queueRuleResponse({kind:'dagobahRetrieved',side,amount:cards.length});return cards;};
+PremiereGame.retrieveForce=function(gameState,side,count,complete){const cards=dagoPassiveBase.retrieve(gameState,side,count);if(dagobahEnabled()&&gameState===state&&cards.length)queueRuleResponse({kind:'dagobahRetrieved',side,amount:cards.length});complete?.(cards);return cards;};
 hasDeployPresence=function(side,loc){return dagobahEnabled()&&dagoEffects('Light:838',side).some(effect=>state.locations[effect.site]===loc)||dagoPassiveBase.presence(side,loc);};
 boardDeployCost=function(card,loc,side,free=false){
  const cost=dagoPassiveBase.board(card,loc,side,free);
@@ -210,7 +210,7 @@ function dagoSmugglerMission(effect){
 }
 function dagoMissionRetrieve(effect,count,next){
  const side=effect.card.owner??effect.card.side,original=dagoOriginalEffect(effect);
- const apply=hand=>{const retrieved=PremiereGame.retrieveForce(state,side,count),z=dagoOwn(side);if(hand)for(const card of retrieved){const index=z.used.indexOf(card);if(index>=0){z.used.splice(index,1);z.hand.push(card);}}if(original)delete original.dagobahRetrieving;next();};
+ const apply=hand=>PremiereGame.retrieveForce(state,side,count,retrieved=>{const z=dagoOwn(side);if(hand)for(const card of retrieved){const index=z.used.indexOf(card);if(index>=0){z.used.splice(index,1);z.hand.push(card);}}if(original)delete original.dagobahRetrieving;next();});
  if(!dagoSmugglerMission(effect)||count<=0||!dagoOwn(side).lost.length){apply(false);return;}
  if(original)original.dagobahRetrieving=true;
  dagoPrompt(side,effect.card,'MissionRetrieval',[{args:['hand'],label:'Smuggler’s Blues · zurückgeholte Karten auf die Hand'},{args:['used'],label:'Regulär auf die Used Pile zurückholen'}],choice=>{state.pendingCardView=null;apply(choice.args[0]==='hand');return true;});

@@ -1,7 +1,7 @@
 'use strict';
 const dagoInsertIds=new Set(['Light:111','Light:1768','Dark:4','Dark:1450']);
 function dagoEffectOptions(side,window=null){
- const options=[],own=dagoOwn(side),enemy=PremiereGame.otherSide(side),all=dagoUnits(),add=(card,index,choice,label,extra={})=>{const cost=extra.cost??0;if(cost<=forceBudget(side)&&withinDeploymentLimit(card,side))options.push({card,index,choice:[index,...choice],label:card.name+' · '+label,cost,...extra});};
+ const options=[],own=dagoOwn(side),enemy=PremiereGame.otherSide(side),all=dagoUnits(),add=(card,index,choice,label,extra={})=>{const cost=typeof seDeployEffectCost==='function'?seDeployEffectCost(card,extra.host,side,extra.cost??0):extra.cost??0;if(cost<=forceBudget(side)&&withinDeploymentLimit(card,side))options.push({card,index,choice:[index,...choice],label:card.name+' · '+label,cost,...extra});};
  own.hand.forEach((card,index)=>{
   if(card.set!=='4'||card.type!=='Effect'||(card.owner??card.side)!==side)return;
   if(window){
@@ -94,7 +94,7 @@ function dagoEffectTiming(event,tasks){
 
  }
  if(event==='phase:start'&&state.phase===1){
-  for(const effect of dagoEffects('Light:150',side)){const count=dagoSectors(dagoSystemSlot(effect.site)).filter(slot=>PremiereLocations.occupy(state,enemy,slot,cardAbility)!==true).length;if(count)tasks.push(done=>dagoLoss(enemy,count,'Asteroid Sanctuary',done));}
+  for(const effect of dagoEffects('Light:150',side)){if(typeof seSanctuarySuspended==='function'&&seSanctuarySuspended(effect))continue;const count=dagoSectors(dagoSystemSlot(effect.site)).filter(slot=>PremiereLocations.occupy(state,enemy,slot,cardAbility)!==true).length;if(count)tasks.push(done=>dagoLoss(enemy,count,'Asteroid Sanctuary',done));}
   for(const id of ['Light:1084','Dark:181'])for(const effect of dagoEffects(id,side))if(effect.sink&&effect.sinkAt<=turn)tasks.push(done=>{const entry=dagoEntry(effect.host);if(entry){const card=entry.card;if(id==='Dark:181')dagoSendUsed(entry);else{(state.dagobahBottomLossIds??=new Set()).add(card.instanceId);loseTableCard(entry.side,entry.slot,card);}}done();});
  }
  if(event==='phase:end'&&state.phase===2){

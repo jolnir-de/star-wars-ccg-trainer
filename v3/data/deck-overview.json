@@ -600,6 +600,156 @@
           }
         }
       ]
+    },
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition": {
+      "light": [
+        {
+          "id": "special-edition-dantooine-staffelbasis",
+          "name": "Dantooine – Die Staffelbasis",
+          "cover": {
+            "id": "Light:5468",
+            "name": "Dantooine Base Operations / More Dangerous Than You Realize",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Light/large/dantooinebaseoperations.gif"
+          }
+        },
+        {
+          "id": "special-edition-hidden-base-versteckte-flotte",
+          "name": "Hidden Base – Versteckte Flotte",
+          "cover": {
+            "id": "Light:5576",
+            "name": "Hidden Base / Systems Will Slip Through Your Fingers",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Light/large/hiddenbase.gif"
+          }
+        },
+        {
+          "id": "special-edition-bothawui-befreiungsnetz",
+          "name": "Bothawui – Das Befreiungsnetz",
+          "cover": {
+            "id": "Light:5691",
+            "name": "Local Uprising / Liberation",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Light/large/localuprising.gif"
+          }
+        },
+        {
+          "id": "special-edition-lukes-weg-zum-jedi",
+          "name": "Lukes Weg zum Jedi",
+          "cover": {
+            "id": "Light:5740",
+            "name": "Mind What You Have Learned / Save You It Can",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Light/large/mindwhatyouhavelearned.gif"
+          }
+        },
+        {
+          "id": "special-edition-rettung-der-prinzessin",
+          "name": "Rettung der Prinzessin",
+          "cover": {
+            "id": "Light:5866",
+            "name": "Rescue The Princess / Sometimes I Amaze Even Myself",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Light/large/rescuetheprincess.gif"
+          }
+        },
+        {
+          "id": "special-edition-rote-und-goldene-staffel",
+          "name": "Rote und Goldene Staffel",
+          "cover": {
+            "id": "Light:329",
+            "name": "•Bren Quersey",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Light/large/brenquersey.gif"
+          }
+        },
+        {
+          "id": "special-edition-tatooine-cantina-allianz",
+          "name": "Tatooine – Cantina-Allianz",
+          "cover": {
+            "id": "Light:349",
+            "name": "•Camie",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Light/large/camie.gif"
+          }
+        },
+        {
+          "id": "special-edition-bespins-freie-buerger",
+          "name": "Bespins freie Bürger",
+          "cover": {
+            "id": "Light:2228",
+            "name": "•Sergeant Edian",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Light/large/sergeantedian.gif"
+          }
+        }
+      ],
+      "dark": [
+        {
+          "id": "special-edition-carbon-chamber-gefangenenhandel",
+          "name": "Carbon Chamber – Gefangenenhandel",
+          "cover": {
+            "id": "Dark:6161",
+            "name": "Carbon Chamber Testing / My Favorite Decoration",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/carbonchambertesting.gif"
+          }
+        },
+        {
+          "id": "special-edition-vaders-jagd",
+          "name": "Vaders Jagd",
+          "cover": {
+            "id": "Dark:6361",
+            "name": "Hunt Down And Destroy The Jedi / Their Fire Has Gone Out Of The Universe",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/huntdownanddestroythejedi.gif"
+          }
+        },
+        {
+          "id": "special-edition-imperiale-besatzung",
+          "name": "Imperiale Besatzung",
+          "cover": {
+            "id": "Dark:6399",
+            "name": "Imperial Occupation / Imperial Control",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/imperialoccupation.gif"
+          }
+        },
+        {
+          "id": "special-edition-isb-im-schatten",
+          "name": "ISB – Im Schatten des Imperiums",
+          "cover": {
+            "id": "Dark:6426",
+            "name": "ISB Operations / Empire's Sinister Agents",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/isboperations.gif"
+          }
+        },
+        {
+          "id": "special-edition-ralltiirs-faust",
+          "name": "Ralltiirs Faust",
+          "cover": {
+            "id": "Dark:6589",
+            "name": "Ralltiir Operations / In The Hands Of The Empire",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/ralltiiroperations.gif"
+          }
+        },
+        {
+          "id": "special-edition-death-squadron-luftueberlegenheit",
+          "name": "Death Squadron – Luftüberlegenheit",
+          "cover": {
+            "id": "Dark:1991",
+            "name": "•R2-A5 (Artoo-Ayfive)",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/r2a5.gif"
+          }
+        },
+        {
+          "id": "special-edition-bespin-obsidian-und-gas",
+          "name": "Bespin – Obsidian und Gas",
+          "cover": {
+            "id": "Dark:413",
+            "name": "•Chyler",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/chyler.gif"
+          }
+        },
+        {
+          "id": "special-edition-jabbas-musiker-und-sandtruppen",
+          "name": "Jabbas Musiker und Sandtruppen",
+          "cover": {
+            "id": "Dark:1344",
+            "name": "•Jabba",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/jabba.gif"
+          }
+        }
+      ]
     }
   }
 }

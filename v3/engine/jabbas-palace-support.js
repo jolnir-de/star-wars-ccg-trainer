@@ -55,8 +55,8 @@ function jpBattleInitiated(){
  const battle=battleSession;if(!jpEnabled()||!battle||battle.jpInitiated)return; battle.jpInitiated=true;
  const side=battle.initiator,slot=battle.site;
  if(jpScum(side))PremiereGame.retrieveForce(state,side,2);
- for(const e of jpAll(PremiereGame.otherSide(side),'Light:1059'))if(e.slot===slot||adjacentSites(e.slot,slot)){
-  const retrieved=PremiereGame.retrieveForce(state,e.side,1);if(retrieved.length&&e.slot===slot)(state.hothDeferred??=[]).push(()=>jpChoose(e.side,e.card,'Gran',[{args:['used'],label:'Zurückgeholte Karte in Used lassen'},{args:['hand'],label:'Zurückgeholte Karte auf Hand nehmen'}],choice=>{if(choice.args[0]==='hand'){const at=jpOwn(e.side).used.indexOf(retrieved[0]);if(at>=0)jpOwn(e.side).hand.push(jpOwn(e.side).used.splice(at,1)[0]);}}));
+ for(const e of jpAll(PremiereGame.otherSide(side),'Light:1059'))if((e.slot===slot||adjacentSites(e.slot,slot))&&(typeof seContributesRetrieval!=='function'||seContributesRetrieval(e.card))){
+  PremiereGame.retrieveForce(state,e.side,1,retrieved=>{if(retrieved.length&&e.slot===slot)(state.hothDeferred??=[]).push(()=>jpChoose(e.side,e.card,'Gran',[{args:['used'],label:'Zurückgeholte Karte in Used lassen'},{args:['hand'],label:'Zurückgeholte Karte auf Hand nehmen'}],choice=>{if(choice.args[0]==='hand'){const at=jpOwn(e.side).used.indexOf(retrieved[0]);if(at>=0)jpOwn(e.side).hand.push(jpOwn(e.side).used.splice(at,1)[0]);}}));});
  }
 }
 const jpBeginBattle=beginBattleResponses;

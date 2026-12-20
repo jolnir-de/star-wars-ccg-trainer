@@ -66,7 +66,9 @@ Mit V3.0.0-preview.11 auf starwarsccg.de veröffentlicht: 1.262 Node-Tests, 18 B
 
 ## 6. Deckeditor – ausdrücklich zuletzt
 
-- [ ] Erst nach den Verbesserungen am Spiel, den vorhandenen Decks und der Lernführung: eigene 60-Karten-Decks mit Filtern, Regelprüfung, Speichern und Import/Export bearbeiten.
+- [x] Erst nach den Verbesserungen am Spiel, den vorhandenen Decks und der Lernführung: eigene 60-Karten-Decks mit Filtern, Regelprüfung, Speichern und Import/Export bearbeiten.
+
+Mit V3.0.0-preview.12 auf starwarsccg.de veröffentlicht: 1.272 Node-Tests, 19 Browserprüfungen und öffentliche Abnahme bestanden. [Bedienung, Datensicherung und Prüfbericht](docs/V3_DECK_EDITOR.md).
 
 Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem Laptop. Genau 16 geprüfte Premiere-Drucktexte sind öffentlich; die V3-Katalogkopie enthält dieselben freigegebenen Texte und keine zusätzlichen Transkriptionen.
 

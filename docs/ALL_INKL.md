@@ -158,3 +158,10 @@ V3.0.0-preview.10, Release 2339485324242521 aus Commit 2b03536, ist auf www.star
 Am 20.12.2026 wurde V3.0.0-preview.11, Release **0fee6ea99973ecbf**, aus Implementierungsstand 8f1871b veröffentlicht. [Entwurfs-PR #114](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/114) dokumentiert Zugrückblicke, vier geführte Strategieübungen, die ausgelagerte Speichersteuerung und lokale Laufzeitmessungen. Alle elf Katalog-/Deck-/Vorbereitungsprüfungen, **1.262 Node-Tests und 18 Browserprüfungen** sind in Push- und PR-CI bestanden; die neuen Funktionen wurden zusätzlich auf der öffentlichen Domain geprüft.
 
 Die sieben übertragenen Dateien betreffen ausschließlich neue V3-Assets, v3.html und das Manifest. Alle 206 Manifest-Dateien stimmen auf dem Server überein; 205 wurden zusätzlich über HTTPS bytegleich bestätigt. V2.19.3 und seine 84 veröffentlichten Spieldateien bleiben unverändert. Alte Hash-Dateien bleiben erhalten. Genau 16 öffentliche Premiere-Drucktexte, keine privaten Prüfdateien. Sicherung, Messbeobachtungen und Grenzen stehen im [Prüfbericht](V3_LEARNING_STABILITY.md#prüfung-und-veröffentlichung).
+
+
+## V3: lokaler Deckeditor
+
+Am 20.12.2026 wurde **V3.0.0-preview.12**, Release **04f9771392aafac0**, aus Implementierungscommit 96cd1e2 veröffentlicht. [Entwurfs-PR #116](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/116) dokumentiert den lokalen Deckeditor mit Filtern, vorhandener Regelvalidierung, Entwürfen, Import/Export und eigener Deckauswahl für beide Seiten in allen sieben V3-Formaten. Alle elf Katalog-/Deck-/Vorbereitungsprüfungen, **1.272 Node-Tests und 19 Browserprüfungen** sind in Push- und PR-CI bestanden; die neuen Funktionen wurden zusätzlich auf der öffentlichen Domain geprüft.
+
+Nur sechs Dateien wurden übertragen. Alle 209 Manifest-Dateien stimmen auf dem Server überein; 208 wurden zusätzlich über HTTPS bytegleich bestätigt. V2.19.3 und seine 84 veröffentlichten Spieldateien bleiben unverändert. Alte Hash-Dateien bleiben erhalten. Genau 16 öffentliche Premiere-Drucktexte, keine privaten Prüfdateien. Sicherung, Bedienung und Grenzen stehen im [Prüfbericht](V3_DECK_EDITOR.md#prüfstand-und-veröffentlichung).

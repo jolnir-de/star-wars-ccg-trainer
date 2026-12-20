@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {webcrypto} from 'node:crypto';
 import assert from 'node:assert/strict';
 import data from '../../v3/engine/premiere-data.js';
 const root=new URL('../../',import.meta.url);
@@ -32,7 +33,7 @@ export async function savedPosition(spec,value){
  const storage=new Map(),elements=new Map(),timers=new Map();let timer=0;
  const localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};
  const document={getElementById(id){if(!elements.has(id))elements.set(id,{value:'',checked:true,style:{},dataset:{},innerHTML:'',textContent:'',open:false,validity:{valid:true},showModal(){this.open=true},close(){this.open=false},focus(){}});return elements.get(id)}};
- const context=vm.createContext({document,console,Math,Number,String,Array,RegExp,Set,structuredClone,Error,localStorage,confirm:()=>true,
+ const context=vm.createContext({document,console,crypto:webcrypto,Math,Number,String,Array,RegExp,Set,structuredClone,Error,localStorage,confirm:()=>true,
   setTimeout(fn){timers.set(++timer,fn);return timer},clearTimeout:id=>timers.delete(id),location:{hostname:''},
   fetch:async path=>files[path]?{ok:true,json:async()=>structuredClone(files[path])}:{ok:false,status:404}});
  const run=code=>vm.runInContext(code,context);
@@ -43,7 +44,7 @@ export async function savedPosition(spec,value){
  if(spec.format?.startsWith('premiere-a-new-hope-hoth-dagobah-cloud-city'))for(const name of ["rules","card-rules","session","space","sabacc","captives","devices","freezing","locations","weather-vane","units","weapons","effects","abilities","reacts","interrupts","battle","duels","storage","timing","layout","support","captive-battle","reactions","answers","information","drains","nabrun","limits","bot"])run(readFileSync(new URL('v3/engine/cloud-city-'+name+'.js',root),'utf8'));
  if(spec.format==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace')for(const name of ["rules","card-rules","session","layout","units","abilities","locations","creatures","weapons","devices","effects","sabacc","interrupts","battle","captives","storage","support","reacts","vehicles","timing","combinations","answers","droids","numbers","attacks","personas","choices","mindscan","bot"])run(readFileSync(new URL('v3/engine/jabbas-palace-'+name+'.js',root),'utf8'));
  run(readFileSync(new URL('v3/assets/drain-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/combat-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/cost-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/battle-experience.js',root),'utf8'));
- for(const name of ['session-storage','study','courses','performance'])run(readFileSync(new URL('v3/assets/'+name+'.js',root),'utf8'));
+ for(const name of ['deck-library','session-storage','study','courses','performance'])run(readFileSync(new URL('v3/assets/'+name+'.js',root),'utf8'));
  run(inline);
  if(value){storage.clear();storage.set(run('saveKey'),value)}
  await run('load()');

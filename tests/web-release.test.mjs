@@ -40,7 +40,12 @@ test('public release is self-contained, versioned, small and excludes private ma
       assert.ok(paths.has(edition.cardsUrl), 'Hashed collector data must exist: '+edition.id);
     }
     const home = await readFile(join(output, 'index.html'), 'utf8');
-    assert.doesNotMatch(home, /<script|fetch\(/);
+    assert.match(home, /<script src="assets\/home-flights\.[a-f0-9]{12}\.js" defer><\/script>/);
+    assert.doesNotMatch(home.replace(/<script src="assets\/home-flights\.[a-f0-9]{12}\.js" defer><\/script>/g, ''), /<script|fetch\(/);
+    const flightAssets = release.files.filter(file => /^assets\/home-flights\./.test(file.path));
+    assert.ok(flightAssets.reduce((bytes, file) => bytes + file.gzipBytes, 0) < 8 * 1024, '3D flyby resources: 8 KiB gzip');
+    assert.doesNotMatch(game, /home-flights/, 'V2 does not load the homepage animation');
+    assert.doesNotMatch(await readFile(join(output, 'v3.html'), 'utf8'), /home-flights/, 'V3 does not load the homepage animation');
     assert.equal((home.match(/data-banner-edition=/g)??[]).length,6,'Homepage reuses all six playable edition banners');
     assert.equal((home.match(/faction-card-backs\.[a-f0-9]+\.svg#/g)??[]).length,2,'Homepage uses the original Light/Dark card backs');
     assert.ok(gzipSync(home).length < 12000, 'Homepage gzip budget: 12 KB');

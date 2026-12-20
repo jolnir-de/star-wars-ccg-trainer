@@ -1,0 +1,3397 @@
+{
+  "schema": 1,
+  "formats": {
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor": {
+      "Light": [
+        {
+          "theme": {
+            "id": "endor-rebellen-stosstrupp",
+            "name": "Rebellen-Stoßtrupp",
+            "description": "Sichere mit je zwei Rebel Scouts drei äußere Endor-Sites. Madine sucht den passenden Scout; Page und die Sharpshooter unterstützen den Angriff.",
+            "cover": "Light:5838"
+          },
+          "strategy": {
+            "start": "Beginne mit Rebel Strike Team: Endor und Rebel Landing Site kommen aus deinem Deck ins Spiel.",
+            "opening": "Sichere mit je zwei Rebel Scouts drei äußere Endor-Sites. Madine sucht den passenden Scout; Page und die Sharpshooter unterstützen den Angriff.",
+            "tactics": "Drehe das Objective durch Site-Kontrolle oder zerstöre mit Explosive Charges den Bunker. Bereite die Flucht zum Back Door vor und halte Force für den Gegenangriff bereit."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:5838",
+              "count": 1
+            },
+            {
+              "id": "Light:646",
+              "count": 1
+            },
+            {
+              "id": "Light:915",
+              "count": 1
+            },
+            {
+              "id": "Light:854",
+              "count": 1
+            },
+            {
+              "id": "Light:852",
+              "count": 1
+            },
+            {
+              "id": "Light:844",
+              "count": 1
+            },
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:1532",
+              "count": 1
+            },
+            {
+              "id": "Light:848",
+              "count": 5
+            },
+            {
+              "id": "Light:2226",
+              "count": 1
+            },
+            {
+              "id": "Light:2232",
+              "count": 1
+            },
+            {
+              "id": "Light:944",
+              "count": 2
+            },
+            {
+              "id": "Light:2586",
+              "count": 1
+            },
+            {
+              "id": "Light:867",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:858",
+              "count": 1
+            },
+            {
+              "id": "Light:864",
+              "count": 1
+            },
+            {
+              "id": "Light:860",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:902",
+              "count": 4
+            },
+            {
+              "id": "Light:536",
+              "count": 1
+            },
+            {
+              "id": "Light:537",
+              "count": 1
+            },
+            {
+              "id": "Light:544",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:644",
+              "count": 1
+            },
+            {
+              "id": "Light:1025",
+              "count": 1
+            },
+            {
+              "id": "Light:396",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2045",
+              "count": 4
+            },
+            {
+              "id": "Light:2328",
+              "count": 2
+            },
+            {
+              "id": "Light:2655",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2060",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:42",
+              "count": 2
+            },
+            {
+              "id": "Light:256",
+              "count": 2
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:581",
+              "count": 1
+            },
+            {
+              "id": "Light:2022",
+              "count": 1
+            },
+            {
+              "id": "Light:375",
+              "count": 1
+            },
+            {
+              "id": "Light:507",
+              "count": 1
+            },
+            {
+              "id": "Light:1217",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Rebellen-Stoßtrupp",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:646",
+              "Light:915",
+              "Light:844",
+              "Light:1020",
+              "Light:1532",
+              "Light:848",
+              "Light:2226",
+              "Light:2232"
+            ],
+            "start": "Light:5838",
+            "opening": "Sichere mit je zwei Rebel Scouts drei äußere Endor-Sites. Madine sucht den passenden Scout; Page und die Sharpshooter unterstützen den Angriff.",
+            "main": "Drehe das Objective durch Site-Kontrolle oder zerstöre mit Explosive Charges den Bunker. Bereite die Flucht zum Back Door vor und halte Force für den Gegenangriff bereit.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-solos-waldkommando",
+            "name": "Solos Waldkommando",
+            "description": "Kensaric erschwert teure Gegenangriffe. Chewie holt Ewok-Unterstützung, während Beezer passende Geräte sucht und gegnerische Reacts sperrt.",
+            "cover": "Light:1025"
+          },
+          "strategy": {
+            "start": "Starte an der Rebel Landing Site und sammle Han, Chewie und Leia auf Endor.",
+            "opening": "Kensaric erschwert teure Gegenangriffe. Chewie holt Ewok-Unterstützung, während Beezer passende Geräte sucht und gegnerische Reacts sperrt.",
+            "tactics": "Kämpfe mit dem vereinten Trio und seinen Effects. Count Me In ersetzt eine passende Destiny durch Leias Ability; verteile das Team bei starker Übermacht neu."
+          },
+          "startingLocations": [
+            "Light:867"
+          ],
+          "cards": [
+            {
+              "id": "Light:1025",
+              "count": 1
+            },
+            {
+              "id": "Light:396",
+              "count": 1
+            },
+            {
+              "id": "Light:404",
+              "count": 1
+            },
+            {
+              "id": "Light:399",
+              "count": 1
+            },
+            {
+              "id": "Light:573",
+              "count": 1
+            },
+            {
+              "id": "Light:2512",
+              "count": 1
+            },
+            {
+              "id": "Light:1217",
+              "count": 1
+            },
+            {
+              "id": "Light:1213",
+              "count": 1
+            },
+            {
+              "id": "Light:536",
+              "count": 1
+            },
+            {
+              "id": "Light:537",
+              "count": 1
+            },
+            {
+              "id": "Light:544",
+              "count": 1
+            },
+            {
+              "id": "Light:1216",
+              "count": 1
+            },
+            {
+              "id": "Light:2582",
+              "count": 1
+            },
+            {
+              "id": "Light:867",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:858",
+              "count": 1
+            },
+            {
+              "id": "Light:864",
+              "count": 1
+            },
+            {
+              "id": "Light:860",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:848",
+              "count": 6
+            },
+            {
+              "id": "Light:902",
+              "count": 4
+            },
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:1532",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:644",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2045",
+              "count": 5
+            },
+            {
+              "id": "Light:2328",
+              "count": 2
+            },
+            {
+              "id": "Light:2655",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2060",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:42",
+              "count": 2
+            },
+            {
+              "id": "Light:256",
+              "count": 2
+            },
+            {
+              "id": "Light:944",
+              "count": 2
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:581",
+              "count": 1
+            },
+            {
+              "id": "Light:2022",
+              "count": 1
+            },
+            {
+              "id": "Light:375",
+              "count": 1
+            },
+            {
+              "id": "Light:507",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Solos Waldkommando",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:396",
+              "Light:404",
+              "Light:399",
+              "Light:573",
+              "Light:2512",
+              "Light:1217",
+              "Light:1213",
+              "Light:536"
+            ],
+            "start": "Light:867",
+            "opening": "Kensaric erschwert teure Gegenangriffe. Chewie holt Ewok-Unterstützung, während Beezer passende Geräte sucht und gegnerische Reacts sperrt.",
+            "main": "Kämpfe mit dem vereinten Trio und seinen Effects. Count Me In ersetzt eine passende Destiny durch Leias Ability; verteile das Team bei starker Übermacht neu.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-chirpas-stamm",
+            "name": "Chirpas Stamm",
+            "description": "Ewoks dürfen nur nach Endor deployen. Sites mit eigenen Force-Icons stärken ihren Power- und Forfeit-Wert; einzigartige Ewoks geben den Sentries ein React-Ziel.",
+            "cover": "Light:407"
+          },
+          "strategy": {
+            "start": "Starte an der Rebel Landing Site und baue von der Ewok Village aus auf.",
+            "opening": "Ewoks dürfen nur nach Endor deployen. Sites mit eigenen Force-Icons stärken ihren Power- und Forfeit-Wert; einzigartige Ewoks geben den Sentries ein React-Ziel.",
+            "tactics": "Nutze Bögen, Speere und die Katapult-Unterstützung. Schütze den Stamm vor schweren Einzelangriffen und rette bedrohte Ewoks, statt sie einzeln zu opfern."
+          },
+          "startingLocations": [
+            "Light:867"
+          ],
+          "cards": [
+            {
+              "id": "Light:407",
+              "count": 1
+            },
+            {
+              "id": "Light:855",
+              "count": 1
+            },
+            {
+              "id": "Light:860",
+              "count": 1
+            },
+            {
+              "id": "Light:902",
+              "count": 3
+            },
+            {
+              "id": "Light:904",
+              "count": 1
+            },
+            {
+              "id": "Light:905",
+              "count": 1
+            },
+            {
+              "id": "Light:903",
+              "count": 1
+            },
+            {
+              "id": "Light:896",
+              "count": 1
+            },
+            {
+              "id": "Light:895",
+              "count": 1
+            },
+            {
+              "id": "Light:901",
+              "count": 1
+            },
+            {
+              "id": "Light:897",
+              "count": 1
+            },
+            {
+              "id": "Light:900",
+              "count": 1
+            },
+            {
+              "id": "Light:867",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:858",
+              "count": 1
+            },
+            {
+              "id": "Light:864",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:848",
+              "count": 5
+            },
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:1532",
+              "count": 1
+            },
+            {
+              "id": "Light:536",
+              "count": 1
+            },
+            {
+              "id": "Light:537",
+              "count": 1
+            },
+            {
+              "id": "Light:544",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:644",
+              "count": 1
+            },
+            {
+              "id": "Light:1025",
+              "count": 1
+            },
+            {
+              "id": "Light:396",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2045",
+              "count": 4
+            },
+            {
+              "id": "Light:2328",
+              "count": 2
+            },
+            {
+              "id": "Light:2655",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2060",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:42",
+              "count": 2
+            },
+            {
+              "id": "Light:256",
+              "count": 2
+            },
+            {
+              "id": "Light:944",
+              "count": 2
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:581",
+              "count": 1
+            },
+            {
+              "id": "Light:2022",
+              "count": 1
+            },
+            {
+              "id": "Light:375",
+              "count": 1
+            },
+            {
+              "id": "Light:507",
+              "count": 1
+            },
+            {
+              "id": "Light:1217",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Chirpas Stamm",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:902",
+              "Light:904",
+              "Light:905",
+              "Light:903",
+              "Light:896",
+              "Light:895",
+              "Light:901",
+              "Light:897"
+            ],
+            "start": "Light:867",
+            "opening": "Ewoks dürfen nur nach Endor deployen. Sites mit eigenen Force-Icons stärken ihren Power- und Forfeit-Wert; einzigartige Ewoks geben den Sentries ein React-Ziel.",
+            "main": "Nutze Bögen, Speere und die Katapult-Unterstützung. Schütze den Stamm vor schweren Einzelangriffen und rette bedrohte Ewoks, statt sie einzeln zu opfern.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-lograys-waldgeister",
+            "name": "Lograys Waldgeister",
+            "description": "Romba und Wokling unterstützen die Force-Erzeugung. Logray, Kazak und die benannten Ewoks geben dem Stamm unterschiedliche Kampf- und Drain-Werkzeuge.",
+            "cover": "Light:1574"
+          },
+          "strategy": {
+            "start": "Starte auf Endor und suche zuerst sichere äußere Sites mit Force-Icons.",
+            "opening": "Romba und Wokling unterstützen die Force-Erzeugung. Logray, Kazak und die benannten Ewoks geben dem Stamm unterschiedliche Kampf- und Drain-Werkzeuge.",
+            "tactics": "Kontrolliere mehrere Sites mit zusammenhängender Unterstützung. Wuta erschließt Nachschub an Locations; verlasse dich ohne Fahrer nicht auf den Glider."
+          },
+          "startingLocations": [
+            "Light:867"
+          ],
+          "cards": [
+            {
+              "id": "Light:1574",
+              "count": 1
+            },
+            {
+              "id": "Light:1416",
+              "count": 1
+            },
+            {
+              "id": "Light:2130",
+              "count": 1
+            },
+            {
+              "id": "Light:1610",
+              "count": 1
+            },
+            {
+              "id": "Light:2819",
+              "count": 1
+            },
+            {
+              "id": "Light:1057",
+              "count": 1
+            },
+            {
+              "id": "Light:2492",
+              "count": 1
+            },
+            {
+              "id": "Light:2808",
+              "count": 1
+            },
+            {
+              "id": "Light:2835",
+              "count": 1
+            },
+            {
+              "id": "Light:899",
+              "count": 1
+            },
+            {
+              "id": "Light:2007",
+              "count": 1
+            },
+            {
+              "id": "Light:1895",
+              "count": 1
+            },
+            {
+              "id": "Light:867",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:858",
+              "count": 1
+            },
+            {
+              "id": "Light:864",
+              "count": 1
+            },
+            {
+              "id": "Light:860",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:848",
+              "count": 4
+            },
+            {
+              "id": "Light:902",
+              "count": 3
+            },
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:1532",
+              "count": 1
+            },
+            {
+              "id": "Light:536",
+              "count": 1
+            },
+            {
+              "id": "Light:537",
+              "count": 1
+            },
+            {
+              "id": "Light:544",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:644",
+              "count": 1
+            },
+            {
+              "id": "Light:1025",
+              "count": 1
+            },
+            {
+              "id": "Light:396",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2045",
+              "count": 3
+            },
+            {
+              "id": "Light:2328",
+              "count": 2
+            },
+            {
+              "id": "Light:2655",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2060",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:42",
+              "count": 2
+            },
+            {
+              "id": "Light:256",
+              "count": 2
+            },
+            {
+              "id": "Light:944",
+              "count": 2
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:581",
+              "count": 1
+            },
+            {
+              "id": "Light:2022",
+              "count": 1
+            },
+            {
+              "id": "Light:375",
+              "count": 1
+            },
+            {
+              "id": "Light:507",
+              "count": 1
+            },
+            {
+              "id": "Light:1217",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Lograys Waldgeister",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:1416",
+              "Light:2130",
+              "Light:1610",
+              "Light:2819",
+              "Light:1057",
+              "Light:2492",
+              "Light:2808",
+              "Light:2835"
+            ],
+            "start": "Light:867",
+            "opening": "Romba und Wokling unterstützen die Force-Erzeugung. Logray, Kazak und die benannten Ewoks geben dem Stamm unterschiedliche Kampf- und Drain-Werkzeuge.",
+            "main": "Kontrolliere mehrere Sites mit zusammenhängender Unterstützung. Wuta erschließt Nachschub an Locations; verlasse dich ohne Fahrer nicht auf den Glider.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-janses-scharfschuetzen",
+            "name": "Janses Scharfschützen",
+            "description": "Janse und Greeve nutzen die A280-Rifles, Yutani unterstützt schwere Blaster. Commando Training verbessert die Vorbereitung deiner Scouts.",
+            "cover": "Light:543"
+          },
+          "strategy": {
+            "start": "Starte an der Rebel Landing Site; plane zwei benachbarte besetzte Sites für deine Waffen.",
+            "opening": "Janse und Greeve nutzen die A280-Rifles, Yutani unterstützt schwere Blaster. Commando Training verbessert die Vorbereitung deiner Scouts.",
+            "tactics": "Nutze Waffenfeuer und Firefight, bevor du dich auf reine Power verlässt. Vergleiche Verteidigung, Force-Kosten und angrenzende Unterstützung in der Kampfvorschau."
+          },
+          "startingLocations": [
+            "Light:867"
+          ],
+          "cards": [
+            {
+              "id": "Light:543",
+              "count": 1
+            },
+            {
+              "id": "Light:42",
+              "count": 2
+            },
+            {
+              "id": "Light:256",
+              "count": 2
+            },
+            {
+              "id": "Light:375",
+              "count": 1
+            },
+            {
+              "id": "Light:1526",
+              "count": 1
+            },
+            {
+              "id": "Light:776",
+              "count": 1
+            },
+            {
+              "id": "Light:507",
+              "count": 1
+            },
+            {
+              "id": "Light:2386",
+              "count": 1
+            },
+            {
+              "id": "Light:2403",
+              "count": 1
+            },
+            {
+              "id": "Light:2311",
+              "count": 1
+            },
+            {
+              "id": "Light:1584",
+              "count": 1
+            },
+            {
+              "id": "Light:863",
+              "count": 1
+            },
+            {
+              "id": "Light:1860",
+              "count": 1
+            },
+            {
+              "id": "Light:867",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:858",
+              "count": 1
+            },
+            {
+              "id": "Light:864",
+              "count": 1
+            },
+            {
+              "id": "Light:860",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:848",
+              "count": 5
+            },
+            {
+              "id": "Light:902",
+              "count": 4
+            },
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:1532",
+              "count": 1
+            },
+            {
+              "id": "Light:536",
+              "count": 1
+            },
+            {
+              "id": "Light:537",
+              "count": 1
+            },
+            {
+              "id": "Light:544",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:644",
+              "count": 1
+            },
+            {
+              "id": "Light:1025",
+              "count": 1
+            },
+            {
+              "id": "Light:396",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2045",
+              "count": 4
+            },
+            {
+              "id": "Light:2328",
+              "count": 2
+            },
+            {
+              "id": "Light:2655",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2060",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:944",
+              "count": 2
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:581",
+              "count": 1
+            },
+            {
+              "id": "Light:2022",
+              "count": 1
+            },
+            {
+              "id": "Light:1217",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Janses Scharfschützen",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:42",
+              "Light:256",
+              "Light:375",
+              "Light:1526",
+              "Light:776",
+              "Light:507",
+              "Light:2386",
+              "Light:2403"
+            ],
+            "start": "Light:867",
+            "opening": "Janse und Greeve nutzen die A280-Rifles, Yutani unterstützt schwere Blaster. Commando Training verbessert die Vorbereitung deiner Scouts.",
+            "main": "Nutze Waffenfeuer und Firefight, bevor du dich auf reine Power verlässt. Vergleiche Verteidigung, Force-Kosten und angrenzende Unterstützung in der Kampfvorschau.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-leias-verdeckte-landung",
+            "name": "Leias verdeckte Landung",
+            "description": "Daughter Of Skywalker deployt günstiger auf Endor und Tydirium. Nutze das Shuttle, um Scouts zusammen zu transportieren.",
+            "cover": "Light:644"
+          },
+          "strategy": {
+            "start": "Starte an der Rebel Landing Site und halte einen passenden Sternenjäger oder Tydirium für die Anreise bereit.",
+            "opening": "Daughter Of Skywalker deployt günstiger auf Endor und Tydirium. Nutze das Shuttle, um Scouts zusammen zu transportieren.",
+            "tactics": "Vermeide isolierte Landungen. Kombiniere Leia mit dem Waldkommando und halte Antworten für gegnerische Abfangversuche in Reserve."
+          },
+          "startingLocations": [
+            "Light:867"
+          ],
+          "cards": [
+            {
+              "id": "Light:644",
+              "count": 1
+            },
+            {
+              "id": "Light:2655",
+              "count": 1
+            },
+            {
+              "id": "Light:581",
+              "count": 1
+            },
+            {
+              "id": "Light:963",
+              "count": 1
+            },
+            {
+              "id": "Light:980",
+              "count": 1
+            },
+            {
+              "id": "Light:1032",
+              "count": 1
+            },
+            {
+              "id": "Light:1129",
+              "count": 1
+            },
+            {
+              "id": "Light:1217",
+              "count": 1
+            },
+            {
+              "id": "Light:1317",
+              "count": 1
+            },
+            {
+              "id": "Light:1224",
+              "count": 1
+            },
+            {
+              "id": "Light:858",
+              "count": 1
+            },
+            {
+              "id": "Light:864",
+              "count": 1
+            },
+            {
+              "id": "Light:381",
+              "count": 1
+            },
+            {
+              "id": "Light:867",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:860",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:848",
+              "count": 6
+            },
+            {
+              "id": "Light:902",
+              "count": 4
+            },
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:1532",
+              "count": 1
+            },
+            {
+              "id": "Light:536",
+              "count": 1
+            },
+            {
+              "id": "Light:537",
+              "count": 1
+            },
+            {
+              "id": "Light:544",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:1025",
+              "count": 1
+            },
+            {
+              "id": "Light:396",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2045",
+              "count": 5
+            },
+            {
+              "id": "Light:2328",
+              "count": 2
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2060",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:42",
+              "count": 2
+            },
+            {
+              "id": "Light:256",
+              "count": 2
+            },
+            {
+              "id": "Light:944",
+              "count": 2
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:2022",
+              "count": 1
+            },
+            {
+              "id": "Light:375",
+              "count": 1
+            },
+            {
+              "id": "Light:507",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Leias verdeckte Landung",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:2655",
+              "Light:581",
+              "Light:963",
+              "Light:980",
+              "Light:1032",
+              "Light:1129",
+              "Light:1217",
+              "Light:1317"
+            ],
+            "start": "Light:867",
+            "opening": "Daughter Of Skywalker deployt günstiger auf Endor und Tydirium. Nutze das Shuttle, um Scouts zusammen zu transportieren.",
+            "main": "Vermeide isolierte Landungen. Kombiniere Leia mit dem Waldkommando und halte Antworten für gegnerische Abfangversuche in Reserve.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-mothmas-endor-korridor",
+            "name": "Mothmas Endor-Korridor",
+            "description": "Baue mit genügend Piloten eine kleine Raumflotte auf. Mothma unterstützt deine Strategie, während günstige Scouts die Bodenbasis sichern.",
+            "cover": "Light:1695"
+          },
+          "strategy": {
+            "start": "Beginne auf Endor und bringe anschließend das Endor-System und Chandrila ins Spiel.",
+            "opening": "Baue mit genügend Piloten eine kleine Raumflotte auf. Mothma unterstützt deine Strategie, während günstige Scouts die Bodenbasis sichern.",
+            "tactics": "Halte System und Boden nicht mit einzelnen Karten. Battle Plan verteuert unvorbereitete Drains; achte deshalb auf Presence in beiden Bereichen."
+          },
+          "startingLocations": [
+            "Light:867"
+          ],
+          "cards": [
+            {
+              "id": "Light:1695",
+              "count": 1
+            },
+            {
+              "id": "Light:389",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:2904",
+              "count": 2
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:2795",
+              "count": 1
+            },
+            {
+              "id": "Light:2569",
+              "count": 1
+            },
+            {
+              "id": "Light:1216",
+              "count": 1
+            },
+            {
+              "id": "Light:211",
+              "count": 1
+            },
+            {
+              "id": "Light:74",
+              "count": 1
+            },
+            {
+              "id": "Light:2022",
+              "count": 1
+            },
+            {
+              "id": "Light:867",
+              "count": 1
+            },
+            {
+              "id": "Light:858",
+              "count": 1
+            },
+            {
+              "id": "Light:864",
+              "count": 1
+            },
+            {
+              "id": "Light:860",
+              "count": 1
+            },
+            {
+              "id": "Light:848",
+              "count": 3
+            },
+            {
+              "id": "Light:902",
+              "count": 2
+            },
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:1532",
+              "count": 1
+            },
+            {
+              "id": "Light:536",
+              "count": 1
+            },
+            {
+              "id": "Light:537",
+              "count": 1
+            },
+            {
+              "id": "Light:544",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:644",
+              "count": 1
+            },
+            {
+              "id": "Light:1025",
+              "count": 1
+            },
+            {
+              "id": "Light:396",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2045",
+              "count": 2
+            },
+            {
+              "id": "Light:2328",
+              "count": 2
+            },
+            {
+              "id": "Light:2655",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 4
+            },
+            {
+              "id": "Light:2060",
+              "count": 2
+            },
+            {
+              "id": "Light:2907",
+              "count": 3
+            },
+            {
+              "id": "Light:42",
+              "count": 2
+            },
+            {
+              "id": "Light:256",
+              "count": 2
+            },
+            {
+              "id": "Light:944",
+              "count": 2
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:581",
+              "count": 1
+            },
+            {
+              "id": "Light:375",
+              "count": 1
+            },
+            {
+              "id": "Light:507",
+              "count": 1
+            },
+            {
+              "id": "Light:1217",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Mothmas Endor-Korridor",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:2904",
+              "Light:2795",
+              "Light:2569",
+              "Light:1216",
+              "Light:211",
+              "Light:74",
+              "Light:2022"
+            ],
+            "start": "Light:867",
+            "opening": "Baue mit genügend Piloten eine kleine Raumflotte auf. Mothma unterstützt deine Strategie, während günstige Scouts die Bodenbasis sichern.",
+            "main": "Halte System und Boden nicht mit einzelnen Karten. Battle Plan verteuert unvorbereitete Drains; achte deshalb auf Presence in beiden Bereichen.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-madines-spaehernetz",
+            "name": "Madines Spähernetz",
+            "description": "Brooks Carlson und die Speeder Bikes bringen die Gruppe zu bedrohten Sites. Wookiee Guide und die Bewegungs-Interrupts geben zusätzliche Wege.",
+            "cover": "Light:1020"
+          },
+          "strategy": {
+            "start": "Starte auf Endor und suche mit Madine gezielt deine fehlenden Scouts.",
+            "opening": "Brooks Carlson und die Speeder Bikes bringen die Gruppe zu bedrohten Sites. Wookiee Guide und die Bewegungs-Interrupts geben zusätzliche Wege.",
+            "tactics": "Halte Force für Reacts frei und besetze benachbarte Sites. Piloten tragen auf dem Bike keine eigene Power bei; prüfe daher die gemeinsame Power vor einem Battle."
+          },
+          "startingLocations": [
+            "Light:867"
+          ],
+          "cards": [
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:2225",
+              "count": 1
+            },
+            {
+              "id": "Light:2226",
+              "count": 1
+            },
+            {
+              "id": "Light:2232",
+              "count": 1
+            },
+            {
+              "id": "Light:848",
+              "count": 6
+            },
+            {
+              "id": "Light:2328",
+              "count": 5
+            },
+            {
+              "id": "Light:536",
+              "count": 1
+            },
+            {
+              "id": "Light:537",
+              "count": 1
+            },
+            {
+              "id": "Light:544",
+              "count": 1
+            },
+            {
+              "id": "Light:2823",
+              "count": 1
+            },
+            {
+              "id": "Light:2905",
+              "count": 1
+            },
+            {
+              "id": "Light:852",
+              "count": 1
+            },
+            {
+              "id": "Light:867",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:858",
+              "count": 1
+            },
+            {
+              "id": "Light:864",
+              "count": 1
+            },
+            {
+              "id": "Light:860",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:902",
+              "count": 2
+            },
+            {
+              "id": "Light:1532",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:644",
+              "count": 1
+            },
+            {
+              "id": "Light:1025",
+              "count": 1
+            },
+            {
+              "id": "Light:396",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2045",
+              "count": 5
+            },
+            {
+              "id": "Light:2655",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2060",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:42",
+              "count": 2
+            },
+            {
+              "id": "Light:256",
+              "count": 2
+            },
+            {
+              "id": "Light:944",
+              "count": 2
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:581",
+              "count": 1
+            },
+            {
+              "id": "Light:2022",
+              "count": 1
+            },
+            {
+              "id": "Light:375",
+              "count": 1
+            },
+            {
+              "id": "Light:507",
+              "count": 1
+            },
+            {
+              "id": "Light:1217",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Madines Spähernetz",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Light:2225",
+              "Light:2226",
+              "Light:2232",
+              "Light:848",
+              "Light:2328",
+              "Light:536",
+              "Light:537",
+              "Light:544"
+            ],
+            "start": "Light:867",
+            "opening": "Brooks Carlson und die Speeder Bikes bringen die Gruppe zu bedrohten Sites. Wookiee Guide und die Bewegungs-Interrupts geben zusätzliche Wege.",
+            "main": "Halte Force für Reacts frei und besetze benachbarte Sites. Piloten tragen auf dem Bike keine eigene Power bei; prüfe daher die gemeinsame Power vor einem Battle.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        }
+      ],
+      "Dark": [
+        {
+          "theme": {
+            "id": "endor-imperialer-aussenposten",
+            "name": "Imperialer Außenposten",
+            "description": "Besetze Endor-Sites mit Biker Scouts und AT-STs. Suche über das Objective Ominous Rumors und Establish Secret Base und schütze die Basis.",
+            "cover": "Dark:6281"
+          },
+          "strategy": {
+            "start": "Beginne mit Endor Operations: Endor, Bunker und Landing Platform werden aus den 60 Karten ausgelegt.",
+            "opening": "Besetze Endor-Sites mit Biker Scouts und AT-STs. Suche über das Objective Ominous Rumors und Establish Secret Base und schütze die Basis.",
+            "tactics": "Mit beiden Effects dreht das Objective auf Imperial Outpost. Sichere die Sites weiter, damit geschützte Drains, AT-ST-Immunität und Scout-Retrieval wirken."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6281",
+              "count": 1
+            },
+            {
+              "id": "Dark:885",
+              "count": 1
+            },
+            {
+              "id": "Dark:1830",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:865",
+              "count": 1
+            },
+            {
+              "id": "Dark:473",
+              "count": 1
+            },
+            {
+              "id": "Dark:1623",
+              "count": 1
+            },
+            {
+              "id": "Dark:2793",
+              "count": 1
+            },
+            {
+              "id": "Dark:846",
+              "count": 1
+            },
+            {
+              "id": "Dark:106",
+              "count": 1
+            },
+            {
+              "id": "Dark:2193",
+              "count": 1
+            },
+            {
+              "id": "Dark:857",
+              "count": 1
+            },
+            {
+              "id": "Dark:861",
+              "count": 1
+            },
+            {
+              "id": "Dark:850",
+              "count": 1
+            },
+            {
+              "id": "Dark:242",
+              "count": 6
+            },
+            {
+              "id": "Dark:825",
+              "count": 5
+            },
+            {
+              "id": "Dark:2231",
+              "count": 1
+            },
+            {
+              "id": "Dark:2224",
+              "count": 1
+            },
+            {
+              "id": "Dark:1518",
+              "count": 1
+            },
+            {
+              "id": "Dark:1625",
+              "count": 1
+            },
+            {
+              "id": "Dark:496",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:166",
+              "count": 2
+            },
+            {
+              "id": "Dark:2327",
+              "count": 2
+            },
+            {
+              "id": "Dark:2496",
+              "count": 2
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2498",
+              "count": 1
+            },
+            {
+              "id": "Dark:164",
+              "count": 1
+            },
+            {
+              "id": "Dark:2181",
+              "count": 2
+            },
+            {
+              "id": "Dark:2329",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 2
+            },
+            {
+              "id": "Dark:1462",
+              "count": 1
+            },
+            {
+              "id": "Dark:653",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:1877",
+              "count": 2
+            },
+            {
+              "id": "Dark:510",
+              "count": 1
+            },
+            {
+              "id": "Dark:480",
+              "count": 1
+            },
+            {
+              "id": "Dark:241",
+              "count": 1
+            },
+            {
+              "id": "Dark:1756",
+              "count": 2
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Imperialer Außenposten",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:885",
+              "Dark:1830",
+              "Dark:473",
+              "Dark:1623",
+              "Dark:2793",
+              "Dark:846",
+              "Dark:106",
+              "Dark:2193"
+            ],
+            "start": "Dark:6281",
+            "opening": "Besetze Endor-Sites mit Biker Scouts und AT-STs. Suche über das Objective Ominous Rumors und Establish Secret Base und schütze die Basis.",
+            "main": "Mit beiden Effects dreht das Objective auf Imperial Outpost. Sichere die Sites weiter, damit geschützte Drains, AT-ST-Immunität und Scout-Retrieval wirken.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-igars-kampfgruppe",
+            "name": "Igars Kampfgruppe",
+            "description": "Kombiniere Igar, Arnet und Marquand mit den passenden Fahrzeugen. Die Tempest Scouts unterscheiden sich in Reacts, permanenten Piloten und Attrition-Immunität.",
+            "cover": "Dark:496"
+          },
+          "strategy": {
+            "start": "Starte an der Landing Platform und deploye zunächst eine bezahlbare AT-ST-Besatzung.",
+            "opening": "Kombiniere Igar, Arnet und Marquand mit den passenden Fahrzeugen. Die Tempest Scouts unterscheiden sich in Reacts, permanenten Piloten und Attrition-Immunität.",
+            "tactics": "Greife mit einer geschlossenen Kampfgruppe an und halte Force für Reaktionen bereit. Ein unbemanntes Fahrzeug ist kein Ersatz für Presence."
+          },
+          "startingLocations": [
+            "Dark:865"
+          ],
+          "cards": [
+            {
+              "id": "Dark:496",
+              "count": 1
+            },
+            {
+              "id": "Dark:2495",
+              "count": 1
+            },
+            {
+              "id": "Dark:2496",
+              "count": 5
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2498",
+              "count": 1
+            },
+            {
+              "id": "Dark:2499",
+              "count": 1
+            },
+            {
+              "id": "Dark:2500",
+              "count": 1
+            },
+            {
+              "id": "Dark:2501",
+              "count": 1
+            },
+            {
+              "id": "Dark:2502",
+              "count": 1
+            },
+            {
+              "id": "Dark:164",
+              "count": 1
+            },
+            {
+              "id": "Dark:166",
+              "count": 5
+            },
+            {
+              "id": "Dark:1625",
+              "count": 1
+            },
+            {
+              "id": "Dark:865",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:857",
+              "count": 1
+            },
+            {
+              "id": "Dark:861",
+              "count": 1
+            },
+            {
+              "id": "Dark:850",
+              "count": 1
+            },
+            {
+              "id": "Dark:242",
+              "count": 7
+            },
+            {
+              "id": "Dark:825",
+              "count": 2
+            },
+            {
+              "id": "Dark:2231",
+              "count": 1
+            },
+            {
+              "id": "Dark:2224",
+              "count": 1
+            },
+            {
+              "id": "Dark:473",
+              "count": 1
+            },
+            {
+              "id": "Dark:1623",
+              "count": 1
+            },
+            {
+              "id": "Dark:1518",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:2327",
+              "count": 2
+            },
+            {
+              "id": "Dark:2181",
+              "count": 2
+            },
+            {
+              "id": "Dark:2329",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 2
+            },
+            {
+              "id": "Dark:1462",
+              "count": 1
+            },
+            {
+              "id": "Dark:653",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:1877",
+              "count": 2
+            },
+            {
+              "id": "Dark:510",
+              "count": 1
+            },
+            {
+              "id": "Dark:480",
+              "count": 1
+            },
+            {
+              "id": "Dark:241",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Igars Kampfgruppe",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Dark:2495",
+              "Dark:2496",
+              "Dark:2497",
+              "Dark:2498",
+              "Dark:2499",
+              "Dark:2500",
+              "Dark:2501",
+              "Dark:2502"
+            ],
+            "start": "Dark:865",
+            "opening": "Kombiniere Igar, Arnet und Marquand mit den passenden Fahrzeugen. Die Tempest Scouts unterscheiden sich in Reacts, permanenten Piloten und Attrition-Immunität.",
+            "main": "Greife mit einer geschlossenen Kampfgruppe an und halte Force für Reaktionen bereit. Ein unbemanntes Fahrzeug ist kein Ersatz für Presence.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-arnets-waldpatrouille",
+            "name": "Arnets Waldpatrouille",
+            "description": "Arnet und Marquand gehören in ihre passenden Tempest Scouts. Perimeter Patrol und Scout Recon helfen, gefährliche Anmarschwege zu kontrollieren.",
+            "cover": "Dark:1518"
+          },
+          "strategy": {
+            "start": "Starte an der Landing Platform und sichere eine äußere Endor-Site mit einem pilotenbesetzten Scout Walker.",
+            "opening": "Arnet und Marquand gehören in ihre passenden Tempest Scouts. Perimeter Patrol und Scout Recon helfen, gefährliche Anmarschwege zu kontrollieren.",
+            "tactics": "Arnet sperrt gegnerische Reacts an seinem Ort. Nutze das für gezielte Kämpfe und halte eigene Scouts zur Verstärkung benachbarter Sites bereit."
+          },
+          "startingLocations": [
+            "Dark:865"
+          ],
+          "cards": [
+            {
+              "id": "Dark:1518",
+              "count": 1
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2498",
+              "count": 1
+            },
+            {
+              "id": "Dark:1625",
+              "count": 1
+            },
+            {
+              "id": "Dark:1543",
+              "count": 1
+            },
+            {
+              "id": "Dark:2327",
+              "count": 2
+            },
+            {
+              "id": "Dark:2181",
+              "count": 2
+            },
+            {
+              "id": "Dark:2182",
+              "count": 1
+            },
+            {
+              "id": "Dark:1901",
+              "count": 1
+            },
+            {
+              "id": "Dark:1905",
+              "count": 1
+            },
+            {
+              "id": "Dark:2081",
+              "count": 1
+            },
+            {
+              "id": "Dark:856",
+              "count": 1
+            },
+            {
+              "id": "Dark:865",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:857",
+              "count": 1
+            },
+            {
+              "id": "Dark:861",
+              "count": 1
+            },
+            {
+              "id": "Dark:850",
+              "count": 1
+            },
+            {
+              "id": "Dark:242",
+              "count": 6
+            },
+            {
+              "id": "Dark:825",
+              "count": 2
+            },
+            {
+              "id": "Dark:2231",
+              "count": 1
+            },
+            {
+              "id": "Dark:2224",
+              "count": 1
+            },
+            {
+              "id": "Dark:473",
+              "count": 1
+            },
+            {
+              "id": "Dark:1623",
+              "count": 1
+            },
+            {
+              "id": "Dark:496",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:166",
+              "count": 5
+            },
+            {
+              "id": "Dark:2496",
+              "count": 5
+            },
+            {
+              "id": "Dark:164",
+              "count": 1
+            },
+            {
+              "id": "Dark:2329",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 2
+            },
+            {
+              "id": "Dark:1462",
+              "count": 1
+            },
+            {
+              "id": "Dark:653",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:1877",
+              "count": 2
+            },
+            {
+              "id": "Dark:510",
+              "count": 1
+            },
+            {
+              "id": "Dark:480",
+              "count": 1
+            },
+            {
+              "id": "Dark:241",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Arnets Waldpatrouille",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Dark:2497",
+              "Dark:2498",
+              "Dark:1625",
+              "Dark:1543",
+              "Dark:2327",
+              "Dark:2181",
+              "Dark:2182",
+              "Dark:1901"
+            ],
+            "start": "Dark:865",
+            "opening": "Arnet und Marquand gehören in ihre passenden Tempest Scouts. Perimeter Patrol und Scout Recon helfen, gefährliche Anmarschwege zu kontrollieren.",
+            "main": "Arnet sperrt gegnerische Reacts an seinem Ort. Nutze das für gezielte Kämpfe und halte eigene Scouts zur Verstärkung benachbarter Sites bereit.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-barichs-speeder-jagd",
+            "name": "Barichs Speeder-Jagd",
+            "description": "Biker Scouts pilotieren die Bikes und erhalten passende Blaster. Irol und Barich unterstützen die Fahrzeugtaktik, Elsek sichert gefährdete Battles ab.",
+            "cover": "Dark:2224"
+          },
+          "strategy": {
+            "start": "Starte an der Landing Platform; Carida ist die spätere Basis für Aratech Corporation.",
+            "opening": "Biker Scouts pilotieren die Bikes und erhalten passende Blaster. Irol und Barich unterstützen die Fahrzeugtaktik, Elsek sichert gefährdete Battles ab.",
+            "tactics": "Reagiere auf schwache Flanken und verfolge gegnerische Bewegungen mit Aratech. Bewahre genug Force für High-speed Tactics und den Rückweg auf."
+          },
+          "startingLocations": [
+            "Dark:865"
+          ],
+          "cards": [
+            {
+              "id": "Dark:2224",
+              "count": 1
+            },
+            {
+              "id": "Dark:2229",
+              "count": 1
+            },
+            {
+              "id": "Dark:2231",
+              "count": 1
+            },
+            {
+              "id": "Dark:2238",
+              "count": 1
+            },
+            {
+              "id": "Dark:535",
+              "count": 1
+            },
+            {
+              "id": "Dark:242",
+              "count": 6
+            },
+            {
+              "id": "Dark:241",
+              "count": 1
+            },
+            {
+              "id": "Dark:2327",
+              "count": 2
+            },
+            {
+              "id": "Dark:2329",
+              "count": 1
+            },
+            {
+              "id": "Dark:124",
+              "count": 1
+            },
+            {
+              "id": "Dark:383",
+              "count": 1
+            },
+            {
+              "id": "Dark:1144",
+              "count": 1
+            },
+            {
+              "id": "Dark:865",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:857",
+              "count": 1
+            },
+            {
+              "id": "Dark:861",
+              "count": 1
+            },
+            {
+              "id": "Dark:850",
+              "count": 1
+            },
+            {
+              "id": "Dark:825",
+              "count": 2
+            },
+            {
+              "id": "Dark:473",
+              "count": 1
+            },
+            {
+              "id": "Dark:1623",
+              "count": 1
+            },
+            {
+              "id": "Dark:1518",
+              "count": 1
+            },
+            {
+              "id": "Dark:1625",
+              "count": 1
+            },
+            {
+              "id": "Dark:496",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:166",
+              "count": 5
+            },
+            {
+              "id": "Dark:2496",
+              "count": 5
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2498",
+              "count": 1
+            },
+            {
+              "id": "Dark:164",
+              "count": 1
+            },
+            {
+              "id": "Dark:2181",
+              "count": 2
+            },
+            {
+              "id": "Dark:2600",
+              "count": 2
+            },
+            {
+              "id": "Dark:1462",
+              "count": 1
+            },
+            {
+              "id": "Dark:653",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:1877",
+              "count": 2
+            },
+            {
+              "id": "Dark:510",
+              "count": 1
+            },
+            {
+              "id": "Dark:480",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Barichs Speeder-Jagd",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Dark:2229",
+              "Dark:2231",
+              "Dark:2238",
+              "Dark:535",
+              "Dark:242",
+              "Dark:241",
+              "Dark:2327",
+              "Dark:2329"
+            ],
+            "start": "Dark:865",
+            "opening": "Biker Scouts pilotieren die Bikes und erhalten passende Blaster. Irol und Barich unterstützen die Fahrzeugtaktik, Elsek sichert gefährdete Battles ab.",
+            "main": "Reagiere auf schwache Flanken und verfolge gegnerische Bewegungen mit Aratech. Bewahre genug Force für High-speed Tactics und den Rückweg auf.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-oberks-fangkommando",
+            "name": "Oberks Fangkommando",
+            "description": "Oberk und Drazin bilden den Kern für Gefangennahme und Eskorte. Die Kontroll-Interrupts unterstützen dein Team gegen einzelne wichtige gegnerische Figuren.",
+            "cover": "Dark:548"
+          },
+          "strategy": {
+            "start": "Starte auf Endor und baue zuerst eine belastbare Trooper-Gruppe auf.",
+            "opening": "Oberk und Drazin bilden den Kern für Gefangennahme und Eskorte. Die Kontroll-Interrupts unterstützen dein Team gegen einzelne wichtige gegnerische Figuren.",
+            "tactics": "Nutze Gefangennahme nur mit gesicherter Eskorte und passendem Ziel. Halte den Bunker und den Weg dorthin frei, statt wertvolle Scouts ungeschützt vorzuschicken."
+          },
+          "startingLocations": [
+            "Dark:865"
+          ],
+          "cards": [
+            {
+              "id": "Dark:548",
+              "count": 1
+            },
+            {
+              "id": "Dark:540",
+              "count": 1
+            },
+            {
+              "id": "Dark:1533",
+              "count": 1
+            },
+            {
+              "id": "Dark:1527",
+              "count": 1
+            },
+            {
+              "id": "Dark:547",
+              "count": 1
+            },
+            {
+              "id": "Dark:982",
+              "count": 1
+            },
+            {
+              "id": "Dark:6259",
+              "count": 1
+            },
+            {
+              "id": "Dark:1043",
+              "count": 1
+            },
+            {
+              "id": "Dark:101",
+              "count": 1
+            },
+            {
+              "id": "Dark:647",
+              "count": 1
+            },
+            {
+              "id": "Dark:813",
+              "count": 1
+            },
+            {
+              "id": "Dark:1620",
+              "count": 1
+            },
+            {
+              "id": "Dark:865",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:857",
+              "count": 1
+            },
+            {
+              "id": "Dark:861",
+              "count": 1
+            },
+            {
+              "id": "Dark:850",
+              "count": 1
+            },
+            {
+              "id": "Dark:242",
+              "count": 4
+            },
+            {
+              "id": "Dark:825",
+              "count": 3
+            },
+            {
+              "id": "Dark:2231",
+              "count": 1
+            },
+            {
+              "id": "Dark:2224",
+              "count": 1
+            },
+            {
+              "id": "Dark:473",
+              "count": 1
+            },
+            {
+              "id": "Dark:1623",
+              "count": 1
+            },
+            {
+              "id": "Dark:1518",
+              "count": 1
+            },
+            {
+              "id": "Dark:1625",
+              "count": 1
+            },
+            {
+              "id": "Dark:496",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:166",
+              "count": 2
+            },
+            {
+              "id": "Dark:2327",
+              "count": 2
+            },
+            {
+              "id": "Dark:2496",
+              "count": 2
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2498",
+              "count": 1
+            },
+            {
+              "id": "Dark:164",
+              "count": 1
+            },
+            {
+              "id": "Dark:2181",
+              "count": 2
+            },
+            {
+              "id": "Dark:2329",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 2
+            },
+            {
+              "id": "Dark:1462",
+              "count": 1
+            },
+            {
+              "id": "Dark:653",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:1877",
+              "count": 2
+            },
+            {
+              "id": "Dark:510",
+              "count": 1
+            },
+            {
+              "id": "Dark:480",
+              "count": 1
+            },
+            {
+              "id": "Dark:241",
+              "count": 1
+            },
+            {
+              "id": "Dark:1756",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Oberks Fangkommando",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:540",
+              "Dark:1533",
+              "Dark:1527",
+              "Dark:547",
+              "Dark:982",
+              "Dark:6259",
+              "Dark:1043",
+              "Dark:101"
+            ],
+            "start": "Dark:865",
+            "opening": "Oberk und Drazin bilden den Kern für Gefangennahme und Eskorte. Die Kontroll-Interrupts unterstützen dein Team gegen einzelne wichtige gegnerische Figuren.",
+            "main": "Nutze Gefangennahme nur mit gesicherter Eskorte und passendem Ziel. Halte den Bunker und den Weg dorthin frei, statt wertvolle Scouts ungeschützt vorzuschicken.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-bunker-sicherheitsdienst",
+            "name": "Bunker-Sicherheitsdienst",
+            "description": "Hewex, Navy Troopers und Shield Technicians sichern die Anlagen. Der Sicherheitsdienst ergänzt Force-Erzeugung, Verfolgung und die Abwehr gegnerischer Aktionen.",
+            "cover": "Dark:1623"
+          },
+          "strategy": {
+            "start": "Beginne an der Landing Platform und bringe den Bunker als geschützten Innenraum ins Spiel.",
+            "opening": "Hewex, Navy Troopers und Shield Technicians sichern die Anlagen. Der Sicherheitsdienst ergänzt Force-Erzeugung, Verfolgung und die Abwehr gegnerischer Aktionen.",
+            "tactics": "Lasse die äußeren Sites nicht unbewacht: Der Gegner muss für den Schildgenerator den Bunker kontrollieren. Halte eine mobile Reserve statt alle Karten innen zu stapeln."
+          },
+          "startingLocations": [
+            "Dark:865"
+          ],
+          "cards": [
+            {
+              "id": "Dark:1623",
+              "count": 1
+            },
+            {
+              "id": "Dark:1756",
+              "count": 3
+            },
+            {
+              "id": "Dark:1757",
+              "count": 1
+            },
+            {
+              "id": "Dark:1758",
+              "count": 1
+            },
+            {
+              "id": "Dark:1759",
+              "count": 1
+            },
+            {
+              "id": "Dark:803",
+              "count": 1
+            },
+            {
+              "id": "Dark:2202",
+              "count": 1
+            },
+            {
+              "id": "Dark:423",
+              "count": 1
+            },
+            {
+              "id": "Dark:1258",
+              "count": 1
+            },
+            {
+              "id": "Dark:1335",
+              "count": 1
+            },
+            {
+              "id": "Dark:857",
+              "count": 1
+            },
+            {
+              "id": "Dark:850",
+              "count": 1
+            },
+            {
+              "id": "Dark:865",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:861",
+              "count": 1
+            },
+            {
+              "id": "Dark:242",
+              "count": 5
+            },
+            {
+              "id": "Dark:825",
+              "count": 4
+            },
+            {
+              "id": "Dark:2231",
+              "count": 1
+            },
+            {
+              "id": "Dark:2224",
+              "count": 1
+            },
+            {
+              "id": "Dark:473",
+              "count": 1
+            },
+            {
+              "id": "Dark:1518",
+              "count": 1
+            },
+            {
+              "id": "Dark:1625",
+              "count": 1
+            },
+            {
+              "id": "Dark:496",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:166",
+              "count": 2
+            },
+            {
+              "id": "Dark:2327",
+              "count": 2
+            },
+            {
+              "id": "Dark:2496",
+              "count": 2
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2498",
+              "count": 1
+            },
+            {
+              "id": "Dark:164",
+              "count": 1
+            },
+            {
+              "id": "Dark:2181",
+              "count": 2
+            },
+            {
+              "id": "Dark:2329",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 2
+            },
+            {
+              "id": "Dark:1462",
+              "count": 1
+            },
+            {
+              "id": "Dark:653",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:1877",
+              "count": 2
+            },
+            {
+              "id": "Dark:510",
+              "count": 1
+            },
+            {
+              "id": "Dark:480",
+              "count": 1
+            },
+            {
+              "id": "Dark:241",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Bunker-Sicherheitsdienst",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:1756",
+              "Dark:1757",
+              "Dark:1758",
+              "Dark:1759",
+              "Dark:803",
+              "Dark:2202",
+              "Dark:423",
+              "Dark:1258"
+            ],
+            "start": "Dark:865",
+            "opening": "Hewex, Navy Troopers und Shield Technicians sichern die Anlagen. Der Sicherheitsdienst ergänzt Force-Erzeugung, Verfolgung und die Abwehr gegnerischer Aktionen.",
+            "main": "Lasse die äußeren Sites nicht unbewacht: Der Gegner muss für den Schildgenerator den Bunker kontrollieren. Halte eine mobile Reserve statt alle Karten innen zu stapeln.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-sturmtruppen-waldfront",
+            "name": "Sturmtruppen-Waldfront",
+            "description": "Elite Squadron Stormtroopers und der Tempest Scout reduzieren die Kosten deiner Verstärkung. Wallen kann eine selbst eröffnete Schlacht an einer Battleground-Site unterstützen.",
+            "cover": "Dark:825"
+          },
+          "strategy": {
+            "start": "Starte an der Landing Platform und verteile günstige Trooper auf zwei benachbarte Wald-Sites.",
+            "opening": "Elite Squadron Stormtroopers und der Tempest Scout reduzieren die Kosten deiner Verstärkung. Wallen kann eine selbst eröffnete Schlacht an einer Battleground-Site unterstützen.",
+            "tactics": "Setze Outflank und Crossfire mit vorhandenen Waffen ein. Beginne keinen Angriff allein wegen hoher Kartenanzahl; Presence, Attrition und verfügbare Force entscheiden."
+          },
+          "startingLocations": [
+            "Dark:865"
+          ],
+          "cards": [
+            {
+              "id": "Dark:825",
+              "count": 4
+            },
+            {
+              "id": "Dark:541",
+              "count": 1
+            },
+            {
+              "id": "Dark:2240",
+              "count": 1
+            },
+            {
+              "id": "Dark:1256",
+              "count": 1
+            },
+            {
+              "id": "Dark:836",
+              "count": 1
+            },
+            {
+              "id": "Dark:588",
+              "count": 1
+            },
+            {
+              "id": "Dark:510",
+              "count": 1
+            },
+            {
+              "id": "Dark:577",
+              "count": 1
+            },
+            {
+              "id": "Dark:1877",
+              "count": 2
+            },
+            {
+              "id": "Dark:1909",
+              "count": 1
+            },
+            {
+              "id": "Dark:2288",
+              "count": 1
+            },
+            {
+              "id": "Dark:861",
+              "count": 1
+            },
+            {
+              "id": "Dark:865",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:857",
+              "count": 1
+            },
+            {
+              "id": "Dark:850",
+              "count": 1
+            },
+            {
+              "id": "Dark:242",
+              "count": 6
+            },
+            {
+              "id": "Dark:2231",
+              "count": 1
+            },
+            {
+              "id": "Dark:2224",
+              "count": 1
+            },
+            {
+              "id": "Dark:473",
+              "count": 1
+            },
+            {
+              "id": "Dark:1623",
+              "count": 1
+            },
+            {
+              "id": "Dark:1518",
+              "count": 1
+            },
+            {
+              "id": "Dark:1625",
+              "count": 1
+            },
+            {
+              "id": "Dark:496",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:166",
+              "count": 2
+            },
+            {
+              "id": "Dark:2327",
+              "count": 2
+            },
+            {
+              "id": "Dark:2496",
+              "count": 2
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2498",
+              "count": 1
+            },
+            {
+              "id": "Dark:164",
+              "count": 1
+            },
+            {
+              "id": "Dark:2181",
+              "count": 2
+            },
+            {
+              "id": "Dark:2329",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 2
+            },
+            {
+              "id": "Dark:1462",
+              "count": 1
+            },
+            {
+              "id": "Dark:653",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:480",
+              "count": 1
+            },
+            {
+              "id": "Dark:241",
+              "count": 1
+            },
+            {
+              "id": "Dark:1756",
+              "count": 2
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Sturmtruppen-Waldfront",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:541",
+              "Dark:2240",
+              "Dark:1256",
+              "Dark:836",
+              "Dark:588",
+              "Dark:510",
+              "Dark:577",
+              "Dark:1877"
+            ],
+            "start": "Dark:865",
+            "opening": "Elite Squadron Stormtroopers und der Tempest Scout reduzieren die Kosten deiner Verstärkung. Wallen kann eine selbst eröffnete Schlacht an einer Battleground-Site unterstützen.",
+            "main": "Setze Outflank und Crossfire mit vorhandenen Waffen ein. Beginne keinen Angriff allein wegen hoher Kartenanzahl; Presence, Attrition und verfügbare Force entscheiden.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "endor-endor-blockade",
+            "name": "Endor-Blockade",
+            "description": "Shuttles transportieren die Bodenverstärkung; Sternenjäger und ein schweres Schiff sichern das System. Battle Order belohnt eine Strategie mit Raum- und Boden-Presence.",
+            "cover": "Dark:1462"
+          },
+          "strategy": {
+            "start": "Starte an der Landing Platform und baue danach die Verbindung zum Endor-System aus.",
+            "opening": "Shuttles transportieren die Bodenverstärkung; Sternenjäger und ein schweres Schiff sichern das System. Battle Order belohnt eine Strategie mit Raum- und Boden-Presence.",
+            "tactics": "Stelle eine bemannte Flotte zusammen, bevor du angreifst. Nutze die mobilen Scouts am Boden, damit die gegnerische Rebellion nicht ungehindert drainen kann."
+          },
+          "startingLocations": [
+            "Dark:865"
+          ],
+          "cards": [
+            {
+              "id": "Dark:1462",
+              "count": 2
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:862",
+              "count": 1
+            },
+            {
+              "id": "Dark:859",
+              "count": 1
+            },
+            {
+              "id": "Dark:851",
+              "count": 1
+            },
+            {
+              "id": "Dark:208",
+              "count": 1
+            },
+            {
+              "id": "Dark:1161",
+              "count": 1
+            },
+            {
+              "id": "Dark:1288",
+              "count": 1
+            },
+            {
+              "id": "Dark:52",
+              "count": 1
+            },
+            {
+              "id": "Dark:2830",
+              "count": 1
+            },
+            {
+              "id": "Dark:2885",
+              "count": 1
+            },
+            {
+              "id": "Dark:480",
+              "count": 1
+            },
+            {
+              "id": "Dark:865",
+              "count": 1
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:857",
+              "count": 1
+            },
+            {
+              "id": "Dark:861",
+              "count": 1
+            },
+            {
+              "id": "Dark:850",
+              "count": 1
+            },
+            {
+              "id": "Dark:242",
+              "count": 3
+            },
+            {
+              "id": "Dark:825",
+              "count": 2
+            },
+            {
+              "id": "Dark:2231",
+              "count": 1
+            },
+            {
+              "id": "Dark:2224",
+              "count": 1
+            },
+            {
+              "id": "Dark:473",
+              "count": 1
+            },
+            {
+              "id": "Dark:1623",
+              "count": 1
+            },
+            {
+              "id": "Dark:1518",
+              "count": 1
+            },
+            {
+              "id": "Dark:1625",
+              "count": 1
+            },
+            {
+              "id": "Dark:496",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:166",
+              "count": 2
+            },
+            {
+              "id": "Dark:2327",
+              "count": 2
+            },
+            {
+              "id": "Dark:2496",
+              "count": 2
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2498",
+              "count": 1
+            },
+            {
+              "id": "Dark:164",
+              "count": 1
+            },
+            {
+              "id": "Dark:2181",
+              "count": 2
+            },
+            {
+              "id": "Dark:2329",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 4
+            },
+            {
+              "id": "Dark:653",
+              "count": 2
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:1877",
+              "count": 2
+            },
+            {
+              "id": "Dark:510",
+              "count": 1
+            },
+            {
+              "id": "Dark:241",
+              "count": 1
+            },
+            {
+              "id": "Dark:723",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Endor-Blockade",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:208",
+              "Dark:1161",
+              "Dark:1288",
+              "Dark:52",
+              "Dark:2830",
+              "Dark:2885",
+              "Dark:480"
+            ],
+            "start": "Dark:865",
+            "opening": "Shuttles transportieren die Bodenverstärkung; Sternenjäger und ein schweres Schiff sichern das System. Battle Order belohnt eine Strategie mit Raum- und Boden-Presence.",
+            "main": "Stelle eine bemannte Flotte zusammen, bevor du angreifst. Nutze die mobilen Scouts am Boden, damit die gegnerische Rebellion nicht ungehindert drainen kann.",
+            "fallback": "Bewahre Force für Nachschub und legale Antworten. Sichere Presence mit einer bezahlbaren Gruppe und vermeide verlustreiche Angriffe ohne ausreichenden Vorteil."
+          }
+        }
+      ]
+    }
+  }
+}

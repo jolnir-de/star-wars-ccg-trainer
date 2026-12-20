@@ -1,0 +1,106 @@
+{
+  "revision": "113387f0c6ad3f8d",
+  "variants": {
+    "v2": {
+      "version": "2.19.3",
+      "entry": "v2.html",
+      "status": "stable"
+    },
+    "v3": {
+      "version": "3.0.0-preview.14",
+      "entry": "v3.html",
+      "status": "preview"
+    }
+  },
+  "verifiedFiles": 213,
+  "publicFiles": 212,
+  "stableV2Hash": "74897f86de2c2ee1577e64f41c7316a1f9b0118c33c920c2d7fc8520e6c53f7b",
+  "pages": [
+    "index.html",
+    "v2.html",
+    "v3.html",
+    "editionen.html",
+    "anleitungen/index.html",
+    "anleitungen/schnellstart.html",
+    "anleitungen/spielzug.html",
+    "anleitungen/kampf.html",
+    "anleitungen/a-new-hope.html",
+    "anleitungen/hoth.html",
+    "anleitungen/dagobah.html",
+    "anleitungen/cloud-city.html",
+    "anleitungen/jabbas-palace.html"
+  ],
+  "redirects": [
+    {
+      "url": "http://www.starwarsccg.de/",
+      "status": 301
+    },
+    {
+      "url": "http://starwarsccg.de/",
+      "status": 301
+    },
+    {
+      "url": "https://starwarsccg.de/",
+      "status": 301
+    }
+  ],
+  "protectedPaths": [
+    {
+      "path": "/.htaccess",
+      "status": 403
+    },
+    {
+      "path": "/.git/config",
+      "status": 403
+    },
+    {
+      "path": "/local-print-texts.json",
+      "status": 403
+    },
+    {
+      "path": "/data/premiere-drucktexte-lokal.json",
+      "status": 403
+    },
+    {
+      "path": "/v3/v2-baseline.json",
+      "status": 404
+    }
+  ],
+  "gzip": true,
+  "immutableV3Assets": true,
+  "uniquePublicPrintTexts": 16,
+  "sourceCommit": "ae881fc18dc1bb8b7c787b7612b9c1907b8f8b4a",
+  "pullRequest": "https://github.com/jolnir-de/star-wars-ccg-trainer/pull/118",
+  "ci": {
+    "run": "https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/50631500201",
+    "node": {
+      "tests": 1355,
+      "passed": 1355
+    },
+    "browser": {
+      "tests": 21,
+      "passed": 21
+    },
+    "matches": {
+      "historical": 48,
+      "specialEdition": 8,
+      "endor": 8,
+      "cardsPerMatch": 120
+    }
+  },
+  "publicBrowser": {
+    "passed": true,
+    "tests": 1,
+    "scope": "Isolierter Testbrowser: beide Spielerseiten, je acht Decks, Objective-Aufbau, Karten-Popup und Autosave nach Reload",
+    "durationMs": 26159.7785
+  },
+  "backup": "/.local/swccg-backups/starwarsccg-before-v3-endor-20261220T133927.tar.gz",
+  "backupProof": "04e96142a7768186e29ddbf015f2ac37ba4cb8096a157ccaae6d525abe86785c  /.local/swccg-backups/starwarsccg-before-v3-endor-20261220T133927.tar.gz\n600 7324134",
+  "previousRevision": "5880da44cf7dd325",
+  "uploadedFiles": 16,
+  "cleanup": {
+    "localNodeAggregate": "Nach vollständigem frischem CI-Erfolg beendet; kein lokaler Gesamt-Pass behauptet.",
+    "localBrowserAggregate": "Nach 21/21 frischen CI-Browserprüfungen beendet; alle sieben erfassten eigenen Prozesse anschließend beendet.",
+    "publicBrowser": "Test erfolgreich beendet; Browser und temporärer Ordner im finally geschlossen."
+  }
+}

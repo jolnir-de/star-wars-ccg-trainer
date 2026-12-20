@@ -1,6 +1,6 @@
 /* V3 local decks. Only identifiers/counts are stored or exported, never card texts. */
 const V3DeckModel=(()=>{
- const formats=['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition'].map((_,i,a)=>a.slice(0,i+1).join('-'));
+ const formats=['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition','endor'].map((_,i,a)=>a.slice(0,i+1).join('-'));
  const key='swccg.v3.customDecks',draftKey='swccg.v3.deckEditor.draft',maxBytes=512000,maxDecks=40;
  const custom=id=>typeof id==='string'&&/^custom-[a-z]{16,40}$/.test(id);
  function clean(value,{requireId=false}={}){
@@ -50,7 +50,7 @@ const V3Decks=(()=>{
  function load(force=false){try{const next=localStorage.getItem(V3DeckModel.key);if(!force&&loaded&&next===raw&&!error)return;raw=next;decks=V3DeckModel.parse(raw);error='';}catch(e){decks=[];error='Lokaler Deckspeicher nicht lesbar: '+e.message;}loaded=true;cache.clear();}
  function items(){load();return structuredClone(decks);}
  function find(id){return items().find(d=>d.id===id);}
- function cardsFor(format){const allowed=PremiereData.PLAY_FORMATS[format]??[];return [...new Map([...(catalog??[]),...(aNewHopeCatalog??[]),...(hothCatalog??[]),...(dagobahCatalog??[]),...(cloudCityCatalog??[]),...(jabbasPalaceCatalog??[]),...(specialEditionCatalog??[])].filter(c=>allowed.includes(c.set)).map(c=>[c.id,c])).values()];}
+ function cardsFor(format){const allowed=PremiereData.PLAY_FORMATS[format]??[];return [...new Map([...(catalog??[]),...(aNewHopeCatalog??[]),...(hothCatalog??[]),...(dagobahCatalog??[]),...(cloudCityCatalog??[]),...(jabbasPalaceCatalog??[]),...(specialEditionCatalog??[]),...(endorCatalog??[])].filter(c=>allowed.includes(c.set)).map(c=>[c.id,c])).values()];}
  function validate(deck){
   const base=formatDeckChoices?.[deck.format];if(!base)return {valid:false,total:V3DeckModel.total(deck),errors:['Format muss zur Regelprüfung geladen werden.'],warnings:[],unloaded:true};
   return V3DeckModel.validate(deck,{catalog:cardsFor(deck.format),opposite:base[deck.side==='Light'?'dark':'light'][0].definition,readDecks:readStarterDecks,rules:latestCardRulesVersion});
@@ -82,7 +82,7 @@ const V3Decks=(()=>{
   if(!V3DeckModel.formats.includes(format))throw Error('Unbekanntes Format.');
   if(formatDeckChoices?.[format])return true;
   if(format===mixedFormat){const [payload,variants]=await Promise.all([readLocalJson('v3/data/a-new-hope.json'),readLocalJson('v3/data/play-format-decks.json')]);aNewHopeCatalog=readCatalog(payload,PremiereData.A_NEW_HOPE);formatDeckChoices[format]=PremiereData.readFormatDeckChoices(format,launchDeckSources.deckLists,launchDeckSources.themedLists,variants,[...catalog,...aNewHopeCatalog]);return true;}
-  return (format===specialEditionFormat?ensureSpecialEditionFormat:format===jabbasPalaceFormat?ensureJabbasPalaceFormat:format===cloudCityFormat?ensureCloudCityFormat:format===dagobahFormat?ensureDagobahFormat:ensureHothFormat)();
+  return (format===endorFormat?ensureEndorFormat:format===specialEditionFormat?ensureSpecialEditionFormat:format===jabbasPalaceFormat?ensureJabbasPalaceFormat:format===cloudCityFormat?ensureCloudCityFormat:format===dagobahFormat?ensureDagobahFormat:ensureHothFormat)();
  }
  async function select(id){
   const entry=find(id),request=++selecting;if(!entry||!launchOpen){pendingSelection=false;if(dom())syncLaunchStartButtons();return false;}

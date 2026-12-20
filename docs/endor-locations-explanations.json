@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "Light:389",
+      "explanationDe": "Chandrila erzeugt für Light 2 zusätzliche Force, wenn Light mit einem Großkampfschiff besetzt. Mon Mothma kostet an Chandrila-Orten 2 Force weniger. Dark erhält beim Kontrollieren mit zwei Star Destroyers Drain +1, ohne Großkampfschiff Drain −1."
+    },
+    {
+      "id": "Light:843",
+      "explanationDe": "Light hat hier Drain −1 und bewegt Schiffe von Sullust, Rendezvous Point oder einem Haven-Ort für 1 Force weniger hierher. Dark hat Drain −1, solange Dark keinen Imperial auf Endor hat."
+    },
+    {
+      "id": "Light:852",
+      "explanationDe": "In der eigenen Bewegungsphase darf Light zwischen Back Door und Bunker ziehen. Dark darf dies nur bei Kontrolle der Back Door. Diese Verbindung verlangt normale Bewegungskosten und umgeht die Entfernung der Außen-Sites."
+    },
+    {
+      "id": "Light:854",
+      "explanationDe": "Light hat im Bunker Drain +1 und beim Initiieren einer Schlacht eine zusätzliche Battle Destiny. Dark darf einmal im Spiel Endor Shield aus Reserve deployen und danach mischen."
+    },
+    {
+      "id": "Light:855",
+      "explanationDe": "Lights Ewoks kosten hier 1 Force weniger; Chief Chirpa deployt kostenlos. Kontrolliert Dark diese Hütte, verlieren Ewoks an Endor-Sites 1 Forfeit."
+    },
+    {
+      "id": "Light:858",
+      "explanationDe": "Im Dense Forest dürfen keine Schiffe und nur Speeder Bikes, AT-STs, Ewok Gliders oder Kreaturenfahrzeuge sein. Das gilt für beide Seiten beim Deployen und Bewegen."
+    },
+    {
+      "id": "Light:860",
+      "explanationDe": "Im Ewok Village sind Schiffe und Fahrzeuge ausgeschlossen. Lights Ewok-Waffen und Ewok-Geräte kosten hier 1 Force weniger. Dark hat Drain +1, solange kein Ewok auf Endor ist."
+    },
+    {
+      "id": "Light:863",
+      "explanationDe": "Charaktere benötigen beim Wegziehen eine zusätzliche Landspeed. Für Light sind Ewoks und Scouts ausgenommen, für Dark Yuzzum und Scouts. Great Forest darf bis zu dreimal auf dem Tisch liegen."
+    },
+    {
+      "id": "Light:864",
+      "explanationDe": "Lights Scouts können während Lights Bewegungsphase zwischen diesem Weg und jeder Endor-Außen-Site ziehen. Besetzt Dark den Weg, wird Lights gedruckter Standorttext aufgehoben."
+    },
+    {
+      "id": "Light:866",
+      "explanationDe": "Docking-Bay-Transit von hier kostet Light 2 Force. Dark zahlt 1 Force; mit einem anwesenden eigenen Imperial ist Darks Transit kostenlos."
+    },
+    {
+      "id": "Light:867",
+      "explanationDe": "Lights Sternjäger landen hier kostenlos. Lights Droiden und Rebels der Endor-Edition kosten hier 1 Force weniger. Besetzt Dark die Site, wird Lights Standorttext aufgehoben."
+    },
+    {
+      "id": "Dark:383",
+      "explanationDe": "Besetzt Dark Carida, darf Dark einmal in der eigenen Kontrollphase 1 Force verlieren und einen Trooper aus Lost auf die Hand zurückholen. Light hat hier Drain −1; ohne Besetzung Caridas verlieren alle eigenen Trooper 1 Forfeit."
+    },
+    {
+      "id": "Dark:842",
+      "explanationDe": "Kontrolliert Dark das System, gibt jedes eigene Schiff dort +1 Gesamt-Power in Schlachten an Endor-Sites. Light hat ohne eigene Ewoks auf Endor Drain −1. Lights Schiffe kosten beim Deployen oder Bewegen zum System 1 zusätzliche Force."
+    },
+    {
+      "id": "Dark:850",
+      "explanationDe": "Darks Aliens deployen hier für 1 Force weniger, Yuzzum für 2 weniger. Mit einem eigenen anwesenden Yuzzum hat Dark Drain +1. Lights Seite enthält keinen Zusatztext."
+    },
+    {
+      "id": "Dark:851",
+      "explanationDe": "In Darks Bewegungsphase darf Dark zwischen Back Door und Bunker ziehen. Light darf diese Verbindung in der eigenen Bewegungsphase nur bei Kontrolle der Back Door benutzen."
+    },
+    {
+      "id": "Dark:853",
+      "explanationDe": "Dark darf einmal im Spiel Endor Shield aus Reserve deployen und danach mischen. Light darf sich nur von Back Door aus hierher bewegen. Solange Light den Bunker kontrolliert, ist Endor Shield ausgesetzt."
+    },
+    {
+      "id": "Dark:856",
+      "explanationDe": "Darks Yuzzum erhalten hier Power +1. Mit einem anwesenden eigenen Imperial hat Dark Drain +1. Lights Ewoks kosten hier 1 Force mehr; ein eigener anwesender Ewok gibt Light Drain +1."
+    },
+    {
+      "id": "Dark:857",
+      "explanationDe": "Dense Forest lässt für beide Seiten nur Speeder Bikes, AT-STs, Ewok Gliders und Kreaturenfahrzeuge als Fahrzeuge zu. Andere Fahrzeuge und alle Schiffe können weder hier deployen noch hierher ziehen."
+    },
+    {
+      "id": "Dark:859",
+      "explanationDe": "Schiffe und Fahrzeuge sind im Ewok Village ausgeschlossen. Dark hat Drain +1, wenn kein Ewok auf Endor ist. Light hat Drain +1, wenn ein eigener Ewok hier anwesend ist."
+    },
+    {
+      "id": "Dark:861",
+      "explanationDe": "Beide Seiten erhalten für ihre Fahrzeuge hier Power +1. Zusätzlich hat Dark hier Drain +1."
+    },
+    {
+      "id": "Dark:862",
+      "explanationDe": "Das Wegziehen von Charakteren verlangt eine zusätzliche Landspeed. Darks Yuzzum und Scouts sowie Lights Ewoks und Scouts sind ausgenommen. Bis zu drei Great Forest sind erlaubt."
+    },
+    {
+      "id": "Dark:865",
+      "explanationDe": "Darks Transit von dieser Docking Bay kostet 1 Force und ist mit eigenem anwesendem Imperial kostenlos. Lights Transit von hier kostet 7 Force; Transit hierher verlangt 9 zusätzliche Force."
+    },
+    {
+      "id": "Light:5838",
+      "explanationDe": "Startet mit Endor und Rebel Landing Site. Vor dem Flip verursacht jeder eigene Endor-Drain höchstens 1 Force Verlust; einmal pro Deployphase sind Bunker oder Epic Event für 2 Force aus Reserve auf die Hand suchbar. Der Bunker muss zerstört sein oder Light in der eigenen Bewegungsphase drei Außen-Sites mit je zwei Rebel Scouts kontrollieren. Danach sind Drains mit Rebel Scout gegen gegnerische Änderung und Aufhebung außer React geschützt; Rebel Scouts haben Attrition-Immunität <4. Einmal pro Drawphase ist ein Rebel Scout mit Ability <3 rückholbar, Epic-Event-Destiny sind +2. Ohne zerstörten Bunker wird zurückgedreht, wenn der Gegner in seiner Bewegungsphase Endor oder drei Außen-Sites kontrolliert. Zerstörung Endors entfernt das Objective aus dem Spiel.",
+      "faceExplanationsDe": {
+        "front": "Rebel Strike Team startet mit Endor und Rebel Landing Site. Jeder eigene Endor-Drain verursacht höchstens 1 Force Verlust. Einmal pro eigener Deployphase für 2 Force Bunker oder Deactivate The Shield Generator aus Reserve auf die Hand nehmen und mischen. Flip bei zerstörtem Bunker oder Kontrolle von drei Endor-Außen-Sites mit je zwei Rebel Scouts während der eigenen Bewegungsphase. Bei zerstörtem Endor aus dem Spiel nehmen.",
+        "back": "Garrison Destroyed schützt eigene Endor-Site-Drains mit Rebel Scout gegen gegnerische Änderung und Aufhebung außer React. Rebel Scouts sind immun gegen Attrition <4. Einmal pro eigener Drawphase einen Rebel Scout mit Ability <3 bergen. Jede eigene Epic-Event-Destiny ist +2. Solange Bunker nicht zerstört ist, zurückdrehen, wenn der Gegner in seiner Bewegungsphase Endor oder drei Endor-Außen-Sites kontrolliert. Bei zerstörtem Endor aus dem Spiel nehmen."
+      }
+    },
+    {
+      "id": "Dark:6281",
+      "explanationDe": "Startet mit Endor, Bunker und Landing Platform. Einmal pro eigener Kontrollphase ist Ominous Rumors oder Establish Secret Base aus Reserve auf die Hand suchbar. Sind beide auf dem Tisch, wird auf Imperial Outpost gedreht. Endor-Drains mit eigenem Biker Scout oder pilotiertem AT-ST sind dann gegen gegnerische Änderung oder Aufhebung außer React geschützt. Der Gegner zieht höchstens eine Battle Destiny je Schlacht; AT-STs haben Attrition-Immunität <3. Einmal pro eigener Drawphase ist ein Biker Scout rückholbar. Fehlt einer der beiden Effects, wird zurückgedreht. Ein zerstörter Endor-Ort entfernt das Objective aus dem Spiel.",
+      "faceExplanationsDe": {
+        "front": "Endor Operations startet mit Endor, Bunker und Landing Platform. Einmal pro eigener Kontrollphase Ominous Rumors oder Establish Secret Base aus Reserve auf die Hand nehmen und mischen. Flip, sobald beide Effects auf dem Tisch sind. Wird ein Endor-Ort zerstört, das Objective aus dem Spiel nehmen.",
+        "back": "Imperial Outpost schützt eigene Endor-Site-Drains mit Biker Scout oder pilotiertem AT-ST gegen gegnerische Änderung und Aufhebung außer React. Der Gegner zieht höchstens eine Battle Destiny je Schlacht. Eigene AT-STs sind immun gegen Attrition <3. Einmal pro eigener Drawphase einen Biker Scout bergen. Zurückdrehen, wenn einer der beiden Aufbau-Effects fehlt. Bei zerstörtem Endor-Ort aus dem Spiel nehmen."
+      }
+    },
+    {
+      "id": "Light:646",
+      "explanationDe": "Deployt auf Bunker. Einmal pro eigener Kontrollphase kann bei Kontrolle mit einem Rebel ein Sprengversuch erfolgen: zwei Destiny plus 3 je Explosive Charge. Nur ein Gesamtwert über 12 gelingt. Eigene Charaktere dürfen vorher kostenlos zur Back Door entkommen. Anschließend werden Bunker und eine vorhandene Landing Platform zerstört, deren verbleibende Karten gehen verloren, Dark verliert 8 Force und das Epic Event geht verloren. Sergeant Junkin, Major Hewex, Throw Me Another Charge und Garrison Destroyed verändern den jeweiligen Gesamtwert beziehungsweise die Ziehungen."
+    },
+    {
+      "id": "Dark:124",
+      "explanationDe": "Deployt auf Carida. Mit einem eigenen Biker Scout pilotierte Speeder Bikes erhalten Power und Forfeit +1. Nach der Bewegung eines gegnerischen Charakters oder Fahrzeugs vom selben Ort darf ein solches Bike kostenlos innerhalb seiner Reichweite folgen. Aratech ist bei eigener Besetzung Caridas gegen Alter immun."
+    },
+    {
+      "id": "Dark:803",
+      "explanationDe": "Deployt auf einer Innen-Site mit Scomp-Link. Bei eigener Besetzung erlaubt Early Warning Network einmal pro Schlacht einen nicht einzigartigen imperialen Starship-React aus Reserve zum verwandten System; ein Sternjäger ist dabei kostenlos. Der Reserve Deck wird anschließend gemischt. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:885",
+      "explanationDe": "Deployt auf Endor, wenn eigene Biker Scouts oder AT-STs drei Endor-Sites kontrollieren. Der Drain am System steigt um 1 je solcher kontrollierter Site, höchstens um 3. Kontrolliert der Gegner das System, geht der Effect in Used. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:1830",
+      "explanationDe": "Kostet 2 Force und deployt auf Endor, wenn der Gegner keine Endor-Site kontrolliert. Wähle in der Kontrollphase bis zu X andere Battleground-Systeme für Drain +2; X entspricht den eigenen besetzten Endor-Sites. Bei gegnerischer Kontrolle von drei Endor-Sites wird der Effect aufgehoben. Colonel Dyer am Bunker oder einer Endor-Battleground-Site verhindert diese und andere Aufhebungen. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:2202",
+      "explanationDe": "Deployt auf einem Ort und erhöht dort die eigene Force-Erzeugung um 1. Wird die gegnerische geheime Hidden Base erfolgreich sondiert, verliert der Gegner 15 minus die Zahl der Systeme auf dem Tisch an Force. An Orten mit einer eigenen Probe-Karte entsteht für dich kein Battle Damage; Attrition bleibt bestehen. Immun gegen Alter."
+    },
+    {
+      "id": "Light:573",
+      "explanationDe": "Deployt auf Leia, wenn That’s One auf dem Tisch ist. I Know wird zum Used Interrupt. Wenn Leia mit Han und Chewie kämpft, darf einmal pro Schlacht vor einer eigenen Waffen- oder Battle-Destiny stattdessen Leias Ability als Wert benutzt werden. Dabei wird keine Reserve-Karte gezogen."
+    },
+    {
+      "id": "Light:2819",
+      "explanationDe": "Kostet 2 Force und deployt an einer Endor-Site mit eigenem Ewok. Wokling bewegt sich wie ein Charakter. Ein eigener anwesender Ewok erzeugt ein zusätzliches Light-Icon. Wokling geht verloren, wenn du dort eine Schlacht initiierst oder der Gegner den Ort kontrolliert."
+    },
+    {
+      "id": "Light:381",
+      "explanationDe": "Used: Nach Beginn einer Schlacht Destiny ziehen und bis zu diesem Wert Force aktivieren. Starting: Ohne eigenes Objective darf eine zum eigenen ursprünglichen Startort verwandte Battleground-Site aus Reserve ausgelegt werden, alternativ bis zu zwei verwandte generische Battleground-Sites. Auch ein konvertierter oder beim Konvertieren gescheiterter Startort bestimmt die Verwandtschaft. Danach geht der Interrupt zurück in Reserve."
+    },
+    {
+      "id": "Dark:480",
+      "explanationDe": "Used: Nach Initiierung einer Schlacht Destiny ziehen und bis zu diesem Wert Force aktivieren. Starting: Ohne eigenes Objective eine verwandte Battleground-Site oder bis zu zwei verwandte generische Battleground-Sites aus Reserve auslegen. Maßgeblich ist der eigene ursprüngliche Startort, selbst nach Konvertierung. Danach geht Combat Readiness zurück in Reserve."
+    }
+  ]
+}

@@ -8,6 +8,8 @@ Der Einzelspieler-Trainer bleibt zunächst eine statische Website. HTML, CSS, Ja
 
 **Eine Datenbank ist für weitere Editionen keine Voraussetzung.** Das erste Veröffentlichungspaket lag bei etwa 403 KiB gzip. Mit sechs spielbaren Editionen werden der erste Spielstart (höchstens 600 KiB gzip), die verzögert geladenen Dagobah-Regeln und -Decks (höchstens 180 KiB) und das gesamte Code-/Datenpaket einschließlich Sammlerlisten und Anleitungen (höchstens 1000 KiB) getrennt geprüft. Editionsbanner haben ein eigenes Budget und laden bei Bedarf. Cloud-City-Karten, Decks und Regeln benötigen zusammen 105.206 Bytes gzip bei Bedarf; die Regeln werden im öffentlichen Paket zu einer Skriptdatei gebündelt. Jabba’s-Palace-Katalog, Decks und gebündelte Regeln benötigen zusätzlich 96.186 Bytes gzip bei Bedarf; die gemeinsame Deckübersicht beträgt 2.940 Bytes gzip. Externe Kartenbilder zählen separat. Die genauen Größen stehen im Buildbericht und in `release.json`; sie sind keine gemessenen Netzwerk- oder Ladezeitwerte.
 
+V3 ergänzt getrennt Special Edition und Endor: acht Formate bis Endor, 1.692 Karten und zusätzliche verzögert geladene Regeln. Der bestehende Start bleibt auf 600 KiB gzip begrenzt. Für das V3-Paket gelten getrennte Grenzen von 1.000 KiB vor Special Edition, 1.200 KiB einschließlich Special Edition und 1.400 KiB einschließlich Endor; Endor selbst bleibt unter 200 KiB und wird nicht beim normalen Spielstart geladen.
+
 Für spätere Editionen:
 
 1. Jede Edition erhält ihren eigenen Katalog, ihre Regeln, Deckdefinitionen und Prüfungen.
@@ -172,3 +174,7 @@ Nur sechs Dateien wurden übertragen. Alle 209 Manifest-Dateien stimmen auf dem 
 Am 20.12.2026 wurde **V3.0.0-preview.13**, Release **5880da44cf7dd325**, aus Implementierungscommit 6ad1a33 veröffentlicht. [Entwurfs-PR #117](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/117) vergrößert die Schlüsselkarten vor den kleineren Kartenrückseiten und ergänzt „Spiel starten“ direkt am ausgewählten Deck, einschließlich eigener Decks. Die bestehenden Startkarten- und Speicherbestätigungen bleiben erhalten.
 
 Alle elf Katalog-/Deck-/Vorbereitungsprüfungen, **1.274 Node-Tests und 20 Browserprüfungen** sind in Push- und PR-CI bestanden; die neuen Funktionen wurden zusätzlich auf der öffentlichen Domain mit vorhandenen Kartenscans geprüft. Nur fünf Dateien wurden übertragen. Alle 210 Manifest-Dateien stimmen auf dem Server überein; 209 zusätzlich über HTTPS. V2.19.3 und seine 84 veröffentlichten Spieldateien bleiben unverändert, alte Hash-Dateien bleiben erhalten. Genau 16 öffentliche Premiere-Drucktexte und keine privaten Prüfdateien. [Sicherung und Prüfbericht](V3_DECK_SELECTION.md#prüfung-und-veröffentlichung).
+
+## Endor in V3 veröffentlicht
+
+Am 20.12.2026 wurde V3.0.0-preview.14 mit Endor, 180 neuen Karten und je acht Themendecks veröffentlicht. Release 113387f0c6ad3f8d: 1.355 Node-Tests, 21 Browserprüfungen und 64 vollständige Testpartien bestanden; 213 Serverdateien und 212 öffentliche Dateien geprüft. V2.19.3 bleibt bytegleich erhalten. [Umfang und Abnahme](ENDOR_V3.md) · [Prüfprotokoll](endor-public-release.json).

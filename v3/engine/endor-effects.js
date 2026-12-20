@@ -6,14 +6,14 @@ const enEffectTable=new Set(['Light:74','Light:211','Light:507','Light:1216','Li
 const enEffectTargets=(side,id)=>enUnits().filter(e=>!e.unavailable&&(!side||e.side===side)&&(!id||e.card.id===id));
 const enEffectTargetsAt=(side,slot,id)=>enEffectTargets(side,id).filter(e=>e.slot===slot);
 const enEffectPresent=(side,slot)=>PremiereLocations.presentCards(state,side,slot);
-const enExterior=slot=>isExteriorPlanetSite(state.locations[slot]);
+const enExterior=slot=>!!state.locations[slot]&&isExteriorPlanetSite(state.locations[slot]);
 const enTurn=()=>state.game.timing.turn;
 function enCondition(card,key){return (card?.enConditions??[]).filter(r=>r.key===key&&r.turn===enTurn());}
 function enSetCondition(card,source,key,value=true){(card.enConditions??=[]).push({key,value,turn:enTurn(),source:V3Battle.ref(source)});}
 function enEffect(side,id){return enEffects(id,side)[0];}
 function enArmed(card){return (card.weapons??[]).some(enLive)||/permanent weapon.*blaster/i.test(card.gametext??'');}
 function enTraining(card,side){const e=enEffect(side,side==='Light'?'Light:507':'Dark:1256');return e&&card.subType===(side==='Light'?'Rebel':'Imperial')&&card.uniquenessLimit!==1&&(card.weapons??[]).some(w=>enLive(w)&&w.uniquenessLimit!==1&&/blaster/i.test(w.name))?e:null;}
-function enLowSites(side){return state.locations.flatMap((loc,slot)=>isSite(loc)&&enBattleground(slot)&&enOccupy(side,slot)&&enUnits().some(e=>e.side===side&&e.slot===slot&&!e.unavailable&&e.card.type==='Character'&&!e.card.undercover&&Number.isFinite(printedBattleDestiny(e.card))&&printedBattleDestiny(e.card)<4)?[slot]:[]);}
+function enLowSites(side){return state.locations.flatMap((loc,slot)=>loc&&isSite(loc)&&enBattleground(slot)&&enOccupy(side,slot)&&enUnits().some(e=>e.side===side&&e.slot===slot&&!e.unavailable&&e.card.type==='Character'&&!e.card.undercover&&Number.isFinite(printedBattleDestiny(e.card))&&printedBattleDestiny(e.card)<4)?[slot]:[]);}
 const enEffectBase={options:hothEffectOptions,settle:settleHothEffect,forfeit:cardForfeitValueAt,immunity:battleImmunity,weapon:hothWeaponDestiny,total:hothBattleDestinyResult,alter:alterTarget,move:hothMovementAllowed,deploy:characterLocationAllowed,craftDeploy:craftDeployCost};
 function enEffectDeployOptions(side,window){
  if(window||state.activeSide!==side||state.phase!==2||battleSession)return [];
@@ -28,6 +28,7 @@ function enEffectDeployOptions(side,window){
    if(card.id==='Dark:2081'&&e.side===enemy&&e.card.type==='Character'&&!isDroid(e.card)&&isSite(state.locations[e.slot])&&enEffectTargets(side).some(s=>enScout(s.card)&&isSite(state.locations[s.slot])&&(s.slot===e.slot||adjacentSites(s.slot,e.slot))))add([e.card.instanceId],e.card.name,{host:e.card});
   }
   state.locations.forEach((loc,site)=>{
+   if(!loc)return;
    if(card.id==='Light:1224'&&(loc.owner??loc.side)===side&&/war room/i.test(loc.name))add([site],loc.name,{site});
    if(card.id==='Dark:423'&&/\bback door$/i.test(enTitle(loc))||card.id==='Dark:1901'&&/\bbunker$/i.test(enTitle(loc)))add([site],loc.name,{site});
    if(card.id==='Dark:124'&&isSystem(loc)&&locationTitle(loc)==='carida')add([site],loc.name,{site});
@@ -67,7 +68,7 @@ enContinuousProviders.push(()=>{
  for(const e of enEffects()){
   const side=enOwner(e.card),enemy=PremiereGame.otherSide(side),id=e.card.id;
   if(['Light:1216','Dark:2193'].includes(id)&&enLowSites(side).length<2)hothCancelEffect(dagoOriginalEffect(e));
-  if(id==='Dark:423'&&state.locations.some((loc,i)=>(/\bback door$|\blanding platform$/i.test(enTitle(loc)))&&enControl(enemy,i)))hothCancelEffect(dagoOriginalEffect(e));
+  if(id==='Dark:423'&&state.locations.some((loc,i)=>loc&&(/\bback door$|\blanding platform$/i.test(enTitle(loc)))&&enControl(enemy,i)))hothCancelEffect(dagoOriginalEffect(e));
   if(id==='Light:2819'&&enControl(enemy,e.site))hothCancelEffect(dagoOriginalEffect(e));
  }
 });

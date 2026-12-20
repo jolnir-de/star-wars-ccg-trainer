@@ -81,3 +81,12 @@ test('Were You Looking For Me counts three Ewoks with C-3PO in the same physical
  h.run("state.light[0].splice(state.light[0].indexOf(threepio),1);carrier.occupants.push({card:threepio,role:'passenger'});battleSession.extraDraws.Light=0;globalThis.o=ccInterruptOptions('Light').find(o=>o.mode==='cc:jp:en:threepioDestiny');o.jpResolve(null,()=>{});");
  assert.equal(h.run('battleSession.extraDraws.Light'),2);
 });
+test('Endor Effect and Interrupt offers skip null, undefined and empty location slots',()=>{
+ const h=harness();h.run("state.locations=[card('Light:858'),null,undefined,,,card(catalog.find(c=>c.side==='Light'&&isSite(c)&&/war room/i.test(c.name)).id)];state.locationOrder=[0,5];state.light=Array.from({length:6},()=>[]);state.dark=Array.from({length:6},()=>[]);state.locationEffects={};state.locationWeapons={};state.tableEffects=[];state.deck=[];state.botDeck=[];globalThis.checked=0;for(const template of catalog.filter(c=>c.set==='8'&&['Effect','Interrupt'].includes(c.type))){state.hand=[];state.botHand=[];const side=template.side;enOwn(side).hand.push(card(template.id));state.activeSide=side;for(const phase of [0,1,2,3,4,5]){state.phase=phase;enEffectDeployOptions(side);ccInterruptOptions(side);checked++;}}",10000);
+ assert.equal(h.run('checked'),72*6);
+ h.run("state.hand=[card('Light:1224')];state.botHand=[];state.activeSide='Light';state.phase=2");
+ assert.equal(h.run("enEffectDeployOptions('Light').map(o=>o.site).join(',')"),'5');
+ h.run("state.hand=[];state.botHand=[card('Dark:2202')];state.activeSide='Dark'");
+ assert.equal(h.run("enEffectDeployOptions('Dark').map(o=>o.site).join(',')"),'0,5');
+ assert.equal(h.run('enExterior(1)||enExterior(2)||enExterior(3)'),false);
+});

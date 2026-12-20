@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceFingerprint": "58af8bfbdc37b77768e4f734315e3fc430d3ec6024669695d91268f50950f533",
+  "sourceFingerprint": "8a1603562b05bb313c4317a645a683d87bf7780ed209e83e924ef17b964ae83f",
   "baselineCommit": "2094cdf430b34b59c8c35d983110e07f3ce73850",
   "method": "Acht Handkarten, festes 6-Force-Budget, keine gegnerischen Karten; legale Ausspielkandidaten am eigenen Startort einschließlich gemeinsamer Schiff/Pilot-Optionen. Keine vollständige Zug-Simulation.",
   "seedFormula": "1..64 × 7919 für Auswahl; 65..128 × 7919 zur getrennten Prüfung; Start-Tiebreak 0.5",

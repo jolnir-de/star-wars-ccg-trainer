@@ -264,7 +264,7 @@ function resolveForceDrain(side,i,bonus){
 }
 function beginForceLoss(payer,amount,terms){
  const input=amount;
- if(terms.reason!=='reegesk')amount=forceLossAfterDoomed(payer,amount);
+ if(terms.reason!=='reegesk'&&!terms.unmodifiable)amount=forceLossAfterDoomed(payer,amount);
  const loss=capForceLoss(payer,amount);
  const finish=(finalLoss=loss,rows=[])=>{
   if(terms.reason==='drain'){
@@ -531,9 +531,9 @@ function startingLocationChoices(deck){
  });
 }
 
-const latestCardRulesVersion=37;
+const latestCardRulesVersion=38;
 const hothEnabled=()=>typeof HothRules!=='undefined'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=HothRules.VERSION&&
- (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'].includes(currentGame().playFormat));
+ (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'].includes(currentGame().playFormat));
 const latestBotStrategyVersion=5;
 const usesBotPlanner=version=>[2,3,4,latestBotStrategyVersion].includes(version);
 const playerSide=()=>currentGame()?.playerSide??'Light';
@@ -553,7 +553,7 @@ function start(seed=Math.floor(Math.random()*4294967296),autoChoose=true,trainin
  const game=PremiereGame.actionState(++nextGameId,seed);
  game.publicHistory=[];
  game.starterDecks=decks;
- game.cardRulesVersion=cardRulesVersion??(playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'?37:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'?36:35);
+ game.cardRulesVersion=cardRulesVersion??(playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'?38:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'?37:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'?36:35);
  game.playFormat=playFormat;
  game.botStrategyVersion=botStrategyVersion;
  if(botStrategyVersion>=3)game.botPlayStyle=botPlayStyle;
@@ -8299,6 +8299,7 @@ function resolveResponsePass(side){
  if(frame.kind==='extinguishAbility'){resolveAnhResponse(frame,PremiereGame.responseWindow(game));return true;}
  if(typeof dagobahEnabled==='function'&&dagobahEnabled()&&frame.kind.startsWith('dagobah')){frame.finish?.(frame);return true;}
  if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&frame.kind.startsWith('cloudCity')){frame.finish?.(frame);return true;}
+ if(typeof ds2Enabled==='function'&&ds2Enabled()&&frame.kind.startsWith('ds2')){frame.finish?.(frame);return true;}
  if(frame.kind==='beforeBattleDestiny'){battleDestiny(frame.side,false);return true;}
  if(frame.kind==='justFired'){frame.finish();return true;}
  if(frame.kind==='poisonStinger'){settlePoisonStinger(frame);return true;}

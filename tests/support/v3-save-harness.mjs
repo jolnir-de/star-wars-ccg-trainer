@@ -8,9 +8,9 @@ const html=readFileSync(new URL('v3.html',root),'utf8');
 const inline=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/load\(\);\s*$/,'');
 const scripts=['data','game','battle','drain-explanation','combat-explanation','cost-explanation','battle-experience','units','locations','card-rules','weapons','bot','learning','session']
  .map(name=>readFileSync(new URL('v3/engine/'+(['drain-explanation','combat-explanation','cost-explanation','battle-experience'].includes(name)?name:'premiere-'+name)+'.js',root),'utf8'));
-const files=Object.fromEntries(['premiere','premiere-starter-decks','premiere-themed-decks','premiere-supplemental-cards','play-format-decks','a-new-hope','hoth','hoth-decks','dagobah','dagobah-decks','cloud-city','cloud-city-decks','jabbas-palace','jabbas-palace-decks','special-edition','special-edition-decks','endor','endor-decks']
+const files=Object.fromEntries(['premiere','premiere-starter-decks','premiere-themed-decks','premiere-supplemental-cards','play-format-decks','a-new-hope','hoth','hoth-decks','dagobah','dagobah-decks','cloud-city','cloud-city-decks','jabbas-palace','jabbas-palace-decks','special-edition','special-edition-decks','endor','endor-decks','death-star-ii','death-star-ii-decks']
  .map(name=>['v3/data/'+name+'.json',JSON.parse(readFileSync(new URL('v3/data/'+name+'.json',root),'utf8'))]));
-const cards=[...data.readCatalog(files['v3/data/premiere.json']),...data.readCatalog(files['v3/data/a-new-hope.json'],'2'),...data.readCatalog(files['v3/data/hoth.json'],'3'),...data.readCatalog(files['v3/data/dagobah.json'],'4'),...data.readCatalog(files['v3/data/cloud-city.json'],'5'),...data.readCatalog(files['v3/data/jabbas-palace.json'],'6'),...data.readCatalog(files['v3/data/special-edition.json'],'7'),...data.readCatalog(files['v3/data/endor.json'],'8')];
+const cards=[...data.readCatalog(files['v3/data/premiere.json']),...data.readCatalog(files['v3/data/a-new-hope.json'],'2'),...data.readCatalog(files['v3/data/hoth.json'],'3'),...data.readCatalog(files['v3/data/dagobah.json'],'4'),...data.readCatalog(files['v3/data/cloud-city.json'],'5'),...data.readCatalog(files['v3/data/jabbas-palace.json'],'6'),...data.readCatalog(files['v3/data/special-edition.json'],'7'),...data.readCatalog(files['v3/data/endor.json'],'8'),...data.readCatalog(files['v3/data/death-star-ii.json'],'9')];
 
 function definitions(spec){
  const ids=[...spec.setup.matchAll(/['"]((?:Light|Dark):\d+)['"]/g)].map(match=>match[1]);
@@ -44,18 +44,25 @@ export async function savedPosition(spec,value){
  if(spec.format?.startsWith('premiere-a-new-hope-hoth-dagobah-cloud-city'))for(const name of ["rules","card-rules","session","space","sabacc","captives","devices","freezing","locations","weather-vane","units","weapons","effects","abilities","reacts","interrupts","battle","duels","storage","timing","layout","support","captive-battle","reactions","answers","information","drains","nabrun","limits","bot"])run(readFileSync(new URL('v3/engine/cloud-city-'+name+'.js',root),'utf8'));
  if(spec.format?.startsWith('premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace'))for(const name of ["rules","card-rules","session","layout","units","abilities","locations","creatures","weapons","devices","effects","sabacc","interrupts","battle","captives","storage","support","reacts","vehicles","timing","combinations","answers","droids","numbers","attacks","personas","choices","mindscan","bot"])run(readFileSync(new URL('v3/engine/jabbas-palace-'+name+'.js',root),'utf8'));
  if(spec.format?.includes('-special-edition'))for(const name of ['rules','session','traits','layout','objectives','objective-abilities','objective-training','objective-probing','weapons','operatives','craft','squadrons','characters','character-actions','devices','locations','location-actions','effects','effect-modifiers','destiny','storage','creatures','reacts','interrupts','battle-interrupts','retrieval','interrupt-actions','battle-actions','character-support','character-combinations','effect-abilities','death-star','immediate','effect-events','location-support','craft-support','character-clauses','interrupt-support','effect-policies'])run(readFileSync(new URL('v3/engine/special-edition-'+name+'.js',root),'utf8'));
- if(spec.format?.endsWith('-endor'))for(const name of ['rules','session','units','unit-clauses','training','effects','locations','objectives','epic','effect-interrupts','effect-support','effect-reactions','complex-effects','reacts','extra-interrupts','unit-final'])run(readFileSync(new URL('v3/engine/endor-'+name+'.js',root),'utf8'));
+ if(spec.format?.includes('-endor'))for(const name of ['rules','session','units','unit-clauses','training','effects','locations','objectives','epic','effect-interrupts','effect-support','effect-reactions','complex-effects','reacts','extra-interrupts','unit-final'])run(readFileSync(new URL('v3/engine/endor-'+name+'.js',root),'utf8'));
  run(readFileSync(new URL('v3/assets/drain-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/combat-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/cost-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/battle-experience.js',root),'utf8'));
  for(const name of ['deck-library','session-storage','study','courses','performance'])run(readFileSync(new URL('v3/assets/'+name+'.js',root),'utf8'));
  run(inline);
  if(value){storage.clear();storage.set(run('saveKey'),value)}
  await run('load()');
- if(spec.format?.startsWith('premiere-a-new-hope-hoth')){run('loadHothScript=async()=>{}');await run(spec.format?.endsWith('-endor')?'ensureEndorFormat()':spec.format?.endsWith('-special-edition')?'ensureSpecialEditionFormat()':spec.format==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace'?'ensureJabbasPalaceFormat()':spec.format==='premiere-a-new-hope-hoth-dagobah-cloud-city'?'ensureCloudCityFormat()':spec.format==='premiere-a-new-hope-hoth-dagobah'?'ensureDagobahFormat()':'ensureHothFormat()');}
+ if(spec.format?.endsWith('-death-star-ii'))for(const name of ["rules","session","characters","fleet","locations","orders","objectives","epic","training","effects"])run(readFileSync(new URL('v3/engine/death-star-ii-'+name+'.js',root),'utf8'));
+ if(spec.format?.startsWith('premiere-a-new-hope-hoth')){run('loadHothScript=async()=>{}');await run(spec.format?.endsWith('-death-star-ii')?'ensureDeathStarIIFormat()':spec.format?.endsWith('-endor')?'ensureEndorFormat()':spec.format?.endsWith('-special-edition')?'ensureSpecialEditionFormat()':spec.format==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace'?'ensureJabbasPalaceFormat()':spec.format==='premiere-a-new-hope-hoth-dagobah-cloud-city'?'ensureCloudCityFormat()':spec.format==='premiere-a-new-hope-hoth-dagobah'?'ensureDagobahFormat()':'ensureHothFormat()');}
  // Only the starting position is arranged. No pending window, response, legal-action,
  // save, import, or replay handler is replaced: these are exercised by real commands.
  run(`const qaAllInstances=new Map();const qaFinishSetup=finishSetup;finishSetup=function(){
   const result=qaFinishSetup();if(!result)return result;
-  const game=state.game,pool=[...state.locations.filter(Boolean),...PremiereGame.sides.flatMap(side=>{const z=PremiereGame.zones(state,side);return [...z.deck,...z.hand,...z.force,...z.used,...z.lost]})];
+  const game=state.game,pool=[],qaSetupSeen=new Set();
+  function qaCollectSetupCards(value,key){
+   if(key==='starterDecks'||!value||typeof value!=='object'||qaSetupSeen.has(value))return;
+   qaSetupSeen.add(value);if(value.instanceId&&value.id&&value.type)pool.push(value);
+   for(const [name,item]of Object.entries(value))qaCollectSetupCards(item,name);
+  }
+  qaCollectSetupCards(state);
   qaAllInstances.clear();for(const card of pool)qaAllInstances.set(card.instanceId,card.id);
   if(game.lesson)return result;
   state=PremiereGame.createState(game,pool.filter(c=>c.owner==='Light'),pool.filter(c=>c.owner==='Dark'),[],[],${JSON.stringify(spec.active??'Light')});
@@ -89,7 +96,7 @@ export async function savedPosition(spec,value){
  const definition=definitions(spec),rules=spec.rulesVersion??35;
  if(!value){
   run(`const qaFormat=${JSON.stringify(spec.format??'premiere-a-new-hope')};selectPlayFormat(qaFormat);const qaDefinition=${JSON.stringify(definition)};
-   const qaDecks=readStarterDecks(qaDefinition,[...catalog,...aNewHopeCatalog,...(hothCatalog??[]),...(dagobahCatalog??[]),...(cloudCityCatalog??[]),...(jabbasPalaceCatalog??[])],{format:qaFormat,cardRulesVersion:${rules}});
+   const qaDecks=readStarterDecks(qaDefinition,[...catalog,...aNewHopeCatalog,...(hothCatalog??[]),...(dagobahCatalog??[]),...(cloudCityCatalog??[]),...(jabbasPalaceCatalog??[]),...(specialEditionCatalog??[]),...(endorCatalog??[]),...(deathStarIICatalog??[])],{format:qaFormat,cardRulesVersion:${rules}});
    beginSavedScenario(7001,false,qaDecks,${rules},${spec.botVersion??2},undefined,${JSON.stringify(spec.player??'Light')},'balanced',qaFormat);
    activateSave({version:saveVersion,seed:7001,cardRevision:REVISION,...(qaFormat===premiereFormat?{}:{expansionRevision:REVISION}),cardRulesVersion:${rules},botStrategyVersion:${spec.botVersion??2},...(${spec.botVersion??2}>=3?{botPlayStyle:'balanced'}:{}),playerSide:${JSON.stringify(spec.player??'Light')},trainingBattle:false,decks:qaDefinition,commands:[],playFormat:qaFormat});
    const qaStart=legalActions(null,playerSide()).find(action=>action.kind==='chooseStart');dispatchUI(qaStart);dispatchUI(legalActions(null,playerSide()).find(action=>action.kind==='beginGame'));launchOpen=false;presentGame();`);

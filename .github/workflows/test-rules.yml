@@ -27,6 +27,8 @@ jobs:
           node scripts/build-deck-overview.mjs --check
           node scripts/build-v3-deck-overview.mjs --check
           node scripts/prepare-special-edition.mjs --check
+          node scripts/check-death-star-ii.mjs
+          node scripts/death-star-ii-matches.mjs --check
           node scripts/check-endor.mjs
           node scripts/endor-matches.mjs --check
           node scripts/special-edition-matches.mjs --check

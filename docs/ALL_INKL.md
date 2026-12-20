@@ -8,7 +8,7 @@ Der Einzelspieler-Trainer bleibt zunächst eine statische Website. HTML, CSS, Ja
 
 **Eine Datenbank ist für weitere Editionen keine Voraussetzung.** Das erste Veröffentlichungspaket lag bei etwa 403 KiB gzip. Mit sechs spielbaren Editionen werden der erste Spielstart (höchstens 600 KiB gzip), die verzögert geladenen Dagobah-Regeln und -Decks (höchstens 180 KiB) und das gesamte Code-/Datenpaket einschließlich Sammlerlisten und Anleitungen (höchstens 1000 KiB) getrennt geprüft. Editionsbanner haben ein eigenes Budget und laden bei Bedarf. Cloud-City-Karten, Decks und Regeln benötigen zusammen 105.206 Bytes gzip bei Bedarf; die Regeln werden im öffentlichen Paket zu einer Skriptdatei gebündelt. Jabba’s-Palace-Katalog, Decks und gebündelte Regeln benötigen zusätzlich 96.186 Bytes gzip bei Bedarf; die gemeinsame Deckübersicht beträgt 2.940 Bytes gzip. Externe Kartenbilder zählen separat. Die genauen Größen stehen im Buildbericht und in `release.json`; sie sind keine gemessenen Netzwerk- oder Ladezeitwerte.
 
-V3 ergänzt getrennt Special Edition und Endor: acht Formate bis Endor, 1.692 Karten und zusätzliche verzögert geladene Regeln. Der bestehende Start bleibt auf 600 KiB gzip begrenzt. Für das V3-Paket gelten getrennte Grenzen von 1.000 KiB vor Special Edition, 1.200 KiB einschließlich Special Edition und 1.400 KiB einschließlich Endor; Endor selbst bleibt unter 200 KiB und wird nicht beim normalen Spielstart geladen.
+V3 ergänzt getrennt Special Edition, Endor und Death Star II: neun Formate bis Death Star II, 1.874 Karten und zusätzliche verzögert geladene Regeln. Der bestehende Start bleibt auf 600 KiB gzip begrenzt. Für das V3-Paket gelten getrennte Grenzen von 1.000 KiB vor Special Edition, 1.200 KiB einschließlich Special Edition und 1.400 KiB einschließlich Endor und 1.600 KiB einschließlich Death Star II; die jeweiligen Editionspakete bleiben unter 200 KiB und wird nicht beim normalen Spielstart geladen.
 
 Für spätere Editionen:
 
@@ -33,7 +33,15 @@ node scripts/import_premiere.mjs --edition hoth --check
 node scripts/import_premiere.mjs --edition dagobah --check
 node scripts/import_premiere.mjs --edition cloud-city --check
 node scripts/import_premiere.mjs --edition jabbas-palace --check
+node scripts/import-collectors.mjs --check
 node scripts/build-deck-overview.mjs --check
+node scripts/build-v3-deck-overview.mjs --check
+node scripts/prepare-special-edition.mjs --check
+node scripts/check-endor.mjs
+node scripts/check-death-star-ii.mjs
+node scripts/special-edition-matches.mjs --check
+node scripts/endor-matches.mjs --check
+node scripts/death-star-ii-matches.mjs --check
 node --test
 npm run test:browser
 node scripts/build-web.mjs --output dist/all-inkl-release
@@ -178,3 +186,11 @@ Alle elf Katalog-/Deck-/Vorbereitungsprüfungen, **1.274 Node-Tests und 20 Brows
 ## Endor in V3 veröffentlicht
 
 Am 20.12.2026 wurde V3.0.0-preview.14 mit Endor, 180 neuen Karten und je acht Themendecks veröffentlicht. Release 113387f0c6ad3f8d: 1.355 Node-Tests, 21 Browserprüfungen und 64 vollständige Testpartien bestanden; 213 Serverdateien und 212 öffentliche Dateien geprüft. V2.19.3 bleibt bytegleich erhalten. [Umfang und Abnahme](ENDOR_V3.md) · [Prüfprotokoll](endor-public-release.json).
+
+## Death-Star-II-Veröffentlichung in V3
+
+Am 20.12.2026 wurde **V3.0.0-preview.15**, Release **dbd306d2c41660bb**, aus dem geprüften Implementierungsstand `d6d14fb` auf www.starwarsccg.de veröffentlicht. [Draft-PR #119](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/119) richtet sich gegen den bisherigen Endor-Entwicklungsbranch. Main wurde nicht verändert; es gab keinen Force-Push und keinen automatischen Merge.
+
+Bestanden sind zwölf Katalogprüfungen, 1.456 Node-Tests, 22 Browserprüfungen, 12.288 Starthände und 72 vollständige Partien, darunter acht DSII-Partien mit allen 16 neuen Decks. Das hashgeprüfte CI-Paket stimmt mit dem lokalen Buildergebnis überein. Nach einer privaten Sicherung mit Modus 600 wurden 18 Dateien einschließlich Manifest übertragen, Assets vor HTML und Manifest zuletzt. Alle 216 Release-Dateien sind serverseitig bestätigt; 215 öffentliche Dateien, 13 Seiten und drei Weiterleitungen wurden geprüft.
+
+Die öffentliche Browserabnahme bestätigt beide Spielseiten, acht Decks je Seite, Objective-Popups und identisches Fortsetzen nach Neuladen. Die 84 V2-Spieldateien wurden nicht übertragen; alle 116 V2-Quell- und 84 veröffentlichten Hashes bleiben erhalten. Genau 16 Premiere-Drucktexte sind öffentlich, die übrigen 308 bleiben privat. Das optionale DSII-Paket umfasst 103.714 Bytes gzip; der normale Start lädt dessen Regeln und Katalog nicht. [Prüfbericht](death-star-ii-public-release.json).

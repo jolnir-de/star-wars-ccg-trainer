@@ -7,7 +7,7 @@ import {playBotMatch} from '../tests/support/v3-bot-match.mjs';
 if(isMainThread&&!process.argv.includes('--check'))mkdirSync(new URL('../dist/',import.meta.url),{recursive:true});
 const payload=JSON.parse(readFileSync(new URL('../v3/data/special-edition-decks.json',import.meta.url),'utf8'));
 const reportPath=new URL('../docs/special-edition-matches.json',import.meta.url);
-const sourceFiles=['v3/engine/','v3/data/'].flatMap(dir=>readdirSync(new URL('../'+dir,import.meta.url)).filter(n=>/\.(?:js|json)$/.test(n)&&!/^endor(?:-|\.)/.test(n)).map(n=>dir+n)).concat(['tests/support/v3-bot-match.mjs','tests/support/special-edition-harness.mjs','scripts/special-edition-matches.mjs']).sort();
+const sourceFiles=['v3/engine/','v3/data/'].flatMap(dir=>readdirSync(new URL('../'+dir,import.meta.url)).filter(n=>/\.(?:js|json)$/.test(n)&&!/^(?:endor|death-star-ii)(?:-|\.)/.test(n)).map(n=>dir+n)).concat(['tests/support/v3-bot-match.mjs','tests/support/special-edition-harness.mjs','scripts/special-edition-matches.mjs']).sort();
 function fingerprint(){return createHash('sha256').update(sourceFiles.map(p=>p+':'+createHash('sha256').update(readFileSync(new URL('../'+p,import.meta.url),'utf8').replaceAll('\r\n','\n')).digest('hex')).join('\n')).digest('hex');}
 if(isMainThread&&process.argv.includes('--check')){const report=JSON.parse(readFileSync(reportPath,'utf8'));assert.equal(report.sourceFingerprint,fingerprint());assert.equal(report.matches.length,8);assert.ok(report.matches.every(m=>m.winner&&m.cards===120));assert.equal(new Set(report.matches.map(m=>m.light)).size,8);assert.equal(new Set(report.matches.map(m=>m.dark)).size,8);console.log('8 vollständige SE-Partien mit allen 16 Decks und aktueller Quell-Prüfsumme bestätigt.');}
 else if(!isMainThread){

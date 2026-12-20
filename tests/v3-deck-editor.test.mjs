@@ -5,11 +5,11 @@ import model from '../v3/assets/deck-library.js';
 import data from '../v3/engine/premiere-data.js';
 import {savedPosition} from './support/v3-save-harness.mjs';
 const read=name=>JSON.parse(readFileSync(new URL('../v3/data/'+name+'.json',import.meta.url)));
-const names=['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition','endor'];
+const names=['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition','endor','death-star-ii'];
 const catalogs=names.map((name,i)=>data.readCatalog(read(name),String(i+1))),starter=read('premiere-starter-decks'),themes=read('premiere-themed-decks');
 const id='custom-abcdefghijklmnopqrst';
 const record=(side='Light',format='premiere',definition=starter.decks[side])=>({id,name:'Mein Deck',side,format,cards:structuredClone(definition.cards),startingLocations:structuredClone(definition.startingLocations)});
-const context=(format,catalog,opposite)=>({catalog,opposite,readDecks:data.readStarterDecks,rules:37});
+const context=(format,catalog,opposite)=>({catalog,opposite,readDecks:data.readStarterDecks,rules:38});
 const spec={name:'editor match',format:'premiere',botVersion:5,phase:2,setup:"locations(['Light:2447']);"};
 
 test('deck interchange stores only canonical identifiers/counts and never carries arbitrary card texts',()=>{
@@ -20,7 +20,7 @@ test('deck interchange stores only canonical identifiers/counts and never carrie
  assert.throws(()=>model.parse(JSON.stringify({schema:1,decks:[record(),record()]})),/Deckkennung/);
 });
 
-test('all eight formats and both sides can become legal custom decks through the existing validator',()=>{
+test('all nine formats and both sides can become legal custom decks through the existing validator',()=>{
  assert.deepEqual([...model.formats].sort(),Object.keys(data.PLAY_FORMATS).sort());
  for(const [index,name]of names.entries()){
   const format=model.formats[index],pool=catalogs.slice(0,index+1).flat(),variants=read(index<2?'play-format-decks':name+'-decks');
@@ -38,7 +38,7 @@ test('invalid sizes, unreleased sets, missing starts and Objective prerequisites
  assert.equal(model.validate({...base,cards:base.cards.map((e,i)=>i?e:{...e,count:e.count+1})},ctx).valid,false);
  assert.equal(model.validate({...base,startingLocations:[]},ctx).valid,false);
  assert.equal(model.validate({...base,cards:[{id:'Light:999999',count:60}],startingLocations:[]},ctx).valid,false);
- const seFormat=model.formats.at(-2),pool=catalogs.flat(),choices=data.readFormatDeckChoices(seFormat,starter,themes,read('special-edition-decks'),pool);
+ const seFormat=model.formats.find(f=>f.endsWith('-special-edition')),pool=catalogs.flat(),choices=data.readFormatDeckChoices(seFormat,starter,themes,read('special-edition-decks'),pool);
  const choice=choices.dark.find(c=>c.definition.cards.some(e=>e.id==='Dark:6361')),objective=record('Dark',seFormat,choice.definition);
  assert.equal(model.validate(objective,context(seFormat,pool,choices.light[0].definition)).valid,true);
  const missing=pool.find(c=>c.name.replace(/^•+/,'').toLowerCase()==='visage of the emperor');assert.ok(missing);

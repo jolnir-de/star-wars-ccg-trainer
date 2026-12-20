@@ -1,0 +1,4 @@
+import {readFileSync,existsSync} from 'node:fs';
+import {harness as baseHarness} from './endor-harness.mjs';
+export const modules=["rules","session","characters","fleet","locations","orders","objectives","epic","training","effects"];
+export function harness(){const h=baseHarness(),url=p=>new URL('../../'+p,import.meta.url),read=p=>readFileSync(url(p),'utf8');h.set('ds2Payload',JSON.parse(read('v3/data/death-star-ii.json')));h.run("catalog.push(...PremiereData.readCatalog(ds2Payload,'9'));state.game.cardRulesVersion=38;state.game.playFormat='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii';");for(const n of modules)if(existsSync(url('v3/engine/death-star-ii-'+n+'.js')))h.run(read('v3/engine/death-star-ii-'+n+'.js'));h.run('ds2Catalog=catalog;enCatalog=catalog;seCatalog=catalog;DeathStarIIRules.registerCards(catalog);');return h;}

@@ -1,5 +1,5 @@
 'use strict';
-const jpEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=34&&[JabbasPalaceRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'].includes(currentGame()?.playFormat);
+const jpEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=34&&[JabbasPalaceRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'].includes(currentGame()?.playFormat);
 const jpTitle=JabbasPalaceRules.title,jpPalace=JabbasPalaceRules.palace,jpDesert=JabbasPalaceRules.desert,jpSpecies=JabbasPalaceRules.species;
 const jpLive=card=>ccText(card),jpOwn=ccOwn,jpUnits=ccUnits,jpEntry=ccEntry,jpAt=ccAt,jpControl=ccControl;
 const jpAll=(side,id)=>jpUnits().filter(e=>!e.unavailable&&(!side||e.side===side)&&(!id||e.card.id===id)&&jpLive(e.card));
@@ -22,7 +22,7 @@ function jpStartingInterrupts(complete){
   jpChoose(side,cards[0]??{name:'Starting Interrupt'},'StartingSelect',[{args:['pass'],label:'Keinen Starting Interrupt spielen'},...cards.map(c=>({args:[c.instanceId],card:c,label:c.name+' als Starting Interrupt'}))],choice=>{chosen[side]=choice.card??null;select(i+1);},{botChoice:offers=>offers.find(o=>o.card)??offers[0]});
  };
  const order=[state.activeSide,PremiereGame.otherSide(state.activeSide)];
- const finish=()=>{for(const side of PremiereGame.sides){const own=jpOwn(side);own.deck.splice(0,own.deck.length,...PremiereGame.shuffleReserve(own.deck,state.game));PremiereGame.moveTop(own.deck,own.hand,8);}delete state.jpStarting;complete();};
+ const finish=()=>{for(const side of PremiereGame.sides){const own=jpOwn(side);own.deck.splice(0,own.deck.length,...PremiereGame.shuffleReserve(own.deck,state.game));PremiereGame.moveTop(own.deck,own.hand,typeof ds2Enabled==='function'&&ds2Enabled()&&state.ds2OperationalStart?.[side]?6:8);}delete state.jpStarting;complete();};
  const resolve=i=>{if(i===2){finish();return;}const side=order[i],card=chosen[side];if(!card){resolve(i+1);return;}const own=jpOwn(side),index=own.deck.indexOf(card);if(index<0){resolve(i+1);return;}own.deck.splice(index,1);own.lost.push(card);
   log(side+' deckt '+card.name+' als Starting Interrupt auf.');
   jpStartingEffects(side,card,()=>resolve(i+1));

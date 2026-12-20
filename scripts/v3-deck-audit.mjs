@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {deckPool} from './support/v3-deck-pool.mjs';
 import {measureOpening} from './support/v3-opening-benchmark.mjs';
 import {harness} from '../tests/support/v3-drain-harness.mjs';
-export const sourceFiles=['premiere-starter-decks','premiere-themed-decks','play-format-decks','hoth-decks','dagobah-decks','cloud-city-decks','jabbas-palace-decks'].map(n=>'v3/data/'+n+'.json').concat(readdirSync(new URL('../v3/engine/',import.meta.url)).filter(n=>n.endsWith('.js')&&!n.startsWith('special-edition-')&&!n.startsWith('endor-')).sort().map(n=>'v3/engine/'+n));
+export const sourceFiles=['premiere-starter-decks','premiere-themed-decks','play-format-decks','hoth-decks','dagobah-decks','cloud-city-decks','jabbas-palace-decks'].map(n=>'v3/data/'+n+'.json').concat(readdirSync(new URL('../v3/engine/',import.meta.url)).filter(n=>n.endsWith('.js')&&!n.startsWith('special-edition-')&&!n.startsWith('endor-')&&!n.startsWith('death-star-ii-')).sort().map(n=>'v3/engine/'+n));
 export function deckFingerprint(){return createHash('sha256').update(sourceFiles.map(p=>p+':'+createHash('sha256').update(readFileSync(new URL('../'+p,import.meta.url),'utf8').replaceAll('\r\n','\n')).digest('hex')).join('\n')).digest('hex');}
 export function auditOpenings(){
  const {rows}=deckPool(),h=harness([],true),baseline=JSON.parse(readFileSync(new URL('../docs/v3-decks-baseline.json',import.meta.url),'utf8'));

@@ -87,3 +87,10 @@ Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem 
 - [x] Je acht zusätzliche 60-Karten-Themendecks mit Cover, Strategie und Bot-Plan entwerfen; alle Endor-Karten über Decks erreichbar machen.
 - [x] Scouts, Ewoks, Fahrzeuge, Waffen, Effects, Interrupts, Objectives und Schildgenerator mit deutschen Erklärungen und Replay integrieren.
 - [x] Gesamtprüfungen, vollständige Testpartien, PR und Veröffentlichung auf www.starwarsccg.de mit öffentlicher Abnahme abschließen. [Prüfstand](docs/ENDOR_V3.md)
+
+## Death Star II – zusätzlich beauftragte Erweiterung
+
+- [x] Getrennten V3-Katalog mit 182 Karten und kumulativ 1.874 Karten anlegen; V2 unverändert erhalten.
+- [x] Je acht zusätzliche 60-Karten-Themendecks mit Cover, Strategie und Bot-Plan bereitstellen.
+- [x] Neue Kartenregeln, Admiral’s Orders, Sektoren, Objectives und Jedi-Test 6 abschließend integriert prüfen.
+- [x] Vollständige Tests und Testpartien, PR und Veröffentlichung auf www.starwarsccg.de mit öffentlicher Abnahme abschließen. [Prüfstand](docs/DEATH_STAR_II_V3.md)

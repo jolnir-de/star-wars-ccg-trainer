@@ -1,0 +1,2482 @@
+{
+  "schema": 1,
+  "formats": {
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii": {
+      "Light": [
+        {
+          "theme": {
+            "id": "death-star-ii-allianzflotte",
+            "name": "Allianzflotte bei Endor",
+            "description": "Baue eine gemischte Flotte aus Home One, Mon-Calamari-Kreuzern und Jägern auf. Ackbar und seine Offiziere verstärken deine Großkampfschiffe.",
+            "cover": "Light:58"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Baue eine gemischte Flotte aus Home One, Mon-Calamari-Kreuzern und Jägern auf. Ackbar und seine Offiziere verstärken deine Großkampfschiffe.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Baue eine gemischte Flotte aus Home One, Mon-Calamari-Kreuzern und Jägern auf. Ackbar und seine Offiziere verstärken deine Großkampfschiffe."
+          },
+          "startingLocations": [
+            "Light:1693",
+            "Light:123",
+            "Light:2372",
+            "Light:843",
+            "Light:1427"
+          ],
+          "cards": [
+            {
+              "id": "Light:58",
+              "count": 1
+            },
+            {
+              "id": "Light:373",
+              "count": 1
+            },
+            {
+              "id": "Light:949",
+              "count": 1
+            },
+            {
+              "id": "Light:1031",
+              "count": 1
+            },
+            {
+              "id": "Light:1152",
+              "count": 1
+            },
+            {
+              "id": "Light:1153",
+              "count": 1
+            },
+            {
+              "id": "Light:1154",
+              "count": 1
+            },
+            {
+              "id": "Light:1302",
+              "count": 1
+            },
+            {
+              "id": "Light:1517",
+              "count": 1
+            },
+            {
+              "id": "Light:1693",
+              "count": 1
+            },
+            {
+              "id": "Light:1694",
+              "count": 1
+            },
+            {
+              "id": "Light:1763",
+              "count": 1
+            },
+            {
+              "id": "Light:1484",
+              "count": 1
+            },
+            {
+              "id": "Light:1124",
+              "count": 2
+            },
+            {
+              "id": "Light:354",
+              "count": 1
+            },
+            {
+              "id": "Light:484",
+              "count": 1
+            },
+            {
+              "id": "Light:1622",
+              "count": 1
+            },
+            {
+              "id": "Light:1627",
+              "count": 1
+            },
+            {
+              "id": "Light:2545",
+              "count": 1
+            },
+            {
+              "id": "Light:123",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 4
+            },
+            {
+              "id": "Light:179",
+              "count": 4
+            },
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:1411",
+              "count": 1
+            },
+            {
+              "id": "Light:1080",
+              "count": 4
+            },
+            {
+              "id": "Light:1069",
+              "count": 4
+            },
+            {
+              "id": "Light:1017",
+              "count": 1
+            },
+            {
+              "id": "Light:871",
+              "count": 1
+            },
+            {
+              "id": "Light:517",
+              "count": 4
+            },
+            {
+              "id": "Light:2334",
+              "count": 3
+            },
+            {
+              "id": "Light:1119",
+              "count": 1
+            },
+            {
+              "id": "Light:2039",
+              "count": 3
+            },
+            {
+              "id": "Light:1667",
+              "count": 1
+            },
+            {
+              "id": "Light:691",
+              "count": 1
+            },
+            {
+              "id": "Light:587",
+              "count": 1
+            },
+            {
+              "id": "Light:2069",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Allianzflotte bei Endor",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Light:58",
+              "Light:373",
+              "Light:949",
+              "Light:1031",
+              "Light:1152",
+              "Light:1153",
+              "Light:1154",
+              "Light:1302"
+            ],
+            "start": "Light:1693",
+            "opening": "Baue eine gemischte Flotte aus Home One, Mon-Calamari-Kreuzern und Jägern auf. Ackbar und seine Offiziere verstärken deine Großkampfschiffe.",
+            "main": "Baue eine gemischte Flotte aus Home One, Mon-Calamari-Kreuzern und Jägern auf. Ackbar und seine Offiziere verstärken deine Großkampfschiffe.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-reaktorangriff",
+            "name": "Anflug auf den Reaktorkern",
+            "description": "Rüste Gold Squadron 1 aus und halte Calrissian sowie Nien Nunb für den Flug durch die Death-Star-II-Sektoren bereit. Ohne gegnerischen Todesstern gewinnst du über sichere Systemkontrolle.",
+            "cover": "Light:1054"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Rüste Gold Squadron 1 aus und halte Calrissian sowie Nien Nunb für den Flug durch die Death-Star-II-Sektoren bereit. Ohne gegnerischen Todesstern gewinnst du über sichere Systemkontrolle.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Rüste Gold Squadron 1 aus und halte Calrissian sowie Nien Nunb für den Flug durch die Death-Star-II-Sektoren bereit. Ohne gegnerischen Todesstern gewinnst du über sichere Systemkontrolle."
+          },
+          "startingLocations": [
+            "Light:1693",
+            "Light:123",
+            "Light:2372",
+            "Light:843",
+            "Light:1427"
+          ],
+          "cards": [
+            {
+              "id": "Light:1017",
+              "count": 1
+            },
+            {
+              "id": "Light:1054",
+              "count": 1
+            },
+            {
+              "id": "Light:1777",
+              "count": 1
+            },
+            {
+              "id": "Light:1611",
+              "count": 1
+            },
+            {
+              "id": "Light:1118",
+              "count": 1
+            },
+            {
+              "id": "Light:517",
+              "count": 2
+            },
+            {
+              "id": "Light:871",
+              "count": 5
+            },
+            {
+              "id": "Light:1227",
+              "count": 1
+            },
+            {
+              "id": "Light:1411",
+              "count": 1
+            },
+            {
+              "id": "Light:1693",
+              "count": 1
+            },
+            {
+              "id": "Light:123",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 5
+            },
+            {
+              "id": "Light:179",
+              "count": 6
+            },
+            {
+              "id": "Light:1694",
+              "count": 5
+            },
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:1080",
+              "count": 5
+            },
+            {
+              "id": "Light:1069",
+              "count": 5
+            },
+            {
+              "id": "Light:2334",
+              "count": 5
+            },
+            {
+              "id": "Light:1119",
+              "count": 1
+            },
+            {
+              "id": "Light:2039",
+              "count": 4
+            },
+            {
+              "id": "Light:1667",
+              "count": 1
+            },
+            {
+              "id": "Light:1852",
+              "count": 1
+            },
+            {
+              "id": "Light:1067",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Anflug auf den Reaktorkern",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Light:1017",
+              "Light:1054",
+              "Light:1777",
+              "Light:1611",
+              "Light:1118",
+              "Light:517",
+              "Light:871"
+            ],
+            "start": "Light:1693",
+            "opening": "Rüste Gold Squadron 1 aus und halte Calrissian sowie Nien Nunb für den Flug durch die Death-Star-II-Sektoren bereit. Ohne gegnerischen Todesstern gewinnst du über sichere Systemkontrolle.",
+            "main": "Rüste Gold Squadron 1 aus und halte Calrissian sowie Nien Nunb für den Flug durch die Death-Star-II-Sektoren bereit. Ohne gegnerischen Todesstern gewinnst du über sichere Systemkontrolle.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-gruene-staffel",
+            "name": "Grüne Staffel – schnelle Jäger",
+            "description": "Nutze schnelle A-wings mit passenden Piloten. Squadron Assignments bringt die zueinander passenden Karten zusammen; die A-wing Cannon vergleicht mit dem doppelten Verteidigungswert.",
+            "cover": "Light:1076"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Nutze schnelle A-wings mit passenden Piloten. Squadron Assignments bringt die zueinander passenden Karten zusammen; die A-wing Cannon vergleicht mit dem doppelten Verteidigungswert.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Nutze schnelle A-wings mit passenden Piloten. Squadron Assignments bringt die zueinander passenden Karten zusammen; die A-wing Cannon vergleicht mit dem doppelten Verteidigungswert."
+          },
+          "startingLocations": [
+            "Light:1693",
+            "Light:123",
+            "Light:2372",
+            "Light:843",
+            "Light:1427"
+          ],
+          "cards": [
+            {
+              "id": "Light:1075",
+              "count": 1
+            },
+            {
+              "id": "Light:1076",
+              "count": 1
+            },
+            {
+              "id": "Light:1078",
+              "count": 1
+            },
+            {
+              "id": "Light:1079",
+              "count": 1
+            },
+            {
+              "id": "Light:1080",
+              "count": 4
+            },
+            {
+              "id": "Light:179",
+              "count": 6
+            },
+            {
+              "id": "Light:180",
+              "count": 6
+            },
+            {
+              "id": "Light:2654",
+              "count": 1
+            },
+            {
+              "id": "Light:2334",
+              "count": 4
+            },
+            {
+              "id": "Light:1693",
+              "count": 1
+            },
+            {
+              "id": "Light:123",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 5
+            },
+            {
+              "id": "Light:1694",
+              "count": 5
+            },
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:1411",
+              "count": 1
+            },
+            {
+              "id": "Light:1069",
+              "count": 5
+            },
+            {
+              "id": "Light:1017",
+              "count": 1
+            },
+            {
+              "id": "Light:517",
+              "count": 5
+            },
+            {
+              "id": "Light:1119",
+              "count": 1
+            },
+            {
+              "id": "Light:2039",
+              "count": 4
+            },
+            {
+              "id": "Light:1667",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Grüne Staffel – schnelle Jäger",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Light:1075",
+              "Light:1076",
+              "Light:1078",
+              "Light:1079",
+              "Light:1080",
+              "Light:179",
+              "Light:180",
+              "Light:2654"
+            ],
+            "start": "Light:1693",
+            "opening": "Nutze schnelle A-wings mit passenden Piloten. Squadron Assignments bringt die zueinander passenden Karten zusammen; die A-wing Cannon vergleicht mit dem doppelten Verteidigungswert.",
+            "main": "Nutze schnelle A-wings mit passenden Piloten. Squadron Assignments bringt die zueinander passenden Karten zusammen; die A-wing Cannon vergleicht mit dem doppelten Verteidigungswert.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-rote-staffel",
+            "name": "Rote Staffel – Wedges Führung",
+            "description": "Wedge und die Piloten der Roten Staffel verstärken ihre passenden Jäger. Konzentriere mehrere Schiffe an einem System und nutze Wedges Destiny-Antwort gezielt.",
+            "cover": "Light:2787"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Wedge und die Piloten der Roten Staffel verstärken ihre passenden Jäger. Konzentriere mehrere Schiffe an einem System und nutze Wedges Destiny-Antwort gezielt.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Wedge und die Piloten der Roten Staffel verstärken ihre passenden Jäger. Konzentriere mehrere Schiffe an einem System und nutze Wedges Destiny-Antwort gezielt."
+          },
+          "startingLocations": [
+            "Light:1693",
+            "Light:123",
+            "Light:2372",
+            "Light:843",
+            "Light:1427"
+          ],
+          "cards": [
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:2069",
+              "count": 1
+            },
+            {
+              "id": "Light:2070",
+              "count": 1
+            },
+            {
+              "id": "Light:2071",
+              "count": 1
+            },
+            {
+              "id": "Light:1425",
+              "count": 1
+            },
+            {
+              "id": "Light:1541",
+              "count": 1
+            },
+            {
+              "id": "Light:1510",
+              "count": 1
+            },
+            {
+              "id": "Light:2334",
+              "count": 4
+            },
+            {
+              "id": "Light:517",
+              "count": 5
+            },
+            {
+              "id": "Light:871",
+              "count": 5
+            },
+            {
+              "id": "Light:1693",
+              "count": 1
+            },
+            {
+              "id": "Light:123",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 5
+            },
+            {
+              "id": "Light:179",
+              "count": 5
+            },
+            {
+              "id": "Light:1694",
+              "count": 5
+            },
+            {
+              "id": "Light:1411",
+              "count": 1
+            },
+            {
+              "id": "Light:1080",
+              "count": 5
+            },
+            {
+              "id": "Light:1069",
+              "count": 5
+            },
+            {
+              "id": "Light:1017",
+              "count": 1
+            },
+            {
+              "id": "Light:1119",
+              "count": 1
+            },
+            {
+              "id": "Light:2039",
+              "count": 4
+            },
+            {
+              "id": "Light:1667",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Rote Staffel – Wedges Führung",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Light:2787",
+              "Light:2069",
+              "Light:2070",
+              "Light:2071",
+              "Light:1425",
+              "Light:1541",
+              "Light:1510",
+              "Light:2334"
+            ],
+            "start": "Light:1693",
+            "opening": "Wedge und die Piloten der Roten Staffel verstärken ihre passenden Jäger. Konzentriere mehrere Schiffe an einem System und nutze Wedges Destiny-Antwort gezielt.",
+            "main": "Wedge und die Piloten der Roten Staffel verstärken ihre passenden Jäger. Konzentriere mehrere Schiffe an einem System und nutze Wedges Destiny-Antwort gezielt.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-graue-staffel",
+            "name": "Graue Staffel – Torpedoangriff",
+            "description": "Deine Y-wings verbinden Ionenkanonen und Torpedos. Entwaffne ein wichtiges Ziel, bevor du mit konzentrierter Feuerkraft angreifst.",
+            "cover": "Light:1067"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Deine Y-wings verbinden Ionenkanonen und Torpedos. Entwaffne ein wichtiges Ziel, bevor du mit konzentrierter Feuerkraft angreifst.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Deine Y-wings verbinden Ionenkanonen und Torpedos. Entwaffne ein wichtiges Ziel, bevor du mit konzentrierter Feuerkraft angreifst."
+          },
+          "startingLocations": [
+            "Light:1693",
+            "Light:123",
+            "Light:2372",
+            "Light:843",
+            "Light:1427"
+          ],
+          "cards": [
+            {
+              "id": "Light:1067",
+              "count": 1
+            },
+            {
+              "id": "Light:1068",
+              "count": 1
+            },
+            {
+              "id": "Light:1069",
+              "count": 3
+            },
+            {
+              "id": "Light:1439",
+              "count": 1
+            },
+            {
+              "id": "Light:1541",
+              "count": 1
+            },
+            {
+              "id": "Light:517",
+              "count": 5
+            },
+            {
+              "id": "Light:871",
+              "count": 5
+            },
+            {
+              "id": "Light:514",
+              "count": 1
+            },
+            {
+              "id": "Light:2376",
+              "count": 1
+            },
+            {
+              "id": "Light:1693",
+              "count": 1
+            },
+            {
+              "id": "Light:123",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 5
+            },
+            {
+              "id": "Light:179",
+              "count": 5
+            },
+            {
+              "id": "Light:1694",
+              "count": 5
+            },
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:1411",
+              "count": 1
+            },
+            {
+              "id": "Light:1080",
+              "count": 5
+            },
+            {
+              "id": "Light:1017",
+              "count": 1
+            },
+            {
+              "id": "Light:2334",
+              "count": 5
+            },
+            {
+              "id": "Light:1119",
+              "count": 1
+            },
+            {
+              "id": "Light:2039",
+              "count": 4
+            },
+            {
+              "id": "Light:1667",
+              "count": 1
+            },
+            {
+              "id": "Light:2389",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Graue Staffel – Torpedoangriff",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Light:1067",
+              "Light:1068",
+              "Light:1069",
+              "Light:1439",
+              "Light:1541",
+              "Light:517",
+              "Light:871",
+              "Light:514"
+            ],
+            "start": "Light:1693",
+            "opening": "Deine Y-wings verbinden Ionenkanonen und Torpedos. Entwaffne ein wichtiges Ziel, bevor du mit konzentrierter Feuerkraft angreifst.",
+            "main": "Deine Y-wings verbinden Ionenkanonen und Torpedos. Entwaffne ein wichtiges Ziel, bevor du mit konzentrierter Feuerkraft angreifst.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-blaue-staffel",
+            "name": "B-Flügel – schwere Feuerkraft",
+            "description": "B-wings und ihre Geschwader tragen den schweren Angriff. Ten Numb und Salm machen die passenden Maschinen wirkungsvoller; halte genügend Force für Waffenfeuer zurück.",
+            "cover": "Light:341"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "B-wings und ihre Geschwader tragen den schweren Angriff. Ten Numb und Salm machen die passenden Maschinen wirkungsvoller; halte genügend Force für Waffenfeuer zurück.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. B-wings und ihre Geschwader tragen den schweren Angriff. Ten Numb und Salm machen die passenden Maschinen wirkungsvoller; halte genügend Force für Waffenfeuer zurück."
+          },
+          "startingLocations": [
+            "Light:1693",
+            "Light:123",
+            "Light:2372",
+            "Light:843",
+            "Light:1427"
+          ],
+          "cards": [
+            {
+              "id": "Light:341",
+              "count": 1
+            },
+            {
+              "id": "Light:342",
+              "count": 1
+            },
+            {
+              "id": "Light:283",
+              "count": 1
+            },
+            {
+              "id": "Light:284",
+              "count": 1
+            },
+            {
+              "id": "Light:477",
+              "count": 1
+            },
+            {
+              "id": "Light:2503",
+              "count": 1
+            },
+            {
+              "id": "Light:1536",
+              "count": 1
+            },
+            {
+              "id": "Light:514",
+              "count": 1
+            },
+            {
+              "id": "Light:2407",
+              "count": 1
+            },
+            {
+              "id": "Light:1647",
+              "count": 1
+            },
+            {
+              "id": "Light:1693",
+              "count": 1
+            },
+            {
+              "id": "Light:123",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 3
+            },
+            {
+              "id": "Light:179",
+              "count": 5
+            },
+            {
+              "id": "Light:1694",
+              "count": 5
+            },
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:1411",
+              "count": 1
+            },
+            {
+              "id": "Light:1080",
+              "count": 5
+            },
+            {
+              "id": "Light:1069",
+              "count": 4
+            },
+            {
+              "id": "Light:1017",
+              "count": 1
+            },
+            {
+              "id": "Light:871",
+              "count": 4
+            },
+            {
+              "id": "Light:517",
+              "count": 4
+            },
+            {
+              "id": "Light:2334",
+              "count": 4
+            },
+            {
+              "id": "Light:1119",
+              "count": 1
+            },
+            {
+              "id": "Light:2039",
+              "count": 4
+            },
+            {
+              "id": "Light:1667",
+              "count": 1
+            },
+            {
+              "id": "Light:1124",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "B-Flügel – schwere Feuerkraft",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Light:341",
+              "Light:342",
+              "Light:283",
+              "Light:284",
+              "Light:477",
+              "Light:2503",
+              "Light:1536",
+              "Light:514"
+            ],
+            "start": "Light:1693",
+            "opening": "B-wings und ihre Geschwader tragen den schweren Angriff. Ten Numb und Salm machen die passenden Maschinen wirkungsvoller; halte genügend Force für Waffenfeuer zurück.",
+            "main": "B-wings und ihre Geschwader tragen den schweren Angriff. Ten Numb und Salm machen die passenden Maschinen wirkungsvoller; halte genügend Force für Waffenfeuer zurück.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-hoffnung-luke",
+            "name": "Hoffnung für Anakin",
+            "description": "Luke beginnt mit Lichtschwert an Chief Chirpa’s Hut. Gewinne mit deinem Bodentrupp Kämpfe für I Feel The Conflict und nutze Lukes Gefangennahme für den Objective-Wechsel.",
+            "cover": "Light:5972"
+          },
+          "strategy": {
+            "start": "Wähle There Is Good In Him als Startkarte.",
+            "opening": "Luke beginnt mit Lichtschwert an Chief Chirpa’s Hut. Gewinne mit deinem Bodentrupp Kämpfe für I Feel The Conflict und nutze Lukes Gefangennahme für den Objective-Wechsel.",
+            "tactics": "Halte deine wichtigen Charaktere zusammen und schütze die Nachschubwege. Wähle den nächsten Objective- oder Ausbildungsschritt gezielt und greife nur mit nachvollziehbarem Vorteil an."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:5972",
+              "count": 1
+            },
+            {
+              "id": "Light:1595",
+              "count": 1
+            },
+            {
+              "id": "Light:1607",
+              "count": 1
+            },
+            {
+              "id": "Light:1207",
+              "count": 1
+            },
+            {
+              "id": "Light:471",
+              "count": 1
+            },
+            {
+              "id": "Light:545",
+              "count": 1
+            },
+            {
+              "id": "Light:546",
+              "count": 1
+            },
+            {
+              "id": "Light:1520",
+              "count": 1
+            },
+            {
+              "id": "Light:1629",
+              "count": 1
+            },
+            {
+              "id": "Light:2408",
+              "count": 1
+            },
+            {
+              "id": "Light:2409",
+              "count": 1
+            },
+            {
+              "id": "Light:420",
+              "count": 1
+            },
+            {
+              "id": "Light:1314",
+              "count": 1
+            },
+            {
+              "id": "Light:2365",
+              "count": 1
+            },
+            {
+              "id": "Light:1871",
+              "count": 1
+            },
+            {
+              "id": "Light:108",
+              "count": 1
+            },
+            {
+              "id": "Light:855",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:2447",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 4
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:944",
+              "count": 6
+            },
+            {
+              "id": "Light:343",
+              "count": 1
+            },
+            {
+              "id": "Light:902",
+              "count": 6
+            },
+            {
+              "id": "Light:1763",
+              "count": 1
+            },
+            {
+              "id": "Light:2338",
+              "count": 1
+            },
+            {
+              "id": "Light:1119",
+              "count": 6
+            },
+            {
+              "id": "Light:2039",
+              "count": 6
+            },
+            {
+              "id": "Light:1233",
+              "count": 1
+            },
+            {
+              "id": "Light:2512",
+              "count": 1
+            },
+            {
+              "id": "Light:573",
+              "count": 1
+            },
+            {
+              "id": "Light:1098",
+              "count": 1
+            },
+            {
+              "id": "Light:394",
+              "count": 1
+            },
+            {
+              "id": "Light:1495",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Hoffnung für Anakin",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Light:5972",
+              "Light:1595",
+              "Light:1607",
+              "Light:1207",
+              "Light:471",
+              "Light:545",
+              "Light:546",
+              "Light:1520"
+            ],
+            "start": "Light:5972",
+            "opening": "Luke beginnt mit Lichtschwert an Chief Chirpa’s Hut. Gewinne mit deinem Bodentrupp Kämpfe für I Feel The Conflict und nutze Lukes Gefangennahme für den Objective-Wechsel.",
+            "main": "Luke beginnt mit Lichtschwert an Chief Chirpa’s Hut. Gewinne mit deinem Bodentrupp Kämpfe für I Feel The Conflict und nutze Lukes Gefangennahme für den Objective-Wechsel.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-jedis-rueckkehr",
+            "name": "Die Rückkehr des Jedi",
+            "description": "Bilde Son Of Skywalker auf Dagobah mit Yoda über die Tests 1 bis 5 aus. Jedi-Test 6 zielt anschließend auf den ausgebildeten Skywalker und benötigt ein Duell gegen Vader.",
+            "cover": "Light:2883"
+          },
+          "strategy": {
+            "start": "Wähle Mind What You Have Learned als Startkarte.",
+            "opening": "Bilde Son Of Skywalker auf Dagobah mit Yoda über die Tests 1 bis 5 aus. Jedi-Test 6 zielt anschließend auf den ausgebildeten Skywalker und benötigt ein Duell gegen Vader.",
+            "tactics": "Halte deine wichtigen Charaktere zusammen und schütze die Nachschubwege. Wähle den nächsten Objective- oder Ausbildungsschritt gezielt und greife nur mit nachvollziehbarem Vorteil an."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:2883",
+              "count": 1
+            },
+            {
+              "id": "Light:2547",
+              "count": 1
+            },
+            {
+              "id": "Light:2653",
+              "count": 1
+            },
+            {
+              "id": "Light:1156",
+              "count": 1
+            },
+            {
+              "id": "Light:1667",
+              "count": 1
+            },
+            {
+              "id": "Light:2898",
+              "count": 1
+            },
+            {
+              "id": "Light:2338",
+              "count": 1
+            },
+            {
+              "id": "Light:2364",
+              "count": 1
+            },
+            {
+              "id": "Light:2039",
+              "count": 3
+            },
+            {
+              "id": "Light:1119",
+              "count": 5
+            },
+            {
+              "id": "Light:5740",
+              "count": 1
+            },
+            {
+              "id": "Light:597",
+              "count": 1
+            },
+            {
+              "id": "Light:603",
+              "count": 1
+            },
+            {
+              "id": "Light:600",
+              "count": 1
+            },
+            {
+              "id": "Light:598",
+              "count": 1
+            },
+            {
+              "id": "Light:602",
+              "count": 1
+            },
+            {
+              "id": "Light:601",
+              "count": 1
+            },
+            {
+              "id": "Light:2865",
+              "count": 1
+            },
+            {
+              "id": "Light:2304",
+              "count": 1
+            },
+            {
+              "id": "Light:1071",
+              "count": 1
+            },
+            {
+              "id": "Light:30",
+              "count": 1
+            },
+            {
+              "id": "Light:752",
+              "count": 1
+            },
+            {
+              "id": "Light:2272",
+              "count": 1
+            },
+            {
+              "id": "Light:1332",
+              "count": 1
+            },
+            {
+              "id": "Light:2447",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 6
+            },
+            {
+              "id": "Light:2040",
+              "count": 6
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:944",
+              "count": 5
+            },
+            {
+              "id": "Light:343",
+              "count": 1
+            },
+            {
+              "id": "Light:902",
+              "count": 6
+            },
+            {
+              "id": "Light:1763",
+              "count": 1
+            },
+            {
+              "id": "Light:1020",
+              "count": 1
+            },
+            {
+              "id": "Light:108",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Die Rückkehr des Jedi",
+            "domain": "ground",
+            "focus": "training",
+            "keyCards": [
+              "Light:2883",
+              "Light:2547",
+              "Light:2653",
+              "Light:1156",
+              "Light:1667",
+              "Light:2898",
+              "Light:2338",
+              "Light:2364"
+            ],
+            "start": "Light:5740",
+            "opening": "Bilde Son Of Skywalker auf Dagobah mit Yoda über die Tests 1 bis 5 aus. Jedi-Test 6 zielt anschließend auf den ausgebildeten Skywalker und benötigt ein Duell gegen Vader.",
+            "main": "Bilde Son Of Skywalker auf Dagobah mit Yoda über die Tests 1 bis 5 aus. Jedi-Test 6 zielt anschließend auf den ausgebildeten Skywalker und benötigt ein Duell gegen Vader.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        }
+      ],
+      "Dark": [
+        {
+          "theme": {
+            "id": "death-star-ii-einsatzbereit",
+            "name": "Der zweite Todesstern",
+            "description": "Beginne bei Endor und errichte Death Star II, Coolant Shaft, Capacitors und Reactor Core in dieser Reihenfolge. Jerjerrod und Operational As Planned helfen beim Aufbau; That Thing’s Operational schaltet Bewegung und den Superlaser frei.",
+            "cover": "Dark:658"
+          },
+          "strategy": {
+            "start": "Beginne mit Endor und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Beginne bei Endor und errichte Death Star II, Coolant Shaft, Capacitors und Reactor Core in dieser Reihenfolge. Jerjerrod und Operational As Planned helfen beim Aufbau; That Thing’s Operational schaltet Bewegung und den Superlaser frei.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Beginne bei Endor und errichte Death Star II, Coolant Shaft, Capacitors und Reactor Core in dieser Reihenfolge. Jerjerrod und Operational As Planned helfen beim Aufbau; That Thing’s Operational schaltet Bewegung und den Superlaser frei."
+          },
+          "startingLocations": [
+            "Dark:842",
+            "Dark:1692",
+            "Dark:2371",
+            "Dark:1426"
+          ],
+          "cards": [
+            {
+              "id": "Dark:658",
+              "count": 1
+            },
+            {
+              "id": "Dark:659",
+              "count": 1
+            },
+            {
+              "id": "Dark:660",
+              "count": 1
+            },
+            {
+              "id": "Dark:661",
+              "count": 1
+            },
+            {
+              "id": "Dark:662",
+              "count": 1
+            },
+            {
+              "id": "Dark:663",
+              "count": 1
+            },
+            {
+              "id": "Dark:2510",
+              "count": 1
+            },
+            {
+              "id": "Dark:2379",
+              "count": 1
+            },
+            {
+              "id": "Dark:716",
+              "count": 1
+            },
+            {
+              "id": "Dark:849",
+              "count": 1
+            },
+            {
+              "id": "Dark:1686",
+              "count": 1
+            },
+            {
+              "id": "Dark:1525",
+              "count": 1
+            },
+            {
+              "id": "Dark:1849",
+              "count": 1
+            },
+            {
+              "id": "Dark:2720",
+              "count": 1
+            },
+            {
+              "id": "Dark:2303",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:1692",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 3
+            },
+            {
+              "id": "Dark:2601",
+              "count": 6
+            },
+            {
+              "id": "Dark:2192",
+              "count": 5
+            },
+            {
+              "id": "Dark:63",
+              "count": 1
+            },
+            {
+              "id": "Dark:500",
+              "count": 1
+            },
+            {
+              "id": "Dark:374",
+              "count": 1
+            },
+            {
+              "id": "Dark:2245",
+              "count": 10
+            },
+            {
+              "id": "Dark:482",
+              "count": 1
+            },
+            {
+              "id": "Dark:1938",
+              "count": 5
+            },
+            {
+              "id": "Dark:1266",
+              "count": 5
+            },
+            {
+              "id": "Dark:853",
+              "count": 1
+            },
+            {
+              "id": "Dark:1840",
+              "count": 1
+            },
+            {
+              "id": "Dark:476",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Der zweite Todesstern",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:658",
+              "Dark:659",
+              "Dark:660",
+              "Dark:661",
+              "Dark:662",
+              "Dark:663",
+              "Dark:2510",
+              "Dark:2379"
+            ],
+            "start": "Dark:842",
+            "opening": "Beginne bei Endor und errichte Death Star II, Coolant Shaft, Capacitors und Reactor Core in dieser Reihenfolge. Jerjerrod und Operational As Planned helfen beim Aufbau; That Thing’s Operational schaltet Bewegung und den Superlaser frei.",
+            "main": "Beginne bei Endor und errichte Death Star II, Coolant Shaft, Capacitors und Reactor Core in dieser Reihenfolge. Jerjerrod und Operational As Planned helfen beim Aufbau; That Thing’s Operational schaltet Bewegung und den Superlaser frei.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-thronsaal",
+            "name": "Duell im Thronsaal",
+            "description": "Das Objective startet Throne Room, Insignificant Rebellion und Your Destiny. Bringe Vader, Luke und den Imperator zusammen, während die Royal Guards den Hof schützen.",
+            "cover": "Dark:6151"
+          },
+          "strategy": {
+            "start": "Wähle Bring Him Before Me als Startkarte.",
+            "opening": "Das Objective startet Throne Room, Insignificant Rebellion und Your Destiny. Bringe Vader, Luke und den Imperator zusammen, während die Royal Guards den Hof schützen.",
+            "tactics": "Halte deine wichtigen Charaktere zusammen und schütze die Nachschubwege. Wähle den nächsten Objective- oder Ausbildungsschritt gezielt und greife nur mit nachvollziehbarem Vorteil an."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6151",
+              "count": 1
+            },
+            {
+              "id": "Dark:663",
+              "count": 1
+            },
+            {
+              "id": "Dark:832",
+              "count": 1
+            },
+            {
+              "id": "Dark:1581",
+              "count": 1
+            },
+            {
+              "id": "Dark:638",
+              "count": 1
+            },
+            {
+              "id": "Dark:1315",
+              "count": 1
+            },
+            {
+              "id": "Dark:2896",
+              "count": 1
+            },
+            {
+              "id": "Dark:834",
+              "count": 1
+            },
+            {
+              "id": "Dark:1369",
+              "count": 1
+            },
+            {
+              "id": "Dark:1717",
+              "count": 1
+            },
+            {
+              "id": "Dark:2134",
+              "count": 8
+            },
+            {
+              "id": "Dark:2267",
+              "count": 1
+            },
+            {
+              "id": "Dark:970",
+              "count": 6
+            },
+            {
+              "id": "Dark:969",
+              "count": 1
+            },
+            {
+              "id": "Dark:2113",
+              "count": 1
+            },
+            {
+              "id": "Dark:2133",
+              "count": 1
+            },
+            {
+              "id": "Dark:2895",
+              "count": 1
+            },
+            {
+              "id": "Dark:661",
+              "count": 1
+            },
+            {
+              "id": "Dark:2446",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 7
+            },
+            {
+              "id": "Dark:2355",
+              "count": 7
+            },
+            {
+              "id": "Dark:1525",
+              "count": 1
+            },
+            {
+              "id": "Dark:1881",
+              "count": 1
+            },
+            {
+              "id": "Dark:1938",
+              "count": 6
+            },
+            {
+              "id": "Dark:1266",
+              "count": 6
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Duell im Thronsaal",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:6151",
+              "Dark:663",
+              "Dark:832",
+              "Dark:1581",
+              "Dark:638",
+              "Dark:1315",
+              "Dark:2896",
+              "Dark:834"
+            ],
+            "start": "Dark:6151",
+            "opening": "Das Objective startet Throne Room, Insignificant Rebellion und Your Destiny. Bringe Vader, Luke und den Imperator zusammen, während die Royal Guards den Hof schützen.",
+            "main": "Das Objective startet Throne Room, Insignificant Rebellion und Your Destiny. Bringe Vader, Luke und den Imperator zusammen, während die Royal Guards den Hof schützen.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-flaggschiff",
+            "name": "Pietts imperiale Flotte",
+            "description": "Sichere mit Piett und den Admiralen große Systeme. Die Flagship Executor bindet Kräfte, Chimaera und bewaffnete Star Destroyers decken die Flanken.",
+            "cover": "Dark:953"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Sichere mit Piett und den Admiralen große Systeme. Die Flagship Executor bindet Kräfte, Chimaera und bewaffnete Star Destroyers decken die Flanken.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Sichere mit Piett und den Admiralen große Systeme. Die Flagship Executor bindet Kräfte, Chimaera und bewaffnete Star Destroyers decken die Flanken."
+          },
+          "startingLocations": [
+            "Dark:1692",
+            "Dark:2371",
+            "Dark:842",
+            "Dark:1426"
+          ],
+          "cards": [
+            {
+              "id": "Dark:953",
+              "count": 1
+            },
+            {
+              "id": "Dark:410",
+              "count": 1
+            },
+            {
+              "id": "Dark:63",
+              "count": 1
+            },
+            {
+              "id": "Dark:59",
+              "count": 1
+            },
+            {
+              "id": "Dark:500",
+              "count": 1
+            },
+            {
+              "id": "Dark:954",
+              "count": 1
+            },
+            {
+              "id": "Dark:1266",
+              "count": 1
+            },
+            {
+              "id": "Dark:1123",
+              "count": 2
+            },
+            {
+              "id": "Dark:2766",
+              "count": 1
+            },
+            {
+              "id": "Dark:833",
+              "count": 1
+            },
+            {
+              "id": "Dark:2526",
+              "count": 1
+            },
+            {
+              "id": "Dark:2527",
+              "count": 1
+            },
+            {
+              "id": "Dark:1692",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 7
+            },
+            {
+              "id": "Dark:2601",
+              "count": 6
+            },
+            {
+              "id": "Dark:2192",
+              "count": 6
+            },
+            {
+              "id": "Dark:374",
+              "count": 1
+            },
+            {
+              "id": "Dark:2245",
+              "count": 9
+            },
+            {
+              "id": "Dark:482",
+              "count": 1
+            },
+            {
+              "id": "Dark:1938",
+              "count": 6
+            },
+            {
+              "id": "Dark:2147",
+              "count": 1
+            },
+            {
+              "id": "Dark:200",
+              "count": 1
+            },
+            {
+              "id": "Dark:907",
+              "count": 1
+            },
+            {
+              "id": "Dark:908",
+              "count": 1
+            },
+            {
+              "id": "Dark:910",
+              "count": 1
+            },
+            {
+              "id": "Dark:911",
+              "count": 1
+            },
+            {
+              "id": "Dark:912",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Pietts imperiale Flotte",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:953",
+              "Dark:410",
+              "Dark:63",
+              "Dark:59",
+              "Dark:500",
+              "Dark:954",
+              "Dark:1266",
+              "Dark:1123"
+            ],
+            "start": "Dark:1692",
+            "opening": "Sichere mit Piett und den Admiralen große Systeme. Die Flagship Executor bindet Kräfte, Chimaera und bewaffnete Star Destroyers decken die Flanken.",
+            "main": "Sichere mit Piett und den Admiralen große Systeme. Die Flagship Executor bindet Kräfte, Chimaera und bewaffnete Star Destroyers decken die Flanken.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-saber-staffel",
+            "name": "Saber-Staffel – Fels Elite",
+            "description": "Führe Fel und Phennir in ihren Saber-Abfangjägern zusammen. Ihre gegenseitigen Boni wirken nur mit den passenden Piloten und Schiffen.",
+            "cover": "Dark:200"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Führe Fel und Phennir in ihren Saber-Abfangjägern zusammen. Ihre gegenseitigen Boni wirken nur mit den passenden Piloten und Schiffen.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Führe Fel und Phennir in ihren Saber-Abfangjägern zusammen. Ihre gegenseitigen Boni wirken nur mit den passenden Piloten und Schiffen."
+          },
+          "startingLocations": [
+            "Dark:1692",
+            "Dark:2371",
+            "Dark:842",
+            "Dark:1426"
+          ],
+          "cards": [
+            {
+              "id": "Dark:200",
+              "count": 1
+            },
+            {
+              "id": "Dark:1631",
+              "count": 1
+            },
+            {
+              "id": "Dark:788",
+              "count": 1
+            },
+            {
+              "id": "Dark:789",
+              "count": 1
+            },
+            {
+              "id": "Dark:2147",
+              "count": 1
+            },
+            {
+              "id": "Dark:2148",
+              "count": 1
+            },
+            {
+              "id": "Dark:2149",
+              "count": 1
+            },
+            {
+              "id": "Dark:2150",
+              "count": 1
+            },
+            {
+              "id": "Dark:2601",
+              "count": 7
+            },
+            {
+              "id": "Dark:2245",
+              "count": 12
+            },
+            {
+              "id": "Dark:940",
+              "count": 1
+            },
+            {
+              "id": "Dark:482",
+              "count": 1
+            },
+            {
+              "id": "Dark:1692",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 6
+            },
+            {
+              "id": "Dark:2192",
+              "count": 6
+            },
+            {
+              "id": "Dark:63",
+              "count": 1
+            },
+            {
+              "id": "Dark:500",
+              "count": 1
+            },
+            {
+              "id": "Dark:374",
+              "count": 1
+            },
+            {
+              "id": "Dark:1938",
+              "count": 6
+            },
+            {
+              "id": "Dark:1266",
+              "count": 6
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Saber-Staffel – Fels Elite",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:200",
+              "Dark:1631",
+              "Dark:788",
+              "Dark:789",
+              "Dark:2147",
+              "Dark:2148",
+              "Dark:2149",
+              "Dark:2150"
+            ],
+            "start": "Dark:1692",
+            "opening": "Führe Fel und Phennir in ihren Saber-Abfangjägern zusammen. Ihre gegenseitigen Boni wirken nur mit den passenden Piloten und Schiffen.",
+            "main": "Führe Fel und Phennir in ihren Saber-Abfangjägern zusammen. Ihre gegenseitigen Boni wirken nur mit den passenden Piloten und Schiffen.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-onyx-staffel",
+            "name": "Onyx-Staffel – Defender",
+            "description": "Onyx-Defender verbinden hohe Beweglichkeit mit Kanonen. Jendon, Yorr und Mianda bilden die Besatzung; nutze Reacts nur bei einem tragfähigen Kräfteverhältnis.",
+            "cover": "Dark:1840"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Onyx-Defender verbinden hohe Beweglichkeit mit Kanonen. Jendon, Yorr und Mianda bilden die Besatzung; nutze Reacts nur bei einem tragfähigen Kräfteverhältnis.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Onyx-Defender verbinden hohe Beweglichkeit mit Kanonen. Jendon, Yorr und Mianda bilden die Besatzung; nutze Reacts nur bei einem tragfähigen Kräfteverhältnis."
+          },
+          "startingLocations": [
+            "Dark:1692",
+            "Dark:2371",
+            "Dark:842",
+            "Dark:1426"
+          ],
+          "cards": [
+            {
+              "id": "Dark:1840",
+              "count": 1
+            },
+            {
+              "id": "Dark:1841",
+              "count": 1
+            },
+            {
+              "id": "Dark:476",
+              "count": 1
+            },
+            {
+              "id": "Dark:374",
+              "count": 1
+            },
+            {
+              "id": "Dark:1626",
+              "count": 1
+            },
+            {
+              "id": "Dark:939",
+              "count": 1
+            },
+            {
+              "id": "Dark:516",
+              "count": 6
+            },
+            {
+              "id": "Dark:1300",
+              "count": 1
+            },
+            {
+              "id": "Dark:482",
+              "count": 1
+            },
+            {
+              "id": "Dark:1692",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 7
+            },
+            {
+              "id": "Dark:2601",
+              "count": 7
+            },
+            {
+              "id": "Dark:2192",
+              "count": 7
+            },
+            {
+              "id": "Dark:63",
+              "count": 1
+            },
+            {
+              "id": "Dark:500",
+              "count": 1
+            },
+            {
+              "id": "Dark:2245",
+              "count": 7
+            },
+            {
+              "id": "Dark:1938",
+              "count": 6
+            },
+            {
+              "id": "Dark:1266",
+              "count": 6
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Onyx-Staffel – Defender",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:1840",
+              "Dark:1841",
+              "Dark:476",
+              "Dark:374",
+              "Dark:1626",
+              "Dark:939",
+              "Dark:516",
+              "Dark:1300"
+            ],
+            "start": "Dark:1692",
+            "opening": "Onyx-Defender verbinden hohe Beweglichkeit mit Kanonen. Jendon, Yorr und Mianda bilden die Besatzung; nutze Reacts nur bei einem tragfähigen Kräfteverhältnis.",
+            "main": "Onyx-Defender verbinden hohe Beweglichkeit mit Kanonen. Jendon, Yorr und Mianda bilden die Besatzung; nutze Reacts nur bei einem tragfähigen Kräfteverhältnis.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-scimitar-staffel",
+            "name": "Scimitar-Staffel – Bombenlast",
+            "description": "Jonus und Rhymer unterstützen Scimitar-Bomber und Raketen. Konzentriere Feuer statt einzelne Bomber ohne Deckung in verlustreiche Kämpfe zu schicken.",
+            "cover": "Dark:2177"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Jonus und Rhymer unterstützen Scimitar-Bomber und Raketen. Konzentriere Feuer statt einzelne Bomber ohne Deckung in verlustreiche Kämpfe zu schicken.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Jonus und Rhymer unterstützen Scimitar-Bomber und Raketen. Konzentriere Feuer statt einzelne Bomber ohne Deckung in verlustreiche Kämpfe zu schicken."
+          },
+          "startingLocations": [
+            "Dark:1692",
+            "Dark:2371",
+            "Dark:842",
+            "Dark:1426"
+          ],
+          "cards": [
+            {
+              "id": "Dark:2177",
+              "count": 1
+            },
+            {
+              "id": "Dark:2178",
+              "count": 1
+            },
+            {
+              "id": "Dark:2179",
+              "count": 1
+            },
+            {
+              "id": "Dark:361",
+              "count": 1
+            },
+            {
+              "id": "Dark:1630",
+              "count": 1
+            },
+            {
+              "id": "Dark:516",
+              "count": 1
+            },
+            {
+              "id": "Dark:359",
+              "count": 1
+            },
+            {
+              "id": "Dark:204",
+              "count": 1
+            },
+            {
+              "id": "Dark:482",
+              "count": 1
+            },
+            {
+              "id": "Dark:1692",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 6
+            },
+            {
+              "id": "Dark:2601",
+              "count": 7
+            },
+            {
+              "id": "Dark:2192",
+              "count": 7
+            },
+            {
+              "id": "Dark:63",
+              "count": 1
+            },
+            {
+              "id": "Dark:500",
+              "count": 1
+            },
+            {
+              "id": "Dark:374",
+              "count": 1
+            },
+            {
+              "id": "Dark:2245",
+              "count": 6
+            },
+            {
+              "id": "Dark:1938",
+              "count": 6
+            },
+            {
+              "id": "Dark:1266",
+              "count": 6
+            },
+            {
+              "id": "Dark:410",
+              "count": 1
+            },
+            {
+              "id": "Dark:1123",
+              "count": 1
+            },
+            {
+              "id": "Dark:2497",
+              "count": 1
+            },
+            {
+              "id": "Dark:2446",
+              "count": 1
+            },
+            {
+              "id": "Dark:299",
+              "count": 1
+            },
+            {
+              "id": "Dark:1961",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Scimitar-Staffel – Bombenlast",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:2177",
+              "Dark:2178",
+              "Dark:2179",
+              "Dark:361",
+              "Dark:1630",
+              "Dark:516",
+              "Dark:359",
+              "Dark:204"
+            ],
+            "start": "Dark:1692",
+            "opening": "Jonus und Rhymer unterstützen Scimitar-Bomber und Raketen. Konzentriere Feuer statt einzelne Bomber ohne Deckung in verlustreiche Kämpfe zu schicken.",
+            "main": "Jonus und Rhymer unterstützen Scimitar-Bomber und Raketen. Konzentriere Feuer statt einzelne Bomber ohne Deckung in verlustreiche Kämpfe zu schicken.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-scythe-staffel",
+            "name": "Scythe-Staffel – Jagdpatrouille",
+            "description": "Scythe-Jäger jagen kleine Ziele und unterstützen die imperiale Aufklärung. Plane außerplanmäßiges Waffenfeuer und verteile deine Piloten nach ihren Schiffssynergien.",
+            "cover": "Dark:2190"
+          },
+          "strategy": {
+            "start": "Beginne mit Mon Calamari und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Scythe-Jäger jagen kleine Ziele und unterstützen die imperiale Aufklärung. Plane außerplanmäßiges Waffenfeuer und verteile deine Piloten nach ihren Schiffssynergien.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Scythe-Jäger jagen kleine Ziele und unterstützen die imperiale Aufklärung. Plane außerplanmäßiges Waffenfeuer und verteile deine Piloten nach ihren Schiffssynergien."
+          },
+          "startingLocations": [
+            "Dark:1692",
+            "Dark:2371",
+            "Dark:842",
+            "Dark:1426"
+          ],
+          "cards": [
+            {
+              "id": "Dark:2190",
+              "count": 1
+            },
+            {
+              "id": "Dark:2191",
+              "count": 1
+            },
+            {
+              "id": "Dark:2192",
+              "count": 6
+            },
+            {
+              "id": "Dark:472",
+              "count": 1
+            },
+            {
+              "id": "Dark:1485",
+              "count": 1
+            },
+            {
+              "id": "Dark:1816",
+              "count": 1
+            },
+            {
+              "id": "Dark:246",
+              "count": 1
+            },
+            {
+              "id": "Dark:1529",
+              "count": 1
+            },
+            {
+              "id": "Dark:1300",
+              "count": 1
+            },
+            {
+              "id": "Dark:1692",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 7
+            },
+            {
+              "id": "Dark:2601",
+              "count": 7
+            },
+            {
+              "id": "Dark:63",
+              "count": 1
+            },
+            {
+              "id": "Dark:500",
+              "count": 1
+            },
+            {
+              "id": "Dark:374",
+              "count": 1
+            },
+            {
+              "id": "Dark:2245",
+              "count": 12
+            },
+            {
+              "id": "Dark:482",
+              "count": 1
+            },
+            {
+              "id": "Dark:1938",
+              "count": 6
+            },
+            {
+              "id": "Dark:1266",
+              "count": 6
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Scythe-Staffel – Jagdpatrouille",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:2190",
+              "Dark:2191",
+              "Dark:2192",
+              "Dark:472",
+              "Dark:1485",
+              "Dark:1816",
+              "Dark:246",
+              "Dark:1529"
+            ],
+            "start": "Dark:1692",
+            "opening": "Scythe-Jäger jagen kleine Ziele und unterstützen die imperiale Aufklärung. Plane außerplanmäßiges Waffenfeuer und verteile deine Piloten nach ihren Schiffssynergien.",
+            "main": "Scythe-Jäger jagen kleine Ziele und unterstützen die imperiale Aufklärung. Plane außerplanmäßiges Waffenfeuer und verteile deine Piloten nach ihren Schiffssynergien.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        },
+        {
+          "theme": {
+            "id": "death-star-ii-blockade",
+            "name": "Imperiale Blockade",
+            "description": "Dominator, Accuser, Judicator und Thunderflare blockieren wichtige Systeme. Mobilization Points sorgt für Force-Nachschub; vermeide es, teure Schiffe ohne ausreichende Besatzung zu verteilen.",
+            "cover": "Dark:753"
+          },
+          "strategy": {
+            "start": "Beginne mit Gall und halte Reserve für bezahlbare Verstärkung zurück.",
+            "opening": "Dominator, Accuser, Judicator und Thunderflare blockieren wichtige Systeme. Mobilization Points sorgt für Force-Nachschub; vermeide es, teure Schiffe ohne ausreichende Besatzung zu verteilen.",
+            "tactics": "Besetze zuerst ein bezahlbares Battleground-System. Vergleiche Power, Ability und Immunität vor dem Kampf; spiele eine Admiral’s Order erst, wenn ihre beidseitigen Regeln deiner Flotte helfen. Dominator, Accuser, Judicator und Thunderflare blockieren wichtige Systeme. Mobilization Points sorgt für Force-Nachschub; vermeide es, teure Schiffe ohne ausreichende Besatzung zu verteilen."
+          },
+          "startingLocations": [
+            "Dark:1004",
+            "Dark:1692",
+            "Dark:2371",
+            "Dark:842",
+            "Dark:1426"
+          ],
+          "cards": [
+            {
+              "id": "Dark:56",
+              "count": 1
+            },
+            {
+              "id": "Dark:753",
+              "count": 1
+            },
+            {
+              "id": "Dark:1398",
+              "count": 1
+            },
+            {
+              "id": "Dark:2590",
+              "count": 1
+            },
+            {
+              "id": "Dark:370",
+              "count": 1
+            },
+            {
+              "id": "Dark:1684",
+              "count": 1
+            },
+            {
+              "id": "Dark:2877",
+              "count": 1
+            },
+            {
+              "id": "Dark:1938",
+              "count": 4
+            },
+            {
+              "id": "Dark:1319",
+              "count": 1
+            },
+            {
+              "id": "Dark:1004",
+              "count": 1
+            },
+            {
+              "id": "Dark:1692",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 6
+            },
+            {
+              "id": "Dark:2601",
+              "count": 7
+            },
+            {
+              "id": "Dark:2192",
+              "count": 6
+            },
+            {
+              "id": "Dark:63",
+              "count": 1
+            },
+            {
+              "id": "Dark:500",
+              "count": 1
+            },
+            {
+              "id": "Dark:374",
+              "count": 1
+            },
+            {
+              "id": "Dark:2245",
+              "count": 9
+            },
+            {
+              "id": "Dark:482",
+              "count": 1
+            },
+            {
+              "id": "Dark:1266",
+              "count": 6
+            },
+            {
+              "id": "Dark:2147",
+              "count": 1
+            },
+            {
+              "id": "Dark:200",
+              "count": 1
+            },
+            {
+              "id": "Dark:1123",
+              "count": 3
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Imperiale Blockade",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:56",
+              "Dark:753",
+              "Dark:1398",
+              "Dark:2590",
+              "Dark:370",
+              "Dark:1684",
+              "Dark:2877",
+              "Dark:1938"
+            ],
+            "start": "Dark:1004",
+            "opening": "Dominator, Accuser, Judicator und Thunderflare blockieren wichtige Systeme. Mobilization Points sorgt für Force-Nachschub; vermeide es, teure Schiffe ohne ausreichende Besatzung zu verteilen.",
+            "main": "Dominator, Accuser, Judicator und Thunderflare blockieren wichtige Systeme. Mobilization Points sorgt für Force-Nachschub; vermeide es, teure Schiffe ohne ausreichende Besatzung zu verteilen.",
+            "fallback": "Sichere Presence und Force-Nachschub. Verstärke eine gefährdete Gruppe, ziehe Nachschub und vermeide verlustreiche Kämpfe ohne ausreichenden Vorteil."
+          }
+        }
+      ]
+    }
+  }
+}

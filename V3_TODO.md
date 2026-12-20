@@ -45,11 +45,13 @@ Mit V3.0.0-preview.9 auf starwarsccg.de veröffentlicht: 1.244 Node-Tests, 16 Br
 
 ## 4. Kompakte Übersicht und schnelleres Spielen
 
-- [ ] Feste kompakte Aktionsleiste bei der Hand mit Ziel, Kosten, Entscheidung und Empfehlung gestalten.
-- [ ] Eindeutige Ziele vorauswählen und mögliche Zielorte besser markieren; mehrdeutige oder endgültige Entscheidungen bewusst bestätigen lassen.
-- [ ] Häufige Aktionen und vorhandene Sammelbewegung schneller erreichbar machen.
-- [ ] Zusammengehörige Schritte bündeln, aber jede Zahlung, Reaktion und Zustandsänderung weiterhin einzeln regelgerecht abwickeln.
-- [ ] Kurze sichtbare Rückmeldung nach Aktionen und hilfreiche Tastaturbedienung ergänzen; Desktop und Mobilgerät prüfen.
+- [x] Feste kompakte Aktionsleiste bei der Hand mit Ziel, Kosten, Entscheidung und Empfehlung gestalten.
+- [x] Eindeutige Ziele vorauswählen und mögliche Zielorte besser markieren; mehrdeutige oder endgültige Entscheidungen bewusst bestätigen lassen.
+- [x] Häufige Aktionen und vorhandene Sammelbewegung schneller erreichbar machen.
+- [x] Zusammengehörige Schritte bündeln, aber jede Zahlung, Reaktion und Zustandsänderung weiterhin einzeln regelgerecht abwickeln.
+- [x] Kurze sichtbare Rückmeldung nach Aktionen und hilfreiche Tastaturbedienung ergänzen; Desktop und Mobilgerät prüfen.
+
+Umfang, Sicherheitsgrenzen und Abnahme: [V3_COMPACT_ACTIONS.md](docs/V3_COMPACT_ACTIONS.md).
 
 ## 5. Lernen und Stabilität
 

@@ -8,7 +8,8 @@ export async function installFixture(page,spec){await page.evaluate(spec=>{
  const locations=ids=>{state.locations=ids.map(take);state.light=ids.map(()=>[]);state.dark=ids.map(()=>[]);state.locationOrder=initialLocationOrder(state.locations);};
  const put=(side,slot,id)=>{const card=take(id);PremiereGame.zones(state,side).board[slot].push(card);return card;};
  const hand=(side,...ids)=>PremiereGame.zones(state,side).hand.push(...ids.map(take));
+ const topRequests=[],top=(side,...ids)=>topRequests.push([side,ids]);
  state.phase=spec.phase;state.activated=true;state.botTurn=null;eval(spec.setup);
- for(const side of PremiereGame.sides)PremiereGame.moveTop(PremiereGame.zones(state,side).deck,PremiereGame.zones(state,side).force,8);return result;
+ for(const side of PremiereGame.sides)PremiereGame.moveTop(PremiereGame.zones(state,side).deck,PremiereGame.zones(state,side).force,8);for(const [side,ids] of topRequests)PremiereGame.zones(state,side).deck.push(...ids.reverse().map(take));return result;
  };el('autoBot').checked=false;el('autoBotBattle').checked=false;el('autoBotDamage').checked=false;
 },spec);}

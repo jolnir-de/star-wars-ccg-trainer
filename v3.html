@@ -353,7 +353,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 
 .ongoing-effect{border-top:1px solid #46566b;padding:8px 0}.ongoing-effect:first-child{border-top:0}.ongoing-effect button{display:flex;align-items:center;gap:8px;text-align:left;width:100%;padding:5px;font-size:12px}.ongoing-effect img{width:42px;aspect-ratio:5/7;object-fit:contain}.ongoing-effect p{font-size:11px;line-height:1.45;margin:6px 0;color:#c0cddd}.ongoing-effects>div{max-height:320px;overflow:auto}
 </style>
-<link rel="stylesheet" href="v3/assets/battle-experience.css"><link rel="stylesheet" href="v3/assets/phase-advisor.css">
+<link rel="stylesheet" href="v3/assets/battle-experience.css"><link rel="stylesheet" href="v3/assets/phase-advisor.css"><link rel="stylesheet" href="v3/assets/compact-actions.css">
 <link rel="stylesheet" href="assets/starter-covers.css">
 <main>
 <section class="variant-notice" aria-label="V3 Entwicklungsversion"><div><strong>V3 · Entwicklungsversion</strong><p>Force Drain, Power und Ability mit nachvollziehbaren Quellen. V2 behält ihren eigenen Spielstand.</p></div><nav class="version-shortcuts" aria-label="Spielversion"><a href="v2.html">V2 weiterspielen →</a><a href="v3.html" aria-current="page">V3 · hier spielen</a></nav></section>
@@ -604,6 +604,8 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 <dialog id="costCalculationDialog" class="game-dialog" aria-labelledby="costCalculationTitle"><header class="dialog-header"><h2 id="costCalculationTitle">Force-Kosten</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="costCalculationBody"></div><button type="button" id="costCalculationConfirm" onclick="confirmCostAction()">Aktion ausführen</button></dialog>
 <dialog id="combatCalculationDialog" class="game-dialog" aria-labelledby="combatCalculationTitle"><header class="dialog-header"><h2 id="combatCalculationTitle">Power &amp; Ability</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="combatCalculationBody"></div></dialog>
 <dialog id="drainCalculationDialog" class="game-dialog" aria-labelledby="drainCalculationTitle"><header class="dialog-header"><h2 id="drainCalculationTitle">Force-Drain-Berechnung</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="drainCalculationBody"></div></dialog>
+<section id="quickActionDock" class="quick-dock" aria-label="Kompakte Aktionsleiste" hidden></section>
+<dialog id="quickGroupDialog" class="game-dialog" aria-labelledby="quickGroupTitle"><header class="dialog-header"><h2 id="quickGroupTitle">Mehrere Karten bewegen</h2><button type="button" onclick="V3CompactActions.closeGroup()">Schließen</button></header><div id="quickGroupBody"></div></dialog>
 <dialog id="extraActionDialog" class="game-dialog" aria-labelledby="extraActionTitle">
   <header class="dialog-header"><h2 id="extraActionTitle">Regelentscheidung</h2><button type="button" onclick="closeExtraAction()">Playmat ansehen</button></header>
   <p id="extraActionHint" class="hint"></p>
@@ -617,9 +619,9 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
   <div id="movementOptions"></div>
   <p id="movementStatus" class="hint movement-status" role="status" hidden></p>
 </dialog>
-<script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/engine/phase-advisor.js"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script src="v3/assets/phase-advisor.js"></script><script>
+<script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/engine/phase-advisor.js"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script src="v3/assets/phase-advisor.js"></script><script src="v3/assets/compact-action-model.js"></script><script src="v3/assets/compact-actions.js"></script><script>
 const german=['Aktivieren','Kontrolle','Ausspielen','Kampf','Bewegung','Nachziehen'];
-const trainerVersion='3.0.0-preview.9';
+const trainerVersion='3.0.0-preview.10';
 const lessonCompleteMessage='Übung abgeschlossen. Du kannst die Partie weiterspielen oder die Übung neu starten.';
 let supplementalCatalog=[];
 const cardBackUrls={
@@ -648,13 +650,14 @@ function ruleClick(action,handler='dispatchUI'){
 function dispatchUI(action){
  if(V3Battle.blocks()&&action?.kind!=='battleReview')return false;
  const hand=state&&PremiereGame.zones(state,playerSide()).hand,previous=hand?.[selected];
- const before=learningCheckpoint(action);
+ const before=learningCheckpoint(action),compactBefore=globalThis.V3CompactActions?.beforeAction(action);
  const result=performAction(action);
  if(result)recordGameCommand({type:'action',kind:action.kind,side:action.side,args:action.args},reversibleLearningAction(action,before));
  if(result&&previous&&hand[selected]!==previous){
   selected=-1;
   render();
  }
+ globalThis.V3CompactActions?.afterAction(action,!!result,compactBefore);
  return result;
 }
 function ruleButton(action,label,handler){
@@ -1422,23 +1425,9 @@ function updateGroupMoveTargets(form){
 }
 
 function submitGroupMove(form,button){
- const slot=Number(form.dataset.slot),to=Number(button?.value);
- const plan=groupMovePlans(slot,selectedMovementUnits(form)).find(plan=>plan.to===to);
+ const slot=Number(form.dataset.slot),to=Number(button?.value),plan=groupMovePlans(slot,selectedMovementUnits(form)).find(p=>p.to===to);
  if(!plan){updateGroupMoveTargets(form);return false;}
- if(plan.squad){requestAction('anhCharacter',playerSide(),plan.squad.args);closeMovement();return false;}
- let moved=0;
- for(const move of plan.moves){
-  const offer=groupMoveOptions(slot,legalActions(state,playerSide())).find(option=>option.card===move.card&&option.to===to&&
-   option.movementKind===move.movementKind&&option.cost===move.cost);
-  if(!offer||!dispatchUI(offer))break;
-  moved++;
- }
- if(moved!==plan.moves.length){
-  log('Sammelbewegung angehalten. '+moved+' von '+plan.moves.length+' Karten bewegt.');
-  presentGame();
- }
- closeMovement();
- return false;
+ closeMovement();return V3CompactActions.startGroup(plan,slot);
 }
 
 function movementTrigger(i,available){
@@ -2655,6 +2644,7 @@ function render(){
  if(el('combatCalculationDialog').open)renderCombatCalculation();
  if(el('costCalculationDialog').open)renderCostCalculation();
  if(el('weaponCalculationDialog').open)renderWeaponCalculation();
+ globalThis.V3CompactActions?.render(available);
  el('lastBattleReview').hidden=!state.v3BattleReport||!!battleSession;
 }
 
@@ -2667,7 +2657,7 @@ function runBotStep(action){
 const autoBotKey='swccg.v3.autoBot';
 let autoBotTimer=null;
 const automaticBot=()=>el('autoBot').checked&&!replayingGame&&!setupDecks&&state&&!state.gameWinner&&
- !launchOpen&&!battleOnPlaymat&&!V3Battle.blocks()&&!(el('battleAnalysis').open&&!battleSession&&!V3Battle.pending())&&!el('weaponCalculationDialog').open&&!el('battlePreview').open&&!el('cardInspector').open&&!el('starterDeckDialog').open&&!el('movementDialog').open&&!el('gameReview').open&&!el('drainCalculationDialog').open&&!el('combatCalculationDialog').open&&!el('costCalculationDialog').open;
+ !launchOpen&&!battleOnPlaymat&&!V3Battle.blocks()&&!(el('battleAnalysis').open&&!battleSession&&!V3Battle.pending())&&!el('weaponCalculationDialog').open&&!el('battlePreview').open&&!el('cardInspector').open&&!el('starterDeckDialog').open&&!el('movementDialog').open&&!el('quickGroupDialog').open&&!el('gameReview').open&&!el('drainCalculationDialog').open&&!el('combatCalculationDialog').open&&!el('costCalculationDialog').open;
 
 function offTurnBotInterrupt(available){
  if(!plannedBot()||(currentGame()?.cardRulesVersion??0)<23||state.activeSide!==playerSide()||pendingActionReason())return null;
@@ -2696,7 +2686,7 @@ function automaticBotAction(){
 
 function automaticBotDamageAction(){
  if(!el('autoBotDamage').checked||replayingGame||launchOpen||!state||state.gameWinner||setupDecks||battleSession?.segment!=='damage'||
-  ['weaponCalculationDialog','costCalculationDialog','combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','starterDeckDialog','gameReview'].some(id=>el(id).open))return null;
+  ['weaponCalculationDialog','costCalculationDialog','combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','quickGroupDialog','starterDeckDialog','gameReview'].some(id=>el(id).open))return null;
  const offers=legalActions(state,botSide());
  if(!offers.length){
   // Damage priority alternates after every loss. Passing an empty player debt
@@ -2755,6 +2745,7 @@ presentGame=()=>{
   if(!battleOnPlaymat)renderBattle();
  }else closeBattle();
  syncExtraActionDialog();
+ globalThis.V3CompactActions?.syncVisibility();
  renderLaunch();
  scheduleAutomaticBot();
 };

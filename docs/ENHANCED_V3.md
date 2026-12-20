@@ -30,4 +30,6 @@ V2.19.3 bleibt durch 116 Quell- und 84 Release-Prüfsummen geschützt. Genau 16 
 
 ## Prüfstand
 
-Integration und abschließende Gesamtprüfungen laufen. Noch keine neue öffentliche Veröffentlichung bestätigt. Ergebnisse, PR und öffentliche Abnahme werden nach erfolgreichem Abschluss ergänzt.
+Die 13 Katalogprüfungen, 12.288 Starthände und 80 vollständigen Partien sind im [CI-Lauf zum Implementierungsstand 0674d82](https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/50670942091) bestanden. Alle 16 Enhanced-Decks erreichen in acht Paarungen ein reguläres Spielende; nach jeder Aktion werden 120 eindeutige physische Karten geprüft. Die Berichte sind mit Prüfsummen an die tatsächlichen Quellen gebunden und werden nicht durch bloßes Aktualisieren ihrer Prüfsummen ersetzt.
+
+Die abschließenden Node-/Browserprüfungen und öffentliche Abnahme laufen noch. Noch keine neue öffentliche Veröffentlichung bestätigt. PR, endgültige Testergebnisse und Releasekennung werden nach erfolgreichem Abschluss ergänzt.

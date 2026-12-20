@@ -41,9 +41,9 @@ test('Enhanced decks remain lazy; all four Objective starts use physical cards a
    await page.evaluate(()=>{const entries=ongoingEffects(playerSide()),i=entries.findIndex(e=>e.card.type==='Objective');inspectOngoingEffect(playerSide(),i,currentGame().id,currentGame().revision);});
    assert.equal(await page.getByRole('button',{name:'7-Seite ansehen',exact:true}).isVisible(),true);
    assert.match(await page.locator('#cardInspectorBody').innerText(),/0-Seite · Deutsche Erklärung[\s\S]*7-Seite · Deutsche Erklärung/);
-   const before=await page.evaluate(()=>JSON.stringify({seed:currentGame().seed,side:playerSide(),format:currentGame().playFormat,hand:PremiereGame.zones(state,playerSide()).hand.map(c=>c.instanceId),objectives:state.seObjectives}));
+   const before=await page.evaluate(()=>JSON.stringify({seed:currentGame().seed,side:playerSide(),format:currentGame().playFormat,hand:PremiereGame.zones(state,playerSide()).hand.map(c=>c.instanceId),objectives:state.se}));
    await page.reload();await page.getByRole('button',{name:'Partie fortsetzen',exact:true}).click();await page.waitForFunction(()=>!!state&&!launchOpen);
-   assert.equal(await page.evaluate(()=>JSON.stringify({seed:currentGame().seed,side:playerSide(),format:currentGame().playFormat,hand:PremiereGame.zones(state,playerSide()).hand.map(c=>c.instanceId),objectives:state.seObjectives})),before);
+   assert.equal(await page.evaluate(()=>JSON.stringify({seed:currentGame().seed,side:playerSide(),format:currentGame().playFormat,hand:PremiereGame.zones(state,playerSide()).hand.map(c=>c.instanceId),objectives:state.se})),before);
    assert.equal(await page.evaluate(()=>localStorage.getItem('swccg.v2.autosave')),'preserve-v2-save');
   }
   assert.equal(new Set(requests.filter(p=>/\/v3\/engine\/enhanced-all\./.test(p))).size,1);assert.deepEqual(errors,[]);

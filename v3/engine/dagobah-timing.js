@@ -8,7 +8,7 @@ function dagoResolveTop(side,next){
  z.deck.pop();const owner=card.insertedIntoReserveBy;delete card.insertedIntoReserveBy;loseOwnedCard(card,owner);
  const resume=()=>dagoResolveTop(side,next);
  if(['Light:1768','Dark:4'].includes(card.id)){
-  const values=Object.fromEntries(PremiereGame.sides.map(actor=>[actor,dagoUnits().filter(entry=>entry.side===actor&&!entry.unavailable&&entry.card.type==='Character').map(entry=>printedBattleDestiny(entry.card)??0).sort((a,b)=>a-b).slice(0,3).reduce((a,b)=>a+b,0)]));
+  const values=Object.fromEntries(PremiereGame.sides.map(actor=>[actor,dagoUnits().filter(entry=>entry.side===actor&&!entry.unavailable&&entry.card.type==='Character').map(entry=>typeof endorDestinyNumber==='function'?endorDestinyNumber(entry.card,printedBattleDestiny(entry.card)??0):printedBattleDestiny(entry.card)??0).sort((a,b)=>a-b).slice(0,3).reduce((a,b)=>a+b,0)]));
   const loser=values.Light<values.Dark?'Light':values.Dark<values.Light?'Dark':null;
   if(loser)dagoLoss(loser,Math.abs(values.Light-values.Dark),card.name,resume);else resume();return;
  }

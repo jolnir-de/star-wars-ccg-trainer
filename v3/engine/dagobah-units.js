@@ -53,7 +53,7 @@ function dagoUtilityOptions(side){
 }
 function dagoDeployModifier(card,side,slot){
  let value=0;
- if(card.type==='Character'&&dagoEffects('Dark:185',PremiereGame.otherSide(side)).length&&/luke|leia|han|chewbacca|lando|yoda|obi-wan/.test(dagoTitle(card)))value+=costTerm(2,dagoEffects('Dark:185',PremiereGame.otherSide(side))[0].card,'Gegnerischer Charakter-Aufschlag');
+ if(card.type==='Character'&&dagoEffects('Dark:185',PremiereGame.otherSide(side)).length&&(typeof endorBadFeelingTax==='function'?endorBadFeelingTax(card,side,state.locations[slot],/luke|leia|han|chewbacca|lando|yoda|obi-wan/.test(dagoTitle(card))):/luke|leia|han|chewbacca|lando|yoda|obi-wan/.test(dagoTitle(card))))value+=costTerm(2,dagoEffects('Dark:185',PremiereGame.otherSide(side))[0].card,'Gegnerischer Charakter-Aufschlag');
  if(card.id==='Dark:2597'&&dagoUnits().some(entry=>entry.slot===slot&&entry.side===side&&!entry.unavailable&&PremiereUnits.capital(entry.card)))value+=costTerm(-1,card,'Discount bei eigenem Capital Ship',slot);
  if(DagobahRules.dagobah(state.locations[slot])&&card.type==='Creature'&&state.locations[slot].id==='Light:600'&&side===dagoLocationPlayer(slot,'Light'))value+=costTerm(-2,state.locations[slot],'Standort: Creature-Discount',slot);
  if(side==='Dark'&&PremiereUnits.tie(card)&&state.locations[slot]?.id==='Dark:2343')value+=costTerm(-2,state.locations[slot],'Standort: TIE-Discount',slot);

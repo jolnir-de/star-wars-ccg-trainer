@@ -64,7 +64,7 @@ crewDeployCost=function(card,side,loc,...args){
  let cost=seObjectiveBase.cost(card,side,loc,...args);if(!seEnabled())return cost;
  for(const owner of PremiereGame.sides){const o=seObjective(owner);if(!o||o.outOfPlay)continue;
   if(o.card.id===seObjectiveIds.dbo&&card.subType==='Imperial'&&sePlanet(loc,'dantooine')||o.card.id===seObjectiveIds.ralltiir&&card.subType==='Rebel'&&sePlanet(loc,'ralltiir'))cost+=costTerm(2,o.card,'Objective: gegnerische Charaktere deploy +2',state.locations.indexOf(loc));
-  if(o.card.id===seObjectiveIds.training&&!o.flipped&&owner===side&&ccPersona(card,'Yoda'))cost+=costTerm(-2,o.card,'Mind What You Have Learned: Yoda deploy −2',state.locations.indexOf(loc));
+  if(o.card.id===seObjectiveIds.training&&!o.flipped&&owner===side&&ccPersona(card,'Yoda')&&(!(typeof endorEnabled==='function'&&endorEnabled())||state.endorTrainingReserve===side))cost+=costTerm(-2,o.card,'Mind What You Have Learned: Yoda deploy −2',state.locations.indexOf(loc));
  }return costFloor(cost);
 };
 cardPowerModifier=function(card,side,slot,...args){let power=seObjectiveBase.power(card,side,slot,...args);if(!seEnabled())return power;const o=seObjective(side);
@@ -109,7 +109,7 @@ seProviders.push(side=>{
   }
   if(!o.flipped&&source.id===seObjectiveIds.hidden)out.push(...seObjectiveReserve(side,source,isSystem));
   if(!o.flipped&&[seObjectiveIds.uprising,seObjectiveIds.occupation].includes(source.id)&&!seUsed(source,'objectiveDeploy'))for(const [i,c]of seOwn(side).deck.entries())if(SpecialEditionRules.generic(c))out.push(...seGenericDeployOptions(side,c,i,'deck').filter(a=>a.planet===o.planet||a.label.toLowerCase().includes(o.planet)).map(a=>({...a,card:c,resolve:s=>{const r=a.resolve(s);if(r)seMark(source,'objectiveDeploy');return r;}})));
-  if(!o.flipped&&source.id===seObjectiveIds.training)for(const slot of state.locations.keys())if(sitePlanet(state.locations[slot])==='dagobah')out.push(...seObjectiveReserve(side,source,c=>ccPersona(c,'Luke')||ccPersona(c,'Yoda')||["yoda's hope",'at peace',"luke's backpack"].includes(seTitle(c)),{site:slot},false));
+  if(!o.flipped&&source.id===seObjectiveIds.training)for(const slot of state.locations.keys())if(sitePlanet(state.locations[slot])==='dagobah')out.push(...seObjectiveReserve(side,source,c=>seTrainingTarget(c,side)||typeof endorEnabled==='function'&&endorEnabled()&&!o.endorLeia&&c.id==='Light:644'||ccPersona(c,'Yoda')||["yoda's hope",'at peace',"luke's backpack"].includes(seTitle(c)),{site:slot},false));
   if(!o.flipped&&source.id===seObjectiveIds.carbon)out.push(...seObjectiveReserve(side,source,c=>isSite(c)&&['audience chamber','docking bay 94','east platform'].some(n=>seSetupMatch(c,n))));
   if(o.flipped&&source.id===seObjectiveIds.carbon&&seUnits().some(e=>e.card.captured&&e.card.frozen&&seSetupMatch(state.locations[e.slot],'Audience Chamber')))out.push(...seObjectiveReserve(side,source,c=>seName(c,'Scum And Villainy'),{},false));
  }
@@ -119,7 +119,7 @@ seProviders.push(side=>{
  }
  if(active&&state.phase===5&&o.flipped&&source.id===seObjectiveIds.isb&&!seUsed(source,'retrieveAgent')&&seOwn(side).lost.some(c=>seIsbAgent(c,side)))out.push(sePayAction(source,'retrieveAgent',[],'ISB-Agent aus Lost Pile bergen',0,()=>{seRetrieveAgent(side,source);return true;}));
  if(active&&state.phase===4&&((o.flipped&&source.id===seObjectiveIds.training)||!o.flipped&&source.id===seObjectiveIds.hunt)){
-  const persona=source.id===seObjectiveIds.training?'Luke':'Vader',cost=persona==='Luke'?3:4;
+  const persona=source.id===seObjectiveIds.training?seTrainingPersona(side):'Vader',cost=source.id===seObjectiveIds.training?3:4;
   if(forceBudget(side)>=cost)for(const e of seAll(side).filter(e=>(e.card.type==='Character'&&ccPersona(e.card,persona)||persona==='Vader'&&e.card.id==='Dark:656')&&seControl(side,e.slot)))out.push(sePayAction(source,'returnCharacter',[e.card.instanceId],e.card.name+' auf die Hand ('+cost+' Force)',cost,()=>seReturnCharacter(side,e.card),{site:e.slot,seValue:-1}));
  }
  return out;

@@ -721,9 +721,9 @@ function hothResolveShot(side,shot,total,draws,complete) {
   else if(hit){shot.target.crashed=true;log(shot.target.name+' stürzt durch die Harpune ab.');}
   shot.v3Comparisons={mode:'harpoon',value,targetCrashed:hit&&value!==0,selfCrashed:value===0};record(shot.defense,hit);
  }else if(shot.effect==='concussion') {
-  if(value===0){const entry=PremiereLocations.findEntry(state,shot.host);if(entry)loseTableCard(entry.side,entry.slot,entry.card);}
+  if(value===0){const entry=PremiereLocations.findEntry(state,shot.host);if(entry&&!(typeof endorGrenadeImmune==='function'&&endorGrenadeImmune(side,shot,entry)))loseTableCard(entry.side,entry.slot,entry.card);}
   else if(Number.isFinite(value))for(const entry of hothAllUnits().slice())if(entry.slot===site&&PremiereLocations.presentAt(entry,site)&&
-    ['Character','Weapon','Device'].includes(entry.card.type)&&PremiereBattle.printedDestiny(entry.card)===value&&PremiereLocations.findEntry(state,entry.card))loseTableCard(entry.side,site,entry.card);
+    ['Character','Weapon','Device'].includes(entry.card.type)&&!(typeof endorGrenadeImmune==='function'&&endorGrenadeImmune(side,shot,entry))&&PremiereBattle.printedDestiny(entry.card)===value&&PremiereLocations.findEntry(state,entry.card))loseTableCard(entry.side,site,entry.card);
   const grenade=PremiereLocations.findEntry(state,shot.weapon);if(grenade)loseTableCard(grenade.side,grenade.slot,grenade.card);
   shot.v3Comparisons={mode:'destinyMatch',value};record(null,Number.isFinite(value));log('Concussion Grenade · Destiny '+(value??'fehlgeschlagen')+'.');
  }else if(shot.effect==='atgar') {

@@ -7,7 +7,7 @@ function seSuppressDrain(plan,predicate,sources){
 }
 drainSuppressionSources=function(side){
  const out=seEffectPolicyBase.sources(side);if(!seEnabled())return out;
- for(const effect of state.tableEffects??[])if(effect.seCompletedTest&&seOwner(effect.card)===side&&effect.card.dagobahJediTest===1&&seAll(side).some(e=>ccPersona(e.card,'Luke'))&&seLive(effect.card))out.push(effect.card);
+ for(const effect of state.tableEffects??[])if(effect.seCompletedTest&&seOwner(effect.card)===side&&effect.card.dagobahJediTest===1&&seAll(side).some(e=>ccPersona(e.card,typeof endorEnabled==='function'&&endorEnabled()?effect.apprenticePersona??'Luke':'Luke'))&&seLive(effect.card))out.push(effect.card);
  return [...new Set(out)];
 };
 forceDrainEffects=function(side,slot,...args){

@@ -881,8 +881,8 @@ function baseTravelOptions(card,side,from,to,react=false){
  if(!vehicle&&!character)return [];
  const kalSpeed=card.id==='Light:1407'&&((currentGame()?.cardRulesVersion??latestCardRulesVersion)<7||!PremiereUnits.textSuppressed(card));
  const [flight]=activeCardRules(card,'deployPhaseLandspeed');
- const speed=(flight?(!react&&state.phase===2&&state.activeSide===side?flight.range:0):
-  vehicle?craftStats(card,from).landspeed:card.id==='Dark:1709'||kalSpeed?3:typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Dark:287'?3:1)+(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.cloudCityLandspeedTurn===state.game.timing.turn?1:0);
+ const normalSpeed=vehicle?craftStats(card,from).landspeed:card.id==='Dark:1709'||kalSpeed?3:typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Dark:287'?3:1;
+ const speed=(flight?(!react&&state.phase===2&&state.activeSide===side?flight.range:0):typeof endorCharacterLandspeed==='function'?endorCharacterLandspeed(card,normalSpeed):normalSpeed)+(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.cloudCityLandspeedTurn===state.game.timing.turn?1:0);
  if(speed>0&&groundReach(card,from,to,react&&card.id==='Light:2250'?1:speed)){
   const free=!react&&state.phase===4&&character&&card.subType==='Imperial'&&adjacentSites(from,to)&&
    garindanBenefit(side,to,'imperialMove');
@@ -977,7 +977,7 @@ function transportOptions(side){
    for(const [h,card] of (hand??[]).entries()){
     const splitDeploy=expandedDeploy&&jawaCosts.has(card.id);
     const owner=card.owner??card.side;
-    if((owner&&owner!==side)||(!splitDeploy&&!Number.isFinite(card.deploy))||!withinDeploymentLimit(card,side)||!hasDeployPresence(side,here))continue;
+    if((owner&&owner!==side)||(!splitDeploy&&!Number.isFinite(card.deploy))||!withinDeploymentLimit(card,side)||!hasDeployPresence(side,here)&&!(typeof endorDeployWithoutPresence==='function'&&endorDeployWithoutPresence(card,host)))continue;
     if(card.type==='Character'&&(!characterLocationAllowed(card,here)||activeCardRules(card,'deployUndercover').length))continue;
     if(hothEnabled()&&!hothDeploymentAllowed(card,here,side))continue;
     const payment=splitDeploy?jawaDeployPayment(card,here,side):null;
@@ -1908,7 +1908,7 @@ function boardDeployCost(card,loc,side,free=false){
   return withinDeploymentLimit(card,side)&&canPayJawaDeploy(side,payment,free)?(free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):payment.own):null;
  }
  const cost=isDeployableCharacter(card)?characterDeployCost(card,loc,side):
-  (hasDeployPresence(side,loc)||activeCardRules(card,'shipDeployWithoutPresence').length)?craftDeployCost(card,loc,side):null;
+  (hasDeployPresence(side,loc)||activeCardRules(card,'shipDeployWithoutPresence').length||typeof endorDeployWithoutPresence==='function'&&endorDeployWithoutPresence(card))?craftDeployCost(card,loc,side):null;
  return cost!==null&&canPayBoardDeploy(card,side,free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):cost)?(free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):cost):null;
 }
 
@@ -5678,7 +5678,7 @@ function deployPilotOptions(side,handIndex,slot,free=false){
  const {hand}=PremiereGame.zones(state,side),ship=hand?.[handIndex],loc=state.locations[slot];
  const shipSide=deploymentSide(ship);
  if(ship?.type!=='Starship'||(shipSide&&shipSide!==side)||permanentPilotAbility(ship)!==null||
-    !loc||!hasDeployPresence(side,loc)||!withinDeploymentLimit(ship,side))return [];
+    !loc||!hasDeployPresence(side,loc)&&!(typeof endorDeployWithoutPresence==='function'&&endorDeployWithoutPresence(ship))||!withinDeploymentLimit(ship,side))return [];
  return hand.flatMap((pilot,index)=>{
   const pilotSide=deploymentSide(pilot);
   if(index===handIndex||!pilot.pilot||!Number.isFinite(pilot.deploy)||(pilotSide&&pilotSide!==side)||!withinDeploymentLimit(pilot,side))return [];
@@ -10667,7 +10667,7 @@ function progressSpiceMines(site,effect){
  const escort=PremiereLocations.findEntry(state,effect.escort),target=PremiereLocations.findEntry(state,effect.target);
  if(!escort||effect.escort.escortedCaptive!==effect.target){cancelLocationEffect(site,effect);return;}
  if(escort.slot!==site)return;
- const amount=effect.target.forfeit??0;
+ const amount=(effect.target.forfeit??0)+(typeof endorSpiceMinesBonus==='function'?endorSpiceMinesBonus(effect):0);
  delete effect.escort.escortedCaptive;clearCaptivity(effect.target);PremiereUnits.remove(effect.target,card=>loseOwnedCard(card,card.side??'Light'),card=>loseOwnedCard(card,card.side??'Light'));
  PremiereGame.retrieveForce(state,'Dark',amount);cancelLocationEffect(site,effect);
 }

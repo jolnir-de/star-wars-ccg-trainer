@@ -85,6 +85,7 @@ const PremiereData = (() => {
 
   function permanentPilotAbility(card) {
     if (!['Starship','Vehicle'].includes(card?.type) || card.pilotsEjected) return null;
+    if(card.set===ENDOR&&card.id==='Dark:2502')return 2;
     if(['Light:2908','Dark:2596','Dark:906'].includes(card.id))return 3;
     if(card.set===SPECIAL_EDITION){const special={'Light:2839':3,'Dark:656':10,'Dark:310':2,'Dark:1863':2,'Dark:1865':2};if(Object.hasOwn(special,card.id))return special[card.id];}
     const wording = [A_NEW_HOPE,HOTH,DAGOBAH,CLOUD_CITY,JABBAS_PALACE,SPECIAL_EDITION,ENDOR].includes(card.set) ? /\bPermanent pilot(?: aboard)? provides ability of ([1-9]\d*)\./i :

@@ -41,7 +41,7 @@ Abnahme: 96 Deckpläne, 12.288 reproduzierbare Starthände und 48 vollständig b
 - [x] Waffen, Destiny-Möglichkeiten, Immunität, Forfeit, Force-Kosten und nachfolgende Kontrolle einbeziehen; Unsicherheit kennzeichnen.
 - [x] Dieselbe Bewertung als Grundlage für Spielerhilfe und Bot nutzen, begrenzt auf die jeweilige zulässige Spielersicht.
 
-Implementierung und gezielte Prüfungen: [V3_ADVISOR.md](docs/V3_ADVISOR.md). Gesamtprüfung und Veröffentlichung werden dort dokumentiert.
+Mit V3.0.0-preview.9 auf starwarsccg.de veröffentlicht: 1.244 Node-Tests, 16 Browserprüfungen und öffentliche Abnahme bestanden. [Umfang, Grenzen und Prüfbericht](docs/V3_ADVISOR.md).
 
 ## 4. Kompakte Übersicht und schnelleres Spielen
 

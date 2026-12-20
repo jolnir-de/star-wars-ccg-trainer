@@ -148,15 +148,17 @@ function activateSave(saved){
 function startNewGame(seed,trainingBattle=false,key,keepLauncher=false){
  const lesson=PremiereLearning.lesson(key);
  const format=lesson?premiereFormat:launchFormat();
- const available=formatDeckChoices?.[format];
+ V3Decks.load();
+ const available=V3Decks.choices(format,formatDeckChoices?.[format]);
  if(!available)return false;
  const side=lesson?(lesson.side??'Light'):el('playerSideChoice').value||'Light';
  const fixed=key?lessonDecks[key]:null;
+ if(!fixed&&['light','dark'].some(s=>V3Decks.custom(deckSelector(s).value)&&!available[s].some(({deck})=>deckId(deck)===deckSelector(s).value))){saveStatus('Ein ausgewähltes eigenes Deck ist nicht mehr spielbereit. Bitte neu auswählen.');return false;}
  const choices={light:selectedDeck('light',available),dark:selectedDeck('dark',available)};
  let matchSeed=lesson?.fixedSeed?lesson.seed:seed??lesson?.seed;
  if(!fixed&&!keepLauncher&&el('autoBotDeck').checked){
   const opponent=PremiereGame.otherSide(side).toLowerCase();
-  const themes=available[opponent].filter(({deck})=>deck.theme&&(format!==hothFormat||deck.cards.some(card=>card.set===PremiereData.HOTH))&&(format!==dagobahFormat||deck.cards.some(card=>card.set===PremiereData.DAGOBAH))&&(format!==cloudCityFormat||deck.cards.some(card=>card.set===PremiereData.CLOUD_CITY))&&(format!==jabbasPalaceFormat||deck.cards.some(card=>card.set===PremiereData.JABBAS_PALACE))&&(format!==specialEditionFormat||deck.cards.some(card=>card.set===PremiereData.SPECIAL_EDITION)));
+  const themes=available[opponent].filter(({deck})=>deck.theme&&!V3Decks.custom(deckId(deck))&&(format!==hothFormat||deck.cards.some(card=>card.set===PremiereData.HOTH))&&(format!==dagobahFormat||deck.cards.some(card=>card.set===PremiereData.DAGOBAH))&&(format!==cloudCityFormat||deck.cards.some(card=>card.set===PremiereData.CLOUD_CITY))&&(format!==jabbasPalaceFormat||deck.cards.some(card=>card.set===PremiereData.JABBAS_PALACE))&&(format!==specialEditionFormat||deck.cards.some(card=>card.set===PremiereData.SPECIAL_EDITION)));
   if(themes.length){
    matchSeed??=Math.floor(Math.random()*4294967296);
    const roll=PremiereGame.random({randomState:matchSeed});

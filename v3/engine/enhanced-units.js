@@ -12,6 +12,9 @@ const enhPermanentSpecs={
  'Dark:311':["Bossk's Mortar Gun",1,0,['Character'],'enhMortar'],
  'Dark:703':["Dengar's Blaster Carbine",1,1,['Character','Creature','Vehicle']]
 };
+const enhUniqueBase=sameTitleOrPersona;
+function enhUniquenessCard(c){if(!c)return c;const removed=new Set(),spec=enhPermanentSpecs[c.id];if(spec&&PremiereWeapons.disarmed(c))removed.add(enhTitle({name:spec[0]}));const pilot={'Light:1469':'Lando','Dark:290':'Boba Fett','Dark:702':'Dengar','Dark:1247':'IG-88','Dark:2914':'Zuckuss'}[c.id];if(pilot&&enhOwner(c)!==(c.owner??c.side))removed.add(enhTitle({name:pilot}));return removed.size?{...c,personas:(c.personas??[]).filter(p=>!removed.has(enhTitle({name:p})))}:c;}
+sameTitleOrPersona=function(c,u){return enhEnabled()?enhUniqueBase(enhUniquenessCard(c),enhUniquenessCard(u)):enhUniqueBase(c,u);};
 const enhWeaponCache=new WeakMap();
 function enhPermanent(c,usable=true){const spec=enhPermanentSpecs[c?.id];if(!enhEnabled()||!spec||usable&&!enhLive(c)||PremiereWeapons.disarmed(c))return null;if(!enhWeaponCache.has(c))enhWeaponCache.set(c,{id:'enh:weapon:'+c.id,enhHostInstanceId:c.instanceId,name:spec[0],type:'Weapon',subType:'Character',side:c.side,owner:enhOwner(c),image:c.image,images:c.images,enhPermanent:true,enhHost:c.id});const w=enhWeaponCache.get(c);w.owner=enhOwner(c);return w;}
 const enhWeaponSpec=w=>w?.enhPermanent?enhPermanentSpecs[w.enhHost]:w?.id==='Dark:1645'?["Mara Jade's Lightsaber",2,0]:null;

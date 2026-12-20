@@ -355,7 +355,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 .custom-deck-row{display:flex;gap:6px;align-items:center;margin:6px 0}.custom-deck-row>button:first-child{flex:1;min-width:0;text-align:left}.custom-deck-row small{display:block;white-space:normal}.custom-deck-row [aria-pressed="true"]{border:2px solid #f4cd74}
 </style>
 <link rel="stylesheet" href="v3/assets/battle-experience.css"><link rel="stylesheet" href="v3/assets/phase-advisor.css"><link rel="stylesheet" href="v3/assets/compact-actions.css"><link rel="stylesheet" href="v3/assets/study.css">
-<link rel="stylesheet" href="assets/starter-covers.css">
+<link rel="stylesheet" href="assets/starter-covers.css"><link rel="stylesheet" href="v3/assets/deck-selection.css">
 <main>
 <section class="variant-notice" aria-label="V3 Entwicklungsversion"><div><strong>V3 · Entwicklungsversion</strong><p>Force Drain, Power und Ability mit nachvollziehbaren Quellen. V2 behält ihren eigenen Spielstand.</p></div><nav class="version-shortcuts" aria-label="Spielversion"><a href="v2.html">V2 weiterspielen →</a><a href="v3.html" aria-current="page">V3 · hier spielen</a></nav></section>
   <header class="brand-header"><img src="https://gemp.starwarsccg.org/gemp-swccg/epic-duel/logo.png" alt="Star Wars Customizable Card Game Logo" referrerpolicy="no-referrer"><a href="./" style="font-size:12px;color:#f3cf7a">← Fanprojekt-Startseite</a></header>
@@ -630,7 +630,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 </dialog>
 <script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/engine/phase-advisor.js"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script src="v3/assets/phase-advisor.js"></script><script src="v3/assets/compact-action-model.js"></script><script src="v3/assets/compact-actions.js"></script><script src="v3/assets/deck-library.js"></script><script src="v3/assets/session-storage.js"></script><script src="v3/assets/study.js"></script><script src="v3/assets/courses.js"></script><script src="v3/assets/performance.js"></script><script>
 const german=['Aktivieren','Kontrolle','Ausspielen','Kampf','Bewegung','Nachziehen'];
-const trainerVersion='3.0.0-preview.12';
+const trainerVersion='3.0.0-preview.13';
 const lessonCompleteMessage='Übung abgeschlossen. Du kannst die Partie weiterspielen oder die Übung neu starten.';
 let supplementalCatalog=[];
 const cardBackUrls={
@@ -1092,10 +1092,25 @@ function launchDeckOptions(format,side){
   .map(({deck})=>({id:deckId(deck),name:deckName(deck),cover:launchCover(side,deck)})):launchDeckOverview[format]?.[side]??[];
 }
 
+function syncLaunchStartButtons(){
+ if(typeof document.querySelectorAll!=='function')return;
+ const enabled=launchOpen&&launchFaction&&!PremiereLearning.lesson(el('gameMode').value);
+ const id=enabled?deckId(selectedDeck(launchFaction).deck):null,format=launchFormat();
+ for(const button of document.querySelectorAll('#launchScreen [data-launch-start]')){
+  button.hidden=!enabled||button.dataset.launchStart!==id||button.dataset.format!==format;
+  button.disabled=el('start').disabled||V3Decks.pending();
+ }
+}
+function startLaunchDeck(id,format){
+ if(!launchOpen||!launchFaction||el('start').disabled||V3Decks.pending()||PremiereLearning.lesson(el('gameMode').value)||format!==launchFormat()||deckId(selectedDeck(launchFaction).deck)!==id)return false;
+ if(!el('gameSeed').validity.valid)el('matchSettings').open=true;
+ startFromUI();
+ return !launchOpen;
+}
 function cancelLaunchDeckRequest(){
  V3Decks.cancel();
  if(launchDeckMessage){el('playFormatHint').hidden=!!formatDeckChoices?.[mixedFormat];el('playFormatHint').textContent='A New Hope konnte nicht geladen werden.';}
- ++launchDeckRequest;launchDeckMessage='';el('start').disabled=false;
+ ++launchDeckRequest;launchDeckMessage='';el('start').disabled=false;syncLaunchStartButtons();
 }
 
 function loadLaunchDeck(format,side,id,complete){
@@ -1108,7 +1123,7 @@ function loadLaunchDeck(format,side,id,complete){
  }).catch(error=>{
   if(request===launchDeckRequest){launchDeckMessage=error.message+' Bitte erneut auf das Deck oder „Strategie & Karten“ klicken.';renderLaunch();}
   return false;
- }).finally(()=>{if(request===launchDeckRequest)el('start').disabled=false;});
+ }).finally(()=>{if(request===launchDeckRequest){el('start').disabled=false;syncLaunchStartButtons();}});
 }
 
 function renderLaunchSummary(){
@@ -1146,7 +1161,7 @@ function renderLaunch(){
  el('launchScreen').hidden=!visible;
  el('matchArea').hidden=visible;
  el('configureGame').hidden=visible||!starterDecks||!deckChoices;
- if(!visible){V3Decks.renderLaunch();return;}
+ if(!visible){V3Decks.renderLaunch();syncLaunchStartButtons();return;}
  el('playFormat').disabled=!!lesson;
  el('playFormatHint').hidden=!launchDeckMessage&&!lesson&&!!formatDeckChoices?.[mixedFormat];
  el('playFormatHint').textContent=launchDeckMessage||(lesson?'Geführte Übungen verwenden Premiere.':'A New Hope konnte nicht geladen werden.');
@@ -1177,12 +1192,14 @@ function renderLaunch(){
      return '<div class="launch-deck-tile launch-tone-'+side+'"><button type="button" class="launch-deck" data-deck="'+escapeHTML(id)+'" data-format="'+format+'" aria-pressed="'+(id===selected&&format===selectedFormat)
       +'" onclick="'+escapeHTML(pick)+'"><span class="launch-deck-visual" aria-hidden="true">'+launchSideBackArt(side)+'<span class="launch-deck-feature">'+launchArt(cover?.image,cover?.name??name)+'</span></span>'
       +'<span class="launch-deck-copy"><strong>'+escapeHTML(name)+'</strong><small>'+escapeHTML(cover?.name?.replace(/^•+\s*/,''))+'</small></span></button>'
+      +'<div class="launch-deck-actions"><button type="button" class="launch-primary" data-launch-start="'+escapeHTML(id)+'" data-format="'+format+'" aria-label="Spiel starten mit '+escapeHTML(name)+'" onclick="'+escapeHTML('return startLaunchDeck('+JSON.stringify(id)+','+JSON.stringify(format)+')')+'" hidden>Spiel starten</button>'
       +'<button type="button" class="launch-deck-guide" aria-haspopup="dialog" aria-label="Strategie und Karten zu '+escapeHTML(name)
-      +' ansehen" onclick="'+escapeHTML(preview)+'">Strategie &amp; Karten</button></div>';
+      +' ansehen" onclick="'+escapeHTML(preview)+'">Strategie &amp; Karten</button></div></div>';
     }).join('')+'</div></section>'];
   }).join('')+(!launchDeckOverview[hothFormat]&&!formatDeckChoices?.[hothFormat]?'<section class="launch-deck-section"><h2>Hoth: Deckauswahl</h2><button onclick="loadHothDecks()" '+(hothFormatLoad?'disabled':'')+'>'+(hothFormatLoad?'Hoth wird geladen …':'Hoth-Decks laden')+'</button><p class="hint">Je acht Themendecks · weitere 162 Karten · wird erst bei Bedarf geladen.</p></section>':'')+(!launchDeckOverview[dagobahFormat]&&!formatDeckChoices?.[dagobahFormat]?'<section class="launch-deck-section"><h2>Dagobah: Deckauswahl</h2><button onclick="loadDagobahDecks()" '+(dagobahFormatLoad?'disabled':'')+'>'+(dagobahFormatLoad?'Dagobah wird geladen …':'Dagobah-Decks laden')+'</button><p class="hint">Je acht Themendecks · weitere 180 Karten · Premiere bis Dagobah · wird erst bei Bedarf geladen.</p></section>':'');
  }
  V3Decks.renderLaunch();
+ syncLaunchStartButtons();
  renderLaunchSummary();
  observeLaunchArt();
 }
@@ -1200,11 +1217,14 @@ function chooseLaunchFaction(side){
 function chooseLaunchDeck(id,format=launchFormat()){
  if(launchFaction&&!formatDeckChoices?.[format])return loadLaunchDeck(format,launchFaction,id,()=>chooseLaunchDeck(id,format));
  if(!launchFaction||!formatDeckChoices?.[format]?.[launchFaction]?.some(({deck})=>deckId(deck)===id))return false;
+ const hadFocus=document.activeElement?.matches?.('[data-deck]');
  cancelLaunchDeckRequest();
  if(!selectPlayFormat(format))return false;
  deckSelector(launchFaction).value=id;
  for(const button of el('launchDeckGrid').querySelectorAll('[data-deck]'))button.setAttribute('aria-pressed',String(button.dataset.deck===id&&button.dataset.format===format));
  previewStartingLocations();
+ syncLaunchStartButtons();
+ if(hadFocus)for(const button of el('launchDeckGrid').querySelectorAll('[data-deck]'))if(button.dataset.deck===id&&button.dataset.format===format)button.focus({preventScroll:true});
  renderLaunchSummary();
  return true;
 }

@@ -45,7 +45,7 @@ const V3DeckModel=(()=>{
 if(typeof module!=='undefined')module.exports=V3DeckModel;
 
 const V3Decks=(()=>{
- let decks=[],raw=null,error='',loaded=false;const cache=new Map();let selecting=0;
+ let decks=[],raw=null,error='',loaded=false;const cache=new Map();let selecting=0,pendingSelection=false;
  const dom=()=>typeof document.querySelectorAll==='function'&&!!document.body;
  function load(force=false){try{const next=localStorage.getItem(V3DeckModel.key);if(!force&&loaded&&next===raw&&!error)return;raw=next;decks=V3DeckModel.parse(raw);error='';}catch(e){decks=[];error='Lokaler Deckspeicher nicht lesbar: '+e.message;}loaded=true;cache.clear();}
  function items(){load();return structuredClone(decks);}
@@ -85,21 +85,22 @@ const V3Decks=(()=>{
   return (format===specialEditionFormat?ensureSpecialEditionFormat:format===jabbasPalaceFormat?ensureJabbasPalaceFormat:format===cloudCityFormat?ensureCloudCityFormat:format===dagobahFormat?ensureDagobahFormat:ensureHothFormat)();
  }
  async function select(id){
-  const entry=find(id),request=++selecting;if(!entry||!launchOpen)return false;
+  const entry=find(id),request=++selecting;if(!entry||!launchOpen){pendingSelection=false;if(dom())syncLaunchStartButtons();return false;}
+  pendingSelection=true;if(dom())syncLaunchStartButtons();
   try{await ensure(entry.format);if(request!==selecting||!launchOpen)return false;
    const latest=find(id);if(!latest||JSON.stringify(latest)!==JSON.stringify(entry))throw Error('Deck inzwischen geändert. Bitte erneut wählen.');
    const result=validate(entry);if(!result.valid)throw Error(result.errors.join(' '));
    launchFaction=entry.side.toLowerCase();el('playerSideChoice').value=entry.side;el('playerSideChoice').disabled=false;el('gameMode').value='';selectPlayFormat(entry.format);deckSelector(launchFaction).value=entry.id;previewStartingLocations();renderLaunch();return true;
-  }catch(e){saveStatus(e.message);return false;}
+  }catch(e){saveStatus(e.message);return false;}finally{if(request===selecting){pendingSelection=false;if(dom())syncLaunchStartButtons();}}
  }
  function renderLaunchDecks(){
   if(!dom())return;const box=el('customDeckSection');box.hidden=!launchOpen||!launchFaction||!!PremiereLearning.lesson(el('gameMode').value);if(box.hidden)return;
   const entries=items().filter(d=>d.side.toLowerCase()===launchFaction);
   box.innerHTML='<h2>Eigene Decks</h2><p class="hint">Nur in diesem Browser gespeichert. '+(error?escapeHTML(error):'Unfertige Decks bleiben als Entwurf erhalten.')+'</p><button type="button" onclick="openDeckEditor()">Deck erstellen / bearbeiten</button>'+entries.map(d=>{
    const checked=validate(d),ready=checked.valid||checked.unloaded&&checked.total===60&&!!d.name;
-   return '<div class="custom-deck-row"><button type="button" data-custom-deck="'+d.id+'" onclick="V3Decks.select('+escapeHTML(JSON.stringify(d.id))+')" '+(ready?'':'disabled')+' aria-pressed="'+(launchFormat()===d.format&&deckSelector(launchFaction).value===d.id)+'"><strong>'+escapeHTML(d.name)+'</strong><small>'+escapeHTML(formatName(d.format))+' · '+checked.total+'/60 · '+(checked.valid?'spielbereit':checked.unloaded?'Prüfung beim Laden':'Entwurf')+'</small></button><button type="button" onclick="openDeckEditor('+escapeHTML(JSON.stringify(d.id))+')">Bearbeiten</button></div>';
+   return '<div class="custom-deck-row"><button type="button" data-custom-deck="'+d.id+'" onclick="V3Decks.select('+escapeHTML(JSON.stringify(d.id))+')" '+(ready?'':'disabled')+' aria-pressed="'+(launchFormat()===d.format&&deckSelector(launchFaction).value===d.id)+'"><strong>'+escapeHTML(d.name)+'</strong><small>'+escapeHTML(formatName(d.format))+' · '+checked.total+'/60 · '+(checked.valid?'spielbereit':checked.unloaded?'Prüfung beim Laden':'Entwurf')+'</small></button><button type="button" class="launch-primary" data-launch-start="'+d.id+'" data-format="'+d.format+'" aria-label="Spiel starten mit '+escapeHTML(d.name)+'" onclick="'+escapeHTML('return startLaunchDeck('+JSON.stringify(d.id)+','+JSON.stringify(d.format)+')')+'" hidden>Spiel starten</button><button type="button" onclick="openDeckEditor('+escapeHTML(JSON.stringify(d.id))+')">Bearbeiten</button></div>';
   }).join('');
  }
  if(typeof addEventListener==='function')addEventListener('storage',event=>{if(event.key===V3DeckModel.key||event.key===null){load();refresh();globalThis.V3DeckEditor?.externalChange();}});
- return {cancel:()=>{selecting++;},load,items,find,choices,validate,cardsFor,ensure,select,put,remove,reset,refresh,renderLaunch:renderLaunchDecks,custom:V3DeckModel.custom,error:()=>{load();return error;},raw:()=>raw};
+ return {pending:()=>pendingSelection,cancel:()=>{selecting++;pendingSelection=false;},load,items,find,choices,validate,cardsFor,ensure,select,put,remove,reset,refresh,renderLaunch:renderLaunchDecks,custom:V3DeckModel.custom,error:()=>{load();return error;},raw:()=>raw};
 })();

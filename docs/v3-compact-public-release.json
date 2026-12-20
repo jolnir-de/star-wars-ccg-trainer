@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "checkedAtUtc": "2026-12-20T08:10:22.847Z",
+  "implementationCommit": "2b035362e7de4b26d5fbae1a6318126afd825eea",
+  "pullRequest": 113,
+  "publicUrl": "https://www.starwarsccg.de/v3.html",
+  "revision": "2339485324242521",
+  "variants": {
+    "v2": {
+      "version": "2.19.3",
+      "entry": "v2.html",
+      "status": "stable"
+    },
+    "v3": {
+      "version": "3.0.0-preview.10",
+      "entry": "v3.html",
+      "status": "preview"
+    }
+  },
+  "verifiedFiles": 201,
+  "publicFiles": 200,
+  "stableV2Hash": "74897f86de2c2ee1577e64f41c7316a1f9b0118c33c920c2d7fc8520e6c53f7b",
+  "pages": [
+    "index.html",
+    "v2.html",
+    "v3.html",
+    "editionen.html",
+    "anleitungen/index.html",
+    "anleitungen/schnellstart.html",
+    "anleitungen/spielzug.html",
+    "anleitungen/kampf.html",
+    "anleitungen/a-new-hope.html",
+    "anleitungen/hoth.html",
+    "anleitungen/dagobah.html",
+    "anleitungen/cloud-city.html",
+    "anleitungen/jabbas-palace.html"
+  ],
+  "redirects": [
+    {
+      "url": "http://www.starwarsccg.de/",
+      "status": 301
+    },
+    {
+      "url": "http://starwarsccg.de/",
+      "status": 301
+    },
+    {
+      "url": "https://starwarsccg.de/",
+      "status": 301
+    }
+  ],
+  "protectedPaths": [
+    {
+      "path": "/.htaccess",
+      "status": 403
+    },
+    {
+      "path": "/.git/config",
+      "status": 403
+    },
+    {
+      "path": "/local-print-texts.json",
+      "status": 403
+    },
+    {
+      "path": "/data/premiere-drucktexte-lokal.json",
+      "status": 403
+    },
+    {
+      "path": "/v3/v2-baseline.json",
+      "status": 404
+    }
+  ],
+  "gzip": true,
+  "immutableV3Assets": true,
+  "uniquePublicPrintTexts": 16,
+  "uploadedFiles": 5,
+  "stableSourceFiles": 116,
+  "stablePublishedFiles": 84,
+  "rulesAndDecksUnchanged": true,
+  "backup": "/.local/swccg-backups/starwarsccg-before-v3-compact-20261220T080404.tar.gz",
+  "backupProof": "153110290d1c8b054fc25464d05e78b85cbd5f49d97e421b205c4f725f98db61  /.local/swccg-backups/starwarsccg-before-v3-compact-20261220T080404.tar.gz\n600 7284097",
+  "ci": {
+    "url": "https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/50599502954",
+    "nodeTests": 1252,
+    "browserTests": 17,
+    "result": "success",
+    "githubPages": "success"
+  },
+  "browserChecks": {
+    "bothSides": true,
+    "threeTableViews": true,
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "uniqueTargets": true,
+    "explicitAmbiguousChoices": true,
+    "staleConfirmRejected": true,
+    "keyboardAndTyping": true,
+    "repeatedDrawsRemainSeparate": true,
+    "realLandspeederReact": true,
+    "realMineDestinyPause": true,
+    "noDuplicatePayments": true,
+    "squadRuleAndReplay": true,
+    "restoreCompletedActions": true,
+    "v2SaveUntouched": true,
+    "startupEditionsRemainLazy": true
+  },
+  "local": {
+    "targetedRuleAndReplayCases": 8,
+    "isolationCases": 4,
+    "fullNodeReportedPassBeforeStop": 109,
+    "fullNodeResult": "Ergänzenden lokalen Lauf nach erfolgreicher vollständiger CI über seine Werkzeugsitzung beendet; keine lokalen Fehler gemeldet."
+  }
+}

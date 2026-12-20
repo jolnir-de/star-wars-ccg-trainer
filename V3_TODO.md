@@ -51,7 +51,7 @@ Mit V3.0.0-preview.9 auf starwarsccg.de veröffentlicht: 1.244 Node-Tests, 16 Br
 - [x] Zusammengehörige Schritte bündeln, aber jede Zahlung, Reaktion und Zustandsänderung weiterhin einzeln regelgerecht abwickeln.
 - [x] Kurze sichtbare Rückmeldung nach Aktionen und hilfreiche Tastaturbedienung ergänzen; Desktop und Mobilgerät prüfen.
 
-Umfang, Sicherheitsgrenzen und Abnahme: [V3_COMPACT_ACTIONS.md](docs/V3_COMPACT_ACTIONS.md).
+Mit V3.0.0-preview.10 auf starwarsccg.de veröffentlicht: 1.252 Node-Tests, 17 Browserprüfungen und öffentliche Abnahme bestanden. [Umfang, Grenzen und Prüfbericht](docs/V3_COMPACT_ACTIONS.md).
 
 ## 5. Lernen und Stabilität
 

@@ -25,4 +25,10 @@ Die Empfehlung ist eine Heuristik und keine Garantie für die strategisch beste 
 
 ## Prüfstand
 
-Die Ergebnisse der abschließenden Katalog-, Node-, Browser- und öffentlichen Release-Prüfungen werden nach deren Abschluss ergänzt. Die 308 privaten Premiere-Drucktexte werden weder gelesen noch veröffentlicht.
+Am 20.12.2026 auf [www.starwarsccg.de/v3.html](https://www.starwarsccg.de/v3.html) veröffentlicht: **V3.0.0-preview.16**, Release **a0254a8c9eb7d7d9**, geprüfter Stand `7232933`. [Entwurfs-PR #120](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/120) basiert auf dem Death-Star-II-Entwicklungsbranch.
+
+Zwölf Katalogprüfungen, **1.461 Node-Tests und 23 Browserprüfungen** sind in der Push- und PR-CI bestanden. Die neue Browserprüfung deckt Einklappen, Ansicht nach Reload, deckabhängige Jedi-Ausbildung, Endor-Porträts, Bildausfall, konkrete Verluste, manuelle Bestätigung, Fortsetzen und 320-Pixel-Breite ab. Zusätzlich sind die Endor- und DSII-Beispielscans öffentlich erreichbar. Der erwartete V3-Versionswert in der Paketprüfung wurde auf preview.16 aktualisiert; keine Regeln oder Ladegrenzen wurden dafür verändert.
+
+Das getestete CI-Artefakt stimmt Datei für Datei mit dem lokalen Build überein. Nach einer privaten Sicherung mit Modus 600 wurden acht Dateien übertragen, Assets vor HTML und Manifest zuletzt. Alle 216 Release-Dateien sind serverseitig bestätigt, 215 zusätzlich über HTTPS. Die öffentliche Browserabnahme hat die neuen Funktionen einschließlich Zahlung und Fortsetzen geprüft. Die sechs bisherigen Hash-Assets bleiben bytegleich öffentlich erreichbar. Bestehende Partien können ihren bisherigen Stand weiter laden.
+
+Alle 116 V2-Quell- und 84 veröffentlichten Spieldateien bleiben unverändert; V2-Dateien wurden nicht hochgeladen. Ladebudgets sind eingehalten. Genau 16 Premiere-Drucktexte sind öffentlich, die übrigen 308 wurden weder gelesen noch veröffentlicht. Keine bekannten offenen Fehler innerhalb dieses Prüfumfangs. [Maschinenlesbarer Prüfbericht](v3-match-assistance-public-release.json).

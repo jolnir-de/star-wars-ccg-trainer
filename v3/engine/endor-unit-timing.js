@@ -11,7 +11,7 @@ endorResponses.push((side,window)=>{
  if(window.kind==='battle'&&window.side===enemy&&isSite(state.locations[site])&&state.locations[site].locationTags.includes('Exterior'))for(const e of endorActive(side,'Light:2226').filter(e=>e.slot===site&&!seUsed(e.card,'endorBruckman','battle'))){
   const entries=endorAt(side,site),allScouts=entries.filter(e=>e.card.type==='Character'&&cardAbility(e.card)>0).every(e=>endorScout(e.card))&&!entries.some(e=>['Vehicle','Starship'].includes(e.card.type)&&(permanentPilotAbility(e.card)??0)>0&&craftStats(e.card,site).powered),top=seOwn(side).deck.at(-1);
   if(top&&allScouts)out.push(sePayAction(e.card,'endorBruckman',[],'Bruckman: oberste Reserve-Karte aufdecken und Scout kostenlos deployen',0,()=>{
-   const offers=endorScout(top)?jpDeployOptions(side,e.card,'deck',c=>c===top,{free:true,site}):[];
+   const offers=endorScout(top)?jpDeployOptions(side,e.card,'deck',c=>c===top,{free:true,site,shuffle:false}):[];
    seChoose(side,e.card,'EndorBruckman',[{args:['pass'],label:'Nicht deployen'},...offers.map((offer,i)=>({args:[i],label:offer.label,offer}))],choice=>{choice.offer?.resolve(side);},{shown:[top],publicView:true});return true;
   },{scope:'battle',seValue:3}));
  }

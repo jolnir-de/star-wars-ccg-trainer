@@ -12,7 +12,7 @@ ccInterruptProviders.push(({card,index,side,enemy,window,add})=>{
  const ours=endorBattleEntries(side).map(e=>e.card),opponents=endorBattleEntries(enemy).map(e=>e.card),x=battleSession;
  if(card.id==='Dark:1288'){
   if(!window&&endorBattleAction(side)&&x.initiator===side&&ours.some(c=>c.type==='Character'&&c.subType==='Imperial'&&endorNonunique(c))&&opponents.some(c=>c.type==='Character'&&c.subType==='Alien'))offer('tyrannyBattle',[],'Eine Battle Destiny und gegebenenfalls Power +3',(_p,done)=>{scheduleBattleDestiny(side,'battle',1);if(opponents.some(c=>endorEwok(c)||jpSpecies(c,'elom')||SpecialEditionRules.operative(c)))seBattleModifier(side,'power',3,card);done();});
-  if(window?.kind==='weaponTarget'&&window.side===side&&window.shot?.target?.type==='Character'&&window.shot.target.subType==='Alien'&&seOwner(window.shot.target)===enemy&&endorNonunique(window.shot.target))offer('tyrannyWeapon',[],'Gesamte Waffen-Destiny +2',(parent,done)=>{(parent.shot.endorTotalRows??=[]).push(V3Battle.row(2,card,'Imperial Tyranny: gesamte Waffen-Destiny +2'));done();});
+  if(window?.kind==='weaponTarget'&&window.side===side&&window.shot?.target?.type==='Character'&&window.shot.target.subType==='Alien'&&endorNonunique(window.shot.target))offer('tyrannyWeapon',[],'Gesamte Waffen-Destiny +2',(parent,done)=>{(parent.shot.endorTotalRows??=[]).push(V3Battle.row(2,card,'Imperial Tyranny: gesamte Waffen-Destiny +2'));done();});
  }
  if(window?.kind!=='battleOutcome'||!x||x.damage||x.resolved||!x.battleDrawSucceeded?.[enemy])return;
  let counts=[],power=false;

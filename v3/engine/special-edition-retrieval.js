@@ -6,7 +6,6 @@ function seRetrievalBlocked(side){return seActiveEffects('Dark:6178',PremiereGam
 function seRetrieve(side,amount,perform,complete,empty){
  if(seRetrievalRestrictions.includes(side)){seRecord(seObjective(side).card,'Mind What You Have Learned: Karte bei Dagobah trägt nicht zum Retrieval bei.');complete?.(empty);return empty;}
  if(!amount||!seOwn(side).lost.length){complete?.(empty);return empty;}
- if(typeof endorEnabled==='function'&&endorEnabled())amount=Math.min(amount,seOwn(side).lost.length);
  if(seRetrievalBlocked(side)){seRecord(seActiveEffects('Dark:6178',PremiereGame.otherSide(side))[0].card,'Come Here You Big Coward: Force-Retrieval aufgehoben; '+side+' besetzt weniger als zwei Battlegrounds.');complete?.(empty);return empty;}
  const plans=seActiveEffects('Dark:2196',PremiereGame.otherSide(side))[0]??(typeof endorRetrievalTax==='function'?endorRetrievalTax(side):null);
  if(!plans){const result=perform();complete?.(result);return result;}

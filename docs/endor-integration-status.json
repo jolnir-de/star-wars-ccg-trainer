@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-20T17:52:29.898Z",
+  "status": "work_in_progress",
+  "ruleVersion": 37,
+  "formatExposed": false,
+  "releasedEndorCards": 0,
+  "releaseApproval": false,
+  "publicRelease": null,
+  "catalog": {
+    "cards": 180,
+    "perSide": 90,
+    "faces": 182
+  },
+  "explanations": {
+    "independentlyReviewed": 180,
+    "objectiveFaceExplanations": 4,
+    "review": "docs/endor-explanation-review.json",
+    "sourceCorrections": "docs/endor-source-corrections.json"
+  },
+  "operationalAudit": {
+    "file": "docs/endor-rule-audit.json",
+    "status": "pending_card_by_card_admission",
+    "verified": 0,
+    "pending": 179,
+    "sourceBlocked": 1
+  },
+  "openFindings": [
+    {
+      "id": "Dark:1043",
+      "card": "Go For Help!",
+      "status": "source-blocked",
+      "finding": "Power comparison exact versus at least double remains unresolved; no guessed operator.",
+      "evidence": "docs/endor-go-for-help-community-review.json"
+    },
+    {
+      "id": "Dark:803",
+      "card": "Early Warning Network",
+      "status": "implementation_audit_open",
+      "finding": "Reserve react must be counterable and search after responses; variable cost/selection sequence not yet admitted."
+    },
+    {
+      "id": "Dark:383",
+      "card": "Carida",
+      "status": "implementation_audit_open",
+      "finding": "Usage currently defaults to turn; source requires once per own control phase."
+    }
+  ],
+  "remainingAcceptance": [
+    "Complete all executable rules and per-clause audit",
+    "Build and verify sixteen 60-card decks with full Endor coverage",
+    "Verify Endor bot, interrupted saves, replay and eight complete matches",
+    "Integrate optional UI/build loading and run complete Endor browser acceptance",
+    "Review whole branch, preserve latest development changes and publish tested release to ALL-INKL"
+  ],
+  "checkpointVerification": {
+    "targetedCompatibility": {
+      "passed": 44,
+      "failed": 0
+    },
+    "targetedCorrections": {
+      "passed": 25,
+      "failed": 0
+    },
+    "fullNode": {
+      "status": "failed",
+      "command": "node --test --test-concurrency=2",
+      "tests": 1584,
+      "passed": 1583,
+      "failed": 1,
+      "durationMs": 2194218.6551,
+      "openFailure": "tests/v3-deck-strategy.test.mjs:20 — cached 96-deck match/opening evidence sourceFingerprint does not match current source",
+      "followup": "Regenerate genuine 48 complete matches and 12288 opening samples after final source changes; do not replace hashes without rerunning evidence.",
+      "storedProofFingerprint": "58af8bfbdc37b77768e4f734315e3fc430d3ec6024669695d91268f50950f533",
+      "currentSourceFingerprint": "e626f9f102d82a6965cf532b7a177fec58c665f30731cb6c5086c3257f4978c9"
+    },
+    "browser": {
+      "status": "passed",
+      "command": "npm run test:browser",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "durationMs": 1249944.9367,
+      "scope": "Existing released formats; Endor UI and full Endor acceptance remain pending."
+    },
+    "scope": "Checkpoint/backward-compatibility checks do not constitute full Endor release approval.",
+    "catalogs": {
+      "premiere": "passed",
+      "aNewHope": "passed",
+      "endorSource": "passed_180_cards_182_faces"
+    }
+  },
+  "outreach": {
+    "rulesTeamMessageSent": false,
+    "userInstruction": "Research only; no message"
+  },
+  "cleanup": {
+    "researchWindowClosed": true,
+    "testBrowserLaunches": 18,
+    "testBrowserExits": 18,
+    "remainingOwnTestProfiles": 0
+  }
+}

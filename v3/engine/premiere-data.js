@@ -4,6 +4,25 @@ const PremiereData = (() => {
   const SOURCE = 'swccgpc/swccg-card-json';
   const REVISION = '65cd150d20634447a5499d763ac324436158c7a8';
   const EDITION = '1';
+  const ENDOR_SOURCE_FIXES={
+    'Dark:473':{hash:'13272eafb661050751ca6a62377d66eb0503ebbd9b81741284b3b70b86f5a986',from:'Bunker of an',to:'Bunker or an',url:'https://res.starwarsccg.org/cards/Endor-Dark/large/coloneldyer.gif',imageHash:'71c2ebcdbd96ef6fb6d0d45bcbad7c308b70fee03f3f10f8ffee953911402dff'},
+    'Dark:2224':{hash:'5395cd3efe34859f26c4d6f113ed11818714f2084eb171632b01eb5c017d1402',from:'may draw one battle destiny',to:'may draw one destiny',url:'https://res.starwarsccg.org/cards/Endor-Dark/large/sergeantbarich.gif',imageHash:'254bab1d17b94009d0330f9098d2d044c07ffaacce0de793789bf7ae13c496c8'}
+  };
+  function endorActiveText(record,id,front,edition){
+    if(edition!=='8'||record.activeText==null&&!record.sourceCorrection)return front.gametext;
+    const fix=ENDOR_SOURCE_FIXES[id],meta=record.sourceCorrection;
+    if(!fix||record.sourceHash!==fix.hash||meta?.sourceHash!==fix.hash||meta.kind!=='public-card-image-clarification'||meta.sourceUrl!==fix.url||meta.imageSha256!==fix.imageHash||!front.gametext.includes(fix.from)||record.activeText!==front.gametext.replace(fix.from,fix.to))throw new Error(id+' hat eine unbelegte Endor-Quellenkorrektur.');
+    return record.activeText;
+  }
+  function objectiveFaces(record,front,edition){
+    const faces={front:{...front,explanationDe:record.faceExplanationsDe?.front??null},back:{...record.rawBack,explanationDe:record.faceExplanationsDe?.back??null}};
+    if(edition==='8'){
+      const titles=front.title.split(' / '),text=front.gametext,start=titles[0]+': ',boundary=titles[1]+': ',split=text.indexOf(boundary);
+      if(titles.length!==2||!text.startsWith(start)||split<start.length||record.rawBack.gametext!==text)throw new Error(record.id+' hat unvollständige Endor-Objective-Seiten.');
+      faces.front.title=titles[0];faces.front.gametext=text.slice(start.length,split).trim();faces.back.title=titles[1];faces.back.gametext=text.slice(split+boundary.length).trim();
+    }
+    return faces;
+  }
   const ENDOR='8',ENDOR_RULES_VERSION=37,ENDOR_RELEASED=new Map([["Light:42","8_84"],["Light:74","8_34"],["Light:211","8_35"],["Light:256","8_85"],["Light:375","8_1"],["Light:381","8_44"],["Light:389","8_67"],["Light:396","8_2"],["Light:399","8_86"],["Light:404","8_81"],["Light:407","8_3"],["Light:507","8_36"],["Light:536","8_4"],["Light:537","8_5"],["Light:543","8_6"],["Light:544","8_7"],["Light:573","8_37"],["Light:581","8_45"],["Light:644","8_8"],["Light:646","8_43"],["Light:776","8_9"],["Light:843","8_68"],["Light:844","8_46"],["Light:848","8_10"],["Light:852","8_69"],["Light:854","8_70"],["Light:855","8_71"],["Light:858","8_72"],["Light:860","8_73"],["Light:863","8_74"],["Light:864","8_75"],["Light:866","8_76"],["Light:867","8_77"],["Light:895","8_47"],["Light:896","8_87"],["Light:897","8_88"],["Light:899","8_82"],["Light:900","8_48"],["Light:901","8_49"],["Light:902","8_11"],["Light:903","8_89"],["Light:904","8_12"],["Light:905","8_13"],["Light:915","8_90"],["Light:944","8_50"],["Light:963","8_51"],["Light:980","8_52"],["Light:1020","8_14"],["Light:1025","8_15"],["Light:1032","8_53"],["Light:1057","8_16"],["Light:1129","8_54"],["Light:1213","8_55"],["Light:1216","8_38"],["Light:1217","8_56"],["Light:1224","8_39"],["Light:1317","8_40"],["Light:1416","8_17"],["Light:1526","8_18"],["Light:1532","8_19"],["Light:1574","8_20"],["Light:1584","8_57"],["Light:1610","8_21"],["Light:1695","8_22"],["Light:1860","8_23"],["Light:1895","8_24"],["Light:2007","8_25"],["Light:2022","8_58"],["Light:5838","8_78"],["Light:2130","8_26"],["Light:2225","8_27"],["Light:2226","8_28"],["Light:2232","8_29"],["Light:2311","8_59"],["Light:2328","8_83"],["Light:2386","8_60"],["Light:2403","8_61"],["Light:2492","8_30"],["Light:2512","8_41"],["Light:2569","8_62"],["Light:2582","8_31"],["Light:2586","8_63"],["Light:2655","8_79"],["Light:2795","8_64"],["Light:2808","8_32"],["Light:2819","8_42"],["Light:2823","8_65"],["Light:2835","8_33"],["Light:2904","8_80"],["Light:2905","8_66"],["Dark:52","8_134"],["Dark:101","8_135"],["Dark:106","8_116"],["Dark:124","8_117"],["Dark:164","8_178"],["Dark:166","8_91"],["Dark:208","8_118"],["Dark:241","8_119"],["Dark:242","8_92"],["Dark:383","8_156"],["Dark:423","8_120"],["Dark:473","8_93"],["Dark:480","8_136"],["Dark:496","8_94"],["Dark:510","8_137"],["Dark:535","8_95"],["Dark:540","8_96"],["Dark:541","8_97"],["Dark:547","8_98"],["Dark:548","8_99"],["Dark:577","8_138"],["Dark:588","8_121"],["Dark:647","8_139"],["Dark:6259","8_140"],["Dark:803","8_122"],["Dark:813","8_141"],["Dark:825","8_100"],["Dark:836","8_123"],["Dark:842","8_157"],["Dark:846","8_142"],["Dark:6281","8_167"],["Dark:850","8_158"],["Dark:851","8_159"],["Dark:853","8_160"],["Dark:856","8_161"],["Dark:857","8_162"],["Dark:859","8_163"],["Dark:861","8_164"],["Dark:862","8_165"],["Dark:865","8_166"],["Dark:885","8_124"],["Dark:982","8_143"],["Dark:1043","8_144"],["Dark:1144","8_145"],["Dark:1161","8_146"],["Dark:1256","8_125"],["Dark:1258","8_126"],["Dark:1288","8_147"],["Dark:1335","8_148"],["Dark:1462","8_168"],["Dark:1518","8_101"],["Dark:1527","8_102"],["Dark:1533","8_103"],["Dark:1543","8_104"],["Dark:1620","8_149"],["Dark:1623","8_105"],["Dark:1625","8_106"],["Dark:1756","8_107"],["Dark:1757","8_108"],["Dark:1758","8_109"],["Dark:1759","8_110"],["Dark:1830","8_127"],["Dark:1877","8_150"],["Dark:1901","8_128"],["Dark:1905","8_129"],["Dark:1909","8_151"],["Dark:2081","8_130"],["Dark:2181","8_179"],["Dark:2182","8_152"],["Dark:2193","8_131"],["Dark:2202","8_132"],["Dark:2224","8_111"],["Dark:2229","8_112"],["Dark:2231","8_113"],["Dark:2238","8_114"],["Dark:2240","8_115"],["Dark:2288","8_153"],["Dark:2327","8_169"],["Dark:2329","8_180"],["Dark:2495","8_170"],["Dark:2496","8_171"],["Dark:2497","8_172"],["Dark:2498","8_173"],["Dark:2499","8_174"],["Dark:2500","8_175"],["Dark:2501","8_176"],["Dark:2502","8_177"],["Dark:2793","8_133"],["Dark:2830","8_154"],["Dark:2885","8_155"]]);
   const A_NEW_HOPE = '2';
   const HOTH = '3';
@@ -161,7 +180,7 @@ const PremiereData = (() => {
     }
     const texts = {
       print: checkedText(record.printText, id + ' · Originaldruck'),
-      active: checkedText(edition===SPECIAL_EDITION&&record.activeText&&record.sourceCorrection?.sourceUrl?.startsWith('https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/')?record.activeText:front.gametext, id + ' · Spieltext'),
+      active: checkedText(edition===SPECIAL_EDITION&&record.activeText&&record.sourceCorrection?.sourceUrl?.startsWith('https://raw.githubusercontent.com/PlayersCommittee/gemp-swccg-public/fa00ed8fcb7a9d39d62b8962339770186730264b/')?record.activeText:endorActiveText(record,id,front,edition), id + ' · Spieltext'),
       lore: checkedText(front.lore, id + ' · Lore'),
       explanationDe: checkedText(record.explanationDe, id + ' · Deutsche Erklärung'),
       preErrata: checkedText(record.preErrata?.gametext, id + ' · ältere Textfassung')
@@ -174,7 +193,7 @@ const PremiereData = (() => {
       throw new Error(id + ' hat eine unvollständige Vor-Errata-Fassung.');
     }
     return {
-      ...([SPECIAL_EDITION,ENDOR].includes(edition)&&record.rawBack?{objectiveFaces:{front:{...front,explanationDe:record.faceExplanationsDe?.front??null},back:{...record.rawBack,explanationDe:record.faceExplanationsDe?.back??null}}}:{}),
+      ...([SPECIAL_EDITION,ENDOR].includes(edition)&&record.rawBack?{objectiveFaces:objectiveFaces(record,front,edition)}:{}),
       id, side, set, gempId, name: front.title, type: front.type, subType: checkedText(front.subType, id + ' · Untertyp') ?? '',
       personas: checkedStrings(record.personas, id + ' · Personas'),
       characteristics: checkedStrings(front.characteristics, id + ' · Merkmale'),
@@ -183,7 +202,7 @@ const PremiereData = (() => {
       warrior: flags.some(flag=>/^Warrior(?: x[2-9])?$/.test(flag)), pilot: flags.includes('Pilot'), navComputer: flags.includes('Nav Computer')||edition===SPECIAL_EDITION&&flags.some(flag=>/^Nav Computer x[2-9]$/.test(flag)),
       locationTags: front.type === 'Location' ? flags : [],
       icons: {light: numbers.lightSideIcons, dark: numbers.darkSideIcons},
-      texts, images,...(edition===SPECIAL_EDITION&&record.sourceCorrection?{sourceCorrection:{...record.sourceCorrection}}:{}),errataSymbol, errataDate: checkedText(front.errataDate, id + ' · Errata-Datum'),
+      texts, images,...([SPECIAL_EDITION,ENDOR].includes(edition)&&record.sourceCorrection?{sourceCorrection:{...record.sourceCorrection}}:{}),errataSymbol, errataDate: checkedText(front.errataDate, id + ' · Errata-Datum'),
       errataNote: checkedText(front.errataNotes, id + ' · Errata-Hinweis'), preErrataSourceId: record.preErrata?.sourceId ?? null,
       gametext: texts.active ?? '', lore: texts.lore ?? '', image: images.print ?? ''
     };

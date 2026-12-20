@@ -27,7 +27,13 @@
         "uniqueness": "**"
       },
       "sourceRulings": [],
-      "sourceHash": "5a4b743b74dd377d9c20f4165abe0eb8fb6c2c3d40b73d14e14dff44b988fd8c"
+      "sourceHash": "5a4b743b74dd377d9c20f4165abe0eb8fb6c2c3d40b73d14e14dff44b988fd8c",
+      "explanationDe": "Nutze 2 Force, um das Gewehr auf Deinen Warrior mit Scout-Eigenschaft auszuspielen. Du darfst kostenlos einen Charakter, eine Kreatur oder ein Fahrzeug an derselben oder einer benachbarten Site anvisieren. Ziehe Destiny. Ist der Warrior allein und das Ziel an einer benachbarten Site, addiere 2. Ist die gesamte Destiny > Verteidigungswert des Ziels, ist es getroffen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:74",
@@ -52,7 +58,13 @@
         "The amount of Force used ('X') equals the retrieval amount initiated, even if the Lost pile has fewer than X cards.",
         "If Dark is to search their Lost Pile to retrieve card(s) that meet specific criteria, Dark searches first, then pays for Aim High only if they find valid card(s) and choose to retrieve."
       ],
-      "sourceHash": "17a38a606e4a75c52bfe9ace3ff633a51b810b135e069addb583268f1f0555ab"
+      "sourceHash": "17a38a606e4a75c52bfe9ace3ff633a51b810b135e069addb583268f1f0555ab",
+      "explanationDe": "Spiele den Effect auf den Tisch. Feuerst Du in einem Kampf 2 Waffen ab, die keine Lichtschwerter sind, erhält Deine Gesamt-Power +5. Will der Gegner X Karten zurückholen, muss er zuerst X Force nutzen; sonst wird dieses Retrieval aufgehoben. Er darf die Zahlung ablehnen. X entspricht der begonnenen Retrieval-Menge, auch wenn weniger Karten im Lost Pile liegen. Bei der Suche nach bestimmten Karten wird zuerst gesucht; gezahlt wird nur, wenn passende Karten gefunden und zurückgeholt werden sollen. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:211",
@@ -73,7 +85,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "0b418b234f5ce6f7ef8db9c110e245a5b91a02d6b731edc7a16a67b190dd19ed"
+      "sourceHash": "0b418b234f5ce6f7ef8db9c110e245a5b91a02d6b731edc7a16a67b190dd19ed",
+      "explanationDe": "Spiele den Effect auf den Tisch. Du darfst Kämpfe kostenlos beginnen. Für beide Spieler gilt: Zum Beginnen eines Force Drains muss der betreffende Spieler zuerst 3 Force nutzen, außer er besetzt sowohl eine Battleground-Site, die keine Holosite ist, als auch ein Battleground-System. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:256",
@@ -98,7 +116,13 @@
         "type": "Weapon"
       },
       "sourceRulings": [],
-      "sourceHash": "0e496c4d725229f23bc9fca3fc1d45edee377ecf1308b2e2da37051154b24e2e"
+      "sourceHash": "0e496c4d725229f23bc9fca3fc1d45edee377ecf1308b2e2da37051154b24e2e",
+      "explanationDe": "Nutze 2 Force, um das Gewehr auf Deinen Warrior mit Scout-Eigenschaft auszuspielen. Für 1 Force darfst Du einen Charakter, eine Kreatur oder ein Fahrzeug anvisieren. Ziehe Destiny. Ist Destiny > Verteidigungswert des Ziels, ist es getroffen. Du darfst die Waffe wiederholt abfeuern; jeder weitere Schuss kostet 2 Force.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:375",
@@ -131,7 +155,13 @@
         "Yutani"
       ],
       "sourceRulings": [],
-      "sourceHash": "7a56abd14ed8b603f79e10a0fc84e75c09c7e0cda4eb69a7f1d6b655be116a17"
+      "sourceHash": "7a56abd14ed8b603f79e10a0fc84e75c09c7e0cda4eb69a7f1d6b655be116a17",
+      "explanationDe": "Einmal in jeder Deiner Deploy-Phasen darfst Du 1 Artilleriewaffe oder Portable Fusion Generator aus Deinem Reserve Deck an dieselbe Site ausspielen; danach neu mischen. Yutani darf Medium Repeating Blaster Cannon allein und kostenlos bewegen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:381",
@@ -157,7 +187,13 @@
         "The site(s) deployed must be related to the owner's starting location and must be battlegrounds immediately upon deploying.",
         "The site(s) may be deployed even if the starting location was converted, or failed to convert an opponent's starting location."
       ],
-      "sourceHash": "43e499d638e5958a6a32f0fca0dad175080e451b0f041eca39f4f17333aefba6"
+      "sourceHash": "43e499d638e5958a6a32f0fca0dad175080e451b0f041eca39f4f17333aefba6",
+      "explanationDe": "USED: Wenn gerade ein Kampf begonnen wurde, ziehe Destiny und aktiviere bis zu so viel Force. STARTING: Hast Du kein Objective ausgespielt, spiele 1 Battleground-Site oder 2 generische <> Sites aus Deinem Reserve Deck aus, die zu Deiner Startlocation gehören. Auch beide generischen Sites müssen unmittelbar beim Ausspielen Battlegrounds sein. Dies ist auch erlaubt, wenn Deine Startlocation konvertiert wurde oder Deine Startlocation die gegnerische Startlocation nicht konvertieren konnte. Lege den Interrupt in Dein Reserve Deck.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:389",
@@ -182,7 +218,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "080e9aebc62c94e65b6a728142aeb9155dd2889bb35ec2153ef838c88592e424"
+      "sourceHash": "080e9aebc62c94e65b6a728142aeb9155dd2889bb35ec2153ef838c88592e424",
+      "explanationDe": "Light Side: Besetzt Du dieses System mit einem Großkampfschiff, erzeugst Du hier 2 zusätzliche Force. Mon Mothma kostet beim Ausspielen an jeder Chandrila-Location 2 Force weniger. Dark Side: Kontrollierst Du dieses System mit 2 Star Destroyers, ist Dein Force Drain hier +1. Kontrollierst Du es ohne Großkampfschiffe, ist Dein Force Drain hier -1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:396",
@@ -217,7 +259,13 @@
         "Chewie"
       ],
       "sourceRulings": [],
-      "sourceHash": "26e40ab9f635f6886da374ac337c0627e7476c67b7335aa3adf4ba883717004f"
+      "sourceHash": "26e40ab9f635f6886da374ac337c0627e7476c67b7335aa3adf4ba883717004f",
+      "explanationDe": "Chewbacca kostet beim Ausspielen auf Endor 2 Force weniger und erhöht die Power von allem, was er steuert, um 2. Wird er von einer Waffe anvisiert, darf er brüllen; sein Verteidigungswert wird dann auf 4 gesetzt. Ist er während Deiner Deploy-Phase auf Endor, darfst Du Lumat und/oder Wuta hier kostenlos aus Deinem Reserve Deck ausspielen; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:399",
@@ -242,7 +290,13 @@
         "Chewbacca's Bowcaster"
       ],
       "sourceRulings": [],
-      "sourceHash": "a11c377788ca85063c4171fd488259a51ba91fa624eb71813127f5d51fb1da72"
+      "sourceHash": "a11c377788ca85063c4171fd488259a51ba91fa624eb71813127f5d51fb1da72",
+      "explanationDe": "Spiele die Waffe auf Chewie oder nutze 4 Force, um sie auf einen anderen Deiner Wookiees auszuspielen. Für 3 Force darfst Du einen Charakter, eine Kreatur oder ein Fahrzeug anvisieren; feuert Chewie, ist der Schuss kostenlos. Ziehe 2 Destiny. Ist deren Summe > Verteidigungswert, ist das Ziel getroffen. Trifft Chewie es, wird der Forfeit-Wert des Ziels auf 0 gesetzt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:404",
@@ -273,7 +327,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "49b81ae0ca785a52fe34c40bcf8952e11b57e4a84e186788f0560bfa97141618"
+      "sourceHash": "49b81ae0ca785a52fe34c40bcf8952e11b57e4a84e186788f0560bfa97141618",
+      "explanationDe": "Darf nur nach Endor oder an dieselbe Site wie Chewie oder ein gegnerischer AT-ST ausgespielt werden. Bietet zusammen 2 Plätze für Piloten oder Passagiere. Andere AT-STs an derselben Site haben Power -1. Steuert Chewie das Fahrzeug, ist es immun gegen Attrition < 4.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:407",
@@ -303,7 +363,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "dfb541f5929115a7c339c28ce70c16a2088a130a7f51a12040d3edf59238d9b2"
+      "sourceHash": "dfb541f5929115a7c339c28ce70c16a2088a130a7f51a12040d3edf59238d9b2",
+      "explanationDe": "Chirpa darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Einmal in jeder Deiner Deploy-Phasen darfst Du 1 nicht einzigartigen Ewok aus Deinem Reserve Deck an dieselbe Endor-Site ausspielen; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:507",
@@ -324,7 +390,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "ac7c7624ce4efea00fccc6ab23d365e7f45d37034f213b4bbc09004e3119f05e"
+      "sourceHash": "ac7c7624ce4efea00fccc6ab23d365e7f45d37034f213b4bbc09004e3119f05e",
+      "explanationDe": "Spiele den Effect auf Deine Tischseite. Jeder Deiner nicht einzigartigen Rebels, der mit einem nicht einzigartigen Blaster bewaffnet ist, erhält Forfeit +2 und +1 auf seine gesamte Waffen-Destiny. Wo er anwesend ist, erhöht er außerdem kumulativ die gesamte Battle Destiny um 1. Der Effect ist immun gegen Alter, solange einer Deiner nicht einzigartigen Blaster im Spiel ist.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:536",
@@ -358,7 +430,13 @@
       "sourceRulings": [
         "The device may deploy on (for example) a character at the location."
       ],
-      "sourceHash": "9a83c0b5e1c217462f29ee785b784c1488dc5edd13ee345be11564a1528c6d2b"
+      "sourceHash": "9a83c0b5e1c217462f29ee785b784c1488dc5edd13ee345be11564a1528c6d2b",
+      "explanationDe": "Der Gegner darf nicht als React an dieselbe Site bewegen oder dort als React ausspielen. Einmal in jeder Deiner Deploy-Phasen darfst Du 1 Device aus Deinem Reserve Deck an dieselbe Location ausspielen; danach neu mischen. Das Device darf dabei beispielsweise auf einen Charakter an dieser Location ausgespielt werden. Rebels mit Ability < 3 sowie Rebels mit Endor-Icon sind immun gegen Scanning Crew.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:537",
@@ -389,7 +467,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "e0716c12ffbf4107930125a62f2ecf14919154cd0b6c1108e21ab696c3d3b3df"
+      "sourceHash": "e0716c12ffbf4107930125a62f2ecf14919154cd0b6c1108e21ab696c3d3b3df",
+      "explanationDe": "Delevar verhindert das Verringern des Forfeit-Werts Deiner Charaktere an derselben Location; befindet er sich am Echo Med Lab, gilt dies auch an Hoth-Sites. Ist er mit Deinem FX-Droiden zusammen, darf einmal pro Zug Dein Charakter, der gerade von derselben Site forfeitet wurde, in Deinen Used Pile gelegt werden.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:543",
@@ -427,7 +511,13 @@
         "Janse"
       ],
       "sourceRulings": [],
-      "sourceHash": "c11b6161ea0a41648cd423cfca567aa7600731b688566882f0b4156210d4bbf1"
+      "sourceHash": "c11b6161ea0a41648cd423cfca567aa7600731b688566882f0b4156210d4bbf1",
+      "explanationDe": "Feuert Janse eine Charakterwaffe ab, erhält jede Waffen-Destiny-Ziehung +1. Hat Janse gerade mit einem A280 Sharpshooter Rifle einen Charakter an einer benachbarten Site anvisiert und verwendet dabei Sorry About The Mess, gilt dieser als Used Interrupt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:544",
@@ -460,7 +550,13 @@
         "Kensaric"
       ],
       "sourceRulings": [],
-      "sourceHash": "7a7fe0886998751f74f9ca989c27939d37985b2844cf8142b90e7cd4d21c22a7"
+      "sourceHash": "7a7fe0886998751f74f9ca989c27939d37985b2844cf8142b90e7cd4d21c22a7",
+      "explanationDe": "Ist Kensaric selbst an einer Exterior-Battleground-Site anwesend und befindet sich ein anderer Deiner Scouts an derselben Location, kostet das Ausspielen gegnerischer Charaktere, Fahrzeuge und Sternenschiffe an dieselbe Site 2 Force mehr. Der andere Scout muss nicht selbst an der Site present sein. Ist Goo Nee Tay im Spiel, beträgt diese Erhöhung stattdessen 1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:573",
@@ -481,7 +577,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "cc0803ecc6cdde3fc17c5d950691fa7032536b04f458d768aadba6644c9fa938"
+      "sourceHash": "cc0803ecc6cdde3fc17c5d950691fa7032536b04f458d768aadba6644c9fa938",
+      "explanationDe": "Spiele den Effect auf Leia, wenn That's One im Spiel ist. I Know gilt als Used Interrupt. Kämpft Leia gemeinsam mit Han und Chewie und stehst Du unmittelbar vor einer Karten-Ziehung für Battle Destiny oder Waffen-Destiny, darfst Du einmal pro Kampf stattdessen Leias Ability-Wert verwenden.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:581",
@@ -505,7 +607,13 @@
       "sourceRulings": [
         "The USED function works even if the shuttle (or shuttle vehicle) is landed or unpiloted."
       ],
-      "sourceHash": "14f522cd334f7334342faf3a658a2dee7821b5e40eb68bf517b4c10f95e0f8b0"
+      "sourceHash": "14f522cd334f7334342faf3a658a2dee7821b5e40eb68bf517b4c10f95e0f8b0",
+      "explanationDe": "USED: Ist Dein Shuttle, einschließlich eines Shuttle-Fahrzeugs, in einem Kampf, füge 1 Battle Destiny hinzu. Dies gilt auch, wenn es gelandet oder unbemannt ist. LOST: Ist Dein Sternjäger gerade an einer Site gelandet, an der der Gegner keine Presence hat, spiele Scouts und Waffen auf diesen Scouts aus Deinem Reserve Deck an Bord dieses Schiffs aus, soweit seine Kapazität dies zulässt; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:644",
@@ -552,7 +660,13 @@
         "If on table and Mind What You Have Learned currently targeting Luke, may (as a top-level action) retarget the Objective to Leia for remainder of game.",
         "Both sides of the Objective are retargeted to Leia instead of Luke."
       ],
-      "sourceHash": "0f06a967c658ab938d9cd4a548e548a6536b9dfff4e2fdbf2f1b2c0e6a1cbc01"
+      "sourceHash": "0f06a967c658ab938d9cd4a548e548a6536b9dfff4e2fdbf2f1b2c0e6a1cbc01",
+      "explanationDe": "Sie kostet beim Ausspielen auf Tydirium, Endor oder Dagobah 3 Force weniger. Mind What You Have Learned darf sie anstelle von Luke als Ziel wählen; danach beziehen sich beide Seiten dieses Objectives für den Rest des Spiels auf Leia statt auf Luke. Das ist sowohl beim Ausspielen aus dem Reserve Deck durch das Objective möglich als auch, wenn sie bereits im Spiel ist, als Top-Level-Aktion zum Umstellen eines noch auf Luke bezogenen Objectives. An einer Exterior-Site fügt sie 1 Light-Side-Icon hinzu. Immun gegen Attrition < 4.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:646",
@@ -574,7 +688,13 @@
         "printableSlipType": "ERRATA"
       },
       "sourceRulings": [],
-      "sourceHash": "30eb0f3d026d1dcb59b7f054aaf3a83830d6a58da8921c943cdf84e8ae5cb8b3"
+      "sourceHash": "30eb0f3d026d1dcb59b7f054aaf3a83830d6a58da8921c943cdf84e8ae5cb8b3",
+      "explanationDe": "Spiele das Epic Event auf Bunker. Einmal in Deiner Kontrollphase darfst Du versuchen, Bunker wegzublasen, wenn Du ihn mit einem Rebel kontrollierst. Ziehe dafür 2 Destiny und addiere für jede Explosive Charge auf Bunker weitere 3 zur Summe. Ist die gesamte Destiny > 12, dürfen Deine Charaktere hier kostenlos nach Back Door versetzt werden. Bunker und, falls im Spiel, Landing Platform werden weggeblasen; der Gegner verliert 8 Force und dieses Epic Event geht verloren.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:776",
@@ -603,7 +723,13 @@
         "type": "Character"
       },
       "sourceRulings": [],
-      "sourceHash": "d91940474dbfe333ca6e4365cdcaec54f6e23aff8c00be78c8ebf2b2be639611"
+      "sourceHash": "d91940474dbfe333ca6e4365cdcaec54f6e23aff8c00be78c8ebf2b2be639611",
+      "explanationDe": "An einer Forest-, Jungle- oder Exterior-Endor-Site hat der Commando Power +1. Ist er an einer Exterior-Site in einem Kampf gegen einen nicht einzigartigen Alien, ziehst Du 1 zusätzliche Destiny ausschließlich für die Power. In diesem Kampf darf der Gegner außerdem höchstens 1 Battle Destiny ziehen und der Commando ist immun gegen Attrition < 4.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:843",
@@ -628,7 +754,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "34253312009372660f95b1838ba0cba32a858d9d318e5bd2b51b8e3562e132c3"
+      "sourceHash": "34253312009372660f95b1838ba0cba32a858d9d318e5bd2b51b8e3562e132c3",
+      "explanationDe": "Light Side: Dein Force Drain hier ist -1. Bewegst Du Dein Sternenschiff von Sullust, Rendezvous Point oder Haven hierher, kostet diese Bewegung 1 Force weniger. Dark Side: Hast Du keine Imperials auf Endor, ist Dein Force Drain hier -1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:844",
@@ -650,7 +782,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "9e9a92bca4a16d26a2a331b1205cbc12bb9b4212380cfec3011d8ce265b47f12"
+      "sourceHash": "9e9a92bca4a16d26a2a331b1205cbc12bb9b4212380cfec3011d8ce265b47f12",
+      "explanationDe": "Hebe Tatooine Occupation, Cloud City Occupation oder Rebel Base Occupation auf; diese Anwendung ist immun gegen Sense. ODER: Aktiviere in Deiner Activate-Phase 1 Force für jeden von Dir besetzten Endor-Battleground.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:848",
@@ -684,7 +822,13 @@
         "printableSlipType": "ERRATA"
       },
       "sourceRulings": [],
-      "sourceHash": "75ca98ed1bf6f050f4812d160aa09b90edc2a2b84bc363c2afbd84842cc00ffc"
+      "sourceHash": "75ca98ed1bf6f050f4812d160aa09b90edc2a2b84bc363c2afbd84842cc00ffc",
+      "explanationDe": "Außerhalb Endors hat der Trooper Power -1. Solange er auf Endor ist, sind Lieutenant Page sowie Deine Rebel-Scouts mit Ability < 3 an derselben und an benachbarten Exterior-Sites immun gegen Attrition < 2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:852",
@@ -710,7 +854,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "b33363b20800c939e133e9d9c9a63f027cca5dfce5965eff33f69cc14e1a1a77"
+      "sourceHash": "b33363b20800c939e133e9d9c9a63f027cca5dfce5965eff33f69cc14e1a1a77",
+      "explanationDe": "Light Side: In Deiner Move-Phase darfst Du von Back Door nach Bunker oder umgekehrt bewegen. Dark Side: Wenn Du diese Site kontrollierst, darfst Du in Deiner Move-Phase von Back Door nach Bunker oder umgekehrt bewegen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:854",
@@ -736,7 +886,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "7d6b8ef5aab71ce876d65ffb3805f4d0ab882b9a94f3af578ad1337bf2848003"
+      "sourceHash": "7d6b8ef5aab71ce876d65ffb3805f4d0ab882b9a94f3af578ad1337bf2848003",
+      "explanationDe": "Light Side: Dein Force Drain hier ist +1. Beginnst Du hier einen Kampf, füge 1 Battle Destiny hinzu. Dark Side: Einmal pro Spiel darfst Du Endor Shield aus Deinem Reserve Deck ausspielen; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:855",
@@ -761,7 +917,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "d66675a43fd77bd8f4d5f2fbbeaab29216a0718c3b73cdb322ef0b1b0394bae1"
+      "sourceHash": "d66675a43fd77bd8f4d5f2fbbeaab29216a0718c3b73cdb322ef0b1b0394bae1",
+      "explanationDe": "Light Side: Deine Ewoks kosten hier beim Ausspielen 1 Force weniger; Chief Chirpa wird hier kostenlos ausgespielt. Dark Side: Kontrollierst Du Chief Chirpa's Hut, haben Ewoks an Endor-Sites Forfeit -1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:858",
@@ -786,7 +948,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "da4a8e0ec1c420a35722de6211adb4daf7330c51319692cde96726fe4ff838a2"
+      "sourceHash": "da4a8e0ec1c420a35722de6211adb4daf7330c51319692cde96726fe4ff838a2",
+      "explanationDe": "Hier dürfen keine Sternenschiffe oder Fahrzeuge sein, außer Speeder Bikes, AT-STs, Ewok Gliders und Kreaturen-Fahrzeugen. Diese Einschränkung gilt für beide Spieler.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:860",
@@ -812,7 +980,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "8171e0f17ab0f9fc0acd1f7ea92a7a84f3b163db4d83c1fb442b35d24e547405"
+      "sourceHash": "8171e0f17ab0f9fc0acd1f7ea92a7a84f3b163db4d83c1fb442b35d24e547405",
+      "explanationDe": "Hier dürfen keine Sternenschiffe oder Fahrzeuge sein. Light Side: Ewok-Devices und Ewok-Waffen kosten hier beim Ausspielen 1 Force weniger. Dark Side: Sind keine Ewoks auf Endor, ist Dein Force Drain hier +1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:863",
@@ -837,7 +1011,13 @@
         "uniqueness": "***"
       },
       "sourceRulings": [],
-      "sourceHash": "7f684a55323bf3d57fa08c6c808b55ab317ce77bd2b33a562629382b0af2b9cc"
+      "sourceHash": "7f684a55323bf3d57fa08c6c808b55ab317ce77bd2b33a562629382b0af2b9cc",
+      "explanationDe": "Light Side: Die Bewegung Deiner Charaktere von hier erfordert 1 zusätzliche Landspeed; Ewoks und Scouts sind davon ausgenommen. Dark Side: Die Bewegung Deiner Charaktere von hier erfordert 1 zusätzliche Landspeed; Yuzzum und Scouts sind davon ausgenommen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:864",
@@ -862,7 +1042,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "fd6ece06b21e528ffc93eb21ef1b201db048a621c76f71e11793666ea66d0641"
+      "sourceHash": "fd6ece06b21e528ffc93eb21ef1b201db048a621c76f71e11793666ea66d0641",
+      "explanationDe": "Light Side: In Deiner Move-Phase dürfen Deine Scouts zwischen hier und jeder beliebigen Exterior-Site auf Endor bewegen. Dark Side: Besetzt Du diese Site, wird der Spieltext des gegnerischen Hidden Forest Trail aufgehoben.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:866",
@@ -889,7 +1075,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "33ef5426d4b80a025b612f8abff8c97ca6edeb72cc75e936e0422600e54df325"
+      "sourceHash": "33ef5426d4b80a025b612f8abff8c97ca6edeb72cc75e936e0422600e54df325",
+      "explanationDe": "Light Side: Dein Docking-Bay-Transit von hier kostet 2 Force. Dark Side: Dein Docking-Bay-Transit von hier kostet 1 Force; ist Dein Imperial anwesend, ist er kostenlos.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:867",
@@ -914,7 +1106,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "0daca802b9aec2a7d950089f5bbe49acfeb5ef0b5da82513ffba0aee7e95859e"
+      "sourceHash": "0daca802b9aec2a7d950089f5bbe49acfeb5ef0b5da82513ffba0aee7e95859e",
+      "explanationDe": "Light Side: Deine Sternjäger landen hier kostenlos. Deine Droiden und Deine Rebels mit Endor-Icon kosten hier beim Ausspielen 1 Force weniger. Dark Side: Besetzt Du diese Site, wird der Spieltext der gegnerischen Rebel Landing Site aufgehoben.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:895",
@@ -936,7 +1134,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "c7daecfd3db76f7c4e720e5283b23a4ba4015f081dcbae675479ccfd6753c816"
+      "sourceHash": "c7daecfd3db76f7c4e720e5283b23a4ba4015f081dcbae675479ccfd6753c816",
+      "explanationDe": "Wurde ein gegnerisches Kreaturen-Fahrzeug oder ein gegnerischer AT-ST gerade dort ausgespielt oder hinbewegt, wo Dein Ewok anwesend ist, ziehe Destiny. Das Kreaturen-Fahrzeug geht verloren, wenn Destiny > sein Verteidigungswert ist. Der AT-ST stürzt ab, wenn Destiny +2 > seine Armor ist. ODER: Verteidigt Dein Ewok einen Kampf, erhöhe Deine Gesamt-Power um 2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:896",
@@ -957,7 +1161,13 @@
         "type": "Weapon"
       },
       "sourceRulings": [],
-      "sourceHash": "bc54384c50081fe617d949197dca970544bf690a300a2520f5a81ccdb2d1fa5e"
+      "sourceHash": "bc54384c50081fe617d949197dca970544bf690a300a2520f5a81ccdb2d1fa5e",
+      "explanationDe": "Nutze 1 Force, um den Bogen auf Deinen Ewok auszuspielen. Für 1 Force darfst Du einen Charakter oder eine Kreatur anvisieren. Ziehe Destiny und addiere 1 für jeden anderen anwesenden Ewok, der mit einem Ewok Bow bewaffnet ist. Ist die gesamte Destiny > Verteidigungswert des Ziels, ist es getroffen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:897",
@@ -980,7 +1190,13 @@
         "type": "Weapon"
       },
       "sourceRulings": [],
-      "sourceHash": "f0beefe762173e6c2bff48abd8d8dad75ca90fc566297a653b3810114c246de3"
+      "sourceHash": "f0beefe762173e6c2bff48abd8d8dad75ca90fc566297a653b3810114c246de3",
+      "explanationDe": "Spiele das Katapult auf eine Exterior-Site auf Endor. Es benötigt keine Energiequelle. Dein anwesender Ewok darf kostenlos ein Fahrzeug mit Armor an derselben oder einer benachbarten Site anvisieren. Ziehe Destiny und addiere 1 für jeden anwesenden Ewok. Ist die gesamte Destiny > Verteidigungswert des Ziels, stürzt es ab.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:899",
@@ -1006,7 +1222,13 @@
         "type": "Vehicle"
       },
       "sourceRulings": [],
-      "sourceHash": "3b6478b0dfc0536580395113f2e998b017d3fbed65b88e44ed1b2e6814bb17a7"
+      "sourceHash": "3b6478b0dfc0536580395113f2e998b017d3fbed65b88e44ed1b2e6814bb17a7",
+      "explanationDe": "Bietet Platz für 1 Fahrer, der ein Ewok sein muss. Einmal pro Zug darfst Du, wenn das Fahrzeug in einem Kampf ist, einen anwesenden Charakter oder eine anwesende Kreatur anvisieren und Destiny ziehen. Ist Destiny -1 > Verteidigungswert, ist das Ziel getroffen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:900",
@@ -1028,7 +1250,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "508481f8f5392b0f6eec377fd6f684cca96afaeb4d0567b9ee49ab1fcfd7ac2a"
+      "sourceHash": "508481f8f5392b0f6eec377fd6f684cca96afaeb4d0567b9ee49ab1fcfd7ac2a",
+      "explanationDe": "Wurde ein gegnerisches Transportfahrzeug oder ein gegnerischer AT-ST gerade an einer Endor-Site ausgespielt oder dorthin bewegt, ziehe Destiny und addiere 1 für jeden Deiner anwesenden Ewoks. Das Fahrzeug geht verloren, wenn die gesamte Destiny -1 > sein Verteidigungswert ist. ODER: Verliere 1 Force, um die gerade von Dir für Battle Destiny oder Waffen-Destiny gezogene Karte auf die Hand zu nehmen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:901",
@@ -1049,7 +1277,13 @@
         "type": "Interrupt"
       },
       "sourceRulings": [],
-      "sourceHash": "376e23b80cc751d6fb42994d1d72a9c5667b9ab3b212d842c5d1c73b4d5fda6b"
+      "sourceHash": "376e23b80cc751d6fb42994d1d72a9c5667b9ab3b212d842c5d1c73b4d5fda6b",
+      "explanationDe": "Ist Dein Ewok mit einem eskortierten Gefangenen anwesend, ziehe Destiny und addiere 2, falls der Ewok ein Scout ist. Ist die gesamte Destiny > Verteidigungswert der Eskorte, wird der Gefangene befreit. ODER: Verteidigt Dein Ewok einen Kampf, dürfen bis zu 3 Deiner Ewoks von einer einzigen Exterior-Site kostenlos als React bewegen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:902",
@@ -1078,7 +1312,13 @@
         "type": "Character"
       },
       "sourceRulings": [],
-      "sourceHash": "ca5bfc935f87305aa65a3183e33cafce6bcc9551dc30d202a88d6a5a30aab22e"
+      "sourceHash": "ca5bfc935f87305aa65a3183e33cafce6bcc9551dc30d202a88d6a5a30aab22e",
+      "explanationDe": "Darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Er darf als React ausgespielt werden. Als React darf er kostenlos zu einem Kampf bewegen, an dessen Location sich einer Deiner einzigartigen Ewoks befindet.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:903",
@@ -1099,7 +1339,13 @@
         "type": "Weapon"
       },
       "sourceRulings": [],
-      "sourceHash": "ef041ecfc80592a8f4ecc55e0079dcc73489dc1c087f7733d36e2a5497f8ed5f"
+      "sourceHash": "ef041ecfc80592a8f4ecc55e0079dcc73489dc1c087f7733d36e2a5497f8ed5f",
+      "explanationDe": "Nutze 2 Force, um den Speer auf Deinen Ewok auszuspielen; auf Ewok Spearman ist das kostenlos. Der Speer erhöht die Power um 1. Für 1 Force darfst Du einen Charakter oder eine Kreatur anvisieren. Beide Spieler ziehen Destiny. Ist Deine Destiny + Power des Ewoks > gegnerische Destiny, wird die Power beziehungsweise Ferocity des Ziels für den Rest dieses Zuges auf 0 gesetzt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:904",
@@ -1127,7 +1373,13 @@
         "type": "Character"
       },
       "sourceRulings": [],
-      "sourceHash": "805dbc8ec562e6f2cbed2d9559d567912ee151d59bce3dc56f5346c3823cca14"
+      "sourceHash": "805dbc8ec562e6f2cbed2d9559d567912ee151d59bce3dc56f5346c3823cca14",
+      "explanationDe": "Darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Ist er auf Endor mit einem beliebigen anderen Ewok anwesend, ziehst Du 1 Battle Destiny, falls sonst keine möglich wäre.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:905",
@@ -1157,7 +1409,13 @@
       "sourceRulings": [
         "If prevented from being used to satisfy attrition (e.g. by Precision Targeting), his text will not satisfy all remaining attrition."
       ],
-      "sourceHash": "f5588c8ff08aa7275f4a5da69d231b624b0203c279f08cf1ec275cb27efc5ef0"
+      "sourceHash": "f5588c8ff08aa7275f4a5da69d231b624b0203c279f08cf1ec275cb27efc5ef0",
+      "explanationDe": "Darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Wird er an derselben Site wie Dein Ewok mit Ability > 1 forfeitet, darf er sämtliche noch verbleibende Attrition gegen Dich erfüllen. Verhindert eine Wirkung, dass er zum Erfüllen von Attrition verwendet wird, gilt diese Sonderwirkung nicht.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:915",
@@ -1178,7 +1436,13 @@
         "type": "Weapon"
       },
       "sourceRulings": [],
-      "sourceHash": "78f80730b7740016512055170e22261df259c28287f9fc5c89056be024a165e7"
+      "sourceHash": "78f80730b7740016512055170e22261df259c28287f9fc5c89056be024a165e7",
+      "explanationDe": "Spiele die Waffe auf eine von Dir besetzte Interior-Site. Sie ist immun gegen Overload. Kontrolliert der Gegner diese Site, lege die Waffe in den Used Pile. Hast Du gerade einen vom Gegner hier begonnenen Kampf verloren, darfst Du Destiny ziehen. Ist Destiny > 4, gehen alle Karten hier außer Effects verloren; andernfalls geht nur die Explosive Charge verloren.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:944",
@@ -1202,7 +1466,13 @@
         "printableSlipType": "ERRATA"
       },
       "sourceRulings": [],
-      "sourceHash": "3c548d0232dab8622320bf580e3bbed6c70480ac2bf8ee458d28ceff5b43cdc1"
+      "sourceHash": "3c548d0232dab8622320bf580e3bbed6c70480ac2bf8ee458d28ceff5b43cdc1",
+      "explanationDe": "Hast Du während eines Kampfes an mindestens 2 zu diesem Kampf benachbarten Sites Waffen, erhöhe Deine Gesamt-Power um 3 und füge 1 Battle Destiny hinzu. ODER: Dein Scout an einer Exterior-Site erhält für den Rest dieses Zuges Power +1 und +1 auf jede seiner Waffen-Destiny-Ziehungen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:963",
@@ -1224,7 +1494,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "8d5a5bac187e0e017d5dd04d15d55e2da44a9e3a8b08961d68fd0fb428f7f444"
+      "sourceHash": "8d5a5bac187e0e017d5dd04d15d55e2da44a9e3a8b08961d68fd0fb428f7f444",
+      "explanationDe": "USED: Hebe Early Warning Network oder It's An Older Code auf. ODER: Spiele in Deiner Deploy-Phase 1 Sternenschiff mit Deploy -1 und/oder 1 Piloten an ein System aus, auch ohne Presence oder Force-Icons. LOST: Nimm 1 Tydirium oder Tantive IV aus Deinem Reserve Deck auf die Hand; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:980",
@@ -1246,7 +1522,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "cab82f09b58469b7d0f3bd52890aef2f70cf47205b37089ae15ff515534e35ab"
+      "sourceHash": "cab82f09b58469b7d0f3bd52890aef2f70cf47205b37089ae15ff515534e35ab",
+      "explanationDe": "Kontrollierst Du eine Location, an der der Gegner ein Speeder Bike, einen AT-ST oder einen Skiff hat, stiehl dieses Fahrzeug; Charaktere an Bord gehen verloren. ODER: Sieh Dir 1 zufällig ausgewählte gegnerische Handkarte an. Ist sie ein Speeder Bike, ein AT-ST oder ein Skiff, stiehl sie auf Deine Hand.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1020",
@@ -1283,7 +1565,13 @@
       "sourceRulings": [
         "His lore does not make him a member of Rogue Squadron."
       ],
-      "sourceHash": "588c4591dec200b1462bead53fd3535623263d73ffc30cfc7806ca05452ec77a"
+      "sourceHash": "588c4591dec200b1462bead53fd3535623263d73ffc30cfc7806ca05452ec77a",
+      "explanationDe": "Einmal in jeder Deiner Deploy-Phasen darfst Du 1 Scout mit Ability < 3 aus Deinem Reserve Deck auf die Hand nehmen; danach neu mischen. Solange Madine an Deinem War Room oder an Bord Deines Großkampfschiffs ist, erhöht er die bestehende Attrition-Immunität aller Deiner Scouts um 1. Scouts ohne solche Immunität erhalten dadurch keine neue. Seine Lore macht ihn nicht zum Mitglied der Rogue Squadron.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1025",
@@ -1323,7 +1611,13 @@
         "Han"
       ],
       "sourceRulings": [],
-      "sourceHash": "b79d7ca9a728fc251f21c36472c9d283cb3a2c5e5a8a083947eae3f77ca194b1"
+      "sourceHash": "b79d7ca9a728fc251f21c36472c9d283cb3a2c5e5a8a083947eae3f77ca194b1",
+      "explanationDe": "Solo kostet beim Ausspielen auf Falcon, Tydirium oder Endor 2 Force weniger und erhöht die Power von allem, was er steuert, um 3. Ist er mit Chewie in einem Kampf oder an einer Exterior-Site mit einem anderen Deiner Scouts in einem Kampf, darfst Du 2 Force nutzen, um 1 gerade gezogene gegnerische Battle Destiny aufzuheben. Immun gegen Attrition < 3.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1032",
@@ -1345,7 +1639,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "50998cebb6c41ba6ede9040f1342afb2e7e040d4ab88f355a51a4fd09923aed2"
+      "sourceHash": "50998cebb6c41ba6ede9040f1342afb2e7e040d4ab88f355a51a4fd09923aed2",
+      "explanationDe": "Wähle 2 Nicht-Kreaturen-Fahrzeuge mit Maneuver, die an derselben Site anwesend sind: eines gehört Dir, eines dem Gegner. Beide Spieler ziehen Destiny; addiere den Maneuver-Wert Deines Fahrzeugs zu Deinem Gesamtwert. Der Spieler mit dem niedrigeren Gesamtwert verliert sein Fahrzeug. ODER: Dein von Luke oder einem Scout gesteuertes Speeder Bike fügt 1 Battle Destiny hinzu.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1057",
@@ -1374,7 +1674,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "5aae92a8c1df16c26875ce720ee3aad0f4d51cda3c1954d68a41cb2632c5cced"
+      "sourceHash": "5aae92a8c1df16c26875ce720ee3aad0f4d51cda3c1954d68a41cb2632c5cced",
+      "explanationDe": "Graak darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Verliert der Gegner Force durch Force Drains an derselben oder einer benachbarten Endor-Site, muss dieser Verlust soweit möglich aus seinem Reserve Deck kommen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1129",
@@ -1401,7 +1707,13 @@
         "The player who played this Interrupt initiated the battle and by default gets first action of each segment.",
         "A card excluded from the previous battle is not necessarily excluded from the new battle."
       ],
-      "sourceHash": "f3994da93bc96ca5f4ec0d8f1af5970dfd82f9063dcf7849434173ac69015777"
+      "sourceHash": "f3994da93bc96ca5f4ec0d8f1af5970dfd82f9063dcf7849434173ac69015777",
+      "explanationDe": "Ist ein vom Gegner begonnener Kampf gerade beendet, beginne einen neuen Kampf an derselben Location. Nur der Gegner darf Reacts ausführen; Karten dürfen weder weg-reacten noch sich vor dem Kampf verstecken. Der Verlierer ignoriert Battle Damage. Ist Dein Droide dort anwesend, füge 1 Battle Destiny hinzu, bei C-3PO stattdessen 2. Karten dürfen erneut kämpfen und Waffen abfeuern, aber nicht ein zweites Mal im selben Zug reacten. Du bist der Initiator dieses neuen Kampfes und hast normalerweise die erste Aktion jedes Segments. Ein Ausschluss vom vorherigen Kampf gilt nicht automatisch auch für diesen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1213",
@@ -1423,7 +1735,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "6711f628c63e4a9cb30138b59f5b2adc717c606411a5144e9fb0f7697cb19e48"
+      "sourceHash": "6711f628c63e4a9cb30138b59f5b2adc717c606411a5144e9fb0f7697cb19e48",
+      "explanationDe": "Hat der Gegner gerade einen Kampf begonnen, in dem seine Power mehr als das Doppelte Deiner Power beträgt, wähle Deinen daran beteiligten Charakter mit der höchsten Ability als Ziel. Ziehe Destiny. Ist Destiny < Ability dieses Charakters, spiele 1 Charakter kostenlos aus Deiner Hand dort aus.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1216",
@@ -1444,7 +1762,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "8045b5bf2f8aaca9175dfaef96e715f1fced4e9a56377ec43e36f4063208073a"
+      "sourceHash": "8045b5bf2f8aaca9175dfaef96e715f1fced4e9a56377ec43e36f4063208073a",
+      "explanationDe": "Spiele den Effect auf den Tisch. Deine nicht einzigartigen Scouts haben Forfeit +1. In jeder Draw-Phase verliert der Gegner 1 Force, außer ein gegnerischer Charakter mit Destiny < 4 besetzt eine Battleground-Site. Der Effect wird aufgehoben, wenn Deine Charaktere mit Destiny < 4 nicht 2 Battleground-Sites besetzen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1217",
@@ -1466,7 +1790,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "3f5573bac8acd9c0ccd852a4f48c510de90d958cfe01b4f47e472d951673545f"
+      "sourceHash": "3f5573bac8acd9c0ccd852a4f48c510de90d958cfe01b4f47e472d951673545f",
+      "explanationDe": "Sind Leia und Han gemeinsam in einem Kampf, füge 2 Battle Destiny hinzu. ODER: Hat der Gegner gerade einen Kampf gegen Han begonnen, darfst Du Leia und/oder ihre passende Waffe kostenlos als React dort aus Deiner Hand und/oder Deinem Reserve Deck ausspielen; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1224",
@@ -1487,7 +1817,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "d17e4adf6b2fc4ceb34a18de9bdf89030d423f48f638ee73075b0c7a57391086"
+      "sourceHash": "d17e4adf6b2fc4ceb34a18de9bdf89030d423f48f638ee73075b0c7a57391086",
+      "explanationDe": "Spiele den Effect auf Han oder Deinen War Room. Einmal in jeder Deiner Deploy-Phasen darfst Du 1 That's One, Count Me In oder I'm With You Too aus Deinem Reserve Deck auf die Hand nehmen; danach neu mischen. Solange Han an einer Exterior-Battleground-Site ist, ist er immun gegen Attrition < 4.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1317",
@@ -1511,7 +1847,13 @@
         "Read this as owner's move phase and <u>any</u> exterior sites (not as owner's move phase and <u>owner's</u> exterior sites).",
         "For Nabrun and Elis, the origin site and the destination site must <u>both</u> be exterior (interior/exterior sites such as Death Star: Docking Bay are allowed)."
       ],
-      "sourceHash": "ca02d1c2f86a4b2059c0180d45f27eceee9b6bc83889b91f1cb70e1102884045"
+      "sourceHash": "ca02d1c2f86a4b2059c0180d45f27eceee9b6bc83889b91f1cb70e1102884045",
+      "explanationDe": "Spiele den Effect auf den Tisch. Einzigartige Rebels mit Ability < 3 haben Forfeit +2. Nabrun Leids und Elis Helrot dürfen nur in der Move-Phase ihres jeweiligen Besitzers und nur zwischen Exterior-Sites verwendet werden. Sowohl Ausgangs- als auch Zielsite müssen Exterior sein; Interior/Exterior-Sites zählen mit. Es müssen nicht Sites des Kartenbesitzers sein. Einmal in jeder Deiner Deploy-Phasen darfst Du 1 Docking Bay aus Deinem Reserve Deck ausspielen; danach neu mischen. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1416",
@@ -1540,7 +1882,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "1a4f73dce7da661a1283e76b06bacd75dbe670d4a22e60ef91c058c6e2f976ff"
+      "sourceHash": "1a4f73dce7da661a1283e76b06bacd75dbe670d4a22e60ef91c058c6e2f976ff",
+      "explanationDe": "Kazak darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Ist er an einer Endor-Site anwesend, erhöht er Deine Force Drains an jeder Endor-Site mit einem anderen Deiner anwesenden Ewoks um 1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1526",
@@ -1570,7 +1918,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "4830e087b812907d35e2352e1f4d385a21bf54d6b6b96a39d88488b50f82856f"
+      "sourceHash": "4830e087b812907d35e2352e1f4d385a21bf54d6b6b96a39d88488b50f82856f",
+      "explanationDe": "Jede seiner Charakterwaffen-Destiny-Ziehungen erhält +1. Charaktere, die er trifft, haben Forfeit -3. Feuert er ein A280 Sharpshooter Rifle ab, darf er wiederholt für jeweils 2 Force auf dasselbe Ziel schießen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1532",
@@ -1603,7 +1957,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "ce0cfc06e1f22ee852f548d1b232ddbf08df54c4827f7bd0613f92bac4eec9b1"
+      "sourceHash": "ce0cfc06e1f22ee852f548d1b232ddbf08df54c4827f7bd0613f92bac4eec9b1",
+      "explanationDe": "Jede Deiner Battle-Destiny-Ziehungen erhält +1, wenn Page an einer Site mit Derlin, Cracken oder Madine zusammen ist oder wenn er an einer Exterior-Planeten-Site mit mindestens 2 Deiner anderen Scouts zusammen ist. Deine Rebel-Scouts kosten beim Ausspielen an dieselbe Exterior-Site 1 Force weniger; Rebel Landing Site ist von diesem Rabatt ausgenommen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1574",
@@ -1633,7 +1993,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "ec343f6b885d716b3067c3509a517983ec8d4fd56384e1bcbcf99fd0b0d09e66"
+      "sourceHash": "ec343f6b885d716b3067c3509a517983ec8d4fd56384e1bcbcf99fd0b0d09e66",
+      "explanationDe": "Logray darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Solange er auf Endor ist, erhöht er die gesamte Battle Destiny um 1, wo Du einen Ewok an einer Endor-Site hast.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1584",
@@ -1655,7 +2021,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "367d63380210f66d42d3f150473cc5b34b2beed100001a8481fc2b39e551dcf0"
+      "sourceHash": "367d63380210f66d42d3f150473cc5b34b2beed100001a8481fc2b39e551dcf0",
+      "explanationDe": "Hebe einen Force Drain an einer Exterior-Planeten-Site auf, an der der Gegner weder Fahrzeuge noch Sternenschiffe hat. Ziehe Destiny. Ist Destiny > Anzahl gegnerischer Charaktere an dieser Site, wähle einen dieser Charaktere aus; er wird vermisst.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1610",
@@ -1684,7 +2056,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "ded255ffe9b344f9b8a2162a88e1289e80a68ea303528d8c45e22c874c4d5e87"
+      "sourceHash": "ded255ffe9b344f9b8a2162a88e1289e80a68ea303528d8c45e22c874c4d5e87",
+      "explanationDe": "Lumat darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Solange er auf Endor ist, erhöht er die gesamte Waffen-Destiny um 1, wenn einer Deiner Ewoks an einer Endor-Site eine Ewok-Waffe benutzt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1695",
@@ -1723,7 +2101,13 @@
       "sourceRulings": [
         "'Former member of the Imperial Senate' in lore makes her a senator."
       ],
-      "sourceHash": "dd99cc140c45572eff9651346a8072089b18cbf0640863950910d535e9ce1fe6"
+      "sourceHash": "dd99cc140c45572eff9651346a8072089b18cbf0640863950910d535e9ce1fe6",
+      "explanationDe": "Solange Mon Mothma an Deinem War Room ist, erhält jede gegnerische Battle Destiny an allen System-Locations -1 und alle nicht einzigartigen Rebels erhalten Forfeit +2. In Deiner Deploy-Phase darfst Du 1 nicht einzigartigen Rebel aus Deinem Reserve Deck ausspielen; danach neu mischen. Sie gilt als Senator.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1860",
@@ -1758,7 +2142,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "6da03c256b8b2c8d975d5ff2a55b566a84af8022ff8be68c8de3de1ab63ee546"
+      "sourceHash": "6da03c256b8b2c8d975d5ff2a55b566a84af8022ff8be68c8de3de1ab63ee546",
+      "explanationDe": "Ist Orrimaarko an einem Kampf gegen einen Imperial beteiligt, den Du gerade gewonnen hast, muss der Gegner 2 Force verlieren. Orrimaarko ist immun gegen Attrition < 3; ist er an einer Forest-, Jungle- oder Exterior-Endor-Site anwesend, gilt stattdessen Attrition < 4.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:1895",
@@ -1793,7 +2183,13 @@
         "Paploo"
       ],
       "sourceRulings": [],
-      "sourceHash": "98ef836d51c322446ddc3ad0685af988a535a022b140b8fc1373b31d2c553b1d"
+      "sourceHash": "98ef836d51c322446ddc3ad0685af988a535a022b140b8fc1373b31d2c553b1d",
+      "explanationDe": "Paploo darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Er darf nur Speeder Bikes steuern. Einmal in jeder Deiner Kontrollphasen darfst Du 1 Free Ride aus Deinem Reserve Deck auf die Hand nehmen; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2007",
@@ -1823,7 +2219,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "75197073cc125114d001d42426a9079ad1238140d02fae06943c32a3e76cf145"
+      "sourceHash": "75197073cc125114d001d42426a9079ad1238140d02fae06943c32a3e76cf145",
+      "explanationDe": "Rabin darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Wo er anwesend ist, darf er einen Charakter ersetzen, der gerade als Angriffsziel einer Kreatur ausgewählt wurde. Wenn Rabin angreift oder angegriffen wird, hat er Power +2 und darf 1 Destiny hinzufügen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2022",
@@ -1845,7 +2247,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "2d0704462b9377226d98e78e13458735391675fa837f8f296a226192cf876514"
+      "sourceHash": "2d0704462b9377226d98e78e13458735391675fa837f8f296a226192cf876514",
+      "explanationDe": "Wenn Du zu Beginn Deiner Deploy-Phase eine Endor-Site oder Rebel-Base-Site besetzt, spiele dort bis zu 5 Trooper aus Deinem Reserve Deck aus; diese Trooper erhalten Deploy -1. Danach neu mischen. Du darfst in diesem Zug keine anderen Charaktere oder Sternenschiffe ausspielen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:5838",
@@ -1877,7 +2285,17 @@
         "type": "Objective"
       },
       "sourceRulings": [],
-      "sourceHash": "ce9a58fbe9c5f54a42167dfd5b1117688d2049db02505d688599dff5cc3a9b5d"
+      "sourceHash": "ce9a58fbe9c5f54a42167dfd5b1117688d2049db02505d688599dff5cc3a9b5d",
+      "explanationDe": "Rebel Strike Team: Spiele das Endor-System und Rebel Landing Site aus. Solange diese Seite oben liegt, verliert der Gegner durch jeden Deiner Force Drains an Endor-Locations höchstens 1 Force. Einmal in jeder Deiner Deploy-Phasen darfst Du 2 Force nutzen, um 1 Bunker oder Deactivate The Shield Generator aus Deinem Reserve Deck auf die Hand zu nehmen; danach neu mischen. Drehe die Karte um, wenn Bunker weggeblasen wurde oder wenn Du während Deiner Move-Phase 3 Exterior-Endor-Sites mit je 2 Rebel-Scouts kontrollierst. Wird Endor weggeblasen, lege dieses Objective aus dem Spiel. Rückseite: Garrison Destroyed: Solange diese Seite oben liegt, darf der Gegner Deine Force Drains an Endor-Sites mit einem Deiner Rebel-Scouts nur durch einen React verändern oder aufheben. Rebel-Scouts sind immun gegen Attrition < 4. Einmal in jeder Deiner Draw-Phasen darfst Du 1 Rebel-Scout mit Ability < 3 aus Deinem Lost Pile auf Deinen Used Pile zurückholen. Jede Deiner Epic-Event-Destiny-Ziehungen erhält +2. Drehe die Karte zurück, wenn der Gegner während einer seiner Move-Phasen 3 Exterior-Endor-Sites oder das Endor-System kontrolliert, außer Bunker wurde weggeblasen. Wird Endor weggeblasen, lege dieses Objective aus dem Spiel.",
+      "faceExplanationsDe": {
+        "front": "Rebel Strike Team: Spiele das Endor-System und Rebel Landing Site aus. Solange diese Seite oben liegt, verliert der Gegner durch jeden Deiner Force Drains an Endor-Locations höchstens 1 Force. Einmal in jeder Deiner Deploy-Phasen darfst Du 2 Force nutzen, um 1 Bunker oder Deactivate The Shield Generator aus Deinem Reserve Deck auf die Hand zu nehmen; danach neu mischen. Drehe die Karte um, wenn Bunker weggeblasen wurde oder wenn Du während Deiner Move-Phase 3 Exterior-Endor-Sites mit je 2 Rebel-Scouts kontrollierst. Wird Endor weggeblasen, lege dieses Objective aus dem Spiel.",
+        "back": "Garrison Destroyed: Solange diese Seite oben liegt, darf der Gegner Deine Force Drains an Endor-Sites mit einem Deiner Rebel-Scouts nur durch einen React verändern oder aufheben. Rebel-Scouts sind immun gegen Attrition < 4. Einmal in jeder Deiner Draw-Phasen darfst Du 1 Rebel-Scout mit Ability < 3 aus Deinem Lost Pile auf Deinen Used Pile zurückholen. Jede Deiner Epic-Event-Destiny-Ziehungen erhält +2. Drehe die Karte zurück, wenn der Gegner während einer seiner Move-Phasen 3 Exterior-Endor-Sites oder das Endor-System kontrolliert, außer Bunker wurde weggeblasen. Wird Endor weggeblasen, lege dieses Objective aus dem Spiel."
+      },
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2130",
@@ -1907,7 +2325,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "67aea07dad62cfa555884bdf0e5079f905ff1fb5835eb02c6e835d9eb124bec0"
+      "sourceHash": "67aea07dad62cfa555884bdf0e5079f905ff1fb5835eb02c6e835d9eb124bec0",
+      "explanationDe": "Romba darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Solange er auf Endor ist, erzeugst Du an jeder Endor-Site mit einem anwesenden Ewok 1 zusätzliche Force.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2225",
@@ -1937,7 +2361,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "9e1d1acb2538009226474b11c6482b9520171cea6b12639868c9ee90bb2ef035"
+      "sourceHash": "9e1d1acb2538009226474b11c6482b9520171cea6b12639868c9ee90bb2ef035",
+      "explanationDe": "Carlson hat Landspeed = 2. Deine anderen Scouts, die an derselben Exterior-Site anwesend sind, dürfen mit ihm mit Landspeed = 2 kostenlos mitbewegen. Er erhöht die bestehende Attrition-Immunität aller Deiner Scouts, die an derselben Exterior-Site anwesend sind, um 1; Scouts ohne solche Immunität erhalten dadurch keine neue.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2226",
@@ -1968,7 +2398,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "6a9bb703988bf127bc73dba3f76b83363ba77a7af94d72646fef932f73e53287"
+      "sourceHash": "6a9bb703988bf127bc73dba3f76b83363ba77a7af94d72646fef932f73e53287",
+      "explanationDe": "Hat der Gegner gerade an derselben Exterior-Site einen Kampf begonnen und stammt Deine gesamte Ability hier von Scouts, darfst Du die oberste Karte Deines Reserve Decks aufdecken. Ist sie ein Scout, darfst Du ihn hier kostenlos ausspielen. Wird die aufgedeckte Karte nicht ausgespielt, bleibt sie oben auf Deinem Reserve Deck.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2232",
@@ -2001,7 +2437,13 @@
         "Junkin"
       ],
       "sourceRulings": [],
-      "sourceHash": "fa2f3e4ef066607b7d47a96c814a7385e2db9b038ba098dd6dc730569ad2f7c0"
+      "sourceHash": "fa2f3e4ef066607b7d47a96c814a7385e2db9b038ba098dd6dc730569ad2f7c0",
+      "explanationDe": "Befindet sich Junkin an Bunker, erhöht er den Gesamtwert für Deactivate The Shield Generator um 1 je Explosive Charge hier. Benutzt er eine Concussion Grenade, sind alle Deine Charaktere gegen diese Granate immun und Du darfst 1 zur Waffen-Destiny-Ziehung addieren oder davon abziehen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2311",
@@ -2023,7 +2465,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "f58db717d0e1a63e80cfb555ea230f4af0f2022ba872216d53c0492e571ea398"
+      "sourceHash": "f58db717d0e1a63e80cfb555ea230f4af0f2022ba872216d53c0492e571ea398",
+      "explanationDe": "USED: Nutze 1 Force, um 1 Fahrzeug, Waffe oder Interrupt mit „Ewok“ im Titel aus Deinem Reserve Deck auf die Hand zu nehmen; danach neu mischen. LOST: Verteidigt Dein Ewok einen Kampf, füge 1 Battle Destiny hinzu.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2328",
@@ -2049,7 +2497,13 @@
         "type": "Vehicle"
       },
       "sourceRulings": [],
-      "sourceHash": "4e899c6eb16b3b7453d7029726429d3eb6b998208f8ee707ff34a8845c20dba3"
+      "sourceHash": "4e899c6eb16b3b7453d7029726429d3eb6b998208f8ee707ff34a8845c20dba3",
+      "explanationDe": "Bietet Platz für 1 Piloten und 1 Passagier und darf sich als React bewegen. Wird das Speeder Bike von einem Piloten gesteuert, sind das Fahrzeug und Scouts an Bord immun gegen Attrition < 4. Die Power des Piloten wird auf 0 gesetzt. Geht das Fahrzeug verloren, dürfen Charaktere an Bord abspringen, also aussteigen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2386",
@@ -2070,7 +2524,13 @@
         "type": "Interrupt"
       },
       "sourceRulings": [],
-      "sourceHash": "da8a64c146217ea8d0c1bf580bb5e9171736b37eb7442b4d80439f7e9a2c59d0"
+      "sourceHash": "da8a64c146217ea8d0c1bf580bb5e9171736b37eb7442b4d80439f7e9a2c59d0",
+      "explanationDe": "Hebe Counter Assault auf. ODER: Nutze 4 Force, um den gegnerischen Force Drain an einer Exterior-Endor-Site aufzuheben. Spiele beliebig viele nicht einzigartige Ewoks kostenlos aus Deinem Reserve Deck an diese Site aus. Dark-Side-Charaktere, -Fahrzeuge und -Sternenschiffe hier dürfen in die Used Piles ihrer jeweiligen Besitzer entkommen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2403",
@@ -2092,7 +2552,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "ba7de66cae4fb3e4b61d7511605ae0727dc2417c21d88c235d5a057fda9843d9"
+      "sourceHash": "ba7de66cae4fb3e4b61d7511605ae0727dc2417c21d88c235d5a057fda9843d9",
+      "explanationDe": "USED: Stammt Deine gesamte Ability in einem Kampf von Scouts und/oder Spionen, erhöht jeder von ihnen Deine gesamte Battle Destiny um 1, insgesamt höchstens um 6. LOST: Für den Rest dieses Zuges erhält jeder Deiner einzigartigen Scouts und einzigartigen Spione Power +1; während eines Angriffs durch eine Kreatur beträgt dieser Bonus stattdessen +2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2492",
@@ -2122,7 +2588,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "8835b755689cca7ea5ec927e69849b5e1ea3fe111c0dd4fe2975d8bb48496947"
+      "sourceHash": "8835b755689cca7ea5ec927e69849b5e1ea3fe111c0dd4fe2975d8bb48496947",
+      "explanationDe": "Teebo darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Solange er auf Endor ist, erhöht er den Forfeit-Wert jedes Deiner Ewoks an Endor-Sites um 1; ist Teebo mit Logray anwesend, beträgt dieser Bonus stattdessen 2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2512",
@@ -2143,7 +2615,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "1e983a186708855d474a707cab518db15af1d3392e6e1bdd6996bf9489699b65"
+      "sourceHash": "1e983a186708855d474a707cab518db15af1d3392e6e1bdd6996bf9489699b65",
+      "explanationDe": "Spiele den Effect auf Chewie. An Exterior-Sites ist er immun gegen Attrition < 4. Visored Vision ist immun gegen Sense. Solange Chewie an derselben Battleground-Site wie Han ist, erhält jede seiner Waffen-Destiny-Ziehungen +1 und Life Debt gilt während eines Kampfes dort als Used Interrupt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2569",
@@ -2165,7 +2643,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "00ce1685f0189fed0087cbaf04b82a136aa27c14848b34a67c7dba1ee362149f"
+      "sourceHash": "00ce1685f0189fed0087cbaf04b82a136aa27c14848b34a67c7dba1ee362149f",
+      "explanationDe": "Sind Han und Leia gemeinsam an einer Battleground-Site anwesend und keiner von ihnen Undercover, wähle eine Wirkung: Dein Force Drain an dieser Site ist in diesem Zug +1. ODER: Die gegnerischen Force Drains an zugehörigen Locations sind im nächsten Zug -1. ODER: Hebe This Is Still Wrong auf.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2582",
@@ -2196,7 +2680,13 @@
         "C-3PO"
       ],
       "sourceRulings": [],
-      "sourceHash": "f4283c242570412f0b2154c153c65c99e1647bc2be216ab55d7dfea8a7b15604"
+      "sourceHash": "f4283c242570412f0b2154c153c65c99e1647bc2be216ab55d7dfea8a7b15604",
+      "explanationDe": "Threepio kostet beim Ausspielen auf Endor 2 Force weniger. Für jeden Ewok, der an derselben Site an einem Kampf teilnimmt, erhöht er die Attrition gegen den Gegner um 1. Geht Threepio gerade während eines Kampfes vom Tisch verloren, darf er in den Used Pile gelegt werden. An derselben und an zugehörigen Sites sind Charaktere mit Cloud-City-, Jabba's-Palace- oder Endor-Icon immun gegen Bad Feeling Have I.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2586",
@@ -2218,7 +2708,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "a2485eac02ac0854c80f554dd549c6f39c2368e2fd83ea07772cc3e4281072b6"
+      "sourceHash": "a2485eac02ac0854c80f554dd549c6f39c2368e2fd83ea07772cc3e4281072b6",
+      "explanationDe": "Nimm 1 automatische Waffe aus Deinem Reserve Deck auf die Hand; danach neu mischen. ODER: Erhöhe den Gesamtwert für Deactivate The Shield Generator um 1. ODER: Hebe Trooper Charge, Blasted Droid, Trooper Assault oder Dark Jedi Presence auf.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2655",
@@ -2252,7 +2748,13 @@
       "sourceRulings": [
         "This starship is always considered to be stolen (e.g. for Bodhi Rook)."
       ],
-      "sourceHash": "8d3349fc34fb9d49505ea2a35596b186293c34e8fc43f2af58cada5cef201896"
+      "sourceHash": "8d3349fc34fb9d49505ea2a35596b186293c34e8fc43f2af58cada5cef201896",
+      "explanationDe": "Tydirium darf auch ohne Presence oder Force-Icons ausgespielt werden; auch Deine Charaktere dürfen unter diesen Umständen an Bord ausgespielt werden. Es bietet Platz für 2 Piloten und 6 Passagiere. Solange es an einer System-Location ist, kosten Deine Scouts beim Ausspielen an Bord 1 Force weniger. Tydirium gilt immer als gestohlen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2795",
@@ -2273,7 +2775,13 @@
         "type": "Interrupt"
       },
       "sourceRulings": [],
-      "sourceHash": "aae47ce15ddb722cc8e74f02fd33940d95ce0c594113fe724d48ec4f9ecc115c"
+      "sourceHash": "aae47ce15ddb722cc8e74f02fd33940d95ce0c594113fe724d48ec4f9ecc115c",
+      "explanationDe": "USED: Nimm 1 oder 2 Kommunikationsdroiden, 1 oder 2 Protokolldroiden oder je 1 von beiden aus Deinem Reserve Deck auf die Hand; danach neu mischen. LOST: Hole C-3PO aus Deinem Lost Pile auf Deinen Used Pile zurück. ODER: Ist C-3PO in einem Kampf an einer Site, füge 1 Battle Destiny hinzu, mit 3 Ewoks stattdessen 2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2808",
@@ -2303,7 +2811,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "1b2a7ae13ccd5f28a413b5ff2a294e861b4c75fedef32440b34a979602eff1b9"
+      "sourceHash": "1b2a7ae13ccd5f28a413b5ff2a294e861b4c75fedef32440b34a979602eff1b9",
+      "explanationDe": "Wicket darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Force-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Ist er in einem Kampf, darfst Du 1 anwesenden gegnerischen Charakter anvisieren und Destiny ziehen. Ist Destiny > Ability des Ziels, wird es von diesem Kampf ausgeschlossen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2819",
@@ -2324,7 +2838,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "41eea516ec53fd3ac07c5c3716edb6a99c40d189e4516dd9ca9ff2340188736a"
+      "sourceHash": "41eea516ec53fd3ac07c5c3716edb6a99c40d189e4516dd9ca9ff2340188736a",
+      "explanationDe": "Nutze 2 Force, um den Effect auf eine Endor-Site auszuspielen, an der Du einen Ewok hast. Er bewegt sich wie ein Charakter. Solange Dein Ewok anwesend ist, fügt er 1 Light-Side-Force-Icon hinzu. Beginnst Du hier einen Kampf oder kontrolliert der Gegner diese Location, geht der Effect verloren.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2823",
@@ -2346,7 +2866,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "9967179ee5aacd907e0b4c5fc4e81906986112f2bc4432e1f40edc6561e6ca5c"
+      "sourceHash": "9967179ee5aacd907e0b4c5fc4e81906986112f2bc4432e1f40edc6561e6ca5c",
+      "explanationDe": "Erhöhe die Landspeed Deines Scouts an einer Exterior-Planeten-Site für den Rest dieses Zuges um 1. ODER: Ist Han mit Leia oder Chewie in einem Kampf, ziehe 1 Destiny und ziehe diesen Wert von der gegnerischen Attrition gegen Dich ab.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2835",
@@ -2376,7 +2902,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "e23aba1623b093d935e21550cf7df1ecc06abb3f87e35a0ddb1b0387761c6c85"
+      "sourceHash": "e23aba1623b093d935e21550cf7df1ecc06abb3f87e35a0ddb1b0387761c6c85",
+      "explanationDe": "Wuta darf nur auf Endor ausgespielt werden. Für jedes Light-Side-Force-Icon an derselben Endor-Site erhält er jeweils Power und Forfeit +1. Einmal in jeder Deiner Deploy-Phasen darfst Du, wenn er an einer Exterior-Endor-Site ist, 2 Force nutzen, um eine Endor-Site aus Deinem Reserve Deck auszuspielen; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2904",
@@ -2412,7 +2944,13 @@
       "sourceRulings": [
         "A Surface Defense Cannon aboard will fire for free while the YT-1300 Transport is landed."
       ],
-      "sourceHash": "23406eac9835e4fbf7a5940bf516ff3f7ed556c438e23e6439b8903ddac2e389"
+      "sourceHash": "23406eac9835e4fbf7a5940bf516ff3f7ed556c438e23e6439b8903ddac2e389",
+      "explanationDe": "Bietet Platz für 1 zusätzlichen Piloten, 2 Passagiere und 1 Fahrzeug und besitzt Ship-Docking-Fähigkeit. Der permanente Pilot stellt Ability 1 bereit. Quad Laser Cannon und Surface Defense Cannon dürfen an Bord ausgespielt werden und feuern dort kostenlos. Eine Surface Defense Cannon an Bord feuert auch dann kostenlos, wenn der Transporter gelandet ist.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Light:2905",
@@ -2434,7 +2972,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "699ed85baaffb1522805e689ab0d1a9882b95bfa546ac76d8680383a36c7f4df"
+      "sourceHash": "699ed85baaffb1522805e689ab0d1a9882b95bfa546ac76d8680383a36c7f4df",
+      "explanationDe": "USED: Jeder Deiner Ewoks erhält für den Rest dieses Zuges Forfeit +1. LOST: Hole 1 Karte mit „Ewok“ im Titel aus Deinem Lost Pile auf Deinen Used Pile zurück. ODER: Hebe Dead Ewok, Imperial Tyranny oder Empire's New Order auf.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:52",
@@ -2455,7 +2999,13 @@
         "type": "Interrupt"
       },
       "sourceRulings": [],
-      "sourceHash": "50e1e9092213c0b2d6207861272871cdbecaf277d5345740e3e96cc0b75f38f5"
+      "sourceHash": "50e1e9092213c0b2d6207861272871cdbecaf277d5345740e3e96cc0b75f38f5",
+      "explanationDe": "Wähle Dein von einem Biker Scout gesteuertes Speeder Bike oder Dein Swoop. Für den Rest dieses Zuges erhält es Maneuver +2, Power +1 und Landspeed +1. Der Interrupt darf auch unmittelbar nach einer Destiny-Ziehung gespielt werden, die den Maneuver-Wert des Fahrzeugs anvisiert, und dadurch deren Ergebnis beeinflussen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:101",
@@ -2477,7 +3027,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "cc35730e5f04acdb2f705835a71ff5fe41fd56803473741ec554fe37ec891c56"
+      "sourceHash": "cc35730e5f04acdb2f705835a71ff5fe41fd56803473741ec554fe37ec891c56",
+      "explanationDe": "Hebe einen Force Drain an einer Exterior-Planeten-Site auf, an der der Gegner weder Fahrzeuge noch Sternenschiffe hat. Ziehe Destiny. Ist Destiny > Anzahl gegnerischer Charaktere an dieser Site, wähle einen dieser Charaktere aus; er wird vermisst.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:106",
@@ -2498,7 +3054,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "95d5a3f5497bc1cdf0b064d858cdd05d6019abc5ad8c822a35cea265a4ff23c2"
+      "sourceHash": "95d5a3f5497bc1cdf0b064d858cdd05d6019abc5ad8c822a35cea265a4ff23c2",
+      "explanationDe": "Spiele den Effect auf Deine Tischseite. Stormtrooper außer Biker Scouts haben Armor = 4. Deine Blaster Rifles, Stormtrooper Utility Belts und Blaster Scopes kosten beim Ausspielen 1 Force weniger und erhalten Destiny +2, wenn sie für Waffen-Destiny oder Battle Destiny gezogen werden. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:124",
@@ -2519,7 +3081,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "e92863148ae2c8e1403a900743cef90a8f38f144a8b1da3d35653cddc6b0705a"
+      "sourceHash": "e92863148ae2c8e1403a900743cef90a8f38f144a8b1da3d35653cddc6b0705a",
+      "explanationDe": "Spiele den Effect auf das Carida-System. Deine von Biker Scouts gesteuerten Speeder Bikes erhalten Power und Forfeit jeweils +1. Sie dürfen kostenlos einem gegnerischen Fahrzeug oder Charakter folgen, das beziehungsweise der sich gerade von derselben Site wegbewegt hat, sofern es innerhalb der Reichweite liegt. Immun gegen Alter, solange Du Carida besetzt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:164",
@@ -2543,7 +3111,13 @@
         "type": "Weapon"
       },
       "sourceRulings": [],
-      "sourceHash": "0fb5cb5a2c1b6bc014532379089c20f2f098e5970f6592c8963631b3003046bc"
+      "sourceHash": "0fb5cb5a2c1b6bc014532379089c20f2f098e5970f6592c8963631b3003046bc",
+      "explanationDe": "Nutze 1 Force, um die Kanone auf Deinen AT-ST auszuspielen. Für 1 Force darfst Du einen Charakter, eine Kreatur oder ein Fahrzeug anvisieren. Ziehe Destiny; gegen einen Charakter oder eine Kreatur addierst Du 1. Ist die gesamte Destiny > Verteidigungswert des Ziels, ist es getroffen. Jeder weitere wiederholte Schuss kostet 2 Force.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:166",
@@ -2570,7 +3144,13 @@
         "uniqueness": "***"
       },
       "sourceRulings": [],
-      "sourceHash": "a5e17fdddcb727265f7c23fd30dbaa75b40dadd846c428ee1186bcecc9b50daf"
+      "sourceHash": "a5e17fdddcb727265f7c23fd30dbaa75b40dadd846c428ee1186bcecc9b50daf",
+      "explanationDe": "Er erhöht die Power jedes Combat Vehicles, das er steuert, um 2. Steuert er einen AT-ST in einem Kampf, erhält der Pilot selbst Forfeit +1; unter derselben Voraussetzung ziehst Du 1 Battle Destiny, falls sonst keine möglich wäre, und er erhöht kumulativ Deine Attrition gegen den Gegner um 1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:208",
@@ -2591,7 +3171,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "fd38884364457471764e059965578ef8898fb75a192cbc58abc8f1328acd3fb0"
+      "sourceHash": "fd38884364457471764e059965578ef8898fb75a192cbc58abc8f1328acd3fb0",
+      "explanationDe": "Spiele den Effect auf den Tisch. Du darfst Kämpfe kostenlos beginnen. Solange Battle Plan nicht im Spiel ist, gilt außerdem für beide Spieler: Zum Beginnen eines Force Drains muss der betreffende Spieler zuerst 3 Force nutzen, außer er besetzt sowohl eine Battleground-Site, die keine Holosite ist, als auch ein Battleground-System. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:241",
@@ -2612,7 +3198,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "a7b4f4ad2d410298fc0d5bc731ada88aa15aaabc0be40849e4a45da04a0ed965"
+      "sourceHash": "a7b4f4ad2d410298fc0d5bc731ada88aa15aaabc0be40849e4a45da04a0ed965",
+      "explanationDe": "Spiele den Effect auf Deine Tischseite. Biker Scouts haben Armor = 3 und sind immun gegen Scramble. Scout Blaster, Comlink, DH-17 blaster und Blaster Rack werden kostenlos ausgespielt und erhalten Destiny +2, wenn sie für Waffen-Destiny oder Battle Destiny gezogen werden. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:242",
@@ -2645,7 +3237,13 @@
         "type": "Character"
       },
       "sourceRulings": [],
-      "sourceHash": "2263d25e9d5b9cf3cb5b322f5214e52d5b74aad1ecd15c1640cd449b80daadac"
+      "sourceHash": "2263d25e9d5b9cf3cb5b322f5214e52d5b74aad1ecd15c1640cd449b80daadac",
+      "explanationDe": "Er erhöht die Power jedes Speeder Bikes, das er steuert, um 3. Außerhalb einer Forest-, Jungle- oder Endor-Site hat er selbst Power -1. An Bord eines Speeder Bikes hat er Forfeit +2. Einmal in jeder Deiner Deploy-Phasen darfst Du ein Speeder Bike aus Deinem Reserve Deck an dieselbe Site ausspielen; danach neu mischen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:383",
@@ -2670,7 +3268,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "27e61bda4f0dca47f894546d5a3748a761026673414a41257ae3d26fac16603d"
+      "sourceHash": "27e61bda4f0dca47f894546d5a3748a761026673414a41257ae3d26fac16603d",
+      "explanationDe": "Dark Side: Besetzt Du dieses System, darfst Du einmal in jeder Deiner Kontrollphasen 1 Force verlieren, um 1 Trooper aus Deinem Lost Pile auf Deine Hand zurückzuholen. Light Side: Dein Force Drain hier ist -1. Besetzt Du dieses System nicht, haben alle Deine Trooper Forfeit -1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:423",
@@ -2691,7 +3295,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "39543b6c375864b6a211e4a10cccb94bb9ccaac3d242cc6c1fa10fb5aee768e2"
+      "sourceHash": "39543b6c375864b6a211e4a10cccb94bb9ccaac3d242cc6c1fa10fb5aee768e2",
+      "explanationDe": "Spiele den Effect auf Back Door. Der Gegner darf nicht nach Bunker ausspielen oder dorthin bewegen. Der Effect wird aufgehoben, wenn der Gegner Back Door oder Landing Platform kontrolliert oder wenn Du an Bunker einen Force Drain beginnst. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:473",
@@ -2724,7 +3334,21 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "13272eafb661050751ca6a62377d66eb0503ebbd9b81741284b3b70b86f5a986"
+      "sourceHash": "13272eafb661050751ca6a62377d66eb0503ebbd9b81741284b3b70b86f5a986",
+      "explanationDe": "Solange Dyer an Bunker oder einer Battleground-Site auf Endor ist, verhindert er das Aufheben von Ominous Rumors. Deine Trooper mit Endor-Icon dürfen als React an dieselbe Site bewegen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      },
+      "activeText": "While at Bunker or an Endor battleground site, prevents Ominous Rumors from being canceled. Your [Endor] troopers may move as a 'react' to same site.",
+      "sourceCorrection": {
+        "kind": "public-card-image-clarification",
+        "sourceHash": "13272eafb661050751ca6a62377d66eb0503ebbd9b81741284b3b70b86f5a986",
+        "sourceUrl": "https://res.starwarsccg.org/cards/Endor-Dark/large/coloneldyer.gif",
+        "imageSha256": "71c2ebcdbd96ef6fb6d0d45bcbad7c308b70fee03f3f10f8ffee953911402dff",
+        "note": "Das unabhängig angesehene Originalbild belegt die ODER-Bedingung; Rohquelle und Quellhash bleiben unverändert."
+      }
     },
     {
       "id": "Dark:480",
@@ -2750,7 +3374,13 @@
         "The site(s) deployed must be related to the owner's starting location and must be battlegrounds immediately upon deploying.",
         "The site(s) may be deployed even if the starting location was converted, or failed to convert an opponent's starting location."
       ],
-      "sourceHash": "68f4503db9d71c08b52d9d3700284072d2f9d06c34a622835cc19140858957d7"
+      "sourceHash": "68f4503db9d71c08b52d9d3700284072d2f9d06c34a622835cc19140858957d7",
+      "explanationDe": "USED: Wenn gerade ein Kampf begonnen wurde, ziehe Destiny und aktiviere bis zu so viel Force. STARTING: Hast Du kein Objective ausgespielt, spiele 1 Battleground-Site oder 2 generische <> Sites aus Deinem Reserve Deck aus, die zu Deiner Startlocation gehören. Auch beide generischen Sites müssen unmittelbar beim Ausspielen Battlegrounds sein. Dies ist auch erlaubt, wenn Deine Startlocation konvertiert wurde oder Deine Startlocation die gegnerische Startlocation nicht konvertieren konnte. Lege den Interrupt in Dein Reserve Deck.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:496",
@@ -2785,7 +3415,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "38dea0c968d306d9cd4cbdd68fba5bd0c1f9be890c8da76a76e4a6419c2fdd82"
+      "sourceHash": "38dea0c968d306d9cd4cbdd68fba5bd0c1f9be890c8da76a76e4a6419c2fdd82",
+      "explanationDe": "Igar erhöht die Power jedes Combat Vehicles, das er steuert, um 3. Steuert er Tempest 1 oder einen nicht einzigartigen AT-AT, fügt er 1 Battle Destiny hinzu. Ist er mit Veers oder Tagge in einem Kampf, darfst Du 2 Force nutzen, um 1 gerade gezogene Battle Destiny aufzuheben und erneut zu ziehen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:510",
@@ -2807,7 +3443,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "0b6839871fd34b9a6a2f45cb77e7937cd2e5c997a1bcf904ea9d747aec24c40f"
+      "sourceHash": "0b6839871fd34b9a6a2f45cb77e7937cd2e5c997a1bcf904ea9d747aec24c40f",
+      "explanationDe": "Hat Dein Warrior gerade während eines Kampfes einen DH-17 blaster oder Scout Blaster abgefeuert, wähle eines der Ziele dieser Waffe und ziehe Destiny. Bei 0 geschieht nichts. Bei 1–3 darf das Ziel in diesem Zug keine Waffen benutzen. Bei 4 oder mehr werden Power und Forfeit des Ziels für diesen Kampf auf 0 gesetzt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:535",
@@ -2841,7 +3483,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "29dda36e5e9544acb08eec4ab25c26bf827b1c0343f0485f10767cb76e696910"
+      "sourceHash": "29dda36e5e9544acb08eec4ab25c26bf827b1c0343f0485f10767cb76e696910",
+      "explanationDe": "Avarik erhöht die Power jedes Speeder Bikes, das er steuert, um 3. Steuert er es in einem Kampf, erhöht er außerdem Deine gesamte Battle Destiny um 1. Nimmt er an einem durch Local Trouble beschriebenen Kampf teil, ziehst Du 1 zusätzliche Destiny für Deine Gesamt-Power.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:540",
@@ -2873,7 +3521,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "1235f7213125382713be71d03bc50191a1ea94a3311a2ce11502b1242d0e3344"
+      "sourceHash": "1235f7213125382713be71d03bc50191a1ea94a3311a2ce11502b1242d0e3344",
+      "explanationDe": "Einmal in jeder Deiner Kontrollphasen darfst Du 1 Special Delivery aus Deinem Reserve Deck auf die Hand nehmen; danach neu mischen. Special Delivery ist immun gegen Alter. Schließt Drazin Special Delivery ab, darfst Du 2 zusätzliche Karten auf die Hand nehmen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:541",
@@ -2907,7 +3561,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "37468a4bbec092d4bb4e6746bd1a25e4ff85e7217a9510141f8ad744968f4024"
+      "sourceHash": "37468a4bbec092d4bb4e6746bd1a25e4ff85e7217a9510141f8ad744968f4024",
+      "explanationDe": "Drelosyn erhöht die Power jedes Speeder Bikes, das er steuert, sowie von allem, was er fährt, um 3. Ist er mit Irol an einer Site in einem Kampf, fügt er 1 Battle Destiny hinzu. An einer mobilen Site, Interior-Site oder Spaceport-Site hat er selbst Power +1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:547",
@@ -2941,7 +3601,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "cd9033ebc8505747090cede060eb35c1aa3749ef75f2747ba3cb92533609bf6d"
+      "sourceHash": "cd9033ebc8505747090cede060eb35c1aa3749ef75f2747ba3cb92533609bf6d",
+      "explanationDe": "Misik erhöht die Power jedes Speeder Bikes, das er steuert, um 3. Beim Abfeuern eines Scout Blaster erhält seine gesamte Waffen-Destiny +1. Ist er mit Barich in einem Kampf und steuert oder fährt ein Fahrzeug, darfst Du dessen Maneuver-Wert zu Deiner Gesamt-Power addieren.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:548",
@@ -2978,7 +3644,13 @@
       "sourceRulings": [
         "This card is not a commander."
       ],
-      "sourceHash": "2a0f905409a51570d6b641a13b219c79ff9abbb88104c5f49f738f7024c9eff6"
+      "sourceHash": "2a0f905409a51570d6b641a13b219c79ff9abbb88104c5f49f738f7024c9eff6",
+      "explanationDe": "Oberk erhöht die Power jedes Speeder Bikes, das er steuert, um 3. Einmal in jeder Deiner Kontrollphasen darfst Du 1 gegnerischen vermissten Charakter an derselben Site anvisieren und Destiny ziehen. Ist Oberk mit einem Blaster bewaffnet, addiere 2. Ist die gesamte Destiny > Ability des Ziels, wird es gefangen genommen. Oberk gilt nicht als Commander.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:577",
@@ -3005,7 +3677,13 @@
         "The player who played this Interrupt initiated the battle and by default gets first action of each segment.",
         "A card excluded from the previous battle is not necessarily excluded from the new battle."
       ],
-      "sourceHash": "8c27b0c576b1417d58d6bff1c6bd42e747b9b17539e281a0c33e934d20284fb4"
+      "sourceHash": "8c27b0c576b1417d58d6bff1c6bd42e747b9b17539e281a0c33e934d20284fb4",
+      "explanationDe": "Ist ein vom Gegner begonnener Kampf gerade beendet, beginne einen neuen Kampf an derselben Location. Nur der Gegner darf Reacts ausführen; Karten dürfen weder weg-reacten noch sich vor dem Kampf verstecken. Der Verlierer ignoriert Battle Damage. Ist Dein Trooper dort anwesend, füge 1 Battle Destiny hinzu. Karten dürfen erneut kämpfen und Waffen abfeuern, aber nicht ein zweites Mal im selben Zug reacten. Du bist der Initiator dieses neuen Kampfes und hast normalerweise die erste Aktion jedes Segments. Ein Ausschluss vom vorherigen Kampf gilt nicht automatisch auch für diesen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:588",
@@ -3028,7 +3706,13 @@
       "sourceRulings": [
         "If a weapon firing is canceled, that weapon did not fire and does not count towards Crossfire."
       ],
-      "sourceHash": "e2e3db469c8be31d965de3ab474b1c5127422be19ff82a77bc415090070f785a"
+      "sourceHash": "e2e3db469c8be31d965de3ab474b1c5127422be19ff82a77bc415090070f785a",
+      "explanationDe": "Spiele den Effect auf den Tisch. Feuerst Du in einem Kampf 2 Waffen ab, die keine Lichtschwerter sind, erhält Deine Gesamt-Power +5. Ein aufgehobener Abfeuerversuch zählt dabei nicht als abgefeuerte Waffe. S-foils und Maneuvering Flaps sind dort ausgesetzt, wo Du eine Waffe anwesend hast oder ein anwesendes Sternenschiff oder Fahrzeug mit Maneuver > 3. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:647",
@@ -3050,7 +3734,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "5ce9f2aec6ce1a0877f8ee31ea3ea46c86fbe60bf8b6e9df1bd339572c39b518"
+      "sourceHash": "5ce9f2aec6ce1a0877f8ee31ea3ea46c86fbe60bf8b6e9df1bd339572c39b518",
+      "explanationDe": "Setze den Forfeit-Wert eines beliebigen Aliens für den Rest dieses Zuges auf 0. ODER: Hast Du 2 Imperials an einer Site anwesend, ziehe Destiny und addiere 1 für jeden Deiner anwesenden Blaster. Ist die gesamte Destiny > Anzahl der an dieser Site anwesenden Ewoks, gehen diese anwesenden Ewoks verloren.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:6259",
@@ -3075,7 +3765,13 @@
         "The values listed are ranges, for example a draw of 3.5 fulfills the 3-4 range.",
         "If a draw doesn't fit any range (such as a draw of 2.5), no result."
       ],
-      "sourceHash": "95875ffa2ba017f3a28878cc5547522220492245f3d1345b49de729ce6cf2403"
+      "sourceHash": "95875ffa2ba017f3a28878cc5547522220492245f3d1345b49de729ce6cf2403",
+      "explanationDe": "Wenn gerade ein Kampf begonnen wurde und 2 Deiner daran beteiligten Trooper mit Waffen bewaffnet sind, wähle 1 anwesenden gegnerischen Charakter als Ziel und ziehe Destiny. Bei 0–2 geschieht nichts; bei 3–4 wird die Power des Ziels für den Rest dieses Zuges auf 0 gesetzt; bei 5 oder mehr wird es gefangen genommen. Die Bereiche umfassen auch Zwischenwerte wie 3,5 im Bereich 3–4. Ein Wert in einer Lücke, etwa 2,5, hat keine Wirkung.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:803",
@@ -3096,7 +3792,13 @@
         "uniqueness": "<>"
       },
       "sourceRulings": [],
-      "sourceHash": "20d3b2bd6edfcc6c9d144b506421484f9aa2de06d699c192e0c6d36fe04e3c06"
+      "sourceHash": "20d3b2bd6edfcc6c9d144b506421484f9aa2de06d699c192e0c6d36fe04e3c06",
+      "explanationDe": "Spiele den Effect auf eine Interior-Site mit Scomp Link. Solange Du diese Site besetzt, darfst Du einmal pro Kampf 1 nicht einzigartiges Imperial-Sternenschiff aus Deinem Reserve Deck als React an das zugehörige System ausspielen; danach neu mischen. Ist es ein Sternjäger, ist dieser Deploy kostenlos. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:813",
@@ -3118,7 +3820,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "e00343f6fd8d8246c9f090d167e4fc90342808e0f84230a96dd8f4011f60165b"
+      "sourceHash": "e00343f6fd8d8246c9f090d167e4fc90342808e0f84230a96dd8f4011f60165b",
+      "explanationDe": "USED: Verringere für den Rest dieses Zuges den Forfeit-Wert jedes gegnerischen Ewoks um 1 oder den eines einzelnen beliebigen gegnerischen Charakters um 2. LOST: Hebe den Spieltext eines Ewoks für den Rest dieses Zuges auf. ODER: Hebe Sound The Attack auf.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:825",
@@ -3149,7 +3857,13 @@
         "uniqueness": "***"
       },
       "sourceRulings": [],
-      "sourceHash": "75d900be5181fa74d0154f8fec4a8ab897d11105e8bed50b18777b45a38fd8f5"
+      "sourceHash": "75d900be5181fa74d0154f8fec4a8ab897d11105e8bed50b18777b45a38fd8f5",
+      "explanationDe": "Mit einem Blaster bewaffnet hat er Power +2. Benutzt er einen Blaster, kostet das Abfeuern 1 Force weniger. Jeder Stormtrooper mit Ability < 2 an derselben Site erhält Forfeit +2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:836",
@@ -3170,7 +3884,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "7958da596fd1ea6828acb313645d3d8fe552bb8565493705fb093d5c17feb108"
+      "sourceHash": "7958da596fd1ea6828acb313645d3d8fe552bb8565493705fb093d5c17feb108",
+      "explanationDe": "Spiele den Effect auf den Tisch. Der Spieltext von Droid Merchant wird aufgehoben. Solange keine Deiner Ability im Spiel von Aliens stammt, hole nach jedem Kampf, in dem ein gegnerischer Alien verloren geht, 1 Force zurück; war der verlorene Alien ein Ewok, Elom oder Operative, sind es stattdessen 2 Force. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:842",
@@ -3195,7 +3915,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "7518782b9ea2d01e56ff7309c0462cd1741214ae225438a22730e1c48121c3e4"
+      "sourceHash": "7518782b9ea2d01e56ff7309c0462cd1741214ae225438a22730e1c48121c3e4",
+      "explanationDe": "Dark Side: Kontrollierst Du dieses System, erhält Deine Gesamt-Power in Kämpfen an Endor-Sites +1 für jedes Deiner Sternenschiffe hier. Light Side: Hast Du keine Ewoks auf Endor, ist Dein Force Drain hier -1. Das Ausspielen oder Bewegen Deines Sternenschiffs hierher kostet 1 zusätzliche Force.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:846",
@@ -3217,7 +3943,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "57402b58971aceb19e725057c5bb704b58d4233480e3528fd1f0308f0f4d2233"
+      "sourceHash": "57402b58971aceb19e725057c5bb704b58d4233480e3528fd1f0308f0f4d2233",
+      "explanationDe": "Hebe Tatooine Celebration, Cloud City Celebration oder Coruscant Celebration auf; diese Anwendung ist immun gegen Sense. ODER: Aktiviere in Deiner Activate-Phase 1 Force für jeden von Dir besetzten Endor-Battleground.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:6281",
@@ -3246,7 +3978,17 @@
         "type": "Objective"
       },
       "sourceRulings": [],
-      "sourceHash": "3b9097b684fce8353f29890442aca14561ee3d223805a48fb74091ccf057e1d9"
+      "sourceHash": "3b9097b684fce8353f29890442aca14561ee3d223805a48fb74091ccf057e1d9",
+      "explanationDe": "Endor Operations: Spiele das Endor-System, Bunker und Landing Platform aus. Solange diese Seite oben liegt, darfst Du einmal in jeder Deiner Kontrollphasen 1 Ominous Rumors oder Establish Secret Base aus Deinem Reserve Deck auf die Hand nehmen; danach neu mischen. Drehe die Karte um, wenn Ominous Rumors und Establish Secret Base beide im Spiel sind. Wird eine Endor-Location weggeblasen, lege dieses Objective aus dem Spiel. Rückseite: Imperial Outpost: Solange diese Seite oben liegt, darf der Gegner Deine Force Drains an jeder Endor-Site mit einem Deiner Biker Scouts oder einem Deiner pilotierten AT-STs nur durch einen React verändern oder aufheben. Der Gegner zieht in jedem Kampf höchstens 1 Battle Destiny. Deine AT-STs sind immun gegen Attrition < 3. Einmal in jeder Deiner Draw-Phasen darfst Du 1 Biker Scout aus Deinem Lost Pile auf Deinen Used Pile zurückholen. Drehe die Karte zurück, wenn Ominous Rumors und Establish Secret Base nicht mehr beide im Spiel sind. Wird eine Endor-Location weggeblasen, lege dieses Objective aus dem Spiel.",
+      "faceExplanationsDe": {
+        "front": "Endor Operations: Spiele das Endor-System, Bunker und Landing Platform aus. Solange diese Seite oben liegt, darfst Du einmal in jeder Deiner Kontrollphasen 1 Ominous Rumors oder Establish Secret Base aus Deinem Reserve Deck auf die Hand nehmen; danach neu mischen. Drehe die Karte um, wenn Ominous Rumors und Establish Secret Base beide im Spiel sind. Wird eine Endor-Location weggeblasen, lege dieses Objective aus dem Spiel.",
+        "back": "Imperial Outpost: Solange diese Seite oben liegt, darf der Gegner Deine Force Drains an jeder Endor-Site mit einem Deiner Biker Scouts oder einem Deiner pilotierten AT-STs nur durch einen React verändern oder aufheben. Der Gegner zieht in jedem Kampf höchstens 1 Battle Destiny. Deine AT-STs sind immun gegen Attrition < 3. Einmal in jeder Deiner Draw-Phasen darfst Du 1 Biker Scout aus Deinem Lost Pile auf Deinen Used Pile zurückholen. Drehe die Karte zurück, wenn Ominous Rumors und Establish Secret Base nicht mehr beide im Spiel sind. Wird eine Endor-Location weggeblasen, lege dieses Objective aus dem Spiel."
+      },
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:850",
@@ -3271,7 +4013,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "c9a07ea1e6292f5f7ebdd602961f3fb3452768abee2d515850b0a782e96b84a8"
+      "sourceHash": "c9a07ea1e6292f5f7ebdd602961f3fb3452768abee2d515850b0a782e96b84a8",
+      "explanationDe": "Dark Side: Deine Aliens kosten hier beim Ausspielen 1 Force weniger, Yuzzum stattdessen 2 Force weniger. Ist Dein Yuzzum anwesend, ist Dein Force Drain hier +1. Für Light Side ist kein weiterer Spieltext angegeben.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:851",
@@ -3297,7 +4045,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "a4fd92b9d6d97360810806f6b193bbf630e0fa3bf952c49a39c4dc9e954603f3"
+      "sourceHash": "a4fd92b9d6d97360810806f6b193bbf630e0fa3bf952c49a39c4dc9e954603f3",
+      "explanationDe": "Dark Side: In Deiner Move-Phase darfst Du von Back Door nach Bunker oder umgekehrt bewegen. Light Side: Wenn Du diese Site kontrollierst, darfst Du in Deiner Move-Phase von Back Door nach Bunker oder umgekehrt bewegen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:853",
@@ -3325,7 +4079,13 @@
       "sourceRulings": [
         "Light can only move to this site if they are at the Back Door when they are initiating their movement."
       ],
-      "sourceHash": "616c31e74c58b372a389fc82e86919f91190c8ec2c89d289fcf4e31f9fa1570c"
+      "sourceHash": "616c31e74c58b372a389fc82e86919f91190c8ec2c89d289fcf4e31f9fa1570c",
+      "explanationDe": "Dark Side: Einmal pro Spiel darfst Du Endor Shield aus Deinem Reserve Deck ausspielen; danach neu mischen. Light Side: Du darfst nur von Back Door hierher bewegen; die bewegte Karte muss beim Beginnen der Bewegung dort sein. Solange Du Bunker kontrollierst, ist Endor Shield ausgesetzt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:856",
@@ -3350,7 +4110,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "e5c9d1c4a8be1f25e1df4b4db562e341b82d2ad39918e304fb424378d78917cc"
+      "sourceHash": "e5c9d1c4a8be1f25e1df4b4db562e341b82d2ad39918e304fb424378d78917cc",
+      "explanationDe": "Dark Side: Deine Yuzzum haben hier jeweils Power +1. Ist Dein Imperial anwesend, ist Dein Force Drain hier +1. Light Side: Deine Ewoks kosten hier beim Ausspielen 1 Force mehr. Ist Dein Ewok anwesend, ist Dein Force Drain hier +1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:857",
@@ -3375,7 +4141,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "18c268ce972cd30129a4e1c35f594f539e2f71c5a2448c825b7c64c6c006bb1f"
+      "sourceHash": "18c268ce972cd30129a4e1c35f594f539e2f71c5a2448c825b7c64c6c006bb1f",
+      "explanationDe": "Hier dürfen keine Sternenschiffe oder Fahrzeuge sein, außer Speeder Bikes, AT-STs, Ewok Gliders und Kreaturen-Fahrzeugen. Diese Einschränkung gilt für beide Spieler.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:859",
@@ -3401,7 +4173,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "504cbe795ed20096cfd8e82584a13cc6ad15914268c95f260f3475ea7a07c4b1"
+      "sourceHash": "504cbe795ed20096cfd8e82584a13cc6ad15914268c95f260f3475ea7a07c4b1",
+      "explanationDe": "Hier dürfen keine Sternenschiffe oder Fahrzeuge sein. Dark Side: Sind keine Ewoks auf Endor, ist Dein Force Drain hier +1. Light Side: Ist Dein Ewok anwesend, ist Dein Force Drain hier +1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:861",
@@ -3426,7 +4204,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "240e30b6d706eb9f73c2de2a47e1e110d8bcaf17a62ef9ad1f16848842277a59"
+      "sourceHash": "240e30b6d706eb9f73c2de2a47e1e110d8bcaf17a62ef9ad1f16848842277a59",
+      "explanationDe": "Dark Side: Jedes Deiner Fahrzeuge hat hier Power +1; Dein Force Drain hier ist +1. Light Side: Jedes Deiner Fahrzeuge hat hier Power +1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:862",
@@ -3451,7 +4235,13 @@
         "uniqueness": "***"
       },
       "sourceRulings": [],
-      "sourceHash": "0eadd3abb2c307774c1a00e5b1bd0d15c6ebb60d0e8779a203836a185a181c5c"
+      "sourceHash": "0eadd3abb2c307774c1a00e5b1bd0d15c6ebb60d0e8779a203836a185a181c5c",
+      "explanationDe": "Dark Side: Die Bewegung Deiner Charaktere von hier erfordert 1 zusätzliche Landspeed; Yuzzum und Scouts sind davon ausgenommen. Light Side: Die Bewegung Deiner Charaktere von hier erfordert 1 zusätzliche Landspeed; Ewoks und Scouts sind davon ausgenommen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:865",
@@ -3478,7 +4268,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "970a16dc718d7c04d6aa441386cc57436f33abaeaed1535478a8677d79eb3714"
+      "sourceHash": "970a16dc718d7c04d6aa441386cc57436f33abaeaed1535478a8677d79eb3714",
+      "explanationDe": "Dark Side: Dein Docking-Bay-Transit von hier kostet 1 Force; ist Dein Imperial anwesend, ist er kostenlos. Light Side: Dein Docking-Bay-Transit von hier kostet 7 Force; Dein Docking-Bay-Transit hierher erfordert 9 zusätzliche Force.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:885",
@@ -3499,7 +4295,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "8e69e2f12ab87a73856e2d75d111bbd826a94ed87cdbb47bd2284e79ab111590"
+      "sourceHash": "8e69e2f12ab87a73856e2d75d111bbd826a94ed87cdbb47bd2284e79ab111590",
+      "explanationDe": "Spiele den Effect auf das Endor-System, wenn Deine Biker Scouts und/oder AT-STs 3 Endor-Sites kontrollieren. Dein Force Drain hier ist +1 für jede von Deinem Biker Scout oder AT-ST kontrollierte Endor-Site, insgesamt höchstens +3. Kontrolliert der Gegner dieses System, lege den Effect in den Used Pile. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:982",
@@ -3521,7 +4323,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "8c6c38aef00a49c71802b2a1a6598b3c99f336915354a334ea50eb9ea14ab456"
+      "sourceHash": "8c6c38aef00a49c71802b2a1a6598b3c99f336915354a334ea50eb9ea14ab456",
+      "explanationDe": "Wurde ein Rebel gerade an einer Site ausgespielt oder dorthin bewegt, an der Dein mit einer Waffe bewaffneter Trooper anwesend ist, nutze 1 Force. Für den Rest dieses Zuges darf dieser Rebel weder kämpfen noch bewegen; außerdem ist Battle Damage gegen Dich an dieser Location auf 4 begrenzt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1043",
@@ -3545,7 +4353,13 @@
       "sourceRulings": [
         "The revealed cards may be deployed in any order."
       ],
-      "sourceHash": "489ceb8f3148479b1c8029e359155a81316ccf6dd2d9cce17c00153d2aa5415f"
+      "sourceHash": "489ceb8f3148479b1c8029e359155a81316ccf6dd2d9cce17c00153d2aa5415f",
+      "explanationDe": "Hat der Gegner gerade an einer Exterior-Site einen Kampf mit dem Doppelten Deiner Gesamt-Power begonnen, decke die obersten 3 Karten Deines Reserve Decks auf. Scouts oder Speeder Bikes darunter werden kostenlos in diesen Kampf ausgespielt; ihre Reihenfolge darfst Du wählen. Lege die anderen Karten in derselben Reihenfolge wieder oben auf Dein Reserve Deck.",
+      "explanationReview": {
+        "status": "reviewed_literal_rule_unresolved",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1144",
@@ -3567,7 +4381,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "f4f4a82ae15e168c6dd64c564839190f7e260e266d5619532e3777d861344c26"
+      "sourceHash": "f4f4a82ae15e168c6dd64c564839190f7e260e266d5619532e3777d861344c26",
+      "explanationDe": "Wähle 2 Nicht-Kreaturen-Fahrzeuge mit Maneuver, die an derselben Site anwesend sind: eines gehört Dir, eines dem Gegner. Beide Spieler ziehen Destiny; addiere den Maneuver-Wert Deines Fahrzeugs zu Deinem Gesamtwert. Der Spieler mit dem niedrigeren Gesamtwert verliert sein Fahrzeug. ODER: Dein von einem Biker Scout gesteuertes Speeder Bike fügt 1 Battle Destiny hinzu.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1161",
@@ -3589,7 +4409,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "d10e4e1001938dd3ee70c4eb3d4c936c88b6b70caed5a0f0e743e95104e4ed41"
+      "sourceHash": "d10e4e1001938dd3ee70c4eb3d4c936c88b6b70caed5a0f0e743e95104e4ed41",
+      "explanationDe": "USED: Hat eine gegnerische Karte, die mit Deinem Fahrzeug mit Landspeed > 2 anwesend ist, gerade begonnen, sich als React zu bewegen, hebe diesen React auf. LOST: Wähle ein gegnerisches Fahrzeug, das mit Deinem Fahrzeug mit Landspeed > 2 anwesend ist; seine Power wird für den Rest dieses Zuges auf 0 gesetzt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1256",
@@ -3610,7 +4436,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "9db428a1b6708a71af70e5f92a2fd3c5039fb7bea44ab7fa46b41abf3e3d2ef2"
+      "sourceHash": "9db428a1b6708a71af70e5f92a2fd3c5039fb7bea44ab7fa46b41abf3e3d2ef2",
+      "explanationDe": "Spiele den Effect auf Deine Tischseite. Jeder Deiner nicht einzigartigen Imperials, der mit einem nicht einzigartigen Blaster bewaffnet ist, erhält Forfeit +2 und +1 auf seine gesamte Waffen-Destiny. Wo er anwesend ist, erhöht er außerdem kumulativ die gesamte Battle Destiny um 1. Der Effect ist immun gegen Alter, solange einer Deiner nicht einzigartigen Blaster im Spiel ist.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1258",
@@ -3634,7 +4466,13 @@
         "Read this as owner's move phase and <u>any</u> exterior sites (not as owner's move phase and <u>owner's</u> exterior sites).",
         "For Nabrun and Elis, the origin site and the destination site must <u>both</u> be exterior (interior/exterior sites such as Death Star: Docking Bay are allowed)."
       ],
-      "sourceHash": "1931ce3d61b8bf222c15bd71e38739d977bc298de1a6abbff843605594007967"
+      "sourceHash": "1931ce3d61b8bf222c15bd71e38739d977bc298de1a6abbff843605594007967",
+      "explanationDe": "Spiele den Effect auf den Tisch. Einzigartige Imperials mit Ability < 3 haben Forfeit +2. Nabrun Leids und Elis Helrot dürfen nur in der Move-Phase ihres jeweiligen Besitzers und nur zwischen Exterior-Sites verwendet werden. Sowohl Ausgangs- als auch Zielsite müssen Exterior sein; Interior/Exterior-Sites zählen mit. Es müssen nicht Sites des Kartenbesitzers sein. Einmal in jeder Deiner Deploy-Phasen darfst Du 1 Docking Bay aus Deinem Reserve Deck ausspielen; danach neu mischen. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1288",
@@ -3656,7 +4494,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "44a8319c809cb061ee2f80eeffe21a2d9903e43de526b7d57a408dec6fd23426"
+      "sourceHash": "44a8319c809cb061ee2f80eeffe21a2d9903e43de526b7d57a408dec6fd23426",
+      "explanationDe": "Verteidigt ein gegnerischer Alien einen Kampf gegen Deinen nicht einzigartigen Imperial, füge 1 Battle Destiny hinzu. Verteidigt dabei ein gegnerischer Ewok, Elom oder Operative, erhält Deine Gesamt-Power außerdem +3. ODER: Erhöhe Deine gesamte Waffen-Destiny um 2, wenn Du einen nicht einzigartigen Alien anvisierst.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1335",
@@ -3678,7 +4522,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "261d3ab7da18199a9ab40dc7505d95ccdbf2457645ed33efdcc18006c4b94fcf"
+      "sourceHash": "261d3ab7da18199a9ab40dc7505d95ccdbf2457645ed33efdcc18006c4b94fcf",
+      "explanationDe": "USED: Hat der Gegner gerade ein Sternenschiff an einer Exterior-Site gelandet, darfst Du bis zu 3 zugehörige Sites aus Deinem Reserve Deck ausspielen; danach neu mischen. LOST: Nutze 2 Force, um die gegnerische Hand aufzudecken. Du darfst 1 dort gefundenes Sternenschiff in den gegnerischen Used Pile legen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1462",
@@ -3710,7 +4560,13 @@
         "type": "Starship"
       },
       "sourceRulings": [],
-      "sourceHash": "fb176373cf7b5e27d20144fc1794bfc405832572300c3cf90a3487cb4b12b296"
+      "sourceHash": "fb176373cf7b5e27d20144fc1794bfc405832572300c3cf90a3487cb4b12b296",
+      "explanationDe": "Ist Sienar Fleet Systems im Spiel, kostet das Shuttle beim Ausspielen 1 Force weniger. Bietet Platz für 1 zusätzlichen Piloten und 6 Passagiere; der permanente Pilot stellt Ability 1 bereit. Landen und Abheben sind kostenlos.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1518",
@@ -3740,7 +4596,13 @@
         "This card is not a general.",
         "This card is not a commander ('commanded' doesn't count)."
       ],
-      "sourceHash": "51a16b438bb52df1ff6ad65c33db752c5da29840048d607753d830d42b6f884f"
+      "sourceHash": "51a16b438bb52df1ff6ad65c33db752c5da29840048d607753d830d42b6f884f",
+      "explanationDe": "Arnet wird kostenlos an Bord von Blizzard Scout 1 ausgespielt. Er erhöht die Power jedes Combat Vehicles, das er steuert, um 2, bei einem AT-ST stattdessen um 3. Steuert er Tempest Scout 1, ziehst Du 1 Battle Destiny, falls sonst keine möglich wäre. Der Gegner darf weder zur selben Site noch von dort weg reacten. Arnet gilt weder als General noch als Commander.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1527",
@@ -3772,7 +4634,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "6ef14cb2ed3cd648d211882d806545a2d1c792a8115ae5a33f278d38f2fda960"
+      "sourceHash": "6ef14cb2ed3cd648d211882d806545a2d1c792a8115ae5a33f278d38f2fda960",
+      "explanationDe": "Grond erhöht die Power von allem, was er steuert, sowie von jedem Swoop, das er fährt, um 2. Ist er in einem Kampf an einer Exterior-Site, erhöht er die Attrition gegen den Gegner um 2 für jedes anwesende Paar aus einem Deiner Biker Scouts und einem Deiner Trooper, der kein Biker Scout ist.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1533",
@@ -3803,7 +4671,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "255a324aa0377a51c2e28b8606906b3072351f195f00ab8811378ff07d20c8d9"
+      "sourceHash": "255a324aa0377a51c2e28b8606906b3072351f195f00ab8811378ff07d20c8d9",
+      "explanationDe": "Renz hat Power +2, wenn er mit einem Stormtrooper anwesend ist. You Rebel Scum gilt als Used Interrupt und ist immun gegen Sense, wenn es einen Rebel an derselben Site anvisiert. Renz ist immun gegen Attrition < Anzahl der anwesenden Stormtrooper.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1543",
@@ -3831,7 +4705,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "9b66918fe9a3b8fc55e21f82d199eeaa610aaefd0f8faab112704e82f3c4e94e"
+      "sourceHash": "9b66918fe9a3b8fc55e21f82d199eeaa610aaefd0f8faab112704e82f3c4e94e",
+      "explanationDe": "Watts erhöht die Power jedes Combat Vehicles, das er steuert, um 2. Jede Waffen-Destiny-Ziehung eines von ihm gesteuerten Combat Vehicles erhält +1. Steuert er dabei Tempest Scout 2 oder ist er dabei mit Marquand anwesend, beträgt dieser Bonus stattdessen +2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1620",
@@ -3853,7 +4733,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "e926112049bcd7081eab322bc22a13154b732ec76a1821ff403a4e5aad804074"
+      "sourceHash": "e926112049bcd7081eab322bc22a13154b732ec76a1821ff403a4e5aad804074",
+      "explanationDe": "USED: Hebe Frozen Assets auf; diese Anwendung ist immun gegen Sense. LOST: Sind ein gegnerischer Alien und Rebel gemeinsam ohne Protokolldroiden in einem Kampf, ziehe 1 Destiny; ist der Rebel Han, darfst Du stattdessen 2 Destiny ziehen. Ziehe den gezogenen Wert beziehungsweise die Summe sowohl von der gegnerischen Attrition als auch von der gegnerischen Gesamt-Power ab.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1623",
@@ -3883,7 +4769,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "1c4e9a3110e6000e2518b294d6a70f931fb0a88f54c909add9eba256b23b1e1d"
+      "sourceHash": "1c4e9a3110e6000e2518b294d6a70f931fb0a88f54c909add9eba256b23b1e1d",
+      "explanationDe": "Hewex erhöht die Gesamt-Power um 1 für jeden Deiner an derselben Site anwesenden Trooper. Solange er auf Endor ist, verringert er den Gesamtwert für Deactivate The Shield Generator um 1 und Deine Trooper auf Endor erhalten Forfeit +1. Befindet er sich an Bunker, dürfen Imperials dort als React ausgespielt werden.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1625",
@@ -3916,7 +4808,13 @@
         "2nd sentence: Marquand and Watts must both be piloting the same combat vehicle.",
         "This card is the same Marquand persona seen on Marquand In Blizzard 6. Both cannot be on table at the same time, and neither card may persona replace the other."
       ],
-      "sourceHash": "3da6feea2c21dda8bcfac37f577689e16db77a7f902725a579382476ee4adb5a"
+      "sourceHash": "3da6feea2c21dda8bcfac37f577689e16db77a7f902725a579382476ee4adb5a",
+      "explanationDe": "Marquand erhöht die Power jedes Combat Vehicles, das er steuert, um 3. Steuern er und Watts gemeinsam dasselbe Combat Vehicle, darfst Du 1 Battle Destiny hinzufügen; unter derselben Voraussetzung erhöht Marquand eine bereits vorhandene Attrition-Immunität dieses Fahrzeugs um 2. Er gehört zur selben Marquand-Persona wie Marquand In Blizzard 6: Beide dürfen nicht zugleich im Spiel sein und dürfen einander nicht durch Persona-Austausch ersetzen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1756",
@@ -3945,7 +4843,13 @@
         "type": "Character"
       },
       "sourceRulings": [],
-      "sourceHash": "ec2c55cc73b35915a81ab01e554d3aefb98cd196c3ccf62ccfd9597bf64f4ea8"
+      "sourceHash": "ec2c55cc73b35915a81ab01e554d3aefb98cd196c3ccf62ccfd9597bf64f4ea8",
+      "explanationDe": "Der Trooper kostet beim Ausspielen an einer mobilen Site 1 Force weniger, außer auf Cloud City. Verteidigt er einen Kampf, hat er Power +1, an einer Interior-Site stattdessen Power +2. Ist er in einem Kampf gegen einen Operative, darf der Gegner höchstens 1 Battle Destiny ziehen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1757",
@@ -3978,7 +4882,13 @@
         "Fenson"
       ],
       "sourceRulings": [],
-      "sourceHash": "3f5c030f6e3ca3e361d5cd9da9b4130376c82b2778bd669a3eaf059b7798bcb0"
+      "sourceHash": "3f5c030f6e3ca3e361d5cd9da9b4130376c82b2778bd669a3eaf059b7798bcb0",
+      "explanationDe": "Fenson verringert die vom Gegner durch On The Edge und Off The Edge zurückgeholte Force um 3. Befindet er sich an Bunker, kostet das Ausspielen jedes gegnerischen Charakters an Endor-Sites 2 Force mehr; Ewoks, Spione und Scouts sind ausgenommen, ebenso das Ausspielen an Rebel Landing Site.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1758",
@@ -4008,7 +4918,13 @@
         "uniqueness": "***"
       },
       "sourceRulings": [],
-      "sourceHash": "7ce6a9b3611710288fc11b57bdb1f257efe4f07362c494cbd53a832fd765af93"
+      "sourceHash": "7ce6a9b3611710288fc11b57bdb1f257efe4f07362c494cbd53a832fd765af93",
+      "explanationDe": "Mit Hewex zusammen hat er Forfeit +2. Befindet er sich an Bunker oder an Bord eines Star Destroyers bei Endor, kostet das Ausspielen jedes gegnerischen Sternenschiffs und jedes gegnerischen Nicht-Ewok-Fahrzeugs nach Endor oder an Deine Endor umkreisende mobile Site kumulativ 1 Force mehr.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1759",
@@ -4042,7 +4958,13 @@
         "Vesden may respond to Never Tell Me The Odds only once (not a separate response for each location).",
         "If Vesden responds, Dark chooses one of their characters at every location to 'shield'. Ignore any locations where Dark has no characters."
       ],
-      "sourceHash": "8511a0b11d131dc983712e309bc7d1771e8f04f251654e7c2a042c8375c07a1c"
+      "sourceHash": "8511a0b11d131dc983712e309bc7d1771e8f04f251654e7c2a042c8375c07a1c",
+      "explanationDe": "Ist Vesden an einem Scomp Link anwesend, wenn Never Tell Me The Odds gerade die oberste Position Deines Reserve Decks erreicht, darf er eine einzige Schutzaktion auslösen. Wähle an jeder Location, an der Du Charaktere hast, 1 Deiner Charaktere; dessen Destiny-Wert erhält für den Rest dieses Zuges +3. Es ist eine gemeinsame Reaktion für alle Locations, keine gesonderte Reaktion je Ort.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1830",
@@ -4063,7 +4985,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "3f440bfb9b0e1cc87447003aaf5b2f4305a4ac54f44757fac7d144c8c1cae49a"
+      "sourceHash": "3f440bfb9b0e1cc87447003aaf5b2f4305a4ac54f44757fac7d144c8c1cae49a",
+      "explanationDe": "Nutze 2 Force, um den Effect auf das Endor-System auszuspielen, wenn der Gegner keine Endor-Sites kontrolliert. Deine Force Drains erhalten +2 an bis zu X anderen Battleground-Systemen; X ist die Anzahl der von Dir besetzten Endor-Sites. Kontrolliert der Gegner 3 Endor-Sites, wird der Effect aufgehoben. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1877",
@@ -4088,7 +5016,13 @@
         "printableSlipType": "ERRATA"
       },
       "sourceRulings": [],
-      "sourceHash": "bba667b9d6f183a1e243bbf99985add21201c5fccee6d5f0dfe64973dd92f719"
+      "sourceHash": "bba667b9d6f183a1e243bbf99985add21201c5fccee6d5f0dfe64973dd92f719",
+      "explanationDe": "Hast Du während eines Kampfes an mindestens 2 zu diesem Kampf benachbarten Sites Waffen, erhöhe Deine Gesamt-Power um 3 und füge 1 Battle Destiny hinzu. ODER: Dein Biker Scout an einer Exterior-Site erhält für den Rest dieses Zuges Power +1 und +1 auf jede seiner Waffen-Destiny-Ziehungen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1901",
@@ -4109,7 +5043,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "2fd576f93a005d8a87ba3af265a09dcf4865a7d5a4f1c6361e2513da8c4df895"
+      "sourceHash": "2fd576f93a005d8a87ba3af265a09dcf4865a7d5a4f1c6361e2513da8c4df895",
+      "explanationDe": "Spiele den Effect auf Bunker. Solange Du Bunker kontrollierst, gilt jedes Mal, wenn der Gegner ein Fahrzeug, Sternenschiff oder einen Rebel an einer Endor-Site außer Rebel Landing Site ausspielt: Diese Karte darf für den Rest des Zuges weder bewegen noch kämpfen, und der Gegner muss 1 Force verlieren. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1905",
@@ -4132,7 +5072,13 @@
       "sourceRulings": [
         "Works with permanent weapon blasters (e.g. Boba Fett With Blaster Rifle)."
       ],
-      "sourceHash": "223f15a38243d82860b95ec4dd2450aa05964c5664907a682ec3a509e418422e"
+      "sourceHash": "223f15a38243d82860b95ec4dd2450aa05964c5664907a682ec3a509e418422e",
+      "explanationDe": "Spiele den Effect auf Deine Tischseite. Der Gegner darf nicht von einem Kampf weg-reacten, bei dem Du einen Blaster anwesend hast. Hebt der Gegner einen Kampf auf, bei dem Du einen Blaster anwesend hast, ziehe Destiny; der Gegner verliert Force in Höhe des gezogenen Werts. Auch permanente Blasterwaffen zählen. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:1909",
@@ -4154,7 +5100,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "019edb7b4b32c07b1cabca1172cad906bd8c033f25247c7e53ba58a99787abb8"
+      "sourceHash": "019edb7b4b32c07b1cabca1172cad906bd8c033f25247c7e53ba58a99787abb8",
+      "explanationDe": "Kämpft Dein Scout gegen einen gegnerischen Scout, Spion oder Operative, füge 1 Battle Destiny hinzu. ODER: Hast Du einen Spion oder Scout an Bunker oder einem Gefängnis, lege dort 1 gefangenen Spion mit Ability < 3 oder 1 gefangenen Operative aus dem Spiel. Hole Force in Höhe des doppelten Forfeit-Werts dieses Gefangenen zurück.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2081",
@@ -4175,7 +5127,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "e0b93c81571466f0a9a67332c4b4e470df4192bc8da11948d3c7f5eb3f409185"
+      "sourceHash": "e0b93c81571466f0a9a67332c4b4e470df4192bc8da11948d3c7f5eb3f409185",
+      "explanationDe": "Spiele den Effect auf einen gegnerischen Nicht-Droiden-Charakter an derselben oder einer benachbarten Site wie Dein Scout. In jeder Deiner Kontrollphasen verliert der Gegner 2 Force, wenn Dein Scout an der Site des verfolgten Charakters und nicht Undercover ist. Ist dieser Scout zugleich ein Biker Scout, verliert der Gegner stattdessen 3 Force.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2181",
@@ -4199,7 +5157,13 @@
         "type": "Weapon"
       },
       "sourceRulings": [],
-      "sourceHash": "d521f1cbec628fed3930dd251f9ce216eca049fcc6dc19c23f23b23c45a5d4e5"
+      "sourceHash": "d521f1cbec628fed3930dd251f9ce216eca049fcc6dc19c23f23b23c45a5d4e5",
+      "explanationDe": "Spiele den Blaster auf Deinen Biker Scout oder nutze 2 Force, um ihn auf einen anderen Deiner Warriors auszuspielen. Er darf als React ausgespielt werden. Für 1 Force darfst Du einen Charakter oder eine Kreatur anvisieren; schießt Dein Spion oder Scout, ist der Schuss kostenlos. Ziehe Destiny. Ist Destiny > Verteidigungswert, ist das Ziel getroffen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2182",
@@ -4221,7 +5185,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "12d9842ec5afbc069ebd8e2dc21b15fe67a5ea9fc1af914a5ed89a8c00fc961e"
+      "sourceHash": "12d9842ec5afbc069ebd8e2dc21b15fe67a5ea9fc1af914a5ed89a8c00fc961e",
+      "explanationDe": "Erhöhe die Landspeed Deines Scouts an einer Exterior-Planeten-Site für den Rest dieses Zuges um 1. ODER: Ist Igar mit Grond oder Dyer in einem Kampf, ziehe 1 Destiny und ziehe diesen Wert von der gegnerischen Attrition gegen Dich ab.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2193",
@@ -4242,7 +5212,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "070bcbc47e956bd451010c0f13306df786342e634c6c8b34c4221f50acf55e53"
+      "sourceHash": "070bcbc47e956bd451010c0f13306df786342e634c6c8b34c4221f50acf55e53",
+      "explanationDe": "Spiele den Effect auf den Tisch. Biker Scouts haben Forfeit +1. In jeder Draw-Phase verliert der Gegner 1 Force, außer ein gegnerischer Charakter mit Destiny < 4 besetzt eine Battleground-Site. Der Effect wird aufgehoben, wenn Deine Charaktere mit Destiny < 4 nicht 2 Battleground-Sites besetzen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2202",
@@ -4263,7 +5239,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "bcc40fed509658673291b1d2594c23fc2fc54257edf389fd6c1c79929a3b23d4"
+      "sourceHash": "bcc40fed509658673291b1d2594c23fc2fc54257edf389fd6c1c79929a3b23d4",
+      "explanationDe": "Spiele den Effect auf eine Location. Du erzeugst hier 1 zusätzliche Force. Probst Du das gegnerische Hidden-Base-System, verliert der Gegner X Force; X = 15 minus die Anzahl der Systeme im Spiel. Wo eine Deiner als „probe“ abgelegten Karten liegt, erleidest Du keinen Battle Damage. Immun gegen Alter.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2224",
@@ -4301,7 +5283,21 @@
         "Barich's action is initiated in the power segment after battle destinies (and any attrition destinies) are drawn.",
         "Barich's action subtracts from attrition against his owner (Dark)."
       ],
-      "sourceHash": "5395cd3efe34859f26c4d6f113ed11818714f2084eb171632b01eb5c017d1402"
+      "sourceHash": "5395cd3efe34859f26c4d6f113ed11818714f2084eb171632b01eb5c017d1402",
+      "explanationDe": "Barich erhöht die Power von allem, was er steuert, um 2, bei einem Speeder Bike stattdessen um 3. Ist er mit einem anderen Deiner Biker Scouts in einem Kampf, darfst Du 1 Destiny ziehen, um deren Wert sowohl von der Attrition gegen Dich als auch von der gegnerischen Gesamt-Power abzuziehen. Diese Aktion erfolgt im Power-Segment nach den Battle-Destiny- und gegebenenfalls Attrition-Destiny-Ziehungen. Sie ist nur möglich, wenn Attrition besteht: Der Gegner muss eine Battle-Destiny-Ziehung erfolgreich abgeschlossen haben, auch eine 0 genügt.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      },
+      "activeText": "Adds 2 to power of anything he pilots (or 3 to any speeder bike). When in a battle with your other biker scout, may draw one destiny and subtract that amount from opponent's attrition and total power.",
+      "sourceCorrection": {
+        "kind": "public-card-image-clarification",
+        "sourceHash": "5395cd3efe34859f26c4d6f113ed11818714f2084eb171632b01eb5c017d1402",
+        "sourceUrl": "https://res.starwarsccg.org/cards/Endor-Dark/large/sergeantbarich.gif",
+        "imageSha256": "254bab1d17b94009d0330f9098d2d044c07ffaacce0de793789bf7ae13c496c8",
+        "note": "Das unabhängig angesehene Originalbild belegt eine allgemeine Destiny-Ziehung; kein zusätzlicher Battle-Destiny-Draw. Rohquelle und Quellhash bleiben unverändert."
+      }
     },
     {
       "id": "Dark:2229",
@@ -4338,7 +5334,13 @@
         "When his text is applied, satisfies all remaining attrition even if there is no battle damage, and vice versa.",
         "If prevented from being used to satisfy attrition (e.g. Crack Shot), his text still satisfies all remaining battle damage, but not attrition."
       ],
-      "sourceHash": "4464d2d35c26962a747283ba4cddde4b708b4ba23d6b9687d3825262d9763210"
+      "sourceHash": "4464d2d35c26962a747283ba4cddde4b708b4ba23d6b9687d3825262d9763210",
+      "explanationDe": "Elsek erhöht die Power jedes Speeder Bikes, das er steuert, um 3. Ist er mit Avarik in einem Kampf, erhöht er Deine gesamte Battle Destiny um 2. Wird er an derselben Site wie ein anderer Deiner Biker Scouts forfeitet, erfüllt er sämtliche noch verbleibende Attrition und sämtlichen noch verbleibenden Battle Damage gegen Dich. Dies gilt auch, wenn nur eine der beiden Schadensarten verbleibt. Darf er nicht zum Erfüllen von Attrition verwendet werden, erfüllt er weiterhin den Battle Damage, aber nicht die Attrition.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2231",
@@ -4372,7 +5374,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "ec82412dc717280bd56f1265e366c4884dfecc87e17ed3bdbb5eff6da90f87e8"
+      "sourceHash": "ec82412dc717280bd56f1265e366c4884dfecc87e17ed3bdbb5eff6da90f87e8",
+      "explanationDe": "Irol darf mit Deploy -1 als React an jeder Forest-, Jungle- oder Exterior-Endor-Site ausgespielt werden. Er erhöht die Power jedes Speeder Bikes, das er steuert, um 3. Wird ein von ihm gesteuertes oder gefahrenes Fahrzeug durch High-speed Tactics oder Get Alongside That One anvisiert, erhält Deine Destiny-Ziehung +2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2238",
@@ -4405,7 +5413,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "47dea26df9725ffbe0baf48907291c934fef03dd9a6d3e738b80ce556a6bfea7"
+      "sourceHash": "47dea26df9725ffbe0baf48907291c934fef03dd9a6d3e738b80ce556a6bfea7",
+      "explanationDe": "Solange Tarl der von Spice Mines of Kessel anvisierte Trooper ist, ist dieser Utinni Effect immun gegen Alter und bei dessen Abschluss erhöht Tarl die zurückgeholte Force um 4. Die vom Gegner durch Noble Sacrifice zurückgeholte Force verringert er um 3.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2240",
@@ -4436,7 +5450,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "815cf101e4f16adb826f96e77b2a0789dac8eaffa414f882b6269ae6641d397f"
+      "sourceHash": "815cf101e4f16adb826f96e77b2a0789dac8eaffa414f882b6269ae6641d397f",
+      "explanationDe": "Wallen darf kostenlos in einen Kampf ausgespielt werden, den Du gerade an einer Battleground-Site begonnen hast.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2288",
@@ -4458,7 +5478,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "c113b4a5a727cc827ae402ad330bae042e549d47b9f5b94d8a55ee1d0e5ae0ec"
+      "sourceHash": "c113b4a5a727cc827ae402ad330bae042e549d47b9f5b94d8a55ee1d0e5ae0ec",
+      "explanationDe": "USED: Stammt Deine gesamte Ability in einem Kampf von Scouts und/oder Spionen, erhöht jeder von ihnen Deine gesamte Battle Destiny um 1, insgesamt höchstens um 6. LOST: Für den Rest dieses Zuges erhält jeder Deiner einzigartigen Scouts und einzigartigen Spione Power +1; während eines Angriffs durch eine Kreatur beträgt dieser Bonus stattdessen +2.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2327",
@@ -4484,7 +5510,13 @@
         "type": "Vehicle"
       },
       "sourceRulings": [],
-      "sourceHash": "a7810cf78884576d3be9e94b8dcb17e82b5b0831358d99768be81bff58613b3b"
+      "sourceHash": "a7810cf78884576d3be9e94b8dcb17e82b5b0831358d99768be81bff58613b3b",
+      "explanationDe": "Bietet Platz für 1 Piloten und 1 Passagier und darf sich als React bewegen. Wird das Speeder Bike von einem Piloten gesteuert, sind das Fahrzeug und Scouts an Bord immun gegen Attrition < 4. Die Power des Piloten wird auf 0 gesetzt. Geht das Fahrzeug verloren, dürfen Charaktere an Bord abspringen, also aussteigen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2329",
@@ -4508,7 +5540,13 @@
         "type": "Weapon"
       },
       "sourceRulings": [],
-      "sourceHash": "31297a1a86984338a448faebdf2a8257cc78b4062b6c4aa1bf7ffbbe6f368a3f"
+      "sourceHash": "31297a1a86984338a448faebdf2a8257cc78b4062b6c4aa1bf7ffbbe6f368a3f",
+      "explanationDe": "Nutze 1 Force, um die Kanone auf Dein Speeder Bike auszuspielen, oder 2 Force für Dein Swoop. Das Fahrzeug erhält Power +2. Du darfst kostenlos einen Charakter, eine Kreatur oder ein Fahrzeug anvisieren und Destiny ziehen. Ist Destiny +1 > Verteidigungswert des Ziels, ist es getroffen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2495",
@@ -4540,7 +5578,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "d7f3adc5d47bcfd34c9bbddc57c02c861edc818d678995f6525ef9ca77c91df7"
+      "sourceHash": "d7f3adc5d47bcfd34c9bbddc57c02c861edc818d678995f6525ef9ca77c91df7",
+      "explanationDe": "Bietet Platz für 1 zusätzlichen Piloten und 8 Passagiere. Immun gegen Attrition < 4. Seine Landspeed darf nicht erhöht werden. Der permanente Pilot stellt Ability 2 bereit. Jede Waffen-Destiny-Ziehung dieses Fahrzeugs erhält +1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2496",
@@ -4571,7 +5615,13 @@
         "type": "Vehicle"
       },
       "sourceRulings": [],
-      "sourceHash": "ff9c5be868fa959ab3c018733438c50735a1f00e607aa35d20c54feb325045c6"
+      "sourceHash": "ff9c5be868fa959ab3c018733438c50735a1f00e607aa35d20c54feb325045c6",
+      "explanationDe": "Bietet Platz für 1 zusätzlichen Piloten oder Passagier. Das Fahrzeug darf sich als React für 1 zusätzliche Force bewegen. Der permanente Pilot stellt Ability 1 bereit. Deine Elite Squadron Stormtroopers kosten beim Ausspielen an dieselbe Site 1 Force weniger.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2497",
@@ -4605,7 +5655,13 @@
         "printableSlipType": "ERRATA"
       },
       "sourceRulings": [],
-      "sourceHash": "8798ea8528bcd8a8f5b418baba09cb8cbf65af1279074a4d01d6b31947fb50e8"
+      "sourceHash": "8798ea8528bcd8a8f5b418baba09cb8cbf65af1279074a4d01d6b31947fb50e8",
+      "explanationDe": "Bietet zusammen 2 Plätze für Piloten oder Passagiere und darf sich kostenlos als React bewegen. Steuert Arnet das Fahrzeug, ist es immun gegen Attrition < 4 und erhöht die Attrition gegen den Gegner hier um 1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2498",
@@ -4636,7 +5692,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "73f4a6c96fd1701cbb45b0c6f7384dcd9339392004ea596012f5e88e4c03f2bf"
+      "sourceHash": "73f4a6c96fd1701cbb45b0c6f7384dcd9339392004ea596012f5e88e4c03f2bf",
+      "explanationDe": "Kostet beim Ausspielen nach Endor 1 Force weniger. Bietet zusammen 2 Plätze für Piloten oder Passagiere und darf sich als React bewegen. Steuert Marquand das Fahrzeug, ist es immun gegen Attrition < 3. Deine Scouts dürfen als React an den Ort dieses Fahrzeugs bewegen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2499",
@@ -4668,7 +5730,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "06690c83c5e1608d950dae5bcc8d35739c0d0cddb50b18e1c2a4371634e51f42"
+      "sourceHash": "06690c83c5e1608d950dae5bcc8d35739c0d0cddb50b18e1c2a4371634e51f42",
+      "explanationDe": "Das Fahrzeug darf als React an einer Forest- oder Endor-Site ausgespielt oder dorthin bewegt werden. Es bietet Platz für 1 zusätzlichen Piloten oder Passagier. Der permanente Pilot stellt Ability 2 bereit.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2500",
@@ -4700,7 +5768,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "645f9bd3357e6a3f559a6ac5708d80a37b30623001a04cca3b4efac4f847afe7"
+      "sourceHash": "645f9bd3357e6a3f559a6ac5708d80a37b30623001a04cca3b4efac4f847afe7",
+      "explanationDe": "Bietet Platz für 1 zusätzlichen Piloten oder Passagier. Der permanente Pilot stellt Ability 1 bereit. AT-ST Dual Cannon wird kostenlos an Bord ausgespielt und darf Ziele an einer benachbarten Site anvisieren.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2501",
@@ -4732,7 +5806,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "da43c2ee58ac26828a9d5fd03359a9bc215373214b124769902385b1cd5a9358"
+      "sourceHash": "da43c2ee58ac26828a9d5fd03359a9bc215373214b124769902385b1cd5a9358",
+      "explanationDe": "Bietet Platz für 1 zusätzlichen Piloten oder Passagier und darf sich als React bewegen. Der permanente Pilot stellt Ability 1 bereit. In einem Kampf an derselben Site erhöht es Deine Gesamt-Power um 1 für jedes Deiner anderen dort anwesenden pilotierten Combat Vehicles.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2502",
@@ -4764,7 +5844,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "c340120e4258021051b0bc4ccd1b160d820d56d9c6a52801e9862df90de3a37e"
+      "sourceHash": "c340120e4258021051b0bc4ccd1b160d820d56d9c6a52801e9862df90de3a37e",
+      "explanationDe": "Darf mit Deploy -2 als React ausgespielt werden und darf sich kostenlos als React bewegen. Die permanenten Piloten stellen zusammen Ability 2 bereit.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2793",
@@ -4786,7 +5872,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "541b84c9817b2c4c945e9a37212c8a60622c1850e89d2283f598521573487046"
+      "sourceHash": "541b84c9817b2c4c945e9a37212c8a60622c1850e89d2283f598521573487046",
+      "explanationDe": "Spiele den Effect auf Deinen General oder Commander. Kämpft dieser, erhöht er Deine gesamte Battle Destiny um 1, bei Igar stattdessen um 2. Einmal in jeder Deiner Kontrollphasen darfst Du 1 Imperial Propaganda aus Deinem Reserve Deck auf die Hand nehmen; danach neu mischen. Deine Force Drains an Holosites sind +1.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2830",
@@ -4808,7 +5900,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "cd14a1b489550f736c7245efdbf96c4af8dfedc377c4704cf2d722019fe05e72"
+      "sourceHash": "cd14a1b489550f736c7245efdbf96c4af8dfedc377c4704cf2d722019fe05e72",
+      "explanationDe": "Hebe Leias Spieltext für den Rest dieses Zuges auf. ODER: Hat Deine Waffe, die kein Lichtschwert ist, gerade einen gegnerischen Charakter getroffen, wird dessen Power für den Rest dieses Zuges auf 0 gesetzt und er darf seine Ability nicht zum Ziehen von Battle Destiny beitragen.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     },
     {
       "id": "Dark:2885",
@@ -4830,7 +5928,13 @@
         "uniqueness": "*"
       },
       "sourceRulings": [],
-      "sourceHash": "cea277475997afe90032e571d538acc843cf26c8d23032fb79ec94c16ec42698"
+      "sourceHash": "cea277475997afe90032e571d538acc843cf26c8d23032fb79ec94c16ec42698",
+      "explanationDe": "Hebe für den Rest dieses Zuges den Spieltext eines Rebels auf, der mit 2 Stormtroopern anwesend ist. ODER: Hebe in Deiner Kontrollphase den Spieltext eines nicht einzigartigen Rebels für den Rest dieses Zuges auf.",
+      "explanationReview": {
+        "status": "independently_reviewed_text",
+        "reviewedAt": "2026-12-20T16:01:40.912Z",
+        "sourceResultSha256": "11ee425204d24223dea5c5b00d8560b5eecbf4b271b7c30cee56e1dd4fbfd20b"
+      }
     }
   ]
 }

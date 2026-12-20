@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "edition": "endor",
+  "cardId": "Dark:1043",
+  "sourceHash": "489ceb8f3148479b1c8029e359155a81316ccf6dd2d9cce17c00153d2aa5415f",
+  "checkedDate": "2026-12-20",
+  "status": "unresolved",
+  "operator": null,
+  "releaseApproval": false,
+  "question": "Does with double your total power mean exactly twice or at least twice the defending total power?",
+  "sources": [
+    {
+      "url": "https://forum.starwarsccg.org/viewtopic.php?p=1355087#p1355087",
+      "title": "Go For Help! deployment order",
+      "author": "Gergall / Greg Zinn, Rules Advocate",
+      "publishedDate": "2021-09-24",
+      "verifiedContent": "Zuerst werden alle drei Karten aufgedeckt. Danach dürfen die passenden Karten in beliebiger Reihenfolge ausgespielt werden.",
+      "limitation": "Die Antwort behandelt nicht die Power-Vergleichsbedingung."
+    },
+    {
+      "url": "https://www.starwarsccg.org/rules/",
+      "title": "Star Wars CCG Rules",
+      "verifiedContent": "Das öffentlich indexierte Regelverzeichnis verweist auf das Advanced Rulebook 2023 und die Current Rulings."
+    },
+    {
+      "url": "https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf",
+      "title": "Advanced Rulebook 2023",
+      "sectionsRead": ["Values And Numbers, pages 28–30"],
+      "finding": "Keine passende Regel gefunden, die den unqualifizierten Vergleich dieser Karte als exakt oder mindestens doppelt definiert. Regeln zum Verdoppeln eines Wertes klären diesen Vergleich nicht."
+    }
+  ],
+  "searches": [
+    "Community-Regelforum: help in Thementiteln, einschließlich Unterforen",
+    "Community-Regelforum: help double im Beitragstext",
+    "Community-Regelforum: double in Thementiteln, beide Ergebnisseiten",
+    "Webindex: site:forum.starwarsccg.org Go For Help, double your total power sowie double exactly power"
+  ],
+  "limitations": [
+    "Suchindizes und die dokumentierten Forumabfragen belegen keine vollständige Abdeckung aller historischen Rulings.",
+    "Der erneute direkte Forumzugriff blieb an der Cloudflare-Sicherheitsprüfung stehen; sie wurde nicht umgangen.",
+    "Die GEMP-Liste nicht implementierter Karten liefert keine Regelauslegung."
+  ],
+  "outreach": {
+    "userInstruction": "Nur recherchieren; keine Nachricht senden",
+    "messageSent": false
+  },
+  "decision": "Keine unbelegte Vergleichsoperation implementieren. Der offene ausführbare Regelpunkt bleibt ein Hindernis für die vollständige Endor-Freigabe."
+}

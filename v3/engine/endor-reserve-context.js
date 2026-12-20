@@ -13,4 +13,4 @@ ccAsDeployment=function(side,run){
  const battle=battleSession,windows=state.game.responses,execute=state.endorReserveContext==='execute';battleSession=null;
  try{return endorReserveContextBase.deploy(side,run);}finally{battleSession=battle;if(!execute)state.game.responses=windows;else if(battle)refreshBattleParticipants();}
 };
-craftDeployCost=function(card,loc,side,...args){const cost=endorReserveContextBase.cost(card,loc,side,...args);return cost!==null&&endorEnabled()&&state.jpFreeDeploy===card?costSet(0,state.endorReserveSource??card,'Erlaubtes kostenloses Sonderdeploy des Fahrzeugs / Schiffs',state.locations.indexOf(loc)):cost;};
+craftDeployCost=function(card,loc,side,pilot=null,...args){const cost=endorReserveContextBase.cost(card,loc,side,pilot,...args);return cost!==null&&endorEnabled()&&state.jpFreeDeploy===card?costSet(0,state.endorReserveSource??card,'Erlaubtes kostenloses Sonderdeploy des Fahrzeugs / Schiffs',state.locations.indexOf(loc))+costPilot(pilot,side,loc,card):cost;};

@@ -1,6 +1,6 @@
 'use strict';
 function endorScoutOrSpy(card){return endorScout(card)||isSpyCharacter(card);}
-function endorAllBattleAbilityScouts(side){const entries=endorBattleEntries(side),providers=entries.filter(e=>e.card.type==='Character'&&battleAbilityAt(e.card,battleSession.site)>0);return providers.length>0&&providers.every(e=>endorScoutOrSpy(e.card))&&!entries.some(e=>['Vehicle','Starship'].includes(e.card.type)&&craftStats(e.card,e.slot).powered&&(permanentPilotAbility(e.card)??0)>0);}
+function endorAllBattleAbilityScouts(side){const entries=endorBattleEntries(side),providers=entries.filter(e=>e.card.type==='Character'&&cardAbility(e.card)>0);return providers.length>0&&providers.every(e=>endorScoutOrSpy(e.card))&&!entries.some(e=>['Vehicle','Starship'].includes(e.card.type)&&craftStats(e.card,e.slot).powered&&(permanentPilotAbility(e.card)??0)>0);}
 ccInterruptProviders.push(({card,index,side,enemy,window,add})=>{
  if(!endorEnabled()||card.set!=='8'||window||!endorBattleAction(side))return;
  const members=endorBattleEntries(side).map(e=>e.card),opponents=endorBattleEntries(enemy).map(e=>e.card),site=battleSession.site;

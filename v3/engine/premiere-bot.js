@@ -165,6 +165,7 @@ const PremiereBot = (() => {
 
   // Version 4 receives only the scalar player projection, never live state or piles.
   function score(view,action){
+    if(view.advisorVersion&&action.kind==="battle")return combatScore(view,action);
     const base=legacyScore(view,action);if(!view.plan)return base;
     const site=view.sites[action.site],from=view.sites[action.from],plan=view.plan;
     const key=plan.keyCards.includes(action.card?.id),mode=String(action.mode??'');
@@ -209,6 +210,24 @@ const PremiereBot = (() => {
     if(action.kind==='hothAction'&&plan.focus==='training'&&/testAttempt|testDeploy|unitSearch/.test(mode))points+=2;
     if(action.kind==='custody'||action.kind==='prisonerTransfer')points+=['deliver','imprison'].includes(mode)?2:0;
     return points;
+  }
+
+  // Version 5 and the human adviser share this public-fact battle evaluation.
+  // Earlier saved strategy versions retain their original decisions.
+  function combatScore(view,action){
+    const s=view.sites[action.site];
+    if(!s?.ownKnown||!s.rivalKnown||![s.ownPower,s.rivalPower,s.ownForfeit,s.rivalForfeit].every(Number.isFinite))return -Infinity;
+    const margin=s.ownPower-s.rivalPower+3*(s.ownDraws-s.rivalDraws);
+    const weapons=(Math.min(3,s.ownWeapons)-Math.min(3,s.rivalWeapons))*.6;
+    const ownProtected=s.ownImmunity.length+Number(!!s.ownAttritionPrevented),enemyProtected=s.rivalImmunity.length+Number(!!s.rivalAttritionPrevented);
+    const exposure=Math.max(0,s.rivalPower+3*s.rivalDraws-s.ownPower);
+    const uncovered=Math.max(0,exposure-s.ownForfeit);
+    const attritionRisk=s.ownAttritionPrevented?0:Math.max(0,Math.min(s.ownForfeit,3*s.rivalDraws)-ownProtected);
+    const removesPresence=s.rivalForfeit<=Math.max(0,margin)&&!enemyProtected?0.6:0;
+    const controlRisk=s.controlled&&exposure>s.ownForfeit?-1:0;
+    if(margin+weapons<1+profile(view).battleThreshold||uncovered>2)return -Infinity;
+    return margin+weapons-profile(view).battleThreshold-cost(view,action)-exposure*.35-uncovered*1.5-attritionRisk*.15
+      +Math.min(1,ownProtected*.25)-Math.min(2,enemyProtected*.65)+removesPresence+controlRisk;
   }
 
   function choose(view, actions, required = false) {

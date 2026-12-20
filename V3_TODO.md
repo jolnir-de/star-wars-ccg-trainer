@@ -35,11 +35,13 @@ Abnahme: 96 Deckpläne, 12.288 reproduzierbare Starthände und 48 vollständig b
 
 ## 3. Phasen- und Kampfberater
 
-- [ ] Pro Phase Vorschlag, Begründung, Alternative und eher ungünstige Aktion zeigen; auch bewusstes Zurückhalten von Force oder Passen erklären.
-- [ ] Empfehlungen nach relevanten Aktionen aktualisieren und pro Spielzustand zwischenspeichern.
-- [ ] Vor einem Battle „angreifen“, „erst verstärken“ oder „verzichten“ begründet empfehlen.
-- [ ] Waffen, Destiny-Möglichkeiten, Immunität, Forfeit, Force-Kosten und nachfolgende Kontrolle einbeziehen; Unsicherheit kennzeichnen.
-- [ ] Dieselbe Bewertung als Grundlage für Spielerhilfe und Bot nutzen, begrenzt auf die jeweilige zulässige Spielersicht.
+- [x] Pro Phase Vorschlag, Begründung, Alternative und eher ungünstige Aktion zeigen; auch bewusstes Zurückhalten von Force oder Passen erklären.
+- [x] Empfehlungen nach relevanten Aktionen aktualisieren und pro Spielzustand zwischenspeichern.
+- [x] Vor einem Battle „angreifen“, „erst verstärken“ oder „verzichten“ begründet empfehlen.
+- [x] Waffen, Destiny-Möglichkeiten, Immunität, Forfeit, Force-Kosten und nachfolgende Kontrolle einbeziehen; Unsicherheit kennzeichnen.
+- [x] Dieselbe Bewertung als Grundlage für Spielerhilfe und Bot nutzen, begrenzt auf die jeweilige zulässige Spielersicht.
+
+Mit V3.0.0-preview.9 auf starwarsccg.de veröffentlicht: 1.244 Node-Tests, 16 Browserprüfungen und öffentliche Abnahme bestanden. [Umfang, Grenzen und Prüfbericht](docs/V3_ADVISOR.md).
 
 ## 4. Kompakte Übersicht und schnelleres Spielen
 

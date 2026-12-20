@@ -37,6 +37,7 @@ export async function savedPosition(spec,value){
   fetch:async path=>files[path]?{ok:true,json:async()=>structuredClone(files[path])}:{ok:false,status:404}});
  const run=code=>vm.runInContext(code,context);
  for(const script of scripts)run(script);
+ run(readFileSync(new URL('v3/engine/phase-advisor.js',root),'utf8'));run(readFileSync(new URL('v3/assets/phase-advisor.js',root),'utf8'));
  if(spec.format?.startsWith('premiere-a-new-hope-hoth'))for(const name of ['rules','card-rules','session','interrupts','creatures','mines','timing'])run(readFileSync(new URL('v3/engine/hoth-'+name+'.js',root),'utf8'));
  if(spec.format?.startsWith('premiere-a-new-hope-hoth-dagobah'))for(const name of ['rules','card-rules','session','jedi','space','creatures','units','effects','weapons','locations','interrupts','timing','abilities','passives'])run(readFileSync(new URL('v3/engine/dagobah-'+name+'.js',root),'utf8'));
  if(spec.format?.startsWith('premiere-a-new-hope-hoth-dagobah-cloud-city'))for(const name of ["rules","card-rules","session","space","sabacc","captives","devices","freezing","locations","weather-vane","units","weapons","effects","abilities","reacts","interrupts","battle","duels","storage","timing","layout","support","captive-battle","reactions","answers","information","drains","nabrun","limits","bot"])run(readFileSync(new URL('v3/engine/cloud-city-'+name+'.js',root),'utf8'));

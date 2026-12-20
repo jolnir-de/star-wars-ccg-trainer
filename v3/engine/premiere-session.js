@@ -534,8 +534,8 @@ function startingLocationChoices(deck){
 const latestCardRulesVersion=36;
 const hothEnabled=()=>typeof HothRules!=='undefined'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=HothRules.VERSION&&
  (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'].includes(currentGame().playFormat));
-const latestBotStrategyVersion=4;
-const usesBotPlanner=version=>[2,3,latestBotStrategyVersion].includes(version);
+const latestBotStrategyVersion=5;
+const usesBotPlanner=version=>[2,3,4,latestBotStrategyVersion].includes(version);
 const playerSide=()=>currentGame()?.playerSide??'Light';
 const botSide=()=>PremiereGame.otherSide(playerSide());
 const expandedCardRules=()=> (currentGame()?.cardRulesVersion??latestCardRulesVersion)>=3;
@@ -1164,10 +1164,10 @@ function botUnitStrength(card,slot,pilot=null,side='Dark'){
 
 // The engine owns legal actions and their arguments. The planner gets only
 // public facts, the bot's hand, and targets the current rules have revealed.
-function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.botPlayStyle:undefined){
+function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.botPlayStyle:undefined,{advisor=false}={}){
  const rival=PremiereGame.otherSide(side);
  const {hand=[],board=[],deck=[],force=[]}=PremiereGame.zones(state,side);
- const strategic=state.game.botStrategyVersion>=4,known=strategic?v3BotVisibleInstances(side):null;
+ const strategic=advisor||state.game.botStrategyVersion>=4,known=strategic?v3BotVisibleInstances(side):null;
  const entries=PremiereGame.sides.flatMap(side=>PremiereLocations.entries(state,side)).filter(e=>!strategic||known.has(e.card.instanceId));
  const publicEntries=new Map(entries.map(entry=>[entry.card,entry]));
  const visible=new Set([...hand,...publicEntries.keys(),...state.locations.filter(Boolean)]);
@@ -1181,7 +1181,7 @@ function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.b
   if(!card||(!offered&&!visible.has(card)))return null;
   const own=hand.includes(card);
   const title=own&&(card.type==='Location'||card.uniquenessLimit)?locationTitle(card):null;
-  return {...(strategic?{id:card.id,pilot:!!card.pilot}:{}),type:card.type,power:card.power??0,ability:cardAbility(card)??0,
+  return {...(advisor?{name:card.name}:{}),...(strategic?{id:card.id,pilot:!!card.pilot}:{}),type:card.type,power:card.power??0,ability:cardAbility(card)??0,
    icons:{own:card.icons?.[side.toLowerCase()]??0,rival:card.icons?.[rival.toLowerCase()]??0},
    redundant:!!title&&Array.from(visible).some(copy=>copy!==card&&locationTitle(copy)===title),
    needsCrew:own&&card.type==='Starship'&&permanentPilotAbility(card)===null&&
@@ -1259,6 +1259,7 @@ function plannedBotPosition(offers,side=botSide(),style=styledBot()?state.game.b
    effectValue:plannedEffectValue(offer,sites[site],window,frame,project(target),view)
   };
  });
+ if(advisor||state.game.botStrategyVersion>=5)v3AdvisorFacts(view,actions,offers,entries,known);
  return {view,actions};
 }
 

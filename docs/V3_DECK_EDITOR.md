@@ -4,7 +4,7 @@ V3.0.0-preview.12 ergänzt den Deckeditor aus Abschnitt 6 der V3_TODO.md. V2.19.
 
 ## Bedienung
 
-**Deckeditor** ist auf der V3-Seite vor und während einer Partie erreichbar. Du kannst einen leeren Entwurf beginnen, ein vorhandenes eigenes Deck öffnen oder eine Vorlage kopieren. Die vorgegebenen Themendecks werden dabei nicht verändert.
+**Deckeditor** ist auf der V3-Seite vor und während einer Partie erreichbar. Du kannst einen leeren Entwurf beginnen, ein vorhandenes eigenes Deck öffnen oder eine Vorlage kopieren. Unter „Gespeicherte Decks & Vorlagen“ findest du Öffnen, Importieren und Kopieren. „Weitere Aktionen & Rohsicherung“ enthält Löschen und die Wiederherstellungshilfen. Die vorgegebenen Themendecks werden dabei nicht verändert.
 
 Wähle Light oder Dark Side und eines der sieben Formate: Premiere, Premiere + A New Hope und die jeweils kumulativen Erweiterungen bis Special Edition. Ein Formatwechsel behält die Karten zunächst bei und kennzeichnet unzulässige Karten; ein bestätigter Seitenwechsel beginnt einen leeren Entwurf. Die Suche findet Namen, Fähigkeiten und Merkmale. Edition und Kartentyp sind kombinierbare Filter. Der Kartenpool zeigt höchstens 30 Treffer auf einmal; die Deckliste bleibt daneben beziehungsweise mobil darüber. Ein Klick auf einen Kartennamen öffnet den vorhandenen Karteninspektor.
 
@@ -38,4 +38,12 @@ Die Regeldateien und vorgegebenen Decklisten bleiben unverändert. Dadurch bleib
 
 ## Prüfstand und Veröffentlichung
 
-Die abschließenden Prüf- und Veröffentlichungsbelege werden nach erfolgreicher Gesamtprüfung ergänzt.
+Am 20.12.2026 wurde **V3.0.0-preview.12**, Release **04f9771392aafac0**, auf [www.starwarsccg.de/v3.html](https://www.starwarsccg.de/v3.html) veröffentlicht. Implementierungscommit **96cd1e293b759d755b1485bc21e24fb30a72813d** und [Entwurfs-PR #116](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/116) basieren auf codex/v3-learning-stability. Kein main-Push, Force-Push oder automatischer Merge.
+
+- Alle elf Katalog-/Deck-/Vorbereitungsprüfungen bestanden. **1.272 Node-Tests und 19 Browserprüfungen** bestanden sowohl im [Push-Workflow](https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/50616407808) als auch im [PR-Workflow](https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/50616446497). CI und lokaler Builder erzeugen dieselbe Releasekennung.
+- 24 gezielte lokale Prüfungen decken den Editor, V2-Isolation und bestehende Lern-/Replayfunktionen ab. Die neue Desktop-/Mobilabnahme bestand lokal und zusätzlich direkt auf der öffentlichen Domain. Die doppelten lokalen Windows-Gesamtläufe wurden nach bestandenen entsprechenden Gesamtprüfungen in GitHub Actions beendet und werden nicht als vollständig bestandene lokale Gesamtläufe ausgewiesen.
+- Die öffentliche Abnahme umfasst Suche und Filter, ungültige 61-Karten-Listen, Vorlagenkopien, Karten-Popup, automatische Entwurfssicherung, Import/Export ohne Kartentexte, erkannte simulierte Fremdänderungen, beide Spielseiten, Start/Fortsetzen nach Löschen des Deckeintrags und ein eigenes Special-Edition-Objective-Deck. Der aktive Matchzustand bleibt während der Formatvorbereitung im Editor identisch. Desktop sowie 390/320 Pixel wurden ohne horizontalen Überlauf geprüft; keine Browserfehler. Ein einzelner Browser-Tab wurde wiederverwendet.
+- Alle **209 Manifest-Dateien** sind auf dem Server per SHA-256 bestätigt, 208 davon zusätzlich im öffentlichen HTTP-Abruf. Alle 13 HTML-Seiten, drei HTTPS-/www-Weiterleitungen sowie gzip und unveränderliche Hash-Caches sind geprüft. Die 116 V2-Quellprüfsummen und 84 veröffentlichten V2-Spieldateien bleiben unverändert. Genau 16 Premiere-Drucktexte sind öffentlich; private Prüfpfade und Git-Dateien sind gesperrt.
+- Übertragen wurden nur sechs Dateien: vier V3-Assets, v3.html und release.json. Alte Hash-Dateien bleiben für offene Partien erhalten. Die vorherige Website liegt privat unter /.local/swccg-backups/starwarsccg-before-v3-editor-20261220T110022.tar.gz, Dateirechte 600, SHA-256 f6547906d289f3dd7daa6215ce91d1033a941c3828f5d2f4c5329a92fac8dbf0.
+
+Keine offenen Abnahmefehler bekannt. Abschnitt 6 ist abgehakt. Die 308 privaten Drucktexte wurden weder gelesen noch ins Repository oder Veröffentlichungspaket übernommen.

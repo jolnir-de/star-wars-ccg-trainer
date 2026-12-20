@@ -33,7 +33,15 @@ node scripts/import_premiere.mjs --edition hoth --check
 node scripts/import_premiere.mjs --edition dagobah --check
 node scripts/import_premiere.mjs --edition cloud-city --check
 node scripts/import_premiere.mjs --edition jabbas-palace --check
+node scripts/import-collectors.mjs --check
 node scripts/build-deck-overview.mjs --check
+node scripts/build-v3-deck-overview.mjs --check
+node scripts/prepare-special-edition.mjs --check
+node scripts/check-endor.mjs
+node scripts/check-death-star-ii.mjs
+node scripts/special-edition-matches.mjs --check
+node scripts/endor-matches.mjs --check
+node scripts/death-star-ii-matches.mjs --check
 node --test
 npm run test:browser
 node scripts/build-web.mjs --output dist/all-inkl-release
@@ -178,3 +186,11 @@ Alle elf Katalog-/Deck-/Vorbereitungsprüfungen, **1.274 Node-Tests und 20 Brows
 ## Endor in V3 veröffentlicht
 
 Am 20.12.2026 wurde V3.0.0-preview.14 mit Endor, 180 neuen Karten und je acht Themendecks veröffentlicht. Release 113387f0c6ad3f8d: 1.355 Node-Tests, 21 Browserprüfungen und 64 vollständige Testpartien bestanden; 213 Serverdateien und 212 öffentliche Dateien geprüft. V2.19.3 bleibt bytegleich erhalten. [Umfang und Abnahme](ENDOR_V3.md) · [Prüfprotokoll](endor-public-release.json).
+
+## Death-Star-II-Veröffentlichung in V3
+
+Am 20.12.2026 wurde **V3.0.0-preview.15**, Release **dbd306d2c41660bb**, aus dem geprüften Implementierungsstand `d6d14fb` auf www.starwarsccg.de veröffentlicht. [Draft-PR #119](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/119) richtet sich gegen den bisherigen Endor-Entwicklungsbranch. Main wurde nicht verändert; es gab keinen Force-Push und keinen automatischen Merge.
+
+Bestanden sind zwölf Katalogprüfungen, 1.456 Node-Tests, 22 Browserprüfungen, 12.288 Starthände und 72 vollständige Partien, darunter acht DSII-Partien mit allen 16 neuen Decks. Das hashgeprüfte CI-Paket stimmt mit dem lokalen Buildergebnis überein. Nach einer privaten Sicherung mit Modus 600 wurden 18 Dateien einschließlich Manifest übertragen, Assets vor HTML und Manifest zuletzt. Alle 216 Release-Dateien sind serverseitig bestätigt; 215 öffentliche Dateien, 13 Seiten und drei Weiterleitungen wurden geprüft.
+
+Die öffentliche Browserabnahme bestätigt beide Spielseiten, acht Decks je Seite, Objective-Popups und identisches Fortsetzen nach Neuladen. Die 84 V2-Spieldateien wurden nicht übertragen; alle 116 V2-Quell- und 84 veröffentlichten Hashes bleiben erhalten. Genau 16 Premiere-Drucktexte sind öffentlich, die übrigen 308 bleiben privat. Das optionale DSII-Paket umfasst 103.714 Bytes gzip; der normale Start lädt dessen Regeln und Katalog nicht. [Prüfbericht](death-star-ii-public-release.json).

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "date": "2026-12-20T15:32:32.817Z",
+  "version": "3.0.0-preview.15",
+  "revision": "dbd306d2c41660bb",
+  "url": "https://www.starwarsccg.de/v3.html",
+  "branch": "codex/v3-death-star-ii-expansion",
+  "baseBranch": "codex/v3-endor-expansion",
+  "implementationCommit": "39c47cd1f563d251f0e3554eb7fbf0eb9c9a646e",
+  "testedCodeCommit": "d6d14fb6258e344e4dd6853b64b5f7550f63a95f",
+  "evidenceCommit": "a51f9b610e5cbac4753b02eb3c5e79759967047c",
+  "pullRequest": "https://github.com/jolnir-de/star-wars-ccg-trainer/pull/119",
+  "workflow": {
+    "code": 50642857628,
+    "codeJob": 156266753323,
+    "push": 50643528059,
+    "pullRequest": 50643561471
+  },
+  "tests": {
+    "catalogChecks": 12,
+    "node": 1456,
+    "browser": 22,
+    "openingHands": 12288,
+    "completeMatches": 72,
+    "ds2Matches": 8,
+    "uniqueCardsPerMatch": 120,
+    "publicBrowser": 1
+  },
+  "artifact": {
+    "id": 17372414159,
+    "sha256": "0beb8010c68a144483b79b9c4a1fde67646a9c034967397a6091cece594ee92e",
+    "localSourceFilesMatch": true
+  },
+  "deployment": {
+    "previousRevision": "113387f0c6ad3f8d",
+    "changedFiles": 18,
+    "backupCreated": true,
+    "backupMode": "600",
+    "backupSha256": "26b050da0b880087308dff3d795dbecbdf7d5c4e528475145238c105f02195b7",
+    "verifiedFiles": 216,
+    "publicFiles": 215,
+    "pages": 13,
+    "redirects": 3,
+    "gzip": true,
+    "immutableV3Assets": true
+  },
+  "v2": {
+    "version": "2.19.3",
+    "sourceFilesUnchanged": 116,
+    "publishedFilesUnchanged": 84,
+    "transferred": false,
+    "hash": "74897f86de2c2ee1577e64f41c7316a1f9b0118c33c920c2d7fc8520e6c53f7b"
+  },
+  "privacy": {
+    "uniquePublicPremierePrintTexts": 16,
+    "privatePremierePrintTexts": 308,
+    "privateFilesRead": false,
+    "privateFilesPublished": false
+  },
+  "publicBrowserChecks": [
+    "8 decks per side visible without edition rules/catalog downloads",
+    "one deduplicated DSII bundle after selection",
+    "both Objective faces inspectable",
+    "Light and Dark start and resume with identical seed, format, hand and Objective",
+    "independent V2 autosave preserved"
+  ],
+  "ds2GzipBytes": 103714,
+  "knownOpenErrors": [],
+  "limits": "Gezielte Regel-, Replay- und vollständige Spielprüfungen decken nicht jede mögliche Kartenkombination formal ab; externe Kartenbilder wurden in den Browsertests nicht heruntergeladen."
+}

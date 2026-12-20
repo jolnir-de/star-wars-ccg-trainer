@@ -92,5 +92,5 @@ Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem 
 
 - [x] Getrennten V3-Katalog mit 182 Karten und kumulativ 1.874 Karten anlegen; V2 unverändert erhalten.
 - [x] Je acht zusätzliche 60-Karten-Themendecks mit Cover, Strategie und Bot-Plan bereitstellen.
-- [ ] Neue Kartenregeln, Admiral’s Orders, Sektoren, Objectives und Jedi-Test 6 abschließend integriert prüfen.
-- [ ] Vollständige Tests und Testpartien, PR und Veröffentlichung auf www.starwarsccg.de mit öffentlicher Abnahme abschließen. [Arbeits- und Prüfstand](docs/DEATH_STAR_II_V3.md)
+- [x] Neue Kartenregeln, Admiral’s Orders, Sektoren, Objectives und Jedi-Test 6 abschließend integriert prüfen.
+- [x] Vollständige Tests und Testpartien, PR und Veröffentlichung auf www.starwarsccg.de mit öffentlicher Abnahme abschließen. [Prüfstand](docs/DEATH_STAR_II_V3.md)

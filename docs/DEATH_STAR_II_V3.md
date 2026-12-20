@@ -1,6 +1,6 @@
 # Death Star II in V3
 
-Arbeitsstand: lokale Integration auf `codex/v3-death-star-ii-expansion`, ausgehend von `codex/v3-endor-expansion`. Die öffentliche Freigabe erfolgt erst nach dem vollständigen Prüflauf. V2.19.3 und seine 116 Quell- sowie 84 veröffentlichten Spieldateien bleiben unverändert.
+Veröffentlicht am 20.12.2026 auf [www.starwarsccg.de/v3.html](https://www.starwarsccg.de/v3.html): **V3.0.0-preview.15**, Release **dbd306d2c41660bb**. Entwickelt auf `codex/v3-death-star-ii-expansion`, ausgehend von `codex/v3-endor-expansion`, dokumentiert in [Draft-PR #119](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/119). V2.19.3 und seine 116 Quell- sowie 84 veröffentlichten Spieldateien bleiben unverändert.
 
 ## Umfang
 
@@ -21,7 +21,15 @@ Genau 16 Premiere-Drucktexte sind öffentlich. Die 308 privaten Texte bleiben au
 
 `node scripts/check-death-star-ii.mjs` prüft die festgeschriebene öffentliche Quelle, 182 IDs, beide Seiten, deutsche Erklärungen, alle 16 Decks, 60-Karten-Größen und die vollständigen expliziten Regelfreigaben.
 
-Die gezielten Tests prüfen unter anderem Piloten, Waffen, Orders, Sektorverbote, Gefangene, Duelle, physische Karten und Spezialverluste. Acht vollständige DSII-Partien mit wechselnden Spielerseiten prüfen vor jeder Aktion exakt 120 unterschiedliche physische Karten. Dazu kommen die vorhandenen Katalog-, Node- und Browserprüfungen einschließlich V2-Isolation und vollständiger Wiederaufnahme. Konkrete Ergebnisse und öffentliche Abnahme werden nach erfolgreichem Lauf ergänzt. Tests können nicht jede denkbare Kartenkombination beweisen.
+Die gezielten Tests prüfen unter anderem Piloten, Waffen, Orders, Sektorverbote, Gefangene, Duelle, physische Karten und Spezialverluste. Acht vollständige DSII-Partien mit wechselnden Spielerseiten prüfen vor jeder Aktion exakt 120 unterschiedliche physische Karten. Dazu kommen die vorhandenen Katalog-, Node- und Browserprüfungen einschließlich V2-Isolation und vollständiger Wiederaufnahme. Bestanden: **zwölf Katalogprüfungen, 1.456 Node-Tests, 22 Browserprüfungen, 12.288 reproduzierbare Starthände und 72 vollständige Partien**, darunter acht DSII-Partien mit allen 16 neuen Decks. [Vollständiger CI-Lauf](https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/50642857628). Tests können nicht jede denkbare Kartenkombination beweisen. Es sind nach diesem Prüflauf keine offenen Fehler bekannt.
+
+## Öffentliche Abnahme
+
+216 Dateien stimmen auf dem Server mit dem geprüften CI-Paket überein; 215 öffentlich abrufbare Dateien, 13 Seiten und drei HTTPS-Weiterleitungen wurden geprüft. Die 84 geschützten V2-Spieldateien wurden nicht übertragen. Eine private Sicherung außerhalb des Webverzeichnisses wurde vor dem Upload mit Modus 600 angelegt; alte Hash-Dateien bleiben erhalten.
+
+Die öffentliche Browserprüfung bestätigt acht Decks je Seite, verzögertes Laden, einen einzelnen DSII-Regelbundle-Download, Objective-Popups sowie Start und identisches Fortsetzen für Light und Dark. Der V2-Speicher bleibt getrennt. Das zusätzliche DSII-Paket umfasst **103.714 Bytes gzip** (Buildermessung; externe Kartenbilder separat).
+
+[Maschinenlesbarer Prüfbericht](death-star-ii-public-release.json) · [Acht vollständige DSII-Partien](death-star-ii-matches.json).
 
 ## Quellen
 

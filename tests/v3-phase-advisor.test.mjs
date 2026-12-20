@@ -86,3 +86,11 @@ test('an optional action without a known strategic valuation is not labelled a b
  assert.equal(h.run("v3AdviceModel([{kind:'unscoredExpansionChoice',args:[],cost:0}]).unfavorable"),null);
  assert.equal(h.run("v3AdviceModel([{kind:'unscoredExpansionChoice',args:[],cost:0}]).recommendation"),null);
 });
+
+test('holding Force is framed as an alternative and does not contradict a recommended attack',async()=>{
+ const spec={name:'consistent battle advice',format:'premiere-a-new-hope',botVersion:5,phase:3,setup:"locations(['Light:2447']);put('Light',0,'Light:1803');put('Dark',0,'Dark:2355');"};
+ const h=await savedPosition(spec);
+ assert.equal(h.run("v3AdviceModel(legalActions(state,playerSide())).recommendation.kind"),'battle');
+ const text=h.run("v3AdviceModel(legalActions(state,playerSide())).holdReason");
+ assert.match(text,/Alternative/);assert.doesNotMatch(text,/Kein Battle begonnen|rechtfertigt.*nicht|reicht.*nicht/);
+});

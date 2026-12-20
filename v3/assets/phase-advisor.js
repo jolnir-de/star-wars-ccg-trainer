@@ -9,6 +9,8 @@ function v3AdviceModel(available,side=playerSide()){
   const {view,actions}=plannedBotPosition(available,side,'balanced',{advisor:true});
   const result=V3Advisor.assess(view,actions,PremiereBot);
   // An unscored expansion prompt is not evidence that the action is poor.
+  if(view.required)result.holdReason='Eine offene Regelentscheidung muss zuerst abgeschlossen werden. Passen ist hier nur möglich, wenn es als legale Aktion angeboten wird; Pflichtverluste lassen sich damit nicht überspringen.';
+  else if(result.recommendation?.score>0)result.holdReason='Als Alternative kannst du die aktuelle Stellung und Force für spätere Aktionen oder Antworten erhalten. Dafür verzichtest du jetzt auf den oben beschriebenen Vorteil.';
   const weak=result.unfavorable,projected=weak?actions[weak.index]:null;
   if(weak&&!Number.isFinite(weak.score)&&weak.kind!=='battle'&&!projected?.unpowered&&!projected?.unpowersCarrier)result.unfavorable=null;
   return {...result,sites:view.sites.map(s=>s?.name??''),waiting:!available.length,ended:!!state.gameWinner};

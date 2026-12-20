@@ -1,6 +1,6 @@
 'use strict';
-const seEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=36&&currentGame()?.playFormat===SpecialEditionRules.FORMAT;
-const seGameEnabled=()=>!!currentGame()&&(currentGame().cardRulesVersion??0)>=36&&currentGame().playFormat===SpecialEditionRules.FORMAT;
+const seEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=36&&[SpecialEditionRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'].includes(currentGame()?.playFormat);
+const seGameEnabled=()=>!!currentGame()&&(currentGame().cardRulesVersion??0)>=36&&[SpecialEditionRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'].includes(currentGame().playFormat);
 const seTitle=SpecialEditionRules.title,seOwn=ccOwn,seUnits=ccUnits,seLive=ccText;
 let seCatalog=[],seUpdating=false;
 const seProviders=[],seResponses=[],seTiming=[],seContinuousProviders=[];

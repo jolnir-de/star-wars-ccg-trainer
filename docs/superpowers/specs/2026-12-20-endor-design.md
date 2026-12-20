@@ -1,6 +1,6 @@
 # Endor in V3: Integrationsentwurf
 
-Stand: 20. Dezember 2026. **Entwurf zur Freigabe; noch keine Spielimplementierung oder Veröffentlichung.**
+Stand: 20. Dezember 2026. **Vom Nutzer freigegeben: „Ja, in diesem Chat umsetzen und veröffentlichen“. Umsetzung und Abnahme stehen noch aus.**
 
 ## Auftrag und Ausgangsstand
 

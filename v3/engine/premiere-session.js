@@ -163,14 +163,14 @@ function forceDrainEffects(side,slot){
 }
 
 function necklaceCarriers(side,slot){
- return PremiereLocations.presentCards(state,side,slot).flatMap(host=>host.subType==='Imperial'?
+ return PremiereLocations.presentCards(state,side,slot).flatMap(host=>PremiereUnits.hasSubtype(host,"Imperial")?
   (host.attachments??[]).filter(card=>card.necklaceWorn&&locationEffectRule(card)?.mission==='necklace').map(card=>({host,card})):[]);
 }
 
 function necklacePassChoices(frame){
  const options=PremiereLocations.entries(state,frame.side).flatMap((entry,index)=>{
   const {card,slot}=entry;
-  if(card.subType!=='Imperial'||!adjacentSites(slot,frame.site)||!PremiereLocations.presentAt(entry,slot)||
+  if(!PremiereUnits.hasSubtype(card,"Imperial")||!adjacentSites(slot,frame.site)||!PremiereLocations.presentAt(entry,slot)||
      PremiereLocations.control(state,frame.side,slot,cardAbility)!==true)return [];
   return [{args:['passNecklace',index],target:card,to:slot,label:'Kette an '+card.name+' bei '+state.locations[slot].name+' weitergeben'}];
  });
@@ -531,9 +531,9 @@ function startingLocationChoices(deck){
  });
 }
 
-const latestCardRulesVersion=38;
+const latestCardRulesVersion=39;
 const hothEnabled=()=>typeof HothRules!=='undefined'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=HothRules.VERSION&&
- (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'].includes(currentGame().playFormat));
+ (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT].includes(currentGame().playFormat));
 const latestBotStrategyVersion=5;
 const usesBotPlanner=version=>[2,3,4,latestBotStrategyVersion].includes(version);
 const playerSide=()=>currentGame()?.playerSide??'Light';
@@ -553,7 +553,7 @@ function start(seed=Math.floor(Math.random()*4294967296),autoChoose=true,trainin
  const game=PremiereGame.actionState(++nextGameId,seed);
  game.publicHistory=[];
  game.starterDecks=decks;
- game.cardRulesVersion=cardRulesVersion??(playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'?38:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'?37:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'?36:35);
+ game.cardRulesVersion=cardRulesVersion??(playFormat===PremiereData.ENHANCED_FORMAT?39:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'?38:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'?37:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'?36:35);
  game.playFormat=playFormat;
  game.botStrategyVersion=botStrategyVersion;
  if(botStrategyVersion>=3)game.botPlayStyle=botPlayStyle;
@@ -882,9 +882,9 @@ function baseTravelOptions(card,side,from,to,react=false){
  const kalSpeed=card.id==='Light:1407'&&((currentGame()?.cardRulesVersion??latestCardRulesVersion)<7||!PremiereUnits.textSuppressed(card));
  const [flight]=activeCardRules(card,'deployPhaseLandspeed');
  const speed=(flight?(!react&&state.phase===2&&state.activeSide===side?flight.range:0):
-  vehicle?craftStats(card,from).landspeed:card.id==='Dark:1709'||kalSpeed?3:typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Dark:287'?3:1)+(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.cloudCityLandspeedTurn===state.game.timing.turn?1:0);
+  vehicle?craftStats(card,from).landspeed:card.id==='Dark:1709'||kalSpeed?3:typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Dark:287'?3:typeof enhEnabled==='function'&&enhEnabled()&&card.id==='Dark:1395'&&enhLive(card)?3:1)+(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.cloudCityLandspeedTurn===state.game.timing.turn?1:0);
  if(speed>0&&groundReach(card,from,to,react&&card.id==='Light:2250'?1:speed)){
-  const free=!react&&state.phase===4&&character&&card.subType==='Imperial'&&adjacentSites(from,to)&&
+  const free=!react&&state.phase===4&&character&&PremiereUnits.hasSubtype(card,"Imperial")&&adjacentSites(from,to)&&
    garindanBenefit(side,to,'imperialMove');
   options.push(V3CostTrace.move({kind:'Landspeed',cost:vehicle?PremiereUnits.landspeedCost(card):free?0:1},vehicle?PremiereUnits.landspeedCost(card):1,()=>free?costUnit(side,to,'imperialMove'):vehicle?card:null,free?'Garindan: Imperial bewegt sich kostenfrei':'Landspeed-Regel',to));
  }
@@ -1435,7 +1435,7 @@ function matchesRegisteredTarget(card,target){
  if(target==='r-unit')return isDroid(card)&&characterTraits(card).includes('r-unit');
  if(target==='droid')return isDroid(card);
  if(target==='atat-cannon')return card.id==='Dark:158';
- const traits=characterTraits(card),alien=card.type==='Character'&&card.subType==='Alien';
+ const traits=characterTraits(card),alien=card.type==='Character'&&PremiereUnits.hasSubtype(card,"Alien");
  if(target==='alien')return alien;
  if(target==='devastator')return card.type==='Starship'&&locationTitle(card)==='devastator';
  if(target==='tantive')return card.type==='Starship'&&locationTitle(card)==='tantive iv';
@@ -1443,7 +1443,7 @@ function matchesRegisteredTarget(card,target){
  if(target==='jawa')return traits.includes('jawa')||locationTitle(card)==='jawa';
  if(target==='tusken')return traits.includes('tusken raider')||locationTitle(card)==='tusken raider';
  if(target==='underworld')return card.type==='Character'&&(['spy','thief','bounty hunter'].some(trait=>traits.includes(trait))||PremiereUnits.hasSkill(card,'smuggler'));
- if(target==='imperial-trooper')return card.type==='Character'&&card.subType==='Imperial'&&traits.includes('trooper');
+ if(target==='imperial-trooper')return card.type==='Character'&&PremiereUnits.hasSubtype(card,"Imperial")&&traits.includes('trooper');
  if(target==='rebel-trooper-or-y-wing')return traits.includes('rebel trooper')||(card.type==='Starship'&&/\bY-Wing\b/i.test(card.subType??''));
  if(target==='stormtrooper-or-tie')return traits.includes('stormtrooper')||PremiereUnits.tie(card);
  if(target==='star-destroyer')return PremiereUnits.capital(card)&&/star destroyer/i.test(card.subType);
@@ -1455,9 +1455,9 @@ function matchesRegisteredTarget(card,target){
  if(target==='starship')return card.type==='Starship';
  if(target==='non-creature-vehicle')return card.type==='Vehicle'&&card.subType!=='Creature';
  if(target==='rebel-or-alien')return alien||(card.type==='Character'&&card.subType==='Rebel');
- if(target==='imperial-or-alien')return alien||(card.type==='Character'&&card.subType==='Imperial');
+ if(target==='imperial-or-alien')return alien||(card.type==='Character'&&PremiereUnits.hasSubtype(card,"Imperial"));
  if(target==='rebel-or-jawa'||target==='imperial-or-jawa'){
-  return card.type==='Character'&&(card.subType===(target==='rebel-or-jawa'?'Rebel':'Imperial')||
+  return card.type==='Character'&&(PremiereUnits.hasSubtype(card,target==='rebel-or-jawa'?'Rebel':'Imperial')||
    traits.includes('jawa')||locationTitle(card)==='jawa');
  }
  return false;
@@ -1788,8 +1788,8 @@ function baseCrewDeployCost(card,side,loc){
   if(isSpyCharacter(card)&&PremiereLocations.nightEffectsAt(state,slot).length)return costTerm(0,PremiereLocations.nightEffectsAt(state,slot)[0]?.card,'Grundkosten entfallen unter Nighttime Conditions')+droidTax;
   if(activeCardRules(card,'freeSiteDeploy').some(rule=>rule.targets==='moisture-farm'?
     locationTitle(loc)==="tatooine: lars' moisture farm":PremiereLocations.entries(state,side).some(entry=>entry.slot===slot&&
-    !entry.unavailable&&entry.card.type==='Character'&&entry.card.subType===rule.targets&&cardAbility(entry.card)>2)))return costTerm(0,card,'Grundkosten entfallen durch eigenen Spieltext')+droidTax;
-  if(card.subType==='Imperial')garindan=garindanBenefit(side,slot,'imperialDiscount')?.amount??0;
+    !entry.unavailable&&entry.card.type==='Character'&&PremiereUnits.hasSubtype(entry.card,rule.targets)&&cardAbility(entry.card)>2)))return costTerm(0,card,'Grundkosten entfallen durch eigenen Spieltext')+droidTax;
+  if(PremiereUnits.hasSubtype(card,"Imperial"))garindan=garindanBenefit(side,slot,'imperialDiscount')?.amount??0;
  }
  const imperials=card.id==='Dark:60'?PremiereLocations.activeCards(state,side).filter(unit=>
   unit.type==='Starship'&&unit.side==='Dark'&&!unit.characteristics?.includes('independent')).length:0;
@@ -3140,7 +3140,7 @@ function hullModificationOptions(side,card,index,rule,budget){
 
 const forceUser=card=>card.type==='Character'&&PremiereUnits.active(card)&&cardAbility(card)>=6;
 
-const ownLightsaber=card=>(card.weapons??[]).some(weapon=>PremiereWeapons.definition(weapon)?.saber);
+const ownLightsaber=card=>(card.weapons??[]).some(weapon=>PremiereWeapons.definition(weapon)?.saber)||(typeof enhPermanent==='function'&&!!PremiereWeapons.definition(enhPermanent(card,false))?.saber);
 
 function saberTraining(card){
  if(!ownLightsaber(card))return null;
@@ -3159,7 +3159,7 @@ function characterEffectOptions(side,card,index,rule,budget){
   if(rule.characterTarget==='undercover')return isSite(state.locations[slot])&&isSpyCharacter(host)&&!host.undercover?
    [{args:[index,hostIndex],card,target,host,cost,label:card.name+' auf '+host.name+' ('+cost+' Force)'}]:[];
   const valid=rule.characterTarget==='program-trap'?isDroid(host)&&!isArtoo(host)&&locationTitle(host)!=='c-3po':rule.characterTarget==='force-user'?forceUser(host):rule.characterTarget==='cape'?matchesRegisteredTarget(host,'rebel-or-alien'):
-   rule.characterTarget==='saber-user'?cardAbility(host)>2&&ownLightsaber(host):rule.characterTarget==='juri-alien'?host.subType==='Alien':host.subType==='Imperial'&&
+   rule.characterTarget==='saber-user'?cardAbility(host)>2&&ownLightsaber(host):rule.characterTarget==='juri-alien'?PremiereUnits.hasSubtype(host,"Alien"):PremiereUnits.hasSubtype(host,"Imperial")&&
    !/\bvader\b|\bemperor\b/.test(locationTitle(host))&&!characterTraits(host).includes('stormtrooper')&&locationTitle(host)!=='stormtrooper';
   return valid?[{args:[index,hostIndex],card,target,host,cost,
    label:card.name+' auf '+host.name+' ('+cost+' Force)'}]:[];
@@ -3295,7 +3295,7 @@ function scompOperators(side,actor,deathStarOnly=false){
   const {slot,card}=entry,loc=state.locations[slot];
   return loc&&(!deathStarOnly||sitePlanet(loc)==='death star')&&PremiereLocations.conditions(state,slot,side).scompLink&&
    PremiereLocations.presentAt(entry,slot)&&(actor==='r-unit'?isDroid(card)&&characterTraits(card).includes('r-unit'):
-    card.type==='Character'&&card.subType==='Imperial'&&characterTraits(card).includes('leader'));
+    card.type==='Character'&&PremiereUnits.hasSubtype(card,"Imperial")&&characterTraits(card).includes('leader'));
  });
 }
 
@@ -3462,7 +3462,7 @@ function missionTargets(mission,side){
   if(unavailable||mission==='lateral-damage'&&fireExtinguisherProtects(card))return [];
   const loc=state.locations[slot];
   if(mission==='cell2187')return card.type==='Character'&&locationGroup(loc)!=='death star'&&(isSpyCharacter(card)||characterTraits(card).includes('leader'))?[{target:card,targetIndex}]:[];
-  if(mission==='necklace')return card.type==='Character'&&card.subType==='Imperial'?[{target:card,targetIndex}]:[];
+  if(mission==='necklace')return card.type==='Character'&&PremiereUnits.hasSubtype(card,"Imperial")?[{target:card,targetIndex}]:[];
   if(mission==='yerka-mig')return card.type==='Character'?[{target:card,targetIndex}]:[];
   if(mission==='luke-recall')return card.type==='Character'&&card.subType==='Rebel'?[{target:card,targetIndex}]:[];
   if(mission==='plastoid-armor'||mission==='breath-mask')return card.type==='Character'&&
@@ -5096,7 +5096,7 @@ function beginCardInformation(side,index,preselected=null){
   log(opponent+' deckt die Hand auf · '+opposing.hand.map(card=>card.name).join(', ')+'.');
   for(let i=opposing.hand.length-1;i>=0;i--){
    const target=opposing.hand[i];
-   if(target.type!=='Character'||!['Rebel','Alien'].includes(target.subType)||cardUniquenessLimit(target)!==1||
+   if(target.type!=='Character'||!['Rebel','Alien'].some(type=>PremiereUnits.hasSubtype(target,type))||cardUniquenessLimit(target)!==1||
      characterTraits(target).some(trait=>['female','genderless'].includes(trait)))continue;
    loseOwnedCard(opposing.hand.splice(i,1)[0],opponent);
    log(target.name+' geht durch '+card.name+' verloren.');
@@ -6683,7 +6683,7 @@ function battleEffectOptions(side){
     (lone.type==='Character'||rule.pilot&&permanentPilot)&&(!rule.siteOnly||isSite(location))&&
     (!rule.spaceOnly||isSystem(location)||location.subType==='Sector')&&
     (!rule.character||locationTitle(lone)===rule.character)&&(!rule.except||locationTitle(lone)!==rule.except)&&
-    (!rule.subType||lone.subType===rule.subType)&&(!rule.warrior||PremiereUnits.hasSkill(lone,'warrior'))&&(!rule.pilot||PremiereUnits.hasSkill(lone,'pilot')||permanentPilot)&&
+    (!rule.subType||PremiereUnits.hasSubtype(lone,rule.subType))&&(!rule.warrior||PremiereUnits.hasSkill(lone,'warrior'))&&(!rule.pilot||PremiereUnits.hasSkill(lone,'pilot')||permanentPilot)&&
     (!rule.minimumAbility||cardAbility(lone)>=rule.minimumAbility));
    for(const rule of activeCardRules(card,'opposedDestiny')){
     if(rule.ownRank?!own.some(unit=>unit.extraText?.includes(rule.ownRank)):!names.has(rule.own))continue;
@@ -10301,7 +10301,7 @@ function anhResponseOptions(side,window){
   if(rule.prisoner&&window.kind==='aboutToLoseBattle'&&side==='Dark'){const cost=typeof jpWrappedFree==='function'&&jpWrappedFree(card)?0:1;if(forceBudget(side)>=cost)result.push(offer('captureBattle',window.target.name+' statt Verlust fangen ('+cost+' Force)',cost,{target:window.target}));}
   if(rule.evader&&window.kind==='characterLost'&&window.side===side){
    const target=window.fallen,title=locationTitle(target);
-   if(PremiereGame.zones(state,side).lost.includes(target)&&(title==='darth vader'||title==="vader's custom tie"||target.subType==='Imperial'&&sitePlanet(state.locations[window.site])==='death star'))result.push(offer('evaderRecovery',target.name+' auf Used retten',0,{target}));
+   if(PremiereGame.zones(state,side).lost.includes(target)&&(title==='darth vader'||title==="vader's custom tie"||PremiereUnits.hasSubtype(target,"Imperial")&&sitePlanet(state.locations[window.site])==='death star'))result.push(offer('evaderRecovery',target.name+' auf Used retten',0,{target}));
   }
   if(rule.wookieDisarm&&window.kind==='finishedBattle'&&window.winner&&window.winner!==side&&window.participants?.[side]?.some(unit=>characterTraits(unit).includes('wookiee')&&PremiereLocations.present(state,unit,window.site)))
    PremiereLocations.presentCards(state,PremiereGame.otherSide(side),window.site).forEach((target,i)=>{if(target.type==='Character'&&cardAbility(target)<5)result.push(offer('wookieDisarm',target.name+' entwaffnen',0,{target,choice:[i]}));});

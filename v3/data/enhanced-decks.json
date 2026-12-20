@@ -1,0 +1,3585 @@
+{
+  "schema": 1,
+  "formats": {
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii-enhanced": {
+      "Light": [
+        {
+          "theme": {
+            "id": "enhanced-minenkolonie",
+            "name": "Landos freie Minenkolonie",
+            "description": "Landos Gasgeschäft erhält ein Objective, bewaffnete Aliens und eine unabhängige Bespin-Verteidigung.",
+            "cover": "Light:5817"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen; die Aufbaukarten werden aus den 60 Karten ausgelegt.",
+            "opening": "Bespin und eine Cloud-City-Battleground-Site beginnen im Spiel. Miners finanzieren den Aufbau. Spiele Bespin: Cloud City und halte zwei Sites; Lando oder Lobot auf Cloud City erleichtern den Wechsel.",
+            "tactics": "Die 0-Seite begrenzt deine Bespin-Drains auf einen Force-Verlust. Wechsle gezielt auf Independent Operation und halte Aliens an den Drain-Orten. Lando-Falcon und Lando als Charakter sind alternative Versionen derselben Persona."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:448",
+              "count": 1
+            },
+            {
+              "id": "Light:459",
+              "count": 1
+            },
+            {
+              "id": "Light:464",
+              "count": 1
+            },
+            {
+              "id": "Light:2849",
+              "count": 1
+            },
+            {
+              "id": "Light:226",
+              "count": 1
+            },
+            {
+              "id": "Light:229",
+              "count": 1
+            },
+            {
+              "id": "Light:455",
+              "count": 1
+            },
+            {
+              "id": "Light:1419",
+              "count": 2
+            },
+            {
+              "id": "Light:2592",
+              "count": 4
+            },
+            {
+              "id": "Light:2810",
+              "count": 1
+            },
+            {
+              "id": "Light:1472",
+              "count": 2
+            },
+            {
+              "id": "Light:2631",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 1
+            },
+            {
+              "id": "Light:360",
+              "count": 1
+            },
+            {
+              "id": "Light:1593",
+              "count": 1
+            },
+            {
+              "id": "Light:2640",
+              "count": 1
+            },
+            {
+              "id": "Light:436",
+              "count": 1
+            },
+            {
+              "id": "Light:434",
+              "count": 1
+            },
+            {
+              "id": "Light:1562",
+              "count": 1
+            },
+            {
+              "id": "Light:394",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:426",
+              "count": 1
+            },
+            {
+              "id": "Light:1469",
+              "count": 1
+            },
+            {
+              "id": "Light:332",
+              "count": 1
+            },
+            {
+              "id": "Light:2073",
+              "count": 1
+            },
+            {
+              "id": "Light:259",
+              "count": 1
+            },
+            {
+              "id": "Light:428",
+              "count": 1
+            },
+            {
+              "id": "Light:1603",
+              "count": 1
+            },
+            {
+              "id": "Light:109",
+              "count": 1
+            },
+            {
+              "id": "Light:592",
+              "count": 1
+            },
+            {
+              "id": "Light:217",
+              "count": 2
+            },
+            {
+              "id": "Light:1112",
+              "count": 2
+            },
+            {
+              "id": "Light:2779",
+              "count": 1
+            },
+            {
+              "id": "Light:583",
+              "count": 1
+            },
+            {
+              "id": "Light:261",
+              "count": 2
+            },
+            {
+              "id": "Light:922",
+              "count": 1
+            },
+            {
+              "id": "Light:1206",
+              "count": 1
+            },
+            {
+              "id": "Light:1828",
+              "count": 1
+            },
+            {
+              "id": "Light:2285",
+              "count": 1
+            },
+            {
+              "id": "Light:2387",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:433",
+              "count": 1
+            },
+            {
+              "id": "Light:749",
+              "count": 1
+            },
+            {
+              "id": "Light:2758",
+              "count": 1
+            },
+            {
+              "id": "Light:377",
+              "count": 1
+            },
+            {
+              "id": "Light:2909",
+              "count": 2
+            },
+            {
+              "id": "Light:5817",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Landos freie Minenkolonie",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:5817",
+              "Light:2909",
+              "Light:1472",
+              "Light:1469",
+              "Light:2592",
+              "Light:217",
+              "Light:1419",
+              "Light:394"
+            ],
+            "start": "Light:5817",
+            "opening": "Bespin und eine Cloud-City-Battleground-Site beginnen im Spiel. Miners finanzieren den Aufbau. Spiele Bespin: Cloud City und halte zwei Sites; Lando oder Lobot auf Cloud City erleichtern den Wechsel.",
+            "main": "Die 0-Seite begrenzt deine Bespin-Drains auf einen Force-Verlust. Wechsle gezielt auf Independent Operation und halte Aliens an den Drain-Orten. Lando-Falcon und Lando als Charakter sind alternative Versionen derselben Persona.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-falconrettung",
+            "name": "Falcon-Rettung: bewaffnet",
+            "description": "Das Falcon-Rettungskommando erhält Chewie, Han und Leia mit fest eingebauten Waffen.",
+            "cover": "Light:402"
+          },
+          "strategy": {
+            "start": "Beginne mit •Cloud City: Platform 327 (Docking Bay). Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Baue an einer Docking Bay eine kleine, bewaffnete Heldengruppe auf. Chewie verstärkt Frachter; seine feste Blaster Rifle kann ohne Force-Kosten schießen.",
+            "tactics": "Han und Chewie liefern gemeinsam zusätzliche Battle Destiny. Lando-Falcon ist bereits bemannt; Han darf ihn erst nach einem eigenen Sabacc-Sieg pilotieren. Nutze andere Schiffe oder lasse ihn vorerst am Boden."
+          },
+          "startingLocations": [
+            "Light:455",
+            "Light:438",
+            "Light:448",
+            "Light:459",
+            "Light:226"
+          ],
+          "cards": [
+            {
+              "id": "Light:226",
+              "count": 1
+            },
+            {
+              "id": "Light:229",
+              "count": 1
+            },
+            {
+              "id": "Light:455",
+              "count": 1
+            },
+            {
+              "id": "Light:438",
+              "count": 1
+            },
+            {
+              "id": "Light:464",
+              "count": 1
+            },
+            {
+              "id": "Light:448",
+              "count": 1
+            },
+            {
+              "id": "Light:459",
+              "count": 1
+            },
+            {
+              "id": "Light:1100",
+              "count": 2
+            },
+            {
+              "id": "Light:1466",
+              "count": 2
+            },
+            {
+              "id": "Light:1943",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2040",
+              "count": 2
+            },
+            {
+              "id": "Light:1593",
+              "count": 2
+            },
+            {
+              "id": "Light:2640",
+              "count": 2
+            },
+            {
+              "id": "Light:436",
+              "count": 1
+            },
+            {
+              "id": "Light:2592",
+              "count": 1
+            },
+            {
+              "id": "Light:2810",
+              "count": 1
+            },
+            {
+              "id": "Light:434",
+              "count": 1
+            },
+            {
+              "id": "Light:1419",
+              "count": 1
+            },
+            {
+              "id": "Light:1562",
+              "count": 1
+            },
+            {
+              "id": "Light:402",
+              "count": 1
+            },
+            {
+              "id": "Light:426",
+              "count": 3
+            },
+            {
+              "id": "Light:1469",
+              "count": 2
+            },
+            {
+              "id": "Light:2838",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:332",
+              "count": 1
+            },
+            {
+              "id": "Light:259",
+              "count": 1
+            },
+            {
+              "id": "Light:428",
+              "count": 1
+            },
+            {
+              "id": "Light:1603",
+              "count": 1
+            },
+            {
+              "id": "Light:109",
+              "count": 1
+            },
+            {
+              "id": "Light:592",
+              "count": 1
+            },
+            {
+              "id": "Light:54",
+              "count": 1
+            },
+            {
+              "id": "Light:84",
+              "count": 1
+            },
+            {
+              "id": "Light:414",
+              "count": 1
+            },
+            {
+              "id": "Light:2779",
+              "count": 1
+            },
+            {
+              "id": "Light:583",
+              "count": 1
+            },
+            {
+              "id": "Light:104",
+              "count": 1
+            },
+            {
+              "id": "Light:133",
+              "count": 1
+            },
+            {
+              "id": "Light:1821",
+              "count": 1
+            },
+            {
+              "id": "Light:1875",
+              "count": 1
+            },
+            {
+              "id": "Light:1966",
+              "count": 3
+            },
+            {
+              "id": "Light:2301",
+              "count": 1
+            },
+            {
+              "id": "Light:2758",
+              "count": 2
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:433",
+              "count": 1
+            },
+            {
+              "id": "Light:1498",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Falcon-Rettung: bewaffnet",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:402",
+              "Light:1498",
+              "Light:1100",
+              "Light:1469",
+              "Light:1966",
+              "Light:2838",
+              "Light:332"
+            ],
+            "start": "Light:455",
+            "opening": "Baue an einer Docking Bay eine kleine, bewaffnete Heldengruppe auf. Chewie verstärkt Frachter; seine feste Blaster Rifle kann ohne Force-Kosten schießen.",
+            "main": "Han und Chewie liefern gemeinsam zusätzliche Battle Destiny. Lando-Falcon ist bereits bemannt; Han darf ihn erst nach einem eigenen Sabacc-Sieg pilotieren. Nutze andere Schiffe oder lasse ihn vorerst am Boden.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-lichtschwerter",
+            "name": "Skywalkers Mut · Enhanced",
+            "description": "Lukes und Obi-Wans feste Lichtschwerter machen aus dem bestehenden Rettungstrupp eine geschlossene Kampfgruppe.",
+            "cover": "Light:1598"
+          },
+          "strategy": {
+            "start": "Beginne mit •Cloud City: Platform 327 (Docking Bay). Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Halte Luke und Obi-Wan zusammen an einem günstigen Cloud-City-Ort. Ihre festen Lichtschwerter ziehen zwei Waffen-Destiny und kosten keine zusätzliche Force zum Feuern.",
+            "tactics": "Prüfe vor jedem Kampf Zielverteidigung und erwartete Verluste. Ein Treffer durch diese festen Waffen setzt den Forfeit des Ziels auf 0. Für Presence, Bewegung und weitere Kämpfe Force zurückhalten."
+          },
+          "startingLocations": [
+            "Light:453",
+            "Light:2859",
+            "Light:455",
+            "Light:438",
+            "Light:226"
+          ],
+          "cards": [
+            {
+              "id": "Light:453",
+              "count": 1
+            },
+            {
+              "id": "Light:2859",
+              "count": 1
+            },
+            {
+              "id": "Light:226",
+              "count": 1
+            },
+            {
+              "id": "Light:229",
+              "count": 1
+            },
+            {
+              "id": "Light:455",
+              "count": 1
+            },
+            {
+              "id": "Light:438",
+              "count": 1
+            },
+            {
+              "id": "Light:464",
+              "count": 1
+            },
+            {
+              "id": "Light:1943",
+              "count": 3
+            },
+            {
+              "id": "Light:1807",
+              "count": 1
+            },
+            {
+              "id": "Light:1598",
+              "count": 2
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:2040",
+              "count": 2
+            },
+            {
+              "id": "Light:360",
+              "count": 1
+            },
+            {
+              "id": "Light:2640",
+              "count": 1
+            },
+            {
+              "id": "Light:436",
+              "count": 1
+            },
+            {
+              "id": "Light:2592",
+              "count": 1
+            },
+            {
+              "id": "Light:1466",
+              "count": 1
+            },
+            {
+              "id": "Light:2810",
+              "count": 1
+            },
+            {
+              "id": "Light:434",
+              "count": 1
+            },
+            {
+              "id": "Light:1419",
+              "count": 1
+            },
+            {
+              "id": "Light:1562",
+              "count": 1
+            },
+            {
+              "id": "Light:394",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2907",
+              "count": 2
+            },
+            {
+              "id": "Light:426",
+              "count": 1
+            },
+            {
+              "id": "Light:1677",
+              "count": 1
+            },
+            {
+              "id": "Light:332",
+              "count": 1
+            },
+            {
+              "id": "Light:2073",
+              "count": 1
+            },
+            {
+              "id": "Light:1603",
+              "count": 2
+            },
+            {
+              "id": "Light:109",
+              "count": 1
+            },
+            {
+              "id": "Light:259",
+              "count": 1
+            },
+            {
+              "id": "Light:66",
+              "count": 1
+            },
+            {
+              "id": "Light:1493",
+              "count": 2
+            },
+            {
+              "id": "Light:2670",
+              "count": 2
+            },
+            {
+              "id": "Light:2779",
+              "count": 1
+            },
+            {
+              "id": "Light:418",
+              "count": 1
+            },
+            {
+              "id": "Light:578",
+              "count": 2
+            },
+            {
+              "id": "Light:1042",
+              "count": 2
+            },
+            {
+              "id": "Light:1797",
+              "count": 1
+            },
+            {
+              "id": "Light:1960",
+              "count": 1
+            },
+            {
+              "id": "Light:2393",
+              "count": 1
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:433",
+              "count": 1
+            },
+            {
+              "id": "Light:261",
+              "count": 1
+            },
+            {
+              "id": "Light:749",
+              "count": 1
+            },
+            {
+              "id": "Light:1498",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Skywalkers Mut · Enhanced",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:1598",
+              "Light:1498",
+              "Light:1807",
+              "Light:578",
+              "Light:259",
+              "Light:1042",
+              "Light:394",
+              "Light:1943"
+            ],
+            "start": "Light:453",
+            "opening": "Halte Luke und Obi-Wan zusammen an einem günstigen Cloud-City-Ort. Ihre festen Lichtschwerter ziehen zwei Waffen-Destiny und kosten keine zusätzliche Force zum Feuern.",
+            "main": "Prüfe vor jedem Kampf Zielverteidigung und erwartete Verluste. Ein Treffer durch diese festen Waffen setzt den Forfeit des Ziels auf 0. Für Presence, Bewegung und weitere Kämpfe Force zurückhalten.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-hans-befreiung",
+            "name": "Han muss frei sein",
+            "description": "Leias Befreiung wird zum Profit-Objective mit eingefrorenem Han, Boushh und Master Luke.",
+            "cover": "Light:6044"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen; die Aufbaukarten werden aus den 60 Karten ausgelegt.",
+            "opening": "Han beginnt eingefroren in der Audience Chamber. Der Gegner darf dort bis zu zwei Aliens auslegen. Sichere den Palast, nutze Boushhs Undercover-Rolle und befreie Han mit einer legalen Befreiungsaktion.",
+            "tactics": "Auf der 0-Seite gibt es keine eigenen Tatooine-Drains. Freier Han auf Tatooine wechselt das Objective und holt einmalig Force zurück. Verteile danach Han, Luke, Leia, Chewie und Lando auf kontrollierbare Battleground-Orte."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:1354",
+              "count": 1
+            },
+            {
+              "id": "Light:1358",
+              "count": 1
+            },
+            {
+              "id": "Light:2443",
+              "count": 1
+            },
+            {
+              "id": "Light:2450",
+              "count": 1
+            },
+            {
+              "id": "Light:2466",
+              "count": 1
+            },
+            {
+              "id": "Light:2447",
+              "count": 1
+            },
+            {
+              "id": "Light:1435",
+              "count": 1
+            },
+            {
+              "id": "Light:183",
+              "count": 1
+            },
+            {
+              "id": "Light:1329",
+              "count": 1
+            },
+            {
+              "id": "Light:1482",
+              "count": 1
+            },
+            {
+              "id": "Light:317",
+              "count": 2
+            },
+            {
+              "id": "Light:2292",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:1649",
+              "count": 2
+            },
+            {
+              "id": "Light:1690",
+              "count": 2
+            },
+            {
+              "id": "Light:2173",
+              "count": 2
+            },
+            {
+              "id": "Light:1447",
+              "count": 2
+            },
+            {
+              "id": "Light:722",
+              "count": 2
+            },
+            {
+              "id": "Light:387",
+              "count": 2
+            },
+            {
+              "id": "Light:2274",
+              "count": 4
+            },
+            {
+              "id": "Light:2838",
+              "count": 1
+            },
+            {
+              "id": "Light:1699",
+              "count": 1
+            },
+            {
+              "id": "Light:2714",
+              "count": 1
+            },
+            {
+              "id": "Light:259",
+              "count": 1
+            },
+            {
+              "id": "Light:265",
+              "count": 1
+            },
+            {
+              "id": "Light:1151",
+              "count": 1
+            },
+            {
+              "id": "Light:126",
+              "count": 1
+            },
+            {
+              "id": "Light:2845",
+              "count": 2
+            },
+            {
+              "id": "Light:198",
+              "count": 2
+            },
+            {
+              "id": "Light:2665",
+              "count": 1
+            },
+            {
+              "id": "Light:1956",
+              "count": 1
+            },
+            {
+              "id": "Light:1388",
+              "count": 2
+            },
+            {
+              "id": "Light:1546",
+              "count": 2
+            },
+            {
+              "id": "Light:2300",
+              "count": 3
+            },
+            {
+              "id": "Light:2361",
+              "count": 2
+            },
+            {
+              "id": "Light:2771",
+              "count": 2
+            },
+            {
+              "id": "Light:2543",
+              "count": 1
+            },
+            {
+              "id": "Light:2453",
+              "count": 1
+            },
+            {
+              "id": "Light:1098",
+              "count": 1
+            },
+            {
+              "id": "Light:2206",
+              "count": 1
+            },
+            {
+              "id": "Light:6044",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Han muss frei sein",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Light:6044",
+              "Light:2453",
+              "Light:1354",
+              "Light:1098",
+              "Light:2206",
+              "Light:1649",
+              "Light:317",
+              "Light:126"
+            ],
+            "start": "Light:6044",
+            "opening": "Han beginnt eingefroren in der Audience Chamber. Der Gegner darf dort bis zu zwei Aliens auslegen. Sichere den Palast, nutze Boushhs Undercover-Rolle und befreie Han mit einer legalen Befreiungsaktion.",
+            "main": "Auf der 0-Seite gibt es keine eigenen Tatooine-Drains. Freier Han auf Tatooine wechselt das Objective und holt einmalig Force zurück. Verteile danach Han, Luke, Leia, Chewie und Lando auf kontrollierbare Battleground-Orte.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-droidenplan",
+            "name": "Artoos Geheimplan · Enhanced",
+            "description": "See-Threepio unterstützt Artoo, Master Luke und Boushh im Palast.",
+            "cover": "Light:2206"
+          },
+          "strategy": {
+            "start": "Beginne mit •Tatooine: Docking Bay 94. Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "See-Threepio wird nur an einer Jabba’s-Palace-Site ausgespielt. Artoo kommt kostenlos an seinen Ort; ein weiterer Droide und ein Rebell schalten seine zusätzliche Battle Destiny frei.",
+            "tactics": "Master Luke kann einen gegnerischen Alien aus dem Kampf auf die Hand schicken. Prüfe See-Threepios regelgerechten Persona-Austausch für die einmalige Rückholung und Boushhs Undercover-Schutz für deine Drains."
+          },
+          "startingLocations": [
+            "Light:1358",
+            "Light:1354",
+            "Light:2443",
+            "Light:2450",
+            "Light:2466",
+            "Light:2447",
+            "Light:1435"
+          ],
+          "cards": [
+            {
+              "id": "Light:1358",
+              "count": 1
+            },
+            {
+              "id": "Light:1354",
+              "count": 1
+            },
+            {
+              "id": "Light:2443",
+              "count": 1
+            },
+            {
+              "id": "Light:2450",
+              "count": 1
+            },
+            {
+              "id": "Light:2466",
+              "count": 1
+            },
+            {
+              "id": "Light:2447",
+              "count": 1
+            },
+            {
+              "id": "Light:1435",
+              "count": 1
+            },
+            {
+              "id": "Light:13",
+              "count": 1
+            },
+            {
+              "id": "Light:136",
+              "count": 2
+            },
+            {
+              "id": "Light:1449",
+              "count": 1
+            },
+            {
+              "id": "Light:1890",
+              "count": 1
+            },
+            {
+              "id": "Light:2263",
+              "count": 1
+            },
+            {
+              "id": "Light:2730",
+              "count": 1
+            },
+            {
+              "id": "Light:343",
+              "count": 1
+            },
+            {
+              "id": "Light:1992",
+              "count": 1
+            },
+            {
+              "id": "Light:2052",
+              "count": 1
+            },
+            {
+              "id": "Light:1649",
+              "count": 2
+            },
+            {
+              "id": "Light:1690",
+              "count": 1
+            },
+            {
+              "id": "Light:2173",
+              "count": 1
+            },
+            {
+              "id": "Light:1447",
+              "count": 2
+            },
+            {
+              "id": "Light:722",
+              "count": 1
+            },
+            {
+              "id": "Light:387",
+              "count": 1
+            },
+            {
+              "id": "Light:1329",
+              "count": 1
+            },
+            {
+              "id": "Light:1482",
+              "count": 1
+            },
+            {
+              "id": "Light:2274",
+              "count": 2
+            },
+            {
+              "id": "Light:2838",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:1677",
+              "count": 1
+            },
+            {
+              "id": "Light:126",
+              "count": 2
+            },
+            {
+              "id": "Light:1138",
+              "count": 2
+            },
+            {
+              "id": "Light:1151",
+              "count": 2
+            },
+            {
+              "id": "Light:25",
+              "count": 2
+            },
+            {
+              "id": "Light:198",
+              "count": 1
+            },
+            {
+              "id": "Light:2665",
+              "count": 1
+            },
+            {
+              "id": "Light:2845",
+              "count": 1
+            },
+            {
+              "id": "Light:1956",
+              "count": 1
+            },
+            {
+              "id": "Light:140",
+              "count": 1
+            },
+            {
+              "id": "Light:756",
+              "count": 1
+            },
+            {
+              "id": "Light:2543",
+              "count": 2
+            },
+            {
+              "id": "Light:2771",
+              "count": 2
+            },
+            {
+              "id": "Light:1388",
+              "count": 2
+            },
+            {
+              "id": "Light:2300",
+              "count": 1
+            },
+            {
+              "id": "Light:260",
+              "count": 1
+            },
+            {
+              "id": "Light:2276",
+              "count": 1
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:2206",
+              "count": 2
+            },
+            {
+              "id": "Light:317",
+              "count": 1
+            },
+            {
+              "id": "Light:402",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Artoos Geheimplan · Enhanced",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:2206",
+              "Light:317",
+              "Light:402",
+              "Light:1649",
+              "Light:136",
+              "Light:25",
+              "Light:126",
+              "Light:1138"
+            ],
+            "start": "Light:1358",
+            "opening": "See-Threepio wird nur an einer Jabba’s-Palace-Site ausgespielt. Artoo kommt kostenlos an seinen Ort; ein weiterer Droide und ein Rebell schalten seine zusätzliche Battle Destiny frei.",
+            "main": "Master Luke kann einen gegnerischen Alien aus dem Kampf auf die Hand schicken. Prüfe See-Threepios regelgerechten Persona-Austausch für die einmalige Rückholung und Boushhs Undercover-Schutz für deine Drains.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-schmuggler",
+            "name": "Lando und die Schmuggler",
+            "description": "Sabacc und Schmuggler erhalten bewaffneten Lando und seine Falcon-Variante.",
+            "cover": "Light:1469"
+          },
+          "strategy": {
+            "start": "Beginne mit •Cloud City: Platform 327 (Docking Bay). Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Baue eine sichere Schmugglergruppe an Cloud City auf. Lando mit Blaster bringt seine feste Waffe; die Falcon-Version bietet bereits einen Piloten mit Ability 3.",
+            "tactics": "Wähle die Lando-Version passend zum Tisch. Ein Han-Pilot in Landos Falcon benötigt vorher einen eigenen Sabacc-Sieg. Ohne diesen Sieg bleiben die permanente Besatzung und andere zulässige Piloten verfügbar."
+          },
+          "startingLocations": [
+            "Light:455",
+            "Light:438",
+            "Light:448",
+            "Light:459",
+            "Light:226"
+          ],
+          "cards": [
+            {
+              "id": "Light:226",
+              "count": 1
+            },
+            {
+              "id": "Light:229",
+              "count": 1
+            },
+            {
+              "id": "Light:455",
+              "count": 1
+            },
+            {
+              "id": "Light:438",
+              "count": 1
+            },
+            {
+              "id": "Light:464",
+              "count": 1
+            },
+            {
+              "id": "Light:448",
+              "count": 1
+            },
+            {
+              "id": "Light:459",
+              "count": 1
+            },
+            {
+              "id": "Light:2631",
+              "count": 2
+            },
+            {
+              "id": "Light:1472",
+              "count": 2
+            },
+            {
+              "id": "Light:1100",
+              "count": 2
+            },
+            {
+              "id": "Light:2052",
+              "count": 3
+            },
+            {
+              "id": "Light:2040",
+              "count": 2
+            },
+            {
+              "id": "Light:1593",
+              "count": 2
+            },
+            {
+              "id": "Light:2640",
+              "count": 1
+            },
+            {
+              "id": "Light:436",
+              "count": 1
+            },
+            {
+              "id": "Light:2592",
+              "count": 1
+            },
+            {
+              "id": "Light:2810",
+              "count": 1
+            },
+            {
+              "id": "Light:434",
+              "count": 1
+            },
+            {
+              "id": "Light:1419",
+              "count": 1
+            },
+            {
+              "id": "Light:1562",
+              "count": 1
+            },
+            {
+              "id": "Light:394",
+              "count": 1
+            },
+            {
+              "id": "Light:2838",
+              "count": 2
+            },
+            {
+              "id": "Light:2907",
+              "count": 2
+            },
+            {
+              "id": "Light:426",
+              "count": 1
+            },
+            {
+              "id": "Light:1469",
+              "count": 1
+            },
+            {
+              "id": "Light:332",
+              "count": 1
+            },
+            {
+              "id": "Light:2073",
+              "count": 1
+            },
+            {
+              "id": "Light:259",
+              "count": 1
+            },
+            {
+              "id": "Light:428",
+              "count": 1
+            },
+            {
+              "id": "Light:1603",
+              "count": 1
+            },
+            {
+              "id": "Light:109",
+              "count": 1
+            },
+            {
+              "id": "Light:592",
+              "count": 1
+            },
+            {
+              "id": "Light:2779",
+              "count": 1
+            },
+            {
+              "id": "Light:583",
+              "count": 1
+            },
+            {
+              "id": "Light:414",
+              "count": 1
+            },
+            {
+              "id": "Light:989",
+              "count": 1
+            },
+            {
+              "id": "Light:217",
+              "count": 1
+            },
+            {
+              "id": "Light:142",
+              "count": 2
+            },
+            {
+              "id": "Light:433",
+              "count": 4
+            },
+            {
+              "id": "Light:1006",
+              "count": 2
+            },
+            {
+              "id": "Light:1313",
+              "count": 2
+            },
+            {
+              "id": "Light:2217",
+              "count": 1
+            },
+            {
+              "id": "Light:95",
+              "count": 1
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:261",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Lando und die Schmuggler",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Light:1469",
+              "Light:1472",
+              "Light:1100",
+              "Light:2631",
+              "Light:394",
+              "Light:1593"
+            ],
+            "start": "Light:455",
+            "opening": "Baue eine sichere Schmugglergruppe an Cloud City auf. Lando mit Blaster bringt seine feste Waffe; die Falcon-Version bietet bereits einen Piloten mit Ability 3.",
+            "main": "Wähle die Lando-Version passend zum Tisch. Ein Han-Pilot in Landos Falcon benötigt vorher einen eigenen Sabacc-Sieg. Ohne diesen Sieg bleiben die permanente Besatzung und andere zulässige Piloten verfügbar.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-allianzflotte",
+            "name": "Allianzflotte · Verstärkung",
+            "description": "Die Allianzflotte erhält Han und Leia mit festen Waffen sowie eine unabhängige Bespin-Abwehr.",
+            "cover": "Light:1100"
+          },
+          "strategy": {
+            "start": "Beginne mit •Mon Calamari. Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Die bestehende Flotte bleibt der Kern. Nutze Han und Leia als kampffähige Piloten oder als bewaffneten Bodentrupp an Docking Bays. Bespin stärkt den Z-95 Bespin Defense Fighter.",
+            "tactics": "Die Z-95-Variante hat einen permanenten Piloten, darf einen Alien-Piloten aufnehmen und kann wie ein Fahrzeug transportiert werden. Halte passende Träger und genug Force bereit."
+          },
+          "startingLocations": [
+            "Light:1693",
+            "Light:123",
+            "Light:2372",
+            "Light:843",
+            "Light:1427"
+          ],
+          "cards": [
+            {
+              "id": "Light:58",
+              "count": 1
+            },
+            {
+              "id": "Light:373",
+              "count": 1
+            },
+            {
+              "id": "Light:949",
+              "count": 1
+            },
+            {
+              "id": "Light:1031",
+              "count": 1
+            },
+            {
+              "id": "Light:1152",
+              "count": 1
+            },
+            {
+              "id": "Light:1153",
+              "count": 1
+            },
+            {
+              "id": "Light:1154",
+              "count": 1
+            },
+            {
+              "id": "Light:1302",
+              "count": 1
+            },
+            {
+              "id": "Light:1517",
+              "count": 1
+            },
+            {
+              "id": "Light:1693",
+              "count": 1
+            },
+            {
+              "id": "Light:1694",
+              "count": 1
+            },
+            {
+              "id": "Light:1763",
+              "count": 1
+            },
+            {
+              "id": "Light:1484",
+              "count": 1
+            },
+            {
+              "id": "Light:1124",
+              "count": 1
+            },
+            {
+              "id": "Light:354",
+              "count": 1
+            },
+            {
+              "id": "Light:484",
+              "count": 1
+            },
+            {
+              "id": "Light:1622",
+              "count": 1
+            },
+            {
+              "id": "Light:1627",
+              "count": 1
+            },
+            {
+              "id": "Light:2545",
+              "count": 1
+            },
+            {
+              "id": "Light:123",
+              "count": 1
+            },
+            {
+              "id": "Light:2372",
+              "count": 1
+            },
+            {
+              "id": "Light:843",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:2040",
+              "count": 1
+            },
+            {
+              "id": "Light:179",
+              "count": 3
+            },
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:1411",
+              "count": 1
+            },
+            {
+              "id": "Light:1080",
+              "count": 4
+            },
+            {
+              "id": "Light:1069",
+              "count": 4
+            },
+            {
+              "id": "Light:1017",
+              "count": 1
+            },
+            {
+              "id": "Light:871",
+              "count": 1
+            },
+            {
+              "id": "Light:517",
+              "count": 4
+            },
+            {
+              "id": "Light:2334",
+              "count": 3
+            },
+            {
+              "id": "Light:1119",
+              "count": 1
+            },
+            {
+              "id": "Light:2039",
+              "count": 3
+            },
+            {
+              "id": "Light:1667",
+              "count": 1
+            },
+            {
+              "id": "Light:691",
+              "count": 1
+            },
+            {
+              "id": "Light:587",
+              "count": 1
+            },
+            {
+              "id": "Light:2069",
+              "count": 1
+            },
+            {
+              "id": "Light:866",
+              "count": 1
+            },
+            {
+              "id": "Light:1100",
+              "count": 1
+            },
+            {
+              "id": "Light:1498",
+              "count": 1
+            },
+            {
+              "id": "Light:2909",
+              "count": 2
+            },
+            {
+              "id": "Light:226",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Allianzflotte · Verstärkung",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:1100",
+              "Light:1498",
+              "Light:2909",
+              "Light:226",
+              "Light:58",
+              "Light:373",
+              "Light:949",
+              "Light:1031"
+            ],
+            "start": "Light:1693",
+            "opening": "Die bestehende Flotte bleibt der Kern. Nutze Han und Leia als kampffähige Piloten oder als bewaffneten Bodentrupp an Docking Bays. Bespin stärkt den Z-95 Bespin Defense Fighter.",
+            "main": "Die Z-95-Variante hat einen permanenten Piloten, darf einen Alien-Piloten aufnehmen und kann wie ein Fahrzeug transportiert werden. Halte passende Träger und genug Force bereit.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-palasthelden",
+            "name": "Palasthelden mit Lichtschwertern",
+            "description": "Die Palastbotschafter erhalten bewaffnete Jedi und Chewies Unterstützung.",
+            "cover": "Light:1807"
+          },
+          "strategy": {
+            "start": "Beginne mit •Tatooine: Docking Bay 94. Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Baue mit den vorhandenen günstigen Aliens Presence auf. Luke und Obi-Wan kommen als gezielte Verstärkung; ihre festen Lichtschwerter benötigen keine zusätzliche Waffenkarte.",
+            "tactics": "Schütze Botschafter und wichtige Verstärkungen vor schlechten Battles. See-Threepio unterstützt die Droidenlinie im Palast, während Chewie mit einem C-3PO zusätzliche Battle Destiny beitragen kann."
+          },
+          "startingLocations": [
+            "Light:1354",
+            "Light:1358",
+            "Light:2443",
+            "Light:2450",
+            "Light:2466",
+            "Light:2447",
+            "Light:1435"
+          ],
+          "cards": [
+            {
+              "id": "Light:1354",
+              "count": 1
+            },
+            {
+              "id": "Light:1358",
+              "count": 1
+            },
+            {
+              "id": "Light:2443",
+              "count": 1
+            },
+            {
+              "id": "Light:2450",
+              "count": 1
+            },
+            {
+              "id": "Light:2466",
+              "count": 1
+            },
+            {
+              "id": "Light:2447",
+              "count": 1
+            },
+            {
+              "id": "Light:1435",
+              "count": 1
+            },
+            {
+              "id": "Light:128",
+              "count": 1
+            },
+            {
+              "id": "Light:387",
+              "count": 1
+            },
+            {
+              "id": "Light:962",
+              "count": 1
+            },
+            {
+              "id": "Light:1012",
+              "count": 1
+            },
+            {
+              "id": "Light:1014",
+              "count": 2
+            },
+            {
+              "id": "Light:1575",
+              "count": 1
+            },
+            {
+              "id": "Light:2507",
+              "count": 2
+            },
+            {
+              "id": "Light:2173",
+              "count": 3
+            },
+            {
+              "id": "Light:2052",
+              "count": 2
+            },
+            {
+              "id": "Light:1598",
+              "count": 2
+            },
+            {
+              "id": "Light:1807",
+              "count": 2
+            },
+            {
+              "id": "Light:1447",
+              "count": 1
+            },
+            {
+              "id": "Light:722",
+              "count": 1
+            },
+            {
+              "id": "Light:1329",
+              "count": 1
+            },
+            {
+              "id": "Light:1482",
+              "count": 1
+            },
+            {
+              "id": "Light:2274",
+              "count": 2
+            },
+            {
+              "id": "Light:2838",
+              "count": 1
+            },
+            {
+              "id": "Light:2907",
+              "count": 1
+            },
+            {
+              "id": "Light:1677",
+              "count": 1
+            },
+            {
+              "id": "Light:2714",
+              "count": 2
+            },
+            {
+              "id": "Light:1699",
+              "count": 1
+            },
+            {
+              "id": "Light:259",
+              "count": 1
+            },
+            {
+              "id": "Light:265",
+              "count": 1
+            },
+            {
+              "id": "Light:1151",
+              "count": 1
+            },
+            {
+              "id": "Light:198",
+              "count": 2
+            },
+            {
+              "id": "Light:285",
+              "count": 2
+            },
+            {
+              "id": "Light:2665",
+              "count": 1
+            },
+            {
+              "id": "Light:2845",
+              "count": 1
+            },
+            {
+              "id": "Light:260",
+              "count": 2
+            },
+            {
+              "id": "Light:411",
+              "count": 1
+            },
+            {
+              "id": "Light:2890",
+              "count": 1
+            },
+            {
+              "id": "Light:2543",
+              "count": 2
+            },
+            {
+              "id": "Light:2771",
+              "count": 2
+            },
+            {
+              "id": "Light:1388",
+              "count": 1
+            },
+            {
+              "id": "Light:2300",
+              "count": 1
+            },
+            {
+              "id": "Light:2276",
+              "count": 1
+            },
+            {
+              "id": "Light:521",
+              "count": 1
+            },
+            {
+              "id": "Light:402",
+              "count": 1
+            },
+            {
+              "id": "Light:2206",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Palasthelden mit Lichtschwertern",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:1807",
+              "Light:402",
+              "Light:2206",
+              "Light:1598",
+              "Light:2173",
+              "Light:2507",
+              "Light:198",
+              "Light:285"
+            ],
+            "start": "Light:1354",
+            "opening": "Baue mit den vorhandenen günstigen Aliens Presence auf. Luke und Obi-Wan kommen als gezielte Verstärkung; ihre festen Lichtschwerter benötigen keine zusätzliche Waffenkarte.",
+            "main": "Schütze Botschafter und wichtige Verstärkungen vor schlechten Battles. See-Threepio unterstützt die Droidenlinie im Palast, während Chewie mit einem C-3PO zusätzliche Battle Destiny beitragen kann.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        }
+      ],
+      "Dark": [
+        {
+          "theme": {
+            "id": "enhanced-bespindeal",
+            "name": "Ein Deal unter Vaders Kontrolle",
+            "description": "Der dunkle Deal bekommt sein eigenes Objective, bewaffneten Vader und Schutz durch Crush The Rebellion.",
+            "cover": "Dark:6699"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen; die Aufbaukarten werden aus den 60 Karten ausgelegt.",
+            "opening": "Beginne mit einer Cloud-City-Battleground-Site. Hole die Bespin-Aufbaukarten oder Dark Deal aus dem Reserve Deck. Besetze Bespin und Bespin: Cloud City, bevor du den Objective-Wechsel planst.",
+            "tactics": "Halte Dark Deal aktiv. Auf der 7-Seite schützen kontrollierte Bespin-Orte mit Imperialen deine Drain-Modifikatoren. Ein Alien/Imperial-Paar erhält zusätzliche Battle Destiny; ein Ugnaught verstärkt den Bonus."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:225",
+              "count": 1
+            },
+            {
+              "id": "Dark:441",
+              "count": 1
+            },
+            {
+              "id": "Dark:449",
+              "count": 1
+            },
+            {
+              "id": "Dark:228",
+              "count": 1
+            },
+            {
+              "id": "Dark:447",
+              "count": 1
+            },
+            {
+              "id": "Dark:437",
+              "count": 1
+            },
+            {
+              "id": "Dark:463",
+              "count": 1
+            },
+            {
+              "id": "Dark:435",
+              "count": 2
+            },
+            {
+              "id": "Dark:1287",
+              "count": 1
+            },
+            {
+              "id": "Dark:2591",
+              "count": 2
+            },
+            {
+              "id": "Dark:2637",
+              "count": 2
+            },
+            {
+              "id": "Dark:2355",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 1
+            },
+            {
+              "id": "Dark:2662",
+              "count": 1
+            },
+            {
+              "id": "Dark:291",
+              "count": 1
+            },
+            {
+              "id": "Dark:636",
+              "count": 1
+            },
+            {
+              "id": "Dark:430",
+              "count": 1
+            },
+            {
+              "id": "Dark:355",
+              "count": 1
+            },
+            {
+              "id": "Dark:409",
+              "count": 1
+            },
+            {
+              "id": "Dark:801",
+              "count": 1
+            },
+            {
+              "id": "Dark:492",
+              "count": 1
+            },
+            {
+              "id": "Dark:1537",
+              "count": 1
+            },
+            {
+              "id": "Dark:425",
+              "count": 3
+            },
+            {
+              "id": "Dark:2600",
+              "count": 1
+            },
+            {
+              "id": "Dark:1817",
+              "count": 1
+            },
+            {
+              "id": "Dark:1818",
+              "count": 1
+            },
+            {
+              "id": "Dark:2278",
+              "count": 1
+            },
+            {
+              "id": "Dark:1291",
+              "count": 1
+            },
+            {
+              "id": "Dark:427",
+              "count": 2
+            },
+            {
+              "id": "Dark:1264",
+              "count": 1
+            },
+            {
+              "id": "Dark:243",
+              "count": 1
+            },
+            {
+              "id": "Dark:614",
+              "count": 3
+            },
+            {
+              "id": "Dark:1268",
+              "count": 2
+            },
+            {
+              "id": "Dark:2778",
+              "count": 1
+            },
+            {
+              "id": "Dark:968",
+              "count": 1
+            },
+            {
+              "id": "Dark:1919",
+              "count": 1
+            },
+            {
+              "id": "Dark:2079",
+              "count": 1
+            },
+            {
+              "id": "Dark:2248",
+              "count": 1
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:432",
+              "count": 1
+            },
+            {
+              "id": "Dark:2603",
+              "count": 1
+            },
+            {
+              "id": "Dark:2633",
+              "count": 1
+            },
+            {
+              "id": "Dark:1957",
+              "count": 1
+            },
+            {
+              "id": "Dark:2770",
+              "count": 1
+            },
+            {
+              "id": "Dark:1937",
+              "count": 1
+            },
+            {
+              "id": "Dark:1116",
+              "count": 1
+            },
+            {
+              "id": "Dark:591",
+              "count": 1
+            },
+            {
+              "id": "Dark:6699",
+              "count": 1
+            },
+            {
+              "id": "Dark:1215",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Ein Deal unter Vaders Kontrolle",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:6699",
+              "Dark:228",
+              "Dark:225",
+              "Dark:591",
+              "Dark:636",
+              "Dark:291",
+              "Dark:614",
+              "Dark:425"
+            ],
+            "start": "Dark:6699",
+            "opening": "Beginne mit einer Cloud-City-Battleground-Site. Hole die Bespin-Aufbaukarten oder Dark Deal aus dem Reserve Deck. Besetze Bespin und Bespin: Cloud City, bevor du den Objective-Wechsel planst.",
+            "main": "Halte Dark Deal aktiv. Auf der 7-Seite schützen kontrollierte Bespin-Orte mit Imperialen deine Drain-Modifikatoren. Ein Alien/Imperial-Paar erhält zusätzliche Battle Destiny; ein Ugnaught verstärkt den Bonus.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-kopfgeldflotte",
+            "name": "Fetts Kopfgeldflotte",
+            "description": "Fetts Jagdtrupp erhält Schiffe mit namentlicher Besatzung, 4-LOM und IG-88 mit festen Waffen.",
+            "cover": "Dark:290"
+          },
+          "strategy": {
+            "start": "Beginne mit •Cloud City: East Platform (Docking Bay). Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Any Methods Necessary kann eine Gefängnis- und Kopfgeldjägerkarte für den Aufbau auf die Hand holen. Der Security Tower bietet den Gefängnisplan; Slave I und die anderen Schiffe ergänzen die Jagd im Raum.",
+            "tactics": "4-LOM setzt Kartentext zeitweise aus; IG-88 kann Charaktere mit seiner Riot Gun fangen. Achte auf die Persona-Grenzen zwischen Boba als Charakter und als permanentem Piloten seiner Slave I."
+          },
+          "startingLocations": [
+            "Dark:444",
+            "Dark:447",
+            "Dark:437",
+            "Dark:457",
+            "Dark:225"
+          ],
+          "cards": [
+            {
+              "id": "Dark:444",
+              "count": 1
+            },
+            {
+              "id": "Dark:225",
+              "count": 1
+            },
+            {
+              "id": "Dark:228",
+              "count": 1
+            },
+            {
+              "id": "Dark:447",
+              "count": 1
+            },
+            {
+              "id": "Dark:437",
+              "count": 1
+            },
+            {
+              "id": "Dark:463",
+              "count": 1
+            },
+            {
+              "id": "Dark:457",
+              "count": 1
+            },
+            {
+              "id": "Dark:291",
+              "count": 2
+            },
+            {
+              "id": "Dark:2355",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 1
+            },
+            {
+              "id": "Dark:435",
+              "count": 1
+            },
+            {
+              "id": "Dark:2662",
+              "count": 1
+            },
+            {
+              "id": "Dark:634",
+              "count": 1
+            },
+            {
+              "id": "Dark:2637",
+              "count": 1
+            },
+            {
+              "id": "Dark:430",
+              "count": 1
+            },
+            {
+              "id": "Dark:355",
+              "count": 1
+            },
+            {
+              "id": "Dark:409",
+              "count": 1
+            },
+            {
+              "id": "Dark:801",
+              "count": 1
+            },
+            {
+              "id": "Dark:492",
+              "count": 1
+            },
+            {
+              "id": "Dark:1537",
+              "count": 1
+            },
+            {
+              "id": "Dark:290",
+              "count": 3
+            },
+            {
+              "id": "Dark:2600",
+              "count": 1
+            },
+            {
+              "id": "Dark:425",
+              "count": 1
+            },
+            {
+              "id": "Dark:1817",
+              "count": 1
+            },
+            {
+              "id": "Dark:1818",
+              "count": 1
+            },
+            {
+              "id": "Dark:1291",
+              "count": 1
+            },
+            {
+              "id": "Dark:243",
+              "count": 2
+            },
+            {
+              "id": "Dark:1264",
+              "count": 1
+            },
+            {
+              "id": "Dark:46",
+              "count": 1
+            },
+            {
+              "id": "Dark:316",
+              "count": 3
+            },
+            {
+              "id": "Dark:379",
+              "count": 1
+            },
+            {
+              "id": "Dark:614",
+              "count": 1
+            },
+            {
+              "id": "Dark:330",
+              "count": 1
+            },
+            {
+              "id": "Dark:763",
+              "count": 2
+            },
+            {
+              "id": "Dark:1116",
+              "count": 2
+            },
+            {
+              "id": "Dark:2578",
+              "count": 1
+            },
+            {
+              "id": "Dark:2770",
+              "count": 1
+            },
+            {
+              "id": "Dark:2754",
+              "count": 2
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:432",
+              "count": 1
+            },
+            {
+              "id": "Dark:2603",
+              "count": 1
+            },
+            {
+              "id": "Dark:10",
+              "count": 3
+            },
+            {
+              "id": "Dark:1248",
+              "count": 1
+            },
+            {
+              "id": "Dark:120",
+              "count": 1
+            },
+            {
+              "id": "Dark:702",
+              "count": 1
+            },
+            {
+              "id": "Dark:1247",
+              "count": 1
+            },
+            {
+              "id": "Dark:2914",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Fetts Kopfgeldflotte",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:290",
+              "Dark:10",
+              "Dark:1248",
+              "Dark:120",
+              "Dark:702",
+              "Dark:1247",
+              "Dark:2914",
+              "Dark:457"
+            ],
+            "start": "Dark:444",
+            "opening": "Any Methods Necessary kann eine Gefängnis- und Kopfgeldjägerkarte für den Aufbau auf die Hand holen. Der Security Tower bietet den Gefängnisplan; Slave I und die anderen Schiffe ergänzen die Jagd im Raum.",
+            "main": "4-LOM setzt Kartentext zeitweise aus; IG-88 kann Charaktere mit seiner Riot Gun fangen. Achte auf die Persona-Grenzen zwischen Boba als Charakter und als permanentem Piloten seiner Slave I.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-jabbas-hof",
+            "name": "Der Hof des Gangsters",
+            "description": "Jabbas Verbrecherhof erhält das Court-Objective und neue bewaffnete Kopfgeldjäger.",
+            "cover": "Dark:6206"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen; die Aufbaukarten werden aus den 60 Karten ausgelegt.",
+            "opening": "Audience Chamber, Great Pit Of Carkoon und Dungeon liegen beim Start aus. Sorge bis zum Ende deiner Ausspielphase für einen Nicht-Droiden an einer Tatooine-Battleground-Site, um den eigenen Force-Verlust zu vermeiden.",
+            "tactics": "Fange Charaktere und bringe sie an Jabba’s-Palace-Sites. Nach dem Wechsel belohnen Rancor und Sarlacc das Verfüttern von Gefangenen. Droiden allein erfüllen die Tatooine-Bedingung des Objectives nicht."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:1353",
+              "count": 1
+            },
+            {
+              "id": "Dark:1364",
+              "count": 1
+            },
+            {
+              "id": "Dark:1357",
+              "count": 1
+            },
+            {
+              "id": "Dark:1356",
+              "count": 1
+            },
+            {
+              "id": "Dark:2452",
+              "count": 1
+            },
+            {
+              "id": "Dark:2442",
+              "count": 1
+            },
+            {
+              "id": "Dark:2446",
+              "count": 1
+            },
+            {
+              "id": "Dark:49",
+              "count": 1
+            },
+            {
+              "id": "Dark:122",
+              "count": 1
+            },
+            {
+              "id": "Dark:393",
+              "count": 1
+            },
+            {
+              "id": "Dark:978",
+              "count": 1
+            },
+            {
+              "id": "Dark:1003",
+              "count": 1
+            },
+            {
+              "id": "Dark:1346",
+              "count": 1
+            },
+            {
+              "id": "Dark:1009",
+              "count": 1
+            },
+            {
+              "id": "Dark:1780",
+              "count": 1
+            },
+            {
+              "id": "Dark:2788",
+              "count": 1
+            },
+            {
+              "id": "Dark:2827",
+              "count": 1
+            },
+            {
+              "id": "Dark:291",
+              "count": 2
+            },
+            {
+              "id": "Dark:703",
+              "count": 2
+            },
+            {
+              "id": "Dark:196",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 1
+            },
+            {
+              "id": "Dark:1362",
+              "count": 1
+            },
+            {
+              "id": "Dark:2273",
+              "count": 1
+            },
+            {
+              "id": "Dark:2278",
+              "count": 1
+            },
+            {
+              "id": "Dark:764",
+              "count": 1
+            },
+            {
+              "id": "Dark:1698",
+              "count": 2
+            },
+            {
+              "id": "Dark:2713",
+              "count": 1
+            },
+            {
+              "id": "Dark:1008",
+              "count": 1
+            },
+            {
+              "id": "Dark:1264",
+              "count": 1
+            },
+            {
+              "id": "Dark:350",
+              "count": 1
+            },
+            {
+              "id": "Dark:697",
+              "count": 2
+            },
+            {
+              "id": "Dark:2096",
+              "count": 1
+            },
+            {
+              "id": "Dark:2188",
+              "count": 2
+            },
+            {
+              "id": "Dark:50",
+              "count": 2
+            },
+            {
+              "id": "Dark:1350",
+              "count": 1
+            },
+            {
+              "id": "Dark:2651",
+              "count": 2
+            },
+            {
+              "id": "Dark:193",
+              "count": 2
+            },
+            {
+              "id": "Dark:1139",
+              "count": 2
+            },
+            {
+              "id": "Dark:1795",
+              "count": 1
+            },
+            {
+              "id": "Dark:2617",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:2449",
+              "count": 1
+            },
+            {
+              "id": "Dark:311",
+              "count": 1
+            },
+            {
+              "id": "Dark:1248",
+              "count": 1
+            },
+            {
+              "id": "Dark:1395",
+              "count": 1
+            },
+            {
+              "id": "Dark:120",
+              "count": 1
+            },
+            {
+              "id": "Dark:2021",
+              "count": 1
+            },
+            {
+              "id": "Dark:2172",
+              "count": 1
+            },
+            {
+              "id": "Dark:2630",
+              "count": 1
+            },
+            {
+              "id": "Dark:1360",
+              "count": 1
+            },
+            {
+              "id": "Dark:6206",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Der Hof des Gangsters",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:6206",
+              "Dark:2449",
+              "Dark:311",
+              "Dark:1248",
+              "Dark:1395",
+              "Dark:120",
+              "Dark:2021",
+              "Dark:2172"
+            ],
+            "start": "Dark:6206",
+            "opening": "Audience Chamber, Great Pit Of Carkoon und Dungeon liegen beim Start aus. Sorge bis zum Ende deiner Ausspielphase für einen Nicht-Droiden an einer Tatooine-Battleground-Site, um den eigenen Force-Verlust zu vermeiden.",
+            "main": "Fange Charaktere und bringe sie an Jabba’s-Palace-Sites. Nach dem Wechsel belohnen Rancor und Sarlacc das Verfüttern von Gefangenen. Droiden allein erfüllen die Tatooine-Bedingung des Objectives nicht.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-kerkerjagd",
+            "name": "Dengars bewaffnete Kerkerjagd",
+            "description": "Dengars Kerkerjagd erhält feste Waffen und Jodo Kasts taktische Antworten.",
+            "cover": "Dark:703"
+          },
+          "strategy": {
+            "start": "Beginne mit •Tatooine: Jabba's Palace. Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Baue eine günstige Alien-Gruppe am Palast auf. Dengar kann zweimal pro Battle schießen; Bossks Mortar Gun vergleicht Destiny-Nummern und kann ein passendes Ziel gefangen nehmen.",
+            "tactics": "Nutze 4-LOM vor wichtigen Kartentexten und IG-88 für Gefangennahmen. Jodo Kast kann bei mehreren gegnerischen Battle-Destiny-Ziehungen eine davon aufheben. Spare Force für Bewegung und Antworten."
+          },
+          "startingLocations": [
+            "Dark:1356",
+            "Dark:1353",
+            "Dark:1357",
+            "Dark:2452",
+            "Dark:2442",
+            "Dark:2446",
+            "Dark:1750"
+          ],
+          "cards": [
+            {
+              "id": "Dark:1356",
+              "count": 1
+            },
+            {
+              "id": "Dark:1750",
+              "count": 1
+            },
+            {
+              "id": "Dark:1353",
+              "count": 1
+            },
+            {
+              "id": "Dark:1357",
+              "count": 1
+            },
+            {
+              "id": "Dark:2452",
+              "count": 1
+            },
+            {
+              "id": "Dark:2442",
+              "count": 1
+            },
+            {
+              "id": "Dark:2446",
+              "count": 1
+            },
+            {
+              "id": "Dark:878",
+              "count": 1
+            },
+            {
+              "id": "Dark:1444",
+              "count": 1
+            },
+            {
+              "id": "Dark:1928",
+              "count": 1
+            },
+            {
+              "id": "Dark:2628",
+              "count": 1
+            },
+            {
+              "id": "Dark:2804",
+              "count": 1
+            },
+            {
+              "id": "Dark:2906",
+              "count": 1
+            },
+            {
+              "id": "Dark:703",
+              "count": 2
+            },
+            {
+              "id": "Dark:291",
+              "count": 2
+            },
+            {
+              "id": "Dark:1009",
+              "count": 1
+            },
+            {
+              "id": "Dark:1780",
+              "count": 1
+            },
+            {
+              "id": "Dark:2788",
+              "count": 2
+            },
+            {
+              "id": "Dark:2827",
+              "count": 2
+            },
+            {
+              "id": "Dark:196",
+              "count": 2
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:2273",
+              "count": 2
+            },
+            {
+              "id": "Dark:1362",
+              "count": 1
+            },
+            {
+              "id": "Dark:2278",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 1
+            },
+            {
+              "id": "Dark:705",
+              "count": 2
+            },
+            {
+              "id": "Dark:243",
+              "count": 1
+            },
+            {
+              "id": "Dark:1698",
+              "count": 1
+            },
+            {
+              "id": "Dark:2713",
+              "count": 1
+            },
+            {
+              "id": "Dark:1008",
+              "count": 1
+            },
+            {
+              "id": "Dark:90",
+              "count": 2
+            },
+            {
+              "id": "Dark:1192",
+              "count": 2
+            },
+            {
+              "id": "Dark:697",
+              "count": 1
+            },
+            {
+              "id": "Dark:2096",
+              "count": 1
+            },
+            {
+              "id": "Dark:1795",
+              "count": 2
+            },
+            {
+              "id": "Dark:2651",
+              "count": 2
+            },
+            {
+              "id": "Dark:50",
+              "count": 2
+            },
+            {
+              "id": "Dark:193",
+              "count": 2
+            },
+            {
+              "id": "Dark:1139",
+              "count": 2
+            },
+            {
+              "id": "Dark:2617",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:311",
+              "count": 1
+            },
+            {
+              "id": "Dark:1395",
+              "count": 1
+            },
+            {
+              "id": "Dark:10",
+              "count": 1
+            },
+            {
+              "id": "Dark:1248",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Dengars bewaffnete Kerkerjagd",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:703",
+              "Dark:311",
+              "Dark:1395",
+              "Dark:10",
+              "Dark:1248",
+              "Dark:291",
+              "Dark:1192",
+              "Dark:878"
+            ],
+            "start": "Dark:1356",
+            "opening": "Baue eine günstige Alien-Gruppe am Palast auf. Dengar kann zweimal pro Battle schießen; Bossks Mortar Gun vergleicht Destiny-Nummern und kann ein passendes Ziel gefangen nehmen.",
+            "main": "Nutze 4-LOM vor wichtigen Kartentexten und IG-88 für Gefangennahmen. Jodo Kast kann bei mehreren gegnerischen Battle-Destiny-Ziehungen eine davon aufheben. Spare Force für Bewegung und Antworten.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-bestien",
+            "name": "Kopfgeld für die Bestien",
+            "description": "Malakilis Bestien bekommen bewaffnete Kopfgeldjäger als Lieferanten für Gefangene.",
+            "cover": "Dark:311"
+          },
+          "strategy": {
+            "start": "Beginne mit •Jabba's Palace: Audience Chamber. Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Errichte zuerst eine sichere Basis für Malakili und die Kreaturen. Kopfgeldjäger übernehmen Kämpfe und Gefangennahmen; die feste Mortar Gun benötigt keine zusätzliche Waffenkarte.",
+            "tactics": "Kreaturen greifen nach ihren eigenen Regeln an. Plane Eskorten und Gefängnisse getrennt von normalen Bewegungen. Eine hohe Kampfkraft allein garantiert keinen erfolgreichen Kreaturenangriff."
+          },
+          "startingLocations": [
+            "Dark:1360",
+            "Dark:1353",
+            "Dark:1357",
+            "Dark:1356",
+            "Dark:2452",
+            "Dark:2442",
+            "Dark:2446"
+          ],
+          "cards": [
+            {
+              "id": "Dark:1360",
+              "count": 1
+            },
+            {
+              "id": "Dark:1353",
+              "count": 1
+            },
+            {
+              "id": "Dark:1357",
+              "count": 1
+            },
+            {
+              "id": "Dark:1356",
+              "count": 1
+            },
+            {
+              "id": "Dark:2452",
+              "count": 1
+            },
+            {
+              "id": "Dark:2442",
+              "count": 1
+            },
+            {
+              "id": "Dark:2446",
+              "count": 1
+            },
+            {
+              "id": "Dark:103",
+              "count": 1
+            },
+            {
+              "id": "Dark:1633",
+              "count": 2
+            },
+            {
+              "id": "Dark:1972",
+              "count": 1
+            },
+            {
+              "id": "Dark:2706",
+              "count": 1
+            },
+            {
+              "id": "Dark:1009",
+              "count": 1
+            },
+            {
+              "id": "Dark:1780",
+              "count": 1
+            },
+            {
+              "id": "Dark:2788",
+              "count": 3
+            },
+            {
+              "id": "Dark:2827",
+              "count": 2
+            },
+            {
+              "id": "Dark:291",
+              "count": 2
+            },
+            {
+              "id": "Dark:703",
+              "count": 2
+            },
+            {
+              "id": "Dark:196",
+              "count": 2
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:339",
+              "count": 2
+            },
+            {
+              "id": "Dark:2021",
+              "count": 3
+            },
+            {
+              "id": "Dark:1698",
+              "count": 1
+            },
+            {
+              "id": "Dark:2713",
+              "count": 1
+            },
+            {
+              "id": "Dark:1008",
+              "count": 1
+            },
+            {
+              "id": "Dark:1264",
+              "count": 1
+            },
+            {
+              "id": "Dark:243",
+              "count": 1
+            },
+            {
+              "id": "Dark:1394",
+              "count": 1
+            },
+            {
+              "id": "Dark:697",
+              "count": 2
+            },
+            {
+              "id": "Dark:2096",
+              "count": 1
+            },
+            {
+              "id": "Dark:2188",
+              "count": 1
+            },
+            {
+              "id": "Dark:1192",
+              "count": 1
+            },
+            {
+              "id": "Dark:2792",
+              "count": 1
+            },
+            {
+              "id": "Dark:2630",
+              "count": 3
+            },
+            {
+              "id": "Dark:2651",
+              "count": 2
+            },
+            {
+              "id": "Dark:50",
+              "count": 2
+            },
+            {
+              "id": "Dark:193",
+              "count": 1
+            },
+            {
+              "id": "Dark:1139",
+              "count": 1
+            },
+            {
+              "id": "Dark:1795",
+              "count": 1
+            },
+            {
+              "id": "Dark:2617",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:311",
+              "count": 2
+            },
+            {
+              "id": "Dark:1395",
+              "count": 1
+            },
+            {
+              "id": "Dark:1248",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Kopfgeld für die Bestien",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:311",
+              "Dark:1395",
+              "Dark:1248",
+              "Dark:291",
+              "Dark:703",
+              "Dark:1633",
+              "Dark:2630",
+              "Dark:2021"
+            ],
+            "start": "Dark:1360",
+            "opening": "Errichte zuerst eine sichere Basis für Malakili und die Kreaturen. Kopfgeldjäger übernehmen Kämpfe und Gefangennahmen; die feste Mortar Gun benötigt keine zusätzliche Waffenkarte.",
+            "main": "Kreaturen greifen nach ihren eigenen Regeln an. Plane Eskorten und Gefängnisse getrennt von normalen Bewegungen. Eine hohe Kampfkraft allein garantiert keinen erfolgreichen Kreaturenangriff.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-mara",
+            "name": "Mara im Schatten des Imperators",
+            "description": "Der Thronsaal erhält Mara Jade und ihr Lichtschwert als zusätzliche Duelloption.",
+            "cover": "Dark:1644"
+          },
+          "strategy": {
+            "start": "Beginne mit undefined. Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Nutze den bewährten Thronsaal-Aufbau. Mara wird mit ihrem Lichtschwert zur gezielten Verstärkung; der Imperator erhöht ihre Power. Das passende Lichtschwert kann sie einmal pro Partie aus dem Reserve Deck ausspielen.",
+            "tactics": "Mara ergänzt den Imperator und ihre eigene Waffe; ihr kostenloser Waffeneinsatz und die Quellenaufschlüsselung helfen bei gezielten Kämpfen. Crush The Rebellion sucht Evader oder I Have You Now und begrenzt gegnerische Battle-Destiny an mobilen Sites. Lord Vader und der bewaffnete Vader sind alternative Persona-Versionen. Epic Duel bleibt als Option für die passenden Duellbedingungen im Deck."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6151",
+              "count": 1
+            },
+            {
+              "id": "Dark:663",
+              "count": 1
+            },
+            {
+              "id": "Dark:832",
+              "count": 1
+            },
+            {
+              "id": "Dark:1581",
+              "count": 1
+            },
+            {
+              "id": "Dark:638",
+              "count": 1
+            },
+            {
+              "id": "Dark:1315",
+              "count": 1
+            },
+            {
+              "id": "Dark:2896",
+              "count": 1
+            },
+            {
+              "id": "Dark:834",
+              "count": 1
+            },
+            {
+              "id": "Dark:1369",
+              "count": 1
+            },
+            {
+              "id": "Dark:1717",
+              "count": 1
+            },
+            {
+              "id": "Dark:2134",
+              "count": 3
+            },
+            {
+              "id": "Dark:2267",
+              "count": 1
+            },
+            {
+              "id": "Dark:970",
+              "count": 3
+            },
+            {
+              "id": "Dark:969",
+              "count": 1
+            },
+            {
+              "id": "Dark:2113",
+              "count": 1
+            },
+            {
+              "id": "Dark:2133",
+              "count": 1
+            },
+            {
+              "id": "Dark:2895",
+              "count": 1
+            },
+            {
+              "id": "Dark:661",
+              "count": 1
+            },
+            {
+              "id": "Dark:2446",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 3
+            },
+            {
+              "id": "Dark:2355",
+              "count": 4
+            },
+            {
+              "id": "Dark:1525",
+              "count": 1
+            },
+            {
+              "id": "Dark:1881",
+              "count": 1
+            },
+            {
+              "id": "Dark:1938",
+              "count": 2
+            },
+            {
+              "id": "Dark:1266",
+              "count": 3
+            },
+            {
+              "id": "Dark:1644",
+              "count": 3
+            },
+            {
+              "id": "Dark:1645",
+              "count": 2
+            },
+            {
+              "id": "Dark:591",
+              "count": 2
+            },
+            {
+              "id": "Dark:636",
+              "count": 1
+            },
+            {
+              "id": "Dark:891",
+              "count": 2
+            },
+            {
+              "id": "Dark:1215",
+              "count": 2
+            },
+            {
+              "id": "Dark:291",
+              "count": 2
+            },
+            {
+              "id": "Dark:1395",
+              "count": 2
+            },
+            {
+              "id": "Dark:447",
+              "count": 1
+            },
+            {
+              "id": "Dark:452",
+              "count": 1
+            },
+            {
+              "id": "Dark:879",
+              "count": 1
+            },
+            {
+              "id": "Dark:225",
+              "count": 1
+            },
+            {
+              "id": "Dark:316",
+              "count": 1
+            },
+            {
+              "id": "Dark:1248",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Mara im Schatten des Imperators",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:1644",
+              "Dark:1645",
+              "Dark:591",
+              "Dark:636",
+              "Dark:6151",
+              "Dark:663",
+              "Dark:832",
+              "Dark:1581"
+            ],
+            "opening": "Nutze den bewährten Thronsaal-Aufbau. Mara wird mit ihrem Lichtschwert zur gezielten Verstärkung; der Imperator erhöht ihre Power. Das passende Lichtschwert kann sie einmal pro Partie aus dem Reserve Deck ausspielen.",
+            "main": "Mara ergänzt den Imperator und ihre eigene Waffe; ihr kostenloser Waffeneinsatz und die Quellenaufschlüsselung helfen bei gezielten Kämpfen. Crush The Rebellion sucht Evader oder I Have You Now und begrenzt gegnerische Battle-Destiny an mobilen Sites. Lord Vader und der bewaffnete Vader sind alternative Persona-Versionen. Epic Duel bleibt als Option für die passenden Duellbedingungen im Deck.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte.",
+            "start": "Dark:6151"
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-flottenjaeger",
+            "name": "Kopfgeldjäger im Flottenverband",
+            "description": "Pietts Flotte erhält Mist Hunter, Punishing One und weitere eigenständig besetzte Jagdschiffe.",
+            "cover": "Dark:2914"
+          },
+          "strategy": {
+            "start": "Beginne mit •Mon Calamari. Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Die imperiale Flotte hält die Systeme. Zuckuss liefert Ability 4; Dengar erhöht seine gesamte Battle Destiny nach gegnerischen Schiffen und hebt dort gegnerische Attrition-Immunität auf.",
+            "tactics": "Zuckuss kann die gegnerische gesamte Battle Destiny auf 0 setzen, solange deren pilotenbasierte Ability nicht größer als 6 ist. IG-2000 kann auch mit seinem Droiden-Piloten Battles beginnen; nutze seinen Angriffsbonus gezielt."
+          },
+          "startingLocations": [
+            "Dark:1692",
+            "Dark:2371",
+            "Dark:842",
+            "Dark:1426"
+          ],
+          "cards": [
+            {
+              "id": "Dark:953",
+              "count": 1
+            },
+            {
+              "id": "Dark:410",
+              "count": 1
+            },
+            {
+              "id": "Dark:63",
+              "count": 1
+            },
+            {
+              "id": "Dark:59",
+              "count": 1
+            },
+            {
+              "id": "Dark:500",
+              "count": 1
+            },
+            {
+              "id": "Dark:954",
+              "count": 1
+            },
+            {
+              "id": "Dark:1266",
+              "count": 1
+            },
+            {
+              "id": "Dark:1123",
+              "count": 1
+            },
+            {
+              "id": "Dark:2766",
+              "count": 1
+            },
+            {
+              "id": "Dark:833",
+              "count": 1
+            },
+            {
+              "id": "Dark:2526",
+              "count": 1
+            },
+            {
+              "id": "Dark:2527",
+              "count": 1
+            },
+            {
+              "id": "Dark:1692",
+              "count": 1
+            },
+            {
+              "id": "Dark:2371",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:842",
+              "count": 1
+            },
+            {
+              "id": "Dark:1279",
+              "count": 4
+            },
+            {
+              "id": "Dark:2601",
+              "count": 6
+            },
+            {
+              "id": "Dark:2192",
+              "count": 6
+            },
+            {
+              "id": "Dark:374",
+              "count": 1
+            },
+            {
+              "id": "Dark:2245",
+              "count": 9
+            },
+            {
+              "id": "Dark:482",
+              "count": 1
+            },
+            {
+              "id": "Dark:1938",
+              "count": 6
+            },
+            {
+              "id": "Dark:2147",
+              "count": 1
+            },
+            {
+              "id": "Dark:200",
+              "count": 1
+            },
+            {
+              "id": "Dark:907",
+              "count": 1
+            },
+            {
+              "id": "Dark:908",
+              "count": 1
+            },
+            {
+              "id": "Dark:910",
+              "count": 1
+            },
+            {
+              "id": "Dark:911",
+              "count": 1
+            },
+            {
+              "id": "Dark:912",
+              "count": 1
+            },
+            {
+              "id": "Dark:2914",
+              "count": 1
+            },
+            {
+              "id": "Dark:702",
+              "count": 1
+            },
+            {
+              "id": "Dark:290",
+              "count": 1
+            },
+            {
+              "id": "Dark:1247",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Kopfgeldjäger im Flottenverband",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:2914",
+              "Dark:702",
+              "Dark:290",
+              "Dark:1247",
+              "Dark:953",
+              "Dark:410",
+              "Dark:63",
+              "Dark:59"
+            ],
+            "start": "Dark:1692",
+            "opening": "Die imperiale Flotte hält die Systeme. Zuckuss liefert Ability 4; Dengar erhöht seine gesamte Battle Destiny nach gegnerischen Schiffen und hebt dort gegnerische Attrition-Immunität auf.",
+            "main": "Zuckuss kann die gegnerische gesamte Battle Destiny auf 0 setzen, solange deren pilotenbasierte Ability nicht größer als 6 ist. IG-2000 kann auch mit seinem Droiden-Piloten Battles beginnen; nutze seinen Angriffsbonus gezielt.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        },
+        {
+          "theme": {
+            "id": "enhanced-korridorfalle",
+            "name": "Bewils bewaffnete Korridorfalle",
+            "description": "Bewils Korridorfalle bekommt bewaffneten Vader, Boba und mobile Kartentextkontrolle.",
+            "cover": "Dark:636"
+          },
+          "strategy": {
+            "start": "Beginne mit •Cloud City: East Platform (Docking Bay). Baue zuerst bezahlbare Presence und Force-Nachschub auf.",
+            "opening": "Halte deine Cloud-City-Sites mit einer geschlossenen Gruppe. Vader und Boba bringen feste Waffen mit, sodass die Hand weniger einzelne Waffen nachziehen muss.",
+            "tactics": "4-LOM kann gegnerischen Kartentext vor einem wichtigen Schritt ausschalten. Jodo unterstützt Waffen und Destiny-Antworten. Nutze Bewils Standortvorteil und beginne einen Battle erst nach Prüfung der aktuellen Werte."
+          },
+          "startingLocations": [
+            "Dark:458",
+            "Dark:447",
+            "Dark:437",
+            "Dark:457",
+            "Dark:225"
+          ],
+          "cards": [
+            {
+              "id": "Dark:228",
+              "count": 1
+            },
+            {
+              "id": "Dark:458",
+              "count": 1
+            },
+            {
+              "id": "Dark:225",
+              "count": 1
+            },
+            {
+              "id": "Dark:447",
+              "count": 1
+            },
+            {
+              "id": "Dark:437",
+              "count": 1
+            },
+            {
+              "id": "Dark:463",
+              "count": 1
+            },
+            {
+              "id": "Dark:457",
+              "count": 1
+            },
+            {
+              "id": "Dark:355",
+              "count": 2
+            },
+            {
+              "id": "Dark:409",
+              "count": 2
+            },
+            {
+              "id": "Dark:430",
+              "count": 1
+            },
+            {
+              "id": "Dark:2637",
+              "count": 1
+            },
+            {
+              "id": "Dark:2355",
+              "count": 2
+            },
+            {
+              "id": "Dark:1279",
+              "count": 2
+            },
+            {
+              "id": "Dark:435",
+              "count": 1
+            },
+            {
+              "id": "Dark:2662",
+              "count": 1
+            },
+            {
+              "id": "Dark:291",
+              "count": 1
+            },
+            {
+              "id": "Dark:636",
+              "count": 1
+            },
+            {
+              "id": "Dark:801",
+              "count": 1
+            },
+            {
+              "id": "Dark:492",
+              "count": 1
+            },
+            {
+              "id": "Dark:1537",
+              "count": 1
+            },
+            {
+              "id": "Dark:2600",
+              "count": 2
+            },
+            {
+              "id": "Dark:425",
+              "count": 2
+            },
+            {
+              "id": "Dark:1817",
+              "count": 1
+            },
+            {
+              "id": "Dark:1818",
+              "count": 1
+            },
+            {
+              "id": "Dark:2278",
+              "count": 1
+            },
+            {
+              "id": "Dark:1291",
+              "count": 1
+            },
+            {
+              "id": "Dark:1264",
+              "count": 1
+            },
+            {
+              "id": "Dark:427",
+              "count": 1
+            },
+            {
+              "id": "Dark:243",
+              "count": 1
+            },
+            {
+              "id": "Dark:1637",
+              "count": 1
+            },
+            {
+              "id": "Dark:1701",
+              "count": 1
+            },
+            {
+              "id": "Dark:2101",
+              "count": 2
+            },
+            {
+              "id": "Dark:379",
+              "count": 1
+            },
+            {
+              "id": "Dark:614",
+              "count": 1
+            },
+            {
+              "id": "Dark:316",
+              "count": 1
+            },
+            {
+              "id": "Dark:257",
+              "count": 2
+            },
+            {
+              "id": "Dark:841",
+              "count": 1
+            },
+            {
+              "id": "Dark:1121",
+              "count": 2
+            },
+            {
+              "id": "Dark:2114",
+              "count": 2
+            },
+            {
+              "id": "Dark:2283",
+              "count": 2
+            },
+            {
+              "id": "Dark:2216",
+              "count": 1
+            },
+            {
+              "id": "Dark:94",
+              "count": 1
+            },
+            {
+              "id": "Dark:520",
+              "count": 1
+            },
+            {
+              "id": "Dark:432",
+              "count": 1
+            },
+            {
+              "id": "Dark:2603",
+              "count": 1
+            },
+            {
+              "id": "Dark:591",
+              "count": 1
+            },
+            {
+              "id": "Dark:10",
+              "count": 1
+            },
+            {
+              "id": "Dark:1395",
+              "count": 2
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Bewils bewaffnete Korridorfalle",
+            "domain": "ground",
+            "focus": "ground",
+            "keyCards": [
+              "Dark:636",
+              "Dark:591",
+              "Dark:10",
+              "Dark:1395",
+              "Dark:291",
+              "Dark:2101",
+              "Dark:355",
+              "Dark:409"
+            ],
+            "start": "Dark:458",
+            "opening": "Halte deine Cloud-City-Sites mit einer geschlossenen Gruppe. Vader und Boba bringen feste Waffen mit, sodass die Hand weniger einzelne Waffen nachziehen muss.",
+            "main": "4-LOM kann gegnerischen Kartentext vor einem wichtigen Schritt ausschalten. Jodo unterstützt Waffen und Destiny-Antworten. Nutze Bewils Standortvorteil und beginne einen Battle erst nach Prüfung der aktuellen Werte.",
+            "fallback": "Sichere eine bezahlbare Gruppe und genug Force für Antworten. Nutze feste Waffen ohne zusätzliche Feuerkosten; greife bei Unterlegenheit nicht an. Ziehe gezielt Nachschub und schütze die für das Objective benötigten Orte."
+          }
+        }
+      ]
+    }
+  }
+}

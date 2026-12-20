@@ -128,7 +128,7 @@ const PremiereWeapons = (() => {
     const matching=persona(card,rule.persona)|| (rule.persona==='tarkin'&&title(card)==='grand moff tarkin')||
       (rule.persona==='motti'&&title(card)==='admiral motti');
     if(matching&&ability<(rule.primary??rule.limit))return true;
-    return ability<rule.limit&&(rule.fallback==='alien'?card.subType==='Alien':units.hasSkill(card,rule.fallback));
+    return ability<rule.limit&&(rule.fallback==='alien'?units.hasSubtype(card,"Alien"):units.hasSkill(card,rule.fallback));
   }
 
   function registerExpansion(entries) {

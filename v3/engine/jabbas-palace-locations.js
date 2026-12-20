@@ -17,7 +17,7 @@ function jpLocationOptions(side){
   if(loc.id==='Light:2593'&&side===jpSource(slot,'Light')&&control&&occupy&&own.hand.length>=3&&own.lost.length&&jpUnused(loc,'exchange'))out.push(jpOnce(loc,'exchange',[slot],'3 Handkarten gegen 1 Lost-Pile-Karte tauschen',0,()=>{const selected=[];const choose=()=>jpChoose(side,loc,'TibrinHand',own.hand.filter(c=>!selected.includes(c)).map((card,i)=>({args:[i],card,label:card.name})),choice=>{selected.push(choice.card);if(selected.length<3){choose();return;}for(const c of selected){own.hand.splice(own.hand.indexOf(c),1);own.used.push(c);}dagoSearch(side,loc,'lost',()=>true);});choose();return true;}));
   let filter=null,scope='turn';
   if(loc.id==='Dark:2452'&&side===jpSource(slot,'Dark')&&deploy)filter=c=>jpPalace(c)&&isSite(c);
-  if(loc.id==='Dark:1353'&&side===jpSource(slot,'Dark')&&deploy){filter=c=>c.subType==='Alien';scope='game';}
+  if(loc.id==='Dark:1353'&&side===jpSource(slot,'Dark')&&deploy){filter=c=>PremiereUnits.hasSubtype(c,"Alien");scope='game';}
   if(loc.id==='Light:1354'&&side===jpSource(slot,'Light')&&deploy)filter=c=>c.id==='Light:285';
   if(filter&&jpUnused(loc,'locationDeploy',scope))for(const option of jpDeployOptions(side,loc,'deck',filter,{site:loc.id==='Dark:1353'?slot:null})){const resolve=option.resolve;option.resolve=actor=>{ccMark(loc,'jp:locationDeploy',scope);return resolve(actor);};out.push(option);}
  }
@@ -35,7 +35,7 @@ forceDrainEffects=function(side,slot){const plan=jpLocationBase.drain(side,slot)
  if(loc?.id==='Light:2593'&&side===jpSource(slot,'Dark'))add(1,loc,'Palace-Standortregel');
  if(loc?.id==='Dark:1355'&&side===jpSource(slot,'Light')&&ccPresent(side,slot).some(isDroid))add(1,loc,'Droide am Standort');
  if(jpPalace(loc))from(audience('Dark:1003'),1,'Bonus aus der Audience Chamber');
- if(ccPresent(side,slot).some(c=>c.subType==='Alien'&&JabbasPalaceRules.nonunique(c)))from(audience('Light:2507'),1,'Bonus für nicht einzigartigen Alien');
+ if(ccPresent(side,slot).some(c=>PremiereUnits.hasSubtype(c,"Alien")&&JabbasPalaceRules.nonunique(c)))from(audience('Light:2507'),1,'Bonus für nicht einzigartigen Alien');
  if(CloudCityRules.city(loc))from(jpAll(side,'Light:1964').find(e=>sitePlanet(state.locations[e.slot])==='bespin'),1,'Bonus auf Bespin');
  const moisture=jpAll(side,'Light:128').find(e=>sitePlanet(state.locations[e.slot])==='tatooine');
  if(moisture&&isExteriorPlanetSite(loc))for(const title of ['vaporator','hydroponics station'])if(ccPresent(side,slot).some(c=>jpTitle(c)===title))from(moisture,1,'Bonus durch '+title+' am Drain-Ort');
@@ -44,7 +44,7 @@ forceDrainEffects=function(side,slot){const plan=jpLocationBase.drain(side,slot)
  if((dagoCompleted(PremiereGame.otherSide(side),1)||ccDecree(PremiereGame.otherSide(side)))&&bonus>0)rows.push(V3DrainTrace.term('modifier',-bonus,by[0],'Palace-Bonus auf 0 begrenzt',undefined,{sources:by.map(V3DrainTrace.ref)}));
  return V3DrainTrace.modify(plan,rows);
 };
-resolveForceDrain=function(side,slot,...args){const plan=drainPlan(side,slot),result=jpLocationBase.drainResolve(side,slot,...args);if(jpEnabled()&&plan&&ccPresent(side,slot).some(c=>c.subType==='Alien')&&(jpAtAudience(side,'Dark:1346')||jpAtAudience(side,'Light:1575')))activateReserve(side,1);return result;};
+resolveForceDrain=function(side,slot,...args){const plan=drainPlan(side,slot),result=jpLocationBase.drainResolve(side,slot,...args);if(jpEnabled()&&plan&&ccPresent(side,slot).some(c=>PremiereUnits.hasSubtype(c,"Alien"))&&(jpAtAudience(side,'Dark:1346')||jpAtAudience(side,'Light:1575')))activateReserve(side,1);return result;};
 hothBattlePower=function(side,slot){let value=jpLocationBase.total(side,slot);if(jpEnabled()&&state.locations[slot]?.id==='Light:1435'&&ccPresent(side,slot).filter(c=>c.type==='Starship').length===2)value+=combatTerm(2,state.locations[slot],'Kiffex: genau zwei Schiffe','teamPower',slot);return value;};
 forceFromLocations=function(side){const value=jpLocationBase.generation(side);if(jpEnabled()&&jpAtAudience(side,'Light:1890')&&state.locations.some(l=>isSystem(l)&&jpTitle(l)==='corellia'))value.count+=2;return value;};
 battleInitiationCost=function(slot){if(jpEnabled()&&(jpAt(state.activeSide,slot,'Dark:122')||jpAt(PremiereGame.otherSide(state.activeSide),slot,'Dark:2159')))return 0;return jpLocationBase.battleCost(slot);};

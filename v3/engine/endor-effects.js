@@ -51,7 +51,7 @@ cardForfeitValueAt=function(card,side,slot,...args){
  let n=enEffectBase.forfeit(card,side,slot,...args);if(!enEnabled()||n===null)return n;
  const training=enTraining(card,side);if(training)n+=V3Forfeit.add(2,training.card,'Ausbildung: bewaffneter nicht-einzigartiger Soldat');
  const scout=enBiker(card)?enEffects('Dark:2193')[0]:enEffect(side,'Light:1216');if(scout&&(enBiker(card)||enScout(card)&&card.uniquenessLimit!==1))n+=V3Forfeit.add(1,scout.card,'Scout: Forfeit +1');
- const order=enEffects(card.subType==='Rebel'?'Light:1317':'Dark:1258')[0];if(order&&card.uniquenessLimit===1&&['Rebel','Imperial'].includes(card.subType)&&cardAbility(card)<3)n+=V3Forfeit.add(2,order.card,'Aufstand / Haftbefehl: Forfeit +2');
+ const order=enEffects(card.subType==='Rebel'?'Light:1317':'Dark:1258')[0];if(order&&card.uniquenessLimit===1&&['Rebel','Imperial'].some(type=>PremiereUnits.hasSubtype(card,type))&&cardAbility(card)<3)n+=V3Forfeit.add(2,order.card,'Aufstand / Haftbefehl: Forfeit +2');
  for(const r of state.enEwokForfeit??[])if(r.side===side&&r.turn===enTurn()&&enEwok(card))n+=V3Forfeit.add(r.value,r.source,'Ewok-Forfeit bis Zugende');
  for(const r of enCondition(card,'forfeit'))n+=V3Forfeit.add(r.value,r.source,'Interrupt bis Zugende');
  const zero=enCondition(card,'forfeitZero')[0];return zero?V3Forfeit.set(0,zero.source,'Forfeit bis Zugende 0',card):Math.max(0,n);

@@ -56,7 +56,7 @@ hothResolveCreaturePower=function(addDestiny){
 };
 hothEatCreaturePrey=function(attack,target){
  if(!seEnabled()||attack.creature.id!=='Dark:2172')return seCreatureBase.eat(attack,target);
- const e=seEntry(target);if(!e)return;const captive=!!target.captured,side=attack.creature.owner??attack.entry.side,amount=sePresent(side,attack.entry.slot).filter(c=>c.subType==='Alien'&&seContributesRetrieval(c)).length;
+ const e=seEntry(target);if(!e)return;const captive=!!target.captured,side=attack.creature.owner??attack.entry.side,amount=sePresent(side,attack.entry.slot).filter(c=>PremiereUnits.hasSubtype(c,"Alien")&&seContributesRetrieval(c)).length;
  loseTableCard(e.side,e.slot,target,true);seRecord(attack.creature,'Sarlacc frisst '+target.name+' und entfernt die Karte aus dem Spiel.');
  if(captive&&amount)seChoose(side,attack.creature,'SarlaccRetrieve',[{args:['yes'],label:amount+' Force für anwesende eigene Aliens bergen'},{args:['no'],label:'Nicht bergen'}],choice=>{if(choice.args[0]==='yes')PremiereGame.retrieveForce(state,side,amount);});
 };

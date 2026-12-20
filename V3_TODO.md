@@ -102,3 +102,10 @@ Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem 
 - [x] Kampfbilder für alle bereits geladenen Editionen einschließlich Endor und Death Star II anzeigen und Bildausfälle erklären.
 - [x] Konkrete legale Verlustoptionen mit Empfehlung, regulärer Restschuld und Folgen für Einheiten, Hand und Life Force erklären.
 - [x] Gesamtprüfungen und öffentliche Veröffentlichung abschließen. [Bedienung und Prüfstand](docs/V3_MATCH_ASSISTANCE.md).
+
+## Enhanced Premiere, Cloud City und Jabba’s Palace
+
+- [x] Getrennten optionalen Pool mit 30Premiumkarten und insgesamt 1.904 Karten anlegen, V2 unverändert erhalten.
+- [x] Je acht Enhanced-Varianten bestehender Deckthemen mit 60 Karten, Cover, Strategie und Bot-Plan ergänzen; alle 30 Karten erreichbar machen.
+- [x] Permanente Waffen/Piloten, Charakterfähigkeiten und vier Objectives in echte Aktionen, deutsche Hilfen und Autosave integrieren.
+- [ ] Abschließende Gesamtprüfungen, vollständige Partien, PR und Veröffentlichung mit öffentlicher Abnahme abschließen. [Prüfstand](docs/ENHANCED_V3.md)

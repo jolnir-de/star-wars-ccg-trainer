@@ -8,7 +8,7 @@ function ccDrainWithoutOwnBonuses(side,slot,plan){
  const control=PremiereLocations.ruleAt(state,slot,side,'controlSiteDrain');if(control&&ccOwner(loc)!==side)add(state.locations.filter((card,index)=>card&&isSite(card)&&PremiereLocations.control(state,side,index,cardAbility)===true&&PremiereLocations.at(state,ccPresent(side,index)[0],slot)).length,loc,'Kontrollierte Sites');
  for(const effect of effects)add(effect.drainModifier?.[side]??0,effect.card,'Effect am Standort');
  if(PremiereLocations.ruleAt(state,slot,side,'hothGeneratorDrainPenalty')&&state.locations.some(HothRules.generator))rows.push(...hothDrainTerms(side,slot).filter(row=>row.label==='Main Power Generators liegen aus'));
- if(PremiereLocations.ruleAt(state,slot,side,'hothImperialDrain')&&ccOwner(loc)!==side&&ccPresent(side,slot).some(card=>card.subType==='Imperial'))rows.push(...hothDrainTerms(side,slot).filter(row=>row.label==='Imperial am Standort'));
+ if(PremiereLocations.ruleAt(state,slot,side,'hothImperialDrain')&&ccOwner(loc)!==side&&ccPresent(side,slot).some(card=>PremiereUnits.hasSubtype(card,"Imperial")))rows.push(...hothDrainTerms(side,slot).filter(row=>row.label==='Imperial am Standort'));
  const waters=effects.find(effect=>activeCardRules(effect.card,'locationEffect').some(rule=>rule.darkWaters)&&ccOwner(effect.card)!==side);if(waters)add(-1,waters.card,'Dark Waters am Standort');
  if(dagoLocationText(slot)&&loc?.id==='Light:236'&&side===dagoLocationPlayer(slot,'Dark'))add(1,loc,'Big One / zugehörige Asteroidenfelder');
  if(dagoLocationText(slot)&&loc?.id==='Dark:910'&&side===dagoLocationPlayer(slot,'Light'))add(1,loc,'Standort-Spieltext');

@@ -64,13 +64,14 @@ function parseSavedGame(value){
   if((saved?.course!==undefined&&(!course||course.lesson!==saved.lesson||saved.playFormat!==premiereFormat||saved.trainingBattle||saved.seed!==PremiereLearning.lesson(course.lesson).seed))||saved?.version!==saveVersion||saved.cardRevision!==REVISION||!Array.isArray(saved.commands)||
      (saved.playFormat!==undefined&&(!Object.hasOwn(PremiereData.PLAY_FORMATS,saved.playFormat)||
       !Number.isInteger(saved.cardRulesVersion)||saved.cardRulesVersion<PremiereData.EXPANSION_RULES_VERSION))||
-     ([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat,endorFormat,deathStarIIFormat].includes(saved.playFormat)?saved.expansionRevision!==REVISION||!!lesson:saved.expansionRevision!==undefined)||
+     ([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat,endorFormat,deathStarIIFormat,enhancedFormat].includes(saved.playFormat)?saved.expansionRevision!==REVISION||!!lesson:saved.expansionRevision!==undefined)||
      (saved.playFormat===hothFormat&&saved.cardRulesVersion<PremiereData.HOTH_RULES_VERSION)||
      (saved.playFormat===dagobahFormat&&saved.cardRulesVersion<PremiereData.DAGOBAH_RULES_VERSION)||
      (saved.playFormat===cloudCityFormat&&saved.cardRulesVersion<PremiereData.CLOUD_CITY_RULES_VERSION)||
      (saved.playFormat===jabbasPalaceFormat&&saved.cardRulesVersion<PremiereData.JABBAS_PALACE_RULES_VERSION)||
      (saved.playFormat===endorFormat&&saved.cardRulesVersion<PremiereData.ENDOR_RULES_VERSION)||
      (saved.playFormat===deathStarIIFormat&&saved.cardRulesVersion<PremiereData.DEATH_STAR_II_RULES_VERSION)||
+     (saved.playFormat===enhancedFormat&&saved.cardRulesVersion<PremiereData.ENHANCED_RULES_VERSION)||
      (saved.playFormat===specialEditionFormat&&saved.cardRulesVersion<PremiereData.SPECIAL_EDITION_RULES_VERSION)||
      saved.commands.length>30000||
      !Number.isInteger(saved.seed)||saved.seed<0||saved.seed>4294967295||typeof saved.trainingBattle!=='boolean'||
@@ -177,7 +178,7 @@ function startNewGame(seed,trainingBattle=false,key,keepLauncher=false){
  undoAvailable=false;
  activateSave({version:saveVersion,cardRevision:REVISION,cardRulesVersion:currentGame().cardRulesVersion,botStrategyVersion:currentGame().botStrategyVersion,
   seed:currentGame().seed,trainingBattle,playerSide:side,decks:definition,commands:[],playFormat:format,
-  ...([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat,endorFormat,deathStarIIFormat].includes(format)?{expansionRevision:REVISION}:{}),...(key?{lesson:key}:{}),
+  ...([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat,endorFormat,deathStarIIFormat,enhancedFormat].includes(format)?{expansionRevision:REVISION}:{}),...(key?{lesson:key}:{}),
   ...(botVersion>=3?{botPlayStyle:style}:{})});
  activeSaveStored=false;
  launchOpen=keepLauncher;
@@ -197,8 +198,8 @@ function replayScenario(saved,commands=saved.commands,verify=true){
  undoAvailable=false;
  try {
   const format=saved.playFormat;
-  if([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat,endorFormat,deathStarIIFormat].includes(format)&&!formatDeckChoices?.[format])throw new Error('Erweiterung fehlt');
-  const scenarioCatalog=format===deathStarIIFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog,...endorCatalog,...deathStarIICatalog]:format===endorFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog,...endorCatalog]:format===specialEditionFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog]:format===jabbasPalaceFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog]:format===cloudCityFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog]:format===dagobahFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog]:format===hothFormat?[...catalog,...aNewHopeCatalog,...hothCatalog]:format===mixedFormat?[...catalog,...aNewHopeCatalog]:format===premiereFormat?catalog:[...catalog,...supplementalCatalog];
+  if([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat,endorFormat,deathStarIIFormat,enhancedFormat].includes(format)&&!formatDeckChoices?.[format])throw new Error('Erweiterung fehlt');
+  const scenarioCatalog=format===enhancedFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog,...endorCatalog,...deathStarIICatalog,...enhancedCatalog]:format===deathStarIIFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog,...endorCatalog,...deathStarIICatalog]:format===endorFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog,...endorCatalog]:format===specialEditionFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog]:format===jabbasPalaceFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog]:format===cloudCityFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog]:format===dagobahFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog]:format===hothFormat?[...catalog,...aNewHopeCatalog,...hothCatalog]:format===mixedFormat?[...catalog,...aNewHopeCatalog]:format===premiereFormat?catalog:[...catalog,...supplementalCatalog];
   const decks=readStarterDecks(saved.decks,scenarioCatalog,{format,cardRulesVersion:saved.cardRulesVersion??0});
   if(!beginSavedScenario(saved.seed,saved.trainingBattle,decks,saved.cardRulesVersion??0,saved.botStrategyVersion??0,saved.lesson,
      saved.playerSide,saved.botPlayStyle,format))
@@ -240,6 +241,7 @@ function syncScenarioControls(saved){
 function resumeGameFromUI(){
  const saved=resumeCandidate;
  if(!saved)return false;
+ if(saved.playFormat===enhancedFormat&&!formatDeckChoices?.[enhancedFormat])return ensureEnhancedFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Enhanced-Karten konnten nicht geladen werden. Bitte erneut versuchen.');return false;});
  if(saved.playFormat===deathStarIIFormat&&!formatDeckChoices?.[deathStarIIFormat])return ensureDeathStarIIFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Death Star II konnte nicht geladen werden. Bitte erneut versuchen.');return false;});
  if(saved.playFormat===endorFormat&&!formatDeckChoices?.[endorFormat])return ensureEndorFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Endor konnte nicht geladen werden. Bitte erneut versuchen.');return false;});
  if(saved.playFormat===specialEditionFormat&&!formatDeckChoices?.[specialEditionFormat])return ensureSpecialEditionFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Special Edition konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
@@ -330,6 +332,7 @@ function importScenario(value){
   saveStatus('Die Datei enthält kein unterstütztes Szenario.');
   return false;
  }
+ if(saved.playFormat===enhancedFormat&&!formatDeckChoices?.[enhancedFormat])return ensureEnhancedFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Enhanced-Karten konnten nicht geladen werden.');return false;});
  if(saved.playFormat===deathStarIIFormat&&!formatDeckChoices?.[deathStarIIFormat])return ensureDeathStarIIFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Death Star II konnte nicht geladen werden. Bitte erneut versuchen.');return false;});
  if(saved.playFormat===endorFormat&&!formatDeckChoices?.[endorFormat])return ensureEndorFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Endor konnte nicht geladen werden. Bitte erneut versuchen.');return false;});
  if(saved.playFormat===specialEditionFormat&&!formatDeckChoices?.[specialEditionFormat])return ensureSpecialEditionFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Special Edition konnte nicht geladen werden.');return false;});

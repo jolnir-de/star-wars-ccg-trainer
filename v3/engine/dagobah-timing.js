@@ -43,7 +43,7 @@ hothForfeit=function(card,side,slot){let value=dagoTimingBase.forfeit(card,side,
  for(const [site,loc] of state.locations.entries())if(squadTrooper(card,side)&&loc?.id==='Light:2014'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true)value+=V3Forfeit.add(-1,loc,'Kontrollierter Standort: Trooper-Abzug',site);
  return value;
 };
-hothBattlePower=function(side,slot){let value=dagoTimingBase.battlePower(side,slot);if(!dagobahEnabled())return value;const present=PremiereLocations.presentCards(state,side,slot);if(isSite(state.locations[slot])&&present.some(card=>card.id==='Dark:9'&&dagoText(card)))value+=combatTerm(Math.min(present.filter(card=>card.subType==='Alien').length,present.filter(isDroid).length),present.find(c=>c.id==='Dark:9'&&dagoText(c)),'Alien-/Droiden-Paare','teamPower',slot);return value;};
+hothBattlePower=function(side,slot){let value=dagoTimingBase.battlePower(side,slot);if(!dagobahEnabled())return value;const present=PremiereLocations.presentCards(state,side,slot);if(isSite(state.locations[slot])&&present.some(card=>card.id==='Dark:9'&&dagoText(card)))value+=combatTerm(Math.min(present.filter(card=>PremiereUnits.hasSubtype(card,"Alien")).length,present.filter(isDroid).length),present.find(c=>c.id==='Dark:9'&&dagoText(c)),'Alien-/Droiden-Paare','teamPower',slot);return value;};
 let dagoSuppressedDestiny=null;
 cardAbility=function(card){if(dagobahEnabled()&&dagoSuppressedDestiny?.has(card))return V3CombatTrace.fixed('ability',card.ability??0,0,card,'Ability während Destiny-Modifikation ausgesetzt');return dagoTimingBase.cardAbility(card);};
 battleDestinyDrawCount=function(side,site,ability,...rest){

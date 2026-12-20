@@ -15,8 +15,8 @@ const seHasCrew=(card,predicate)=>seCrew(card).some(o=>predicate(o.card,o.role))
 const seOnCloud=slot=>CloudCityRules.cloud(state.locations[slot]);
 const seDesert=slot=>sitePlanet(state.locations[slot])==='tatooine'||/desert/.test(seTitle(state.locations[slot]));
 PremiereUnits.hasDock=function(card){return seCraftBase.dock(card)||card?.id==='Light:2332';};
-PremiereUnits.accepts=function(host,card,role,...args){if(host?.id==='Dark:1365'&&role==='pilot'&&card.subType!=='Alien'||host?.id==='Dark:2223'&&role==='cargo'&&!/speeder bike/i.test(card.name))return false;return seCraftBase.accepts(host,card,role,...args);};
-PremiereUnits.roles=function(host,card,...args){return seCraftBase.roles(host,card,...args).filter(role=>!(host?.id==='Dark:1365'&&role==='pilot'&&card.subType!=='Alien')&&!(host?.id==='Dark:2223'&&role==='cargo'&&!/speeder bike/i.test(card.name)));};
+PremiereUnits.accepts=function(host,card,role,...args){if(host?.id==='Dark:1365'&&role==='pilot'&&!PremiereUnits.hasSubtype(card,"Alien")||host?.id==='Dark:2223'&&role==='cargo'&&!/speeder bike/i.test(card.name))return false;return seCraftBase.accepts(host,card,role,...args);};
+PremiereUnits.roles=function(host,card,...args){return seCraftBase.roles(host,card,...args).filter(role=>!(host?.id==='Dark:1365'&&role==='pilot'&&!PremiereUnits.hasSubtype(card,"Alien"))&&!(host?.id==='Dark:2223'&&role==='cargo'&&!/speeder bike/i.test(card.name)));};
 PremiereUnits.usesMultipleWeapons=function(card){return card?.id==='Light:340'||seCraftBase.multiple(card);};
 PremiereUnits.canUseWeapon=function(game,host,...args){return host?.id==='Light:340'||seCraftBase.canWeapon(game,host,...args);};
 dagoMovesLikeFighter=function(card){return seEnabled()&&seLikeFighter(card)||seCraftBase.likeFighter(card);};

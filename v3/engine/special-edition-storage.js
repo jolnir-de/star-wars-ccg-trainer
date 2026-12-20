@@ -3,7 +3,7 @@ const seStorageFilters={
  'Light:875':c=>c.type==='Character'&&c.subType==='Rebel',
  'Light:2036':c=>PremiereUnits.fighter(c),
  'Dark:773':c=>PremiereUnits.fighter(c),
- 'Dark:2362':c=>c.type==='Character'&&c.subType==='Imperial'
+ 'Dark:2362':c=>c.type==='Character'&&PremiereUnits.hasSubtype(c,"Imperial")
 };
 let seEnumeratingPile=false;
 function seDeployFromPile(side,source,list,token,{free=false,forcePhase=false}={}){

@@ -41,7 +41,7 @@ cardPowerModifier=function(card,side,slot,present){
 hothBattlePower=function(side,slot){let value=ccUnitsBase.total(side,slot);if(!cloudCityEnabled())return value;
  const other=PremiereGame.otherSide(side);
  if(ccAt(other,slot,'Light:1562')&&PremiereLocations.conditions(state,slot,other).scompLink)value+=combatTerm(-2,ccPresent(other,slot).find(c=>ccOn(c,'Light:1562')),'Scomp-Link-Abzug','teamPower',slot);
- if(ccAt(side,slot,'Dark:801'))value+=combatTerm(Math.min(ccPresent(side,slot).filter(card=>card.subType==='Alien').length,ccPresent(side,slot).filter(card=>card.subType==='Imperial').length),ccPresent(side,slot).find(c=>ccOn(c,'Dark:801')),'Karten-Spieltext','teamPower');
+ if(ccAt(side,slot,'Dark:801'))value+=combatTerm(Math.min(ccPresent(side,slot).filter(card=>PremiereUnits.hasSubtype(card,"Alien")).length,ccPresent(side,slot).filter(card=>PremiereUnits.hasSubtype(card,"Imperial")).length),ccPresent(side,slot).find(c=>ccOn(c,'Dark:801')),'Karten-Spieltext','teamPower');
  return value;
 };
 craftStats=function(card,slot,...args){const stats=ccUnitsBase.stats(card,slot,...args);if(!cloudCityEnabled())return stats;

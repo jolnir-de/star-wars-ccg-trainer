@@ -6,8 +6,9 @@ const read=async name=>JSON.parse(await readFile(new URL('../v3/data/'+name+'.js
 export async function buildV3DeckOverview(){
  const overview=await buildDeckOverview();
  const cards=(await Promise.all(['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition','endor','death-star-ii'].map(async(name,i)=>data.readCatalog(await read(name),String(i+1))))).flat();
+ cards.push(...(await Promise.all([['enhanced-premiere','108'],['enhanced-cloud-city','109'],['enhanced-jabbas-palace','110']].map(async([name,set])=>data.readCatalog(await read(name),set)))).flat());
  const byId=new Map(cards.map(c=>[c.id,c]));
- for(const edition of ['special-edition','endor','death-star-ii']){
+ for(const edition of ['special-edition','endor','death-star-ii','enhanced']){
  const payload=await read(edition+'-decks');
  for(const [format,sides]of Object.entries(payload.formats))overview.formats[format]=Object.fromEntries(Object.entries(sides).map(([side,decks])=>[side.toLowerCase(),decks.map(deck=>{
   const cover=byId.get(deck.theme.cover);assert.ok(cover?.image&&deck.cards.some(c=>c.id===cover.id));
@@ -17,5 +18,5 @@ export async function buildV3DeckOverview(){
  return overview;
 }
 const output=new URL('../v3/data/deck-overview.json',import.meta.url),overview=await buildV3DeckOverview();
-if(process.argv.includes('--check')){assert.deepEqual(JSON.parse(await readFile(output,'utf8')),overview);console.log('V3-Deckübersicht einschließlich Special Edition, Endor und Death Star II aktuell.');}
+if(process.argv.includes('--check')){assert.deepEqual(JSON.parse(await readFile(output,'utf8')),overview);console.log('V3-Deckübersicht einschließlich Special Edition, Endor, Death Star II und Enhanced aktuell.');}
 else await writeFile(output,JSON.stringify(overview,null,2)+'\n');

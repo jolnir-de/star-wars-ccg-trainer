@@ -8,7 +8,7 @@ Der Einzelspieler-Trainer bleibt zunächst eine statische Website. HTML, CSS, Ja
 
 **Eine Datenbank ist für weitere Editionen keine Voraussetzung.** Das erste Veröffentlichungspaket lag bei etwa 403 KiB gzip. Mit sechs spielbaren Editionen werden der erste Spielstart (höchstens 600 KiB gzip), die verzögert geladenen Dagobah-Regeln und -Decks (höchstens 180 KiB) und das gesamte Code-/Datenpaket einschließlich Sammlerlisten und Anleitungen (höchstens 1000 KiB) getrennt geprüft. Editionsbanner haben ein eigenes Budget und laden bei Bedarf. Cloud-City-Karten, Decks und Regeln benötigen zusammen 105.206 Bytes gzip bei Bedarf; die Regeln werden im öffentlichen Paket zu einer Skriptdatei gebündelt. Jabba’s-Palace-Katalog, Decks und gebündelte Regeln benötigen zusätzlich 96.186 Bytes gzip bei Bedarf; die gemeinsame Deckübersicht beträgt 2.940 Bytes gzip. Externe Kartenbilder zählen separat. Die genauen Größen stehen im Buildbericht und in `release.json`; sie sind keine gemessenen Netzwerk- oder Ladezeitwerte.
 
-V3 ergänzt getrennt Special Edition, Endor und Death Star II: neun Formate bis Death Star II, 1.874 Karten und zusätzliche verzögert geladene Regeln. Der bestehende Start bleibt auf 600 KiB gzip begrenzt. Für das V3-Paket gelten getrennte Grenzen von 1.000 KiB vor Special Edition, 1.200 KiB einschließlich Special Edition und 1.400 KiB einschließlich Endor und 1.600 KiB einschließlich Death Star II; die jeweiligen Editionspakete bleiben unter 200 KiB und wird nicht beim normalen Spielstart geladen.
+V3 ergänzt getrennt Special Edition, Endor, Death Star II und die drei Enhanced-Premiumsets: zehn Formate mit bis zu 1.904 Karten und zusätzlichen verzögert geladenen Regeln. Der bestehende Start bleibt auf 600 KiB gzip begrenzt. Für das V3-Paket gelten getrennte Grenzen von 1.000 KiB vor Special Edition, 1.200 KiB einschließlich Special Edition und 1.400 KiB einschließlich Endor und 1.600 KiB einschließlich Death Star II und 1.800 KiB einschließlich Enhanced; die jeweiligen Editionspakete bleiben unter 200 KiB und wird nicht beim normalen Spielstart geladen.
 
 Für spätere Editionen:
 
@@ -39,9 +39,11 @@ node scripts/build-v3-deck-overview.mjs --check
 node scripts/prepare-special-edition.mjs --check
 node scripts/check-endor.mjs
 node scripts/check-death-star-ii.mjs
+node scripts/check-enhanced.mjs
 node scripts/special-edition-matches.mjs --check
 node scripts/endor-matches.mjs --check
 node scripts/death-star-ii-matches.mjs --check
+node scripts/enhanced-matches.mjs --check
 node --test
 npm run test:browser
 node scripts/build-web.mjs --output dist/all-inkl-release

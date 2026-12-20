@@ -21,7 +21,7 @@ function enCraftAllowed(card,slot){const text=enLocText(slot,seOwner(card));if(!
 craftDeployCost=function(card,loc,side,...args){if(enEnabled()&&!enCraftAllowed(card,state.locations.indexOf(loc)))return null;let n=enLocBase.craft(card,loc,side,...args);if(n!==null&&enEnabled()&&card.type==='Starship'&&loc?.id==='Dark:842'&&enPrinted(state.locations.indexOf(loc),side)==='Light'&&enLocText(state.locations.indexOf(loc),side))n+=costTerm(1,loc,'Endor: Starship deploy +1');return n;};
 crewDeployCost=function(card,side,loc,...args){let n=enLocBase.cost(card,side,loc,...args);if(!enEnabled()||n===null)return n;const slot=state.locations.indexOf(loc),t=enLocText(slot,side),printed=enPrinted(slot,side);if(t){
  if(loc.id==='Light:855'&&printed==='Light'&&enEwok(card)){if(ccPersona(card,'Chief Chirpa'))return costSet(0,loc,'Chief Chirpa deployt kostenlos');n+=costTerm(-1,loc,'Chief Chirpa’s Hut: Ewok deploy −1',slot);}
- if(loc.id==='Dark:850'&&printed==='Dark'&&card.subType==='Alien')n+=costTerm(enYuzzum(card)?-2:-1,loc,'Ancient Forest: Alien / Yuzzum deploy',slot);
+ if(loc.id==='Dark:850'&&printed==='Dark'&&PremiereUnits.hasSubtype(card,"Alien"))n+=costTerm(enYuzzum(card)?-2:-1,loc,'Ancient Forest: Alien / Yuzzum deploy',slot);
  if(loc.id==='Dark:856'&&printed==='Light'&&enEwok(card))n+=costTerm(1,loc,'Dark Forest: Ewok deploy +1',slot);
  if(loc.id==='Light:867'&&printed==='Light'&&(card.subType==='Droid'||card.subType==='Rebel'&&card.set==='8'))n+=costTerm(-1,loc,'Rebel Landing Site: Droid / Endor Rebel deploy −1',slot);
  }
@@ -47,7 +47,7 @@ travelOptions=function(card,side,from,to,...args){
  return source?V3CostTrace.change(m,Math.max(0,cost),source,'Endor: Bewegung laut Standort-Spieltext',to):m;
  });
 };
-PremiereLocations.conditions=function(game,slot,side){const c=enLocBase.conditions(game,slot,side),loc=state?.locations[slot];if(game!==state||!enEnabled()||!['Light:866','Dark:865'].includes(loc?.id)||!enLocText(slot,side))return c;return {...c,dockingBay:true,transitCost:enPrinted(slot,side)==='Dark'?(sePresent(side,slot).some(c=>c.subType==='Imperial')?0:1):loc.id==='Dark:865'?7:2};};
+PremiereLocations.conditions=function(game,slot,side){const c=enLocBase.conditions(game,slot,side),loc=state?.locations[slot];if(game!==state||!enEnabled()||!['Light:866','Dark:865'].includes(loc?.id)||!enLocText(slot,side))return c;return {...c,dockingBay:true,transitCost:enPrinted(slot,side)==='Dark'?(sePresent(side,slot).some(c=>PremiereUnits.hasSubtype(c,"Imperial"))?0:1):loc.id==='Dark:865'?7:2};};
 cardPowerModifier=function(card,side,slot,...args){let n=enLocBase.power(card,side,slot,...args);if(!enEnabled())return n;const c=state.locations[slot];if(enLocText(slot,side)&&(c.id==='Dark:861'&&card.type==='Vehicle'||c.id==='Dark:856'&&enPrinted(slot,side)==='Dark'&&enYuzzum(card)))n+=combatTerm(1,c,'Endor: Power +1');return n;};
 cardForfeitValueAt=function(card,side,slot,...args){let n=enLocBase.forfeit(card,side,slot,...args);if(!enEnabled()||n===null)return n;for(const [i,c]of state.locations.entries()){
  if(c?.id==='Light:855'&&enLocText(i,PremiereGame.otherSide(side))&&enPrinted(i,PremiereGame.otherSide(side))==='Dark'&&seControl(PremiereGame.otherSide(side),i)&&enEwok(card)&&isSite(state.locations[slot])&&enEndor(state.locations[slot]))n+=V3Forfeit.add(-1,c,'Chief Chirpa’s Hut: Ewok Forfeit −1');
@@ -55,13 +55,13 @@ cardForfeitValueAt=function(card,side,slot,...args){let n=enLocBase.forfeit(card
  }return Math.max(0,n);};
 forceFromLocations=function(side,...args){const result=enLocBase.generation(side,...args);if(enEnabled())for(const [i,c]of state.locations.entries())if(c?.id==='Light:389'&&enLocText(i,side)&&enPrinted(i,side)==='Light'&&sePresent(side,i).some(PremiereUnits.capital)&&seOccupy(side,i))result.count+=2;return result;};
 forceDrainEffects=function(side,slot,...args){let p=enLocBase.drain(side,slot,...args);if(!p||!enEnabled())return p;const c=state.locations[slot],t=enLocText(slot,side),printed=enPrinted(slot,side),present=sePresent(side,slot);if(!t)return p;let n=0;
- if(c.id==='Light:843')n=printed==='Light'||!enEndorUnits(c=>c.subType==='Imperial').some(e=>e.side===side)?-1:0;
+ if(c.id==='Light:843')n=printed==='Light'||!enEndorUnits(c=>PremiereUnits.hasSubtype(c,"Imperial")).some(e=>e.side===side)?-1:0;
  if(c.id==='Dark:842'&&printed==='Light'&&!enEndorUnits(enEwok).some(e=>e.side===side))n=-1;
  if(c.id==='Dark:383'&&printed==='Light')n=-1;
  if(c.id==='Light:854'&&printed==='Light'||c.id==='Dark:861'&&printed==='Dark')n=1;
  if(c.id==='Light:389'&&printed==='Dark'){const caps=present.filter(PremiereUnits.capital);n=caps.filter(c=>/star destroyer/i.test(c.subType)).length>=2?1:caps.length===0?-1:0;}
  if(['Light:860','Dark:859'].includes(c.id)&&printed==='Dark'&&!enEndorUnits(enEwok).length)n=1;
- if(c.id==='Dark:859'&&printed==='Light'&&present.some(enEwok)||c.id==='Dark:856'&&present.some(c=>printed==='Dark'?c.subType==='Imperial':enEwok(c))||c.id==='Dark:850'&&printed==='Dark'&&present.some(enYuzzum))n=1;
+ if(c.id==='Dark:859'&&printed==='Light'&&present.some(enEwok)||c.id==='Dark:856'&&present.some(c=>printed==='Dark'?PremiereUnits.hasSubtype(c,"Imperial"):enEwok(c))||c.id==='Dark:850'&&printed==='Dark'&&present.some(enYuzzum))n=1;
  return V3DrainTrace.modify(p,n?[V3DrainTrace.term('modifier',n,c,'Endor: gedruckter Force-Drain-Spieltext',slot)]:[]);
 };
 battleDestinyDrawCount=function(side,slot,...args){let n=enLocBase.destiny(side,slot,...args);if(enEnabled()&&n!==null&&state.locations[slot]?.id==='Light:854'&&enPrinted(slot,side)==='Light'&&enLocText(slot,side)&&(args[1]??battleSession?.initiator)===side)n++;return n;};

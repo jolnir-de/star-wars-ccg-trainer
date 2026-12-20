@@ -1,0 +1,242 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "108",
+  "cards": [
+    {
+      "id": "Light:1100",
+      "sourceId": 1100,
+      "side": "Light",
+      "set": "108",
+      "gempId": "108_1",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "gambler",
+          "smuggler",
+          "Corellian",
+          "scoundrel"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "6",
+        "gametext": "Adds 3 to power of anything he pilots. Adds one battle destiny if with Luke or Chewie. Permanent weapon is •Han's Heavy Blaster Pistol (may target a character or creature for free; draw destiny; target hit, and its forfeit = 0, if destiny +1 > defense value).",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent Weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedPremiere-Light/large/hanwithheavyblasterpistol.gif",
+        "lore": "Scoundrel, smuggler, gambler and risk taker. 'Everything's going to be fine. Trust me.'",
+        "power": "4",
+        "subType": "Rebel",
+        "title": "•Han With Heavy Blaster Pistol",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Han",
+        "Han's Heavy Blaster Pistol"
+      ],
+      "explanationDe": "Han gibt seinem gesteuerten Schiff oder Fahrzeug Power +3. Mit Luke oder Chewie addiert er eine Battle-Destiny. Seine permanente Blasterpistole kostet beim Feuern keine Force: eine Destiny +1 muss die Verteidigung übertreffen; das Ziel wird getroffen und sein Forfeit wird 0. Die Waffe ist Teil des Charakters, keine zusätzliche Karte."
+    },
+    {
+      "id": "Light:1498",
+      "sourceId": 1498,
+      "side": "Light",
+      "set": "108",
+      "gempId": "108_2",
+      "rawFront": {
+        "ability": "4",
+        "characteristics": [
+          "Alderaanian",
+          "leader",
+          "blaster",
+          "female"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "6",
+        "gametext": "Adds 1 to power of anything she pilots. Adds one battle destiny if with Han. Permanent weapon is •Leia's Blaster Rifle (may target a character or creature for free; draw destiny; target hit, and its forfeit = 0, if destiny +1 > defense value).",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent Weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedPremiere-Light/large/leiawithblasterrifle.gif",
+        "lore": "Spirited leader. 'I am not a committee!'",
+        "power": "3",
+        "subType": "Rebel",
+        "title": "•Leia With Blaster Rifle",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Leia",
+        "Leia's Blaster Rifle"
+      ],
+      "explanationDe": "Leia gibt als Pilotin Power +1 und addiert mit Han eine Battle-Destiny. Ihr permanentes Gewehr zielt kostenlos auf einen Charakter oder eine Kreatur: Destiny +1 über der Verteidigung bedeutet Treffer und Forfeit 0. Die permanente Waffe belegt keinen zusätzlichen Kartenplatz."
+    },
+    {
+      "id": "Light:1598",
+      "sourceId": 1598,
+      "side": "Light",
+      "set": "108",
+      "gempId": "108_3",
+      "rawFront": {
+        "ability": "5",
+        "characteristics": [
+          "lightsaber"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "7",
+        "gametext": "Adds 2 to power of anything he pilots. Permanent weapon is •Luke's Lightsaber (may target a character or creature for free; draw two destiny; target hit, and its forfeit = 0, if total destiny > defense value).",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent Weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedPremiere-Light/large/lukewithlightsaber.gif",
+        "lore": "'I've taken care of everything.'",
+        "power": "5",
+        "subType": "Rebel",
+        "title": "•Luke With Lightsaber",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Luke",
+        "Luke's Lightsaber"
+      ],
+      "explanationDe": "Luke gibt als Pilot Power +2. Sein permanentes Lichtschwert zielt kostenlos auf Charaktere und Kreaturen. Die Summe zweier Destiny muss die Verteidigung übertreffen; dann wird das Ziel getroffen und sein Forfeit wird 0. Das Schwert ist keine eigene physische Karte."
+    },
+    {
+      "id": "Light:1807",
+      "sourceId": 1807,
+      "side": "Light",
+      "set": "108",
+      "gempId": "108_4",
+      "rawFront": {
+        "ability": "6",
+        "characteristics": [
+          "lightsaber"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "extraText": [
+          "Jedi Knight"
+        ],
+        "forfeit": "8",
+        "gametext": "Permanent weapon is •Obi-Wan's Lightsaber (may target a character or creature for free; draw two destiny; target hit, and its forfeit = 0, if total destiny > defense value).",
+        "icons": [
+          "Warrior",
+          "Permanent Weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedPremiere-Light/large/obiwanwithlightsaber.gif",
+        "lore": "'The Force will be with you... always.'",
+        "power": "5",
+        "subType": "Rebel",
+        "title": "•Obi-Wan With Lightsaber",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Obi-Wan",
+        "Obi-Wan's Lightsaber"
+      ],
+      "explanationDe": "Obi-Wans permanentes Lichtschwert kann kostenlos einen Charakter oder eine Kreatur anvisieren. Ziehe zwei Destiny: ihre Summe muss höher als die Verteidigung sein, um zu treffen und den Forfeit-Wert auf 0 zu setzen. Das Schwert bleibt Bestandteil des Charakters."
+    },
+    {
+      "id": "Dark:291",
+      "sourceId": 291,
+      "side": "Dark",
+      "set": "108",
+      "gempId": "108_5",
+      "rawFront": {
+        "ability": "3",
+        "armor": "5",
+        "characteristics": [
+          "Black Sun agent",
+          "bounty hunter",
+          "blaster rifle",
+          "rifle"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "forfeit": "5",
+        "gametext": "Adds 3 to power of anything he pilots. Adds one battle destiny if with Han or Jabba. Permanent weapon is •Boba Fett's Blaster Rifle (may target a character or creature for free; draw destiny; target hit, and its forfeit = 0, if destiny +1 > defense value).",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedPremiere-Dark/large/bobafettwithblasterrifle.gif",
+        "lore": "Notorious bounty hunter. 'As you wish.'",
+        "power": "4",
+        "subType": "Alien",
+        "title": "•Boba Fett With Blaster Rifle",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Boba Fett",
+        "Boba Fett's Blaster Rifle"
+      ],
+      "explanationDe": "Boba gibt als Pilot Power +3 und mit Han oder Jabba eine weitere Battle-Destiny. Sein permanentes Blastergewehr zielt kostenlos auf Charaktere oder Kreaturen: Destiny +1 über der Verteidigung trifft und setzt Forfeit auf 0. Es wird keine zusätzliche Waffenkarte erzeugt."
+    },
+    {
+      "id": "Dark:636",
+      "sourceId": 636,
+      "side": "Dark",
+      "set": "108",
+      "gempId": "108_6",
+      "rawFront": {
+        "ability": "6",
+        "characteristics": [
+          "lightsaber"
+        ],
+        "deploy": "6",
+        "destiny": "1",
+        "extraText": [
+          "Dark Jedi"
+        ],
+        "forfeit": "7",
+        "gametext": "Adds 3 to power of anything he pilots. Permanent weapon is •Vader's Lightsaber (may target a character or creature for free; draw two destiny; target hit, and its forfeit = 0, if total destiny > defense value).",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedPremiere-Dark/large/darthvaderwithlightsaber.gif",
+        "lore": "'If you only knew the power of the dark side.'",
+        "power": "6",
+        "subType": "Imperial",
+        "title": "•Darth Vader With Lightsaber",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Vader",
+        "Vader's Lightsaber"
+      ],
+      "explanationDe": "Vader gibt als Pilot Power +3. Sein permanentes Lichtschwert zielt kostenlos auf Charaktere oder Kreaturen. Zwei Destiny werden addiert; übertrifft die Summe die Verteidigung, wird das Ziel getroffen und sein Forfeit wird 0. Die Waffe ist Bestandteil dieser Vader-Karte."
+    }
+  ]
+}

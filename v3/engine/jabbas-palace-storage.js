@@ -11,7 +11,7 @@ function jpStoredAlienOptions(side){
 ccProviders.push(jpStoredAlienOptions);
 ccResponseProviders.push((side,window)=>{
  if(!jpEnabled()||window.kind!=='drain'||window.side===side)return [];const out=[],own=jpOwn(side);
- for(const effect of jpAlienStores(side))if(jpUnused(effect.card,'cancelDrain'))for(const [i,card]of own.hand.entries())if(card.subType==='Alien'&&JabbasPalaceRules.nonunique(card))out.push(jpOption(effect.card,'alienCancelDrain',[effect.card.instanceId,i],card.name+' auf '+effect.card.name+' legen · Drain aufheben',()=>{own.hand.splice(own.hand.indexOf(card),1);(effect.support??=[]).push(card);ccMark(effect.card,'jp:cancelDrain');PremiereGame.cancelResponse(state.game,window);ccAnswer(side,window);return true;}));
+ for(const effect of jpAlienStores(side))if(jpUnused(effect.card,'cancelDrain'))for(const [i,card]of own.hand.entries())if(PremiereUnits.hasSubtype(card,"Alien")&&JabbasPalaceRules.nonunique(card))out.push(jpOption(effect.card,'alienCancelDrain',[effect.card.instanceId,i],card.name+' auf '+effect.card.name+' legen · Drain aufheben',()=>{own.hand.splice(own.hand.indexOf(card),1);(effect.support??=[]).push(card);ccMark(effect.card,'jp:cancelDrain');PremiereGame.cancelResponse(state.game,window);ccAnswer(side,window);return true;}));
  return out;
 });
 const jpStorageBase={cancel:hothCancelEffect};

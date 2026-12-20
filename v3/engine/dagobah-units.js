@@ -1,8 +1,8 @@
 'use strict';
 const dagoDeadline=side=>state.game.timing.turn+(state.activeSide===side?2:1);
-function dagoSearch(side,source,pile,filter,next=()=>{},max=1){
+function dagoSearch(side,source,pile,filter,next=()=>{},max=1,minimum=0){
  const z=dagoOwn(side),list=z[pile];let left=max;
- const show=()=>{const candidates=list.filter(filter),choices=candidates.map((card,index)=>({args:[index],card,label:card.name})).concat({args:['done'],label:'Auswahl beenden'});
+ const show=()=>{const candidates=list.filter(filter),choices=candidates.map((card,index)=>({args:[index],card,label:card.name})).concat(!candidates.length||max-left>=minimum?[{args:['done'],label:'Auswahl beenden'}]:[]);
   dagoPrompt(side,source,'Search',choices,choice=>{if(choice.args[0]==='done'){state.pendingCardView=null;if(['deck','used','force'].includes(pile))list.splice(0,list.length,...(pile==='deck'?PremiereGame.shuffleReserve(list,state.game):PremiereGame.shuffle(list,state.game)));next();return true;}const card=choice.card;list.splice(list.indexOf(card),1);delete card.dagobahFaceUp;z.hand.push(card);if(--left<=0){state.pendingCardView=null;if(['deck','used','force'].includes(pile))list.splice(0,list.length,...(pile==='deck'?PremiereGame.shuffleReserve(list,state.game):PremiereGame.shuffle(list,state.game)));next();}else show();return true;});
  };show();
 }

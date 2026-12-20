@@ -179,7 +179,7 @@ const PremiereGame = (() => {
 
   function lifeForce(state, side) {
     const {deck, force, used} = zones(state, side);
-    const draws = state.game?.responses.filter(frame=>frame.kind==='destiny'&&frame.side===side&&frame.draw).length??0;
+    const draws = state.game?.responses.filter(frame=>frame.kind==='destiny'&&frame.side===side&&frame.draw&&!((state.game.cardRulesVersion??0)>=37&&frame.draw.endorCardMoved)).length??0;
     return (state.cloudCitySabacc?.hands?.[side]?.length??0)+Number(state.pendingCardView?.mode==='destinyValue'&&state.pendingCardView.side===side)+reserveCards(deck).length + (force?.length ?? 0) + (used?.length ?? 0) + draws;
   }
 

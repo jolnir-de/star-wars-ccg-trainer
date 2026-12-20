@@ -1,7 +1,7 @@
 'use strict';
 const endorEffectEventBase={live:PremiereUnits.textSuppressed,react:reactOptions,cancel:PremiereGame.cancelResponse};
 PremiereUnits.textSuppressed=function(card){return endorEnabled()&&seName(card,'Droid Merchant')&&seActiveEffects('Dark:836').length>0||endorEffectEventBase.live(card);};
-function endorRelatedSystem(site){const loc=state.locations[site];if(loc?.hostInstanceId){const host=seUnits().find(e=>e.card.instanceId===loc.hostInstanceId);return host?dagoSystemSlot(host.slot):-1;}return seSystem(site);}
+function endorRelatedSystem(site){const loc=state.locations[site];if(loc?.hostInstanceId){const host=seUnits().find(e=>e.card.instanceId===loc.hostInstanceId);return host&&isSite(state.locations[host.slot])?seSystem(host.slot):-1;}return seSystem(site);}
 endorResponses.push((side,window)=>{
  if(window.kind!=='battle'||window.side===side||endorReactBlocked(side,null,window.site))return [];
  const out=[];for(const e of seActiveEffects('Dark:803',side).filter(e=>seOccupy(side,e.site)&&endorRelatedSystem(e.site)===window.site&&!seUsed(e.card,'endorWarning','battle'))){

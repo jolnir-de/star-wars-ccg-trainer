@@ -13,7 +13,7 @@ function endorWithWeaponAction(base,side,shot,done){
  if(!endorEnabled())return base(side,shot,done);
  const previous=state.endorWeaponAction;state.endorWeaponAction=shot;
  const restore=()=>{if(previous===undefined)delete state.endorWeaponAction;else state.endorWeaponAction=previous;};
- try{return base(side,shot,()=>{restore();done();});}catch(error){restore();throw error;}
+ try{return base(side,shot,(...args)=>{restore();done(...args);});}catch(error){restore();throw error;}
 }
 shootWeapon=function(side,shot,done){return endorWithWeaponAction(endorCharacterResponseBase.shoot,side,shot,done);};
 fireImmediateWeapon=function(side,shot,done){return endorWithWeaponAction(endorCharacterResponseBase.immediate,side,shot,done);};

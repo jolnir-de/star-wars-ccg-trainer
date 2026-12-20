@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "version": "3.0.0-preview.17",
+  "revision": "bfa91ff28e50125d",
+  "implementationCommit": "1f72200306bb683f5971e5212b75e19acef34b76",
+  "pullRequest": "https://github.com/jolnir-de/star-wars-ccg-trainer/pull/123",
+  "ci": {
+    "pushRun": 50673577396,
+    "pullRequestRun": 50673584545,
+    "successful": true,
+    "artifact": {
+      "artifactId": 17385516621,
+      "artifactSha256": "413282de0c57b4570b6231429bb6262e2689cc172dd072c46fbc510994caaed7",
+      "revision": "bfa91ff28e50125d",
+      "files": 226,
+      "localFilesMatch": true
+    }
+  },
+  "tests": {
+    "catalogChecks": 13,
+    "node": 1525,
+    "browser": 25,
+    "openingSamples": 12288,
+    "fullMatches": 80,
+    "enhancedMatches": 8,
+    "newNodeCases": 64,
+    "publicCardImages": 34
+  },
+  "cards": {
+    "enhancedPremiere": 6,
+    "enhancedCloudCity": 12,
+    "enhancedJabbasPalace": 12,
+    "pool": 1904,
+    "themeDecksPerSide": 8,
+    "cardsPerDeck": 60
+  },
+  "downloads": {
+    "enhancedGzipBytes": 40574,
+    "lazy": true
+  },
+  "deployment": {
+    "version": "3.0.0-preview.17",
+    "revision": "bfa91ff28e50125d",
+    "target": "/www/htdocs/w01d94d2/starwarsccg.de",
+    "previousRevision": "a661baccbf3a2f88",
+    "retainedHashedAssets": [
+      {
+        "path": "v3/engine/premiere-data.24b57c19ecf9.js",
+        "sha256": "24b57c19ecf91d4388be18372782d8cd81b20247af7cbbe5bf19cf75697bc561"
+      },
+      {
+        "path": "v3/engine/premiere-units.eea53e73d1c1.js",
+        "sha256": "eea53e73d1c11c63f4c33fb0c5c5dca550ba50f986e52a24e6d375c5744ff1f3"
+      },
+      {
+        "path": "v3/engine/premiere-weapons.23316c5d8bad.js",
+        "sha256": "23316c5d8bad4cac6d600063ca5eab33a092696d80c7438bbb0298e5f5f1385e"
+      },
+      {
+        "path": "v3/engine/premiere-card-rules.6d3e0deb5775.js",
+        "sha256": "6d3e0deb5775703263f476007b0e57a1850fd507525c2ce2750f533ab8314c2e"
+      },
+      {
+        "path": "v3/engine/premiere-session.aff9eefc2371.js",
+        "sha256": "aff9eefc23713762e71924ce6691cb5a913e9182e52902b933d526ef3187878a"
+      },
+      {
+        "path": "v3/engine/hoth-session.161f388c9983.js",
+        "sha256": "161f388c99837e60185c8b1ebd863a2ed449e880ad583afc66ceecc1cb6d5bbe"
+      },
+      {
+        "path": "v3/engine/hoth-interrupts.8e8113c112a3.js",
+        "sha256": "8e8113c112a35e7379e8636bdc9f1ef761bdab58cda58c231bcd85388ee421eb"
+      },
+      {
+        "path": "v3/engine/dagobah-session.58241116b568.js",
+        "sha256": "58241116b5681c9b3aa96e97ee914de77a35ce7cccb31fd08805f0e9c7c71667"
+      },
+      {
+        "path": "v3/engine/dagobah-units.11190e6942b1.js",
+        "sha256": "11190e6942b1cc4915f87ec050aebc0536d9dbd1e89fd673418d3e68ccce194a"
+      },
+      {
+        "path": "v3/engine/dagobah-effects.86021f063f4b.js",
+        "sha256": "86021f063f4bfc93874aeda5e8f54fcee9c8f6967e6c729e8434a65d2206e366"
+      },
+      {
+        "path": "v3/engine/dagobah-interrupts.e8c1210beed2.js",
+        "sha256": "e8c1210beed2686f2dc83b9eb540adfe616e055b36b168684b7f25f5e4999625"
+      },
+      {
+        "path": "v3/engine/dagobah-timing.9624ff809f21.js",
+        "sha256": "9624ff809f21a0b24c6075386c32229839889ada3f73005babaf466cfa8cc3b3"
+      },
+      {
+        "path": "v3/engine/dagobah-passives.2ed2c0b274ec.js",
+        "sha256": "2ed2c0b274ec4266df9d62f0dc66a233098e020cff4e984f87a77728aac8e226"
+      },
+      {
+        "path": "v3/engine/cloud-city-all.4c9d767c06ef.js",
+        "sha256": "4c9d767c06ef4508e330f2020d34709b904dae4afc4274e143dacf676e081756"
+      },
+      {
+        "path": "v3/engine/jabbas-palace-all.71e7f34938dd.js",
+        "sha256": "71e7f34938ddec5086f7d733c48b6fc0e3f6fc8e4ec301b9e883206530297aef"
+      },
+      {
+        "path": "v3/data/deck-overview.6cb3b4dff538.json",
+        "sha256": "6cb3b4dff5387d7da25ff42389069f0265d4340ec1085bff33efda0c98e6bdc3"
+      },
+      {
+        "path": "v3/assets/deck-library.da8f01869f8f.js",
+        "sha256": "da8f01869f8f95d4f9793daddf5f523ddd69b7de2363e4e81b7483a06746f408"
+      },
+      {
+        "path": "v3/assets/session-storage.ce24ca0d5298.js",
+        "sha256": "ce24ca0d529886621ca8ed48539b6c99571371d8502c9a2129b961dfa85695c3"
+      },
+      {
+        "path": "v3/engine/combat-explanation.9ac11f690d51.js",
+        "sha256": "9ac11f690d51b700961194f2543b0bad7d13314aa0e21789cc7deda1204e91ca"
+      },
+      {
+        "path": "v3/engine/special-edition-all.168dcc92b4f4.js",
+        "sha256": "168dcc92b4f418f8a07d627d48924881989db303897797159a3b258cfdb967e7"
+      },
+      {
+        "path": "v3/engine/endor-all.c2e7b5d48d76.js",
+        "sha256": "c2e7b5d48d767b8d607ecbf2574bdc947859e17095aee4759bf86a6a561bf96e"
+      },
+      {
+        "path": "v3/engine/death-star-ii-all.dfcd8aa6f603.js",
+        "sha256": "dfcd8aa6f603d1b31351e9d5481122a324a802683df628f519d7427e53606abf"
+      }
+    ],
+    "backup": "/.local/swccg-backups/starwarsccg-before-v3-enhanced-20261220T201342.tar.gz",
+    "backupProof": "15769552249bf94261850d8bc477c958ad662fc417fa122b082396a52c03b1c9  /.local/swccg-backups/starwarsccg-before-v3-enhanced-20261220T201342.tar.gz\n600 8854079",
+    "stableFilesVerified": 84,
+    "changedFiles": [
+      "v3/engine/premiere-data.7bedc9de78f6.js",
+      "v3/engine/premiere-units.35994c24d22d.js",
+      "v3/engine/premiere-weapons.b17a68a9b972.js",
+      "v3/engine/premiere-card-rules.b0b0af496d66.js",
+      "v3/engine/premiere-session.b6b11c76acb3.js",
+      "v3/engine/hoth-session.39b1e5844583.js",
+      "v3/engine/hoth-interrupts.bd76cea9bf4c.js",
+      "v3/engine/dagobah-session.50bf5ca5b814.js",
+      "v3/engine/dagobah-units.30b23e3f72d2.js",
+      "v3/engine/dagobah-effects.b72ba60e5726.js",
+      "v3/engine/dagobah-interrupts.90906dc9a604.js",
+      "v3/engine/dagobah-timing.5631ddde50ca.js",
+      "v3/engine/dagobah-passives.bdaf7544f5b2.js",
+      "v3/engine/cloud-city-all.c52b1312c65d.js",
+      "v3/engine/jabbas-palace-all.85adf45461ff.js",
+      "v3/data/deck-overview.36a877e97265.json",
+      "v3/assets/deck-library.d39f069c5632.js",
+      "v3/assets/session-storage.06d331aa2084.js",
+      "v3/engine/combat-explanation.42f5daad7a10.js",
+      "v3/engine/special-edition-all.8c00a08bdddb.js",
+      "v3/engine/endor-all.213b6033934f.js",
+      "v3/engine/death-star-ii-all.1ee9778399a1.js",
+      "v3/engine/enhanced-all.4fe6c9c93bec.js",
+      "v3/data/enhanced-premiere.97900b1497e6.json",
+      "v3/data/enhanced-cloud-city.4a040b5a60ff.json",
+      "v3/data/enhanced-jabbas-palace.66d9fb59edf2.json",
+      "v3/data/enhanced-decks.a2ea7feaf52a.json",
+      "index.html",
+      "v3.html"
+    ],
+    "uploadFiles": 30
+  },
+  "publicVerification": {
+    "revision": "bfa91ff28e50125d",
+    "variants": {
+      "v2": {
+        "version": "2.19.3",
+        "entry": "v2.html",
+        "status": "stable"
+      },
+      "v3": {
+        "version": "3.0.0-preview.17",
+        "entry": "v3.html",
+        "status": "preview"
+      }
+    },
+    "verifiedFiles": 226,
+    "publicFiles": 225,
+    "retainedOldAssets": 22,
+    "stableV2Hash": "74897f86de2c2ee1577e64f41c7316a1f9b0118c33c920c2d7fc8520e6c53f7b",
+    "pages": [
+      "index.html",
+      "v2.html",
+      "v3.html",
+      "editionen.html",
+      "anleitungen/index.html",
+      "anleitungen/schnellstart.html",
+      "anleitungen/spielzug.html",
+      "anleitungen/kampf.html",
+      "anleitungen/a-new-hope.html",
+      "anleitungen/hoth.html",
+      "anleitungen/dagobah.html",
+      "anleitungen/cloud-city.html",
+      "anleitungen/jabbas-palace.html"
+    ],
+    "redirects": [
+      {
+        "url": "http://www.starwarsccg.de/",
+        "status": 301
+      },
+      {
+        "url": "http://starwarsccg.de/",
+        "status": 301
+      },
+      {
+        "url": "https://starwarsccg.de/",
+        "status": 301
+      }
+    ],
+    "protectedPaths": [
+      {
+        "path": "/.htaccess",
+        "status": 403
+      },
+      {
+        "path": "/.git/config",
+        "status": 403
+      },
+      {
+        "path": "/local-print-texts.json",
+        "status": 403
+      },
+      {
+        "path": "/data/premiere-drucktexte-lokal.json",
+        "status": 403
+      },
+      {
+        "path": "/v3/v2-baseline.json",
+        "status": 404
+      }
+    ],
+    "gzip": true,
+    "immutableV3Assets": true,
+    "uniquePublicPrintTexts": 16
+  },
+  "browserVerification": {
+    "revision": "bfa91ff28e50125d",
+    "version": "3.0.0-preview.17",
+    "started": "2026-12-20T20:14:55.643Z",
+    "finished": "2026-12-20T20:15:16.347Z",
+    "sides": [
+      "Light",
+      "Dark"
+    ],
+    "decksPerSide": 8,
+    "objectives": [
+      "Light:5817",
+      "Dark:6699",
+      "Light:6044",
+      "Dark:6206"
+    ],
+    "cards": 1904,
+    "physicalCardsPerMatch": 120,
+    "deterministicResume": true,
+    "actualInspectorImages": true,
+    "v2AutosavePreserved": true,
+    "consoleErrors": []
+  },
+  "privacy": {
+    "uniquePublicPremierePrintTexts": 16,
+    "privatePremierePrintTexts": 308,
+    "privateFilesRead": false,
+    "privateFilesCopied": false
+  },
+  "openErrors": []
+}

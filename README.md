@@ -4,7 +4,7 @@ Browserbasierter Lerntrainer für Star Wars CCG. Dieses Repository ist unabhäng
 
 ## Aktueller Stand
 
-- **Enhanced in V3:** Enhanced Premiere (6), Enhanced Cloud City (12) und Enhanced Jabba’s Palace (12) ergänzen einen optionalen Pool mit 1.904 Karten. Je acht Enhanced-Varianten bestehender Themendecks verbinden feste Charakterwaffen, Kopfgeldjägerschiffe und vier neue Objectives mit Strategie und Bot-Plan. Alle 30 Karten sind über die Deckauswahl erreichbar. [Karten, Decks und Prüfstand](docs/ENHANCED_V3.md)
+- **Enhanced in V3.0.0-preview.17 (online):** Enhanced Premiere (6), Enhanced Cloud City (12) und Enhanced Jabba’s Palace (12) ergänzen einen optionalen Pool mit 1.904 Karten. Je acht Enhanced-Varianten bestehender Themendecks verbinden feste Charakterwaffen, Kopfgeldjägerschiffe und vier neue Objectives mit Strategie und Bot-Plan. Alle 30 Karten sind über die Deckauswahl erreichbar. [Karten, Decks und Prüfstand](docs/ENHANCED_V3.md)
 
 - **Death Star II in V3:** 182 zusätzliche Karten und je acht neue 60-Karten-Themendecks; der Pool reicht von Premiere bis Death Star II (1.874 Karten). Admiral’s Orders, Todesstern-Sektoren, beide Objectives und Jedi-Test 6 ergänzen die bestehenden Formate. Katalog und Regelbundle laden erst bei Auswahl. [Regeln, Decks und Prüfstand](docs/DEATH_STAR_II_V3.md)
 - **Endor in V3:** 180 zusätzliche Karten und je acht neue 60-Karten-Themendecks. Das neue Format reicht von Premiere bis Endor (1.692 Karten) und ergänzt Scouts, Ewoks, Speeder Bikes, Tempest-Fahrzeuge und den Kampf um den Schildgenerator. Der Karten-Popup erklärt alle neuen Karten auf Deutsch und zeigt beide Objective-Seiten. Karten und Regeln laden erst bei Auswahl. [Regeln, Decks und Prüfungen](docs/ENDOR_V3.md)

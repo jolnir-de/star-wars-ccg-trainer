@@ -108,4 +108,6 @@ Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem 
 - [x] Getrennten optionalen Pool mit 30Premiumkarten und insgesamt 1.904 Karten anlegen, V2 unverändert erhalten.
 - [x] Je acht Enhanced-Varianten bestehender Deckthemen mit 60 Karten, Cover, Strategie und Bot-Plan ergänzen; alle 30 Karten erreichbar machen.
 - [x] Permanente Waffen/Piloten, Charakterfähigkeiten und vier Objectives in echte Aktionen, deutsche Hilfen und Autosave integrieren.
-- [ ] Abschließende Gesamtprüfungen, vollständige Partien, PR und Veröffentlichung mit öffentlicher Abnahme abschließen. [Prüfstand](docs/ENHANCED_V3.md)
+- [x] Abschließende Gesamtprüfungen, vollständige Partien, PR und Veröffentlichung mit öffentlicher Abnahme abschließen. [Prüfstand](docs/ENHANCED_V3.md)
+
+Mit V3.0.0-preview.17, Release bfa91ff28e50125d, auf starwarsccg.de veröffentlicht: 1.525 Node-Tests, 25 Browserprüfungen und öffentliche Abnahme bestanden. [PR #123](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/123) · [Prüfprotokoll](docs/enhanced-public-release.json).

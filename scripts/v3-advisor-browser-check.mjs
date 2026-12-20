@@ -21,7 +21,7 @@ test('V3 adviser covers both sides, battle preview, answers, mobile layout and d
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   await page.goto(origin+'/v3.html');await page.waitForFunction(()=>!document.querySelector('#start').disabled);
   assert.equal(await page.locator('#botStrength').inputValue(),'5');await page.evaluate(()=>localStorage.setItem('swccg.v2.autosave','advisor-v2-sentinel'));
-  const load=async spec=>{await page.goto(origin+'/v3.html');await page.waitForFunction(()=>!document.querySelector('#start').disabled);await installFixture(page,spec);const h=await savedPosition(spec);await page.evaluate(value=>importScenario(value),h.saved());return h;};
+  const load=async spec=>{await page.goto(origin+'/v3.html');await page.waitForFunction(()=>!document.querySelector('#start').disabled);await installFixture(page,spec);const h=await savedPosition(spec);await page.evaluate(value=>importScenario(value),h.saved());await page.locator('#quickAdvice').click();return h;};
   for(const phase of [0,1,2,4,5]){
    const spec={name:'phase '+phase,format:'premiere-a-new-hope',botVersion:5,phase,player:'Light',active:'Light',setup:"locations(['Light:2447']);put('Light',0,'Light:1803');hand('Light','Light:2052');"+(phase===0?'state.activated=false;':'')};
    await load(spec);const panel=page.locator('#phaseAdvisor');assert.equal(await panel.isVisible(),true);assert.match(await panel.innerText(),/Empfehlung/);assert.match(await panel.innerText(),/Alternative/);assert.match(await panel.innerText(),/Force zurückhalten/);assert.doesNotMatch(await panel.innerText(),/undefined|NaN/);

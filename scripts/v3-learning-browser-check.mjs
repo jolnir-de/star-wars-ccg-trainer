@@ -39,7 +39,8 @@ test('V3 turn reviews, strategy courses and local diagnostics work on desktop/mo
   assert.match(await page.locator('#courseProgress').innerText(),/2 \/ 3/);
   const summary=await page.evaluate(()=>JSON.stringify(V3Study.snapshot()));
   await page.locator('#studyTurnButton').click();assert.match(await page.locator('#studyTurnBody').innerText(),/Guter Schritt/);assert.match(await page.locator('#studyTurnBody').innerText(),/Vorbereitung für den nächsten Zug/);
-  assert.equal(await page.evaluate(()=>automaticBotAction()),null);
+  assert.equal(await page.evaluate(()=>{el('autoBot').checked=true;return automaticBot();}),false,'review actually blocks enabled automation');
+  await page.evaluate(()=>{el('autoBot').checked=false;});
   await page.locator('#studyTurnDialog').screenshot({path:'dist/v3-learning-review-desktop.png'});
   await page.locator('#studyTurnDialog button').first().click();
   const save=await page.evaluate(()=>localStorage.getItem(saveKey));await page.reload();await page.waitForFunction(()=>!document.querySelector('#start').disabled);await page.locator('#resumeGame').click();

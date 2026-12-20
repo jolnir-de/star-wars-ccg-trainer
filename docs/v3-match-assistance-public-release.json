@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "date": "2026-12-20T16:22:19.175Z",
+  "version": "3.0.0-preview.16",
+  "revision": "a0254a8c9eb7d7d9",
+  "url": "https://www.starwarsccg.de/v3.html",
+  "branch": "codex/v3-match-helper-and-damage-guidance",
+  "baseBranch": "codex/v3-death-star-ii-expansion",
+  "implementationCommit": "01c325b853c7dee925ebaf7cfeae78275a5735c4",
+  "testedCommit": "7232933c56f588678db8e01792ee4d71689d7ed1",
+  "pullRequest": "https://github.com/jolnir-de/star-wars-ccg-trainer/pull/120",
+  "workflow": {
+    "push": 50648554047,
+    "pushJob": 156284613215,
+    "pullRequest": 50648559997,
+    "pullRequestJob": 156284631298
+  },
+  "tests": {
+    "catalogChecks": 12,
+    "node": 1461,
+    "browser": 23,
+    "publicBrowser": 1
+  },
+  "artifact": {
+    "artifactId": 17374857937,
+    "artifactSha256": "7440ad373a8738bbe4cd2981d07607fa13bbcbc61a0d259ab1b6c803c18c5b9a",
+    "revision": "a0254a8c9eb7d7d9",
+    "files": 216,
+    "localFilesMatch": true
+  },
+  "deployment": {
+    "previousRevision": "dbd306d2c41660bb",
+    "changedFiles": 8,
+    "backupCreated": true,
+    "backupMode": "600",
+    "backupSha256": "86eef35ee5f0e8738dba5dbc811cb7c698db4905ae620396d1676368a3e844a9",
+    "verifiedFiles": 216,
+    "publicFiles": 215,
+    "pages": 13,
+    "redirects": 3,
+    "gzip": true,
+    "immutableV3Assets": true,
+    "previousHashedAssetsVerified": 6
+  },
+  "v2": {
+    "version": "2.19.3",
+    "sourceFilesUnchanged": 116,
+    "publishedFilesUnchanged": 84,
+    "transferred": false,
+    "hash": "74897f86de2c2ee1577e64f41c7316a1f9b0118c33c920c2d7fc8520e6c53f7b"
+  },
+  "privacy": {
+    "uniquePublicPremierePrintTexts": 16,
+    "privatePremierePrintTexts": 308,
+    "privateFilesRead": false,
+    "privateFilesPublished": false
+  },
+  "externalScanHeadChecks": [
+    {
+      "card": "Light:396",
+      "status": 200
+    },
+    {
+      "card": "Light:58",
+      "status": 200
+    }
+  ],
+  "knownOpenErrors": [],
+  "publicBrowserChecks": [
+    "Partiehelfer klappt ohne Spielbefehl zu und bleibt nach Reload eingeklappt; Alt+A öffnet ihn",
+    "Berater bleibt über weitere Renderaufrufe zugeklappt",
+    "Jedi-Button nur bei Trainingsdeck oder notwendiger Ausbildung",
+    "Alle Endor-Kampfteilnehmer haben Scan-URLs und öffnen das Karten-Popup; Bildausfälle haben einen Ersatz",
+    "Konkrete Verlustoptionen zeigen reguläre Restschuld; Zahlung erfolgt nur per Klick",
+    "Verlusthilfe passt bei 1440, 390 und 320 Pixel Breite",
+    "Fortsetzen nach manueller Zahlung erhält dieselbe Restschuld",
+    "V2-Autosave bleibt erhalten"
+  ],
+  "limits": "Heuristische Empfehlung; Karteneffekte und Antworten können die reguläre Vorschau ändern. Externe Scanverfügbarkeit wurde für zwei Beispiele geprüft. Browserfunktion und Geometrie nutzen für externe Bilder lokale Testantworten."
+}

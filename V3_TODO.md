@@ -94,3 +94,11 @@ Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem 
 - [x] Je acht zusätzliche 60-Karten-Themendecks mit Cover, Strategie und Bot-Plan bereitstellen.
 - [x] Neue Kartenregeln, Admiral’s Orders, Sektoren, Objectives und Jedi-Test 6 abschließend integriert prüfen.
 - [x] Vollständige Tests und Testpartien, PR und Veröffentlichung auf www.starwarsccg.de mit öffentlicher Abnahme abschließen. [Prüfstand](docs/DEATH_STAR_II_V3.md)
+
+## Partiehelfer und Kampfverluste
+
+- [x] Partiehelfer ein- und ausklappbar machen, Darstellung separat speichern und Beraterbereiche zuklappbar halten.
+- [x] Optionale Jedi-Ausbildung ohne eigene Jedi-Tests ausblenden; notwendige Trainingsentscheidungen erreichbar erhalten.
+- [x] Kampfbilder für alle bereits geladenen Editionen einschließlich Endor und Death Star II anzeigen und Bildausfälle erklären.
+- [x] Konkrete legale Verlustoptionen mit Empfehlung, regulärer Restschuld und Folgen für Einheiten, Hand und Life Force erklären.
+- [x] Gesamtprüfungen und öffentliche Veröffentlichung abschließen. [Bedienung und Prüfstand](docs/V3_MATCH_ASSISTANCE.md).

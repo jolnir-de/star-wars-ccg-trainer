@@ -18,7 +18,7 @@ forceDrainEffects=function(side,slot,...args){
  return plan;
 };
 resolveForceDrain=function(side,site,...args){
- const coward=seEnabled()&&!seBattleground(site)&&seRetrievalBlocked(side)&&seActiveEffects('Dark:6178',PremiereGame.otherSide(side))[0];
+ const coward=seEnabled()&&!(typeof endorProtectedDrain==='function'&&endorProtectedDrain(side,site))&&!seBattleground(site)&&seRetrievalBlocked(side)&&seActiveEffects('Dark:6178',PremiereGame.otherSide(side))[0];
  if(coward){const item=currentDrainExplanation(side,site);if(item){item.status='canceled';item.canceledBy=V3DrainTrace.ref(coward.card);}seRecord(coward.card,'Come Here You Big Coward hebt den Drain am Nicht-Battleground auf.');return true;}
  return seEffectPolicyBase.resolveDrain(side,site,...args);
 };

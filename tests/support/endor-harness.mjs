@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {harness as baseHarness} from './special-edition-harness.mjs';
-export const modules=['rules','session','traits','layout','locations'];
+export const modules=['rules','session','traits','layout','locations','objectives','epic-event'];
 export function harness(){
  const h=baseHarness();
  h.set('endorPayload',JSON.parse(readFileSync(new URL('../../v3/data/endor.json',import.meta.url),'utf8')));

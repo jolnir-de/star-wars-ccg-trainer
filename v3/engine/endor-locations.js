@@ -27,12 +27,12 @@ forceDrainEffects=function(side,slot,...args){
  const add=(value,label)=>{if(value)rows.push(V3DrainTrace.term('modifier',value,loc,label,slot));};
  if(printed==='Light'){
   if(loc.id==='Light:843'||loc.id==='Dark:383')add(-1,'Gedruckter Endor-Standort: Drain −1');
-  if(loc.id==='Dark:842'&&!seAll(side).some(e=>endorOnPlanet(e.slot)&&endorEwok(e.card)))add(-1,'Endor: keine eigenen Ewoks');
+  if(loc.id==='Dark:842'&&!endorAll(side).some(e=>endorOnPlanet(e.slot)&&endorEwok(e.card)))add(-1,'Endor: keine eigenen Ewoks');
   if(loc.id==='Light:854')add(1,'Bunker: Force Drain +1');
   if(['Dark:856','Dark:859'].includes(loc.id)&&present.some(endorEwok))add(1,'Ewok am Endor-Standort');
  }else{
   if(loc.id==='Light:389'){const capitals=present.filter(PremiereUnits.capital);if(capitals.filter(c=>/star destroyer/i.test(c.subType)).length>=2)add(1,'Chandrila mit zwei Star Destroyers');if(!capitals.length)add(-1,'Chandrila ohne eigenes capital starship');}
-  if(loc.id==='Light:843'&&!seAll(side).some(e=>endorOnPlanet(e.slot)&&e.card.subType==='Imperial'))add(-1,'Endor ohne eigene Imperials');
+  if(loc.id==='Light:843'&&!endorAll(side).some(e=>endorOnPlanet(e.slot)&&e.card.subType==='Imperial'))add(-1,'Endor ohne eigene Imperials');
   if(['Light:860','Dark:859'].includes(loc.id)&&!seUnits().some(e=>!e.unavailable&&endorOnPlanet(e.slot)&&endorEwok(e.card)))add(1,'Keine Ewoks auf Endor');
   if(loc.id==='Dark:856'&&present.some(c=>c.subType==='Imperial'))add(1,'Imperial im Dark Forest');
   if(loc.id==='Dark:850'&&present.some(endorYuzzum))add(1,'Yuzzum im Ancient Forest');

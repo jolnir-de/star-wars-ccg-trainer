@@ -2793,7 +2793,7 @@ function locationPositionsForCard(side,card){
  if(hothEnabled()&&card?.id==='Light:5586'&&!HothRules.generatorPlan(state.locations,PremiereGame.zones(state,side).deck).allowed)return [];
  const group=locationGroup(card);
  if(card?.id==='Light:681'){const system=state.locations.findIndex(loc=>loc?.id==='Dark:654'&&!loc.blownAway);return system<0?[]:[boardLocationOrder().indexOf(system)];}
- if(state.locations.some(loc=>loc?.blownAway&&locationGroup(loc)===group&&(!hothEnabled()||loc.id!=='Light:5586')))return [];
+ if(state.locations.some(loc=>loc?.blownAway&&locationGroup(loc)===group&&(!hothEnabled()||loc.id!=='Light:5586')&&!(typeof endorEnabled==='function'&&endorEnabled()&&loc.endorDestroyed)))return [];
  if(!group||(card.side&&card.side!==side)||activeCardRules(card,'vehicleSite').length)return [];
  if(state.locations.some(loc=>loc&&(locationTitle(loc)===locationTitle(card)||isHoloSite(card)&&isHoloSite(loc))))return [];
 

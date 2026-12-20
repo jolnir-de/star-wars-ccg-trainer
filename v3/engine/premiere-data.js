@@ -286,6 +286,7 @@ const PremiereData = (() => {
     if(objectives.length&&!PLAY_FORMATS[format]?.includes(SPECIAL_EDITION))throw error('Objective außerhalb des Special-Edition-Formats');
     if(objectives.length){
       const objective=objectives[0],required={
+        'Light:5838':['endor','endor: rebel landing site (forest)'],'Dark:6281':['endor','endor: bunker','endor: landing platform (docking bay)'],
         'Light:5468':['dantooine'],'Light:5576':['rendezvous point'],'Light:5740':['dagobah'],
         'Light:5866':['death star: detention block corridor','death star: docking bay 327','yavin 4: docking bay','yavin 4: massassi war room'],
         'Dark:6161':['cloud city: carbonite chamber','carbonite chamber console','cloud city: security tower'],

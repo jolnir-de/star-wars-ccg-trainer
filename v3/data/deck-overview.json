@@ -900,6 +900,156 @@
           }
         }
       ]
+    },
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii": {
+      "light": [
+        {
+          "id": "death-star-ii-allianzflotte",
+          "name": "Allianzflotte bei Endor",
+          "cover": {
+            "id": "Light:58",
+            "name": "•Admiral Ackbar",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Light/large/admiralackbar.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-reaktorangriff",
+          "name": "Anflug auf den Reaktorkern",
+          "cover": {
+            "id": "Light:1054",
+            "name": "•Gold Squadron 1",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Light/large/goldsquadron1.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-gruene-staffel",
+          "name": "Grüne Staffel – schnelle Jäger",
+          "cover": {
+            "id": "Light:1076",
+            "name": "•Green Squadron 1",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Light/large/greensquadron1.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-rote-staffel",
+          "name": "Rote Staffel – Wedges Führung",
+          "cover": {
+            "id": "Light:2787",
+            "name": "•Wedge Antilles, Red Squadron Leader",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Light/large/wedgeantillesredsquadronleader.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-graue-staffel",
+          "name": "Graue Staffel – Torpedoangriff",
+          "cover": {
+            "id": "Light:1067",
+            "name": "•Gray Squadron 1",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Light/large/graysquadron1.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-blaue-staffel",
+          "name": "B-Flügel – schwere Feuerkraft",
+          "cover": {
+            "id": "Light:341",
+            "name": "B-wing Attack Squadron",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Light/large/bwingattacksquadron.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-hoffnung-luke",
+          "name": "Hoffnung für Anakin",
+          "cover": {
+            "id": "Light:5972",
+            "name": "There Is Good In Him / I Can Save Him",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Light/large/thereisgoodinhim.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-jedis-rueckkehr",
+          "name": "Die Rückkehr des Jedi",
+          "cover": {
+            "id": "Light:2883",
+            "name": "You Must Confront Vader",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Light/large/youmustconfrontvader.gif"
+          }
+        }
+      ],
+      "dark": [
+        {
+          "id": "death-star-ii-einsatzbereit",
+          "name": "Der zweite Todesstern",
+          "cover": {
+            "id": "Dark:658",
+            "name": "•Death Star II",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Dark/large/deathstarii.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-thronsaal",
+          "name": "Duell im Thronsaal",
+          "cover": {
+            "id": "Dark:6151",
+            "name": "Bring Him Before Me / Take Your Father's Place",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Dark/large/bringhimbeforeme.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-flaggschiff",
+          "name": "Pietts imperiale Flotte",
+          "cover": {
+            "id": "Dark:953",
+            "name": "•Flagship Executor",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Dark/large/flagshipexecutor.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-saber-staffel",
+          "name": "Saber-Staffel – Fels Elite",
+          "cover": {
+            "id": "Dark:200",
+            "name": "•Baron Soontir Fel",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Dark/large/baronsoontirfel.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-onyx-staffel",
+          "name": "Onyx-Staffel – Defender",
+          "cover": {
+            "id": "Dark:1840",
+            "name": "•Onyx 1",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Dark/large/onyx1.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-scimitar-staffel",
+          "name": "Scimitar-Staffel – Bombenlast",
+          "cover": {
+            "id": "Dark:2177",
+            "name": "•Scimitar 1",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Dark/large/scimitar1.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-scythe-staffel",
+          "name": "Scythe-Staffel – Jagdpatrouille",
+          "cover": {
+            "id": "Dark:2190",
+            "name": "•Scythe 1",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Dark/large/scythe1.gif"
+          }
+        },
+        {
+          "id": "death-star-ii-blockade",
+          "name": "Imperiale Blockade",
+          "cover": {
+            "id": "Dark:753",
+            "name": "•Dominator",
+            "image": "https://res.starwarsccg.org/cards/DeathStarII-Dark/large/dominator.gif"
+          }
+        }
+      ]
     }
   }
 }

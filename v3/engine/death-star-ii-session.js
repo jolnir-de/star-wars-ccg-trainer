@@ -1,0 +1,21 @@
+'use strict';
+const ds2Enabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=38&&currentGame()?.playFormat===DeathStarIIRules.FORMAT;
+const ds2GameEnabled=()=>!!currentGame()&&(currentGame()?.cardRulesVersion??0)>=38&&currentGame()?.playFormat===DeathStarIIRules.FORMAT;
+const ds2Own=enOwn,ds2Units=enUnits,ds2Owner=enOwner,ds2Entry=enEntry,ds2Live=enLive,ds2Title=DeathStarIIRules.title;
+let ds2Catalog=[],ds2Updating=false;
+const ds2All=enAll,ds2At=enAt,ds2Has=enHas,ds2Effects=enEffects,ds2Same=enSame,ds2OnPlanet=enOnPlanet,ds2Battleground=enBattleground,ds2Control=enControl,ds2Occupy=enOccupy;
+const ds2Find=(name,side,pile)=>seFind(name,side,pile??ds2Catalog);
+const ds2Providers=[],ds2Responses=[],ds2Timing=[],ds2ContinuousProviders=[];
+const ds2Used=(c,key,scope='turn')=>ccUsed(scope==='game'?{...c,instanceId:ds2Owner(c)+':'+c.id}:c,'ds2:'+key,scope);
+const ds2Mark=(c,key,scope='turn')=>ccMark(scope==='game'?{...c,instanceId:ds2Owner(c)+':'+c.id}:c,'ds2:'+key,scope);
+const ds2Option=(c,key,args,label,resolve,extra={})=>({...ccOption(c,'ds2:'+key,args,label,(side,...rest)=>{const window=PremiereGame.responseWindow(state.game),result=resolve(side,...rest);if(result!==false&&window)ccAnswer(side,window);return result;},extra),seValue:extra.seValue??1.5});
+const ds2Choose=(side,c,key,choices,done,extra={})=>ccChoose(side,c,'DS2'+key,choices,done,extra);
+const ds2Search=(side,c,pile,predicate,done=()=>{})=>enSearch(side,c,pile,predicate,done);
+const ds2Record=(c,message,extra={})=>enRecord(c,message,{edition:'9',...extra});
+ccProviders.push(side=>ds2Enabled()?ds2Providers.flatMap(p=>p(side)):[]);
+ccResponseProviders.push((side,w)=>ds2Enabled()?ds2Responses.flatMap(p=>p(side,w)):[]);
+ccTiming.push(event=>ds2Enabled()?ds2Timing.flatMap(p=>p(event)):[]);
+ccContinuousProviders.push(()=>{if(!ds2Enabled()||ds2Updating)return;ds2Updating=true;try{for(const update of ds2ContinuousProviders)update();}finally{ds2Updating=false;}});
+
+const ds2CanceledResponse=PremiereGame.removeCancelledResponse;
+PremiereGame.removeCancelledResponse=function(game,...args){const frame=ds2CanceledResponse(game,...args);if(ds2Enabled()&&frame?.kind?.startsWith('ds2'))frame.finish?.(frame);return frame;};

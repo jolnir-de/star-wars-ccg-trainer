@@ -22,10 +22,10 @@ test('V3 has independent modules, decks, storage keys and a distinct save format
  for(const path of v3SourceAssets){assert.ok(path.startsWith('v3/'));assert.ok((await read(path)).length>0);}
 });
 
-test('All eight V3 catalogs and every V3 deck choice pass the isolated V3 validator',async()=>{
- const names=['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition','endor'],catalogs=[];
+test('All nine V3 catalogs and every V3 deck choice pass the isolated V3 validator',async()=>{
+ const names=['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition','endor','death-star-ii'],catalogs=[];
  for(const [index,name]of names.entries())catalogs.push(data.readCatalog(JSON.parse(await read('v3/data/'+name+'.json')),String(index+1)));
- assert.equal(catalogs.flat().length,1692);
+ assert.equal(catalogs.flat().length,1874);
  const starters=JSON.parse(await read('v3/data/premiere-starter-decks.json')),themes=JSON.parse(await read('v3/data/premiere-themed-decks.json'));
  for(const [index,name]of names.entries()){
   const format=names.slice(0,index+1).join('-'),variants=JSON.parse(await read('v3/data/'+(index<2?'play-format-decks':name+'-decks')+'.json'));
@@ -39,7 +39,7 @@ test('The combined release preserves every stable V2 game file and bounds indepe
  try{
   const release=await buildWeb(output),files=new Map(release.files.map(file=>[file.path,file]));
   for(const file of lock.files)assert.equal(files.get(file.path)?.sha256,file.sha256,'Published V2 file changed: '+file.path);
-  assert.deepEqual(release.variants,{v2:{version:'2.19.3',entry:'v2.html',status:'stable'},v3:{version:'3.0.0-preview.14',entry:'v3.html',status:'preview'}});
+  assert.deepEqual(release.variants,{v2:{version:'2.19.3',entry:'v2.html',status:'stable'},v3:{version:'3.0.0-preview.15',entry:'v3.html',status:'preview'}});
   assert.equal(files.has('v3/v2-baseline.json'),false);assert.equal(files.has('V3_TODO.md'),false);
   const game=await readFile(join(output,'v3.html'),'utf8');assert.equal((game.match(/<script src="v3\/engine\/[^\"]+\.[a-f0-9]{12}\.js"/g)??[]).length,15);
   const startup=new Set([...game.matchAll(/(?:src|href)="((?:v3\/engine|v3\/assets|assets)\/[^"?]+)(?:\?[^\"]*)?"/g)].map(m=>m[1]));
@@ -47,12 +47,15 @@ test('The combined release preserves every stable V2 game file and bounds indepe
   const initial=release.files.filter(f=>f.path==='v3.html'||startup.has(f.path));
   assert.ok(initial.every(f=>!/^engine\/|^data\/|collector-|cloud-city|jabbas-palace|dagobah|hoth|special-edition|endor/.test(f.path)));
   assert.ok(initial.reduce((n,f)=>n+f.gzipBytes,0)<600*1024,'V3 startup keeps the 600 KiB budget');
+  const ds2Bytes=release.files.filter(f=>/^v3\/(engine|data)\/death-star-ii[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
   const enBytes=release.files.filter(f=>/^v3\/(engine|data)\/endor[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
   const seBytes=release.files.filter(f=>/^v3\/(engine|data)\/special-edition[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0),allV3=release.files.filter(f=>f.path.startsWith('v3/')||f.path==='v3.html').reduce((n,f)=>n+f.gzipBytes,0);
-  assert.ok(allV3-seBytes-enBytes<1000*1024,'Existing V3 code/data retains its 1000 KiB budget');
-  assert.ok(allV3-enBytes<1200*1024,'V3 before Endor retains its 1200 KiB budget');
+  assert.ok(allV3-ds2Bytes-seBytes-enBytes<1000*1024,'Existing V3 code/data retains its 1000 KiB budget');
+  assert.ok(allV3-ds2Bytes-enBytes<1200*1024,'V3 before Endor retains its 1200 KiB budget');
   assert.ok(enBytes<200*1024,'Endor remains optional and bounded: 200 KiB');
-  assert.ok(allV3<1400*1024,'V3 including optional Endor: 1400 KiB');
+  assert.ok(ds2Bytes<200*1024,'Death Star II remains optional and bounded: 200 KiB');
+  assert.ok(allV3<1600*1024,'V3 including optional Death Star II: 1600 KiB');
+  assert.ok(allV3-ds2Bytes<1400*1024,'V3 including optional Endor: 1400 KiB');
   for(const edition of ['dagobah','cloud-city','jabbas-palace'])assert.ok(release.files.filter(f=>new RegExp('^v3/(engine|data)/'+edition+'[.-]').test(f.path)).reduce((n,f)=>n+f.gzipBytes,0)<180*1024,edition+' remains lazy and bounded');
   assert.ok(release.files.filter(f=>/^v3\/(engine|data)\/special-edition[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0)<200*1024,'Special Edition remains lazy and bounded: 200 KiB');
   const path=release.files.find(f=>/^v3\/data\/premiere\.[a-f0-9]+\.json$/.test(f.path)).path,data=JSON.parse(await readFile(join(output,path),'utf8'));

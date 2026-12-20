@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "Light:123",
+      "explanationDe": "Aquaris: Kontrollierst du das System mit einem Sternenjäger, erhältst du hier drei zusätzliche Force Generation. Gegnerische Dreadnaught-Kreuzer kosten dann beim Ausspielen drei Force mehr."
+    },
+    {
+      "id": "Light:1153",
+      "explanationDe": "Home One: Docking Bay: Dein Transit von hier ist kostenlos. Solange du besetzt, darf der Gegner nicht hierher ziehen. Für Dark kostet Transit von hier sieben Force, Transit hierher zusätzlich neun Force."
+    },
+    {
+      "id": "Light:1154",
+      "explanationDe": "Home One: War Room: Kontrolliert Light mit einem Rebel, wird Home One fünf Force günstiger ausgespielt und erhält drei Power. Dark drain hier um eins geringer und zieht bei selbst begonnenem Battle eine zusätzliche Battle Destiny."
+    },
+    {
+      "id": "Light:1693",
+      "explanationDe": "Mon Calamari: Mit einem eigenen Star Cruiser besetzt, verhinderst du gegnerische Star Destroyer beim Ausspielen hier. Eigene Star Cruiser kosten hier eine Force weniger. Dark drain bei Kontrolle ohne Star Destroyer um eins geringer."
+    },
+    {
+      "id": "Light:2372",
+      "explanationDe": "Sullust: Für Light kostet eine Schiffsbewegung zwischen Sullust und Death Star II, dessen Orbit-System oder Mon Calamari eine Force weniger. Dark spielt eigene Raumschiffe hier eine Force teurer aus."
+    },
+    {
+      "id": "Dark:658",
+      "explanationDe": "Death Star II wird zunächst im Orbit von Endor ausgelegt. Sein Parsec entspricht der aktuellen Position. Seine Locations sind immun gegen Revolution. Gegnerische Force Drains hier sind um drei erhöht, solange That Thing’s Operational fehlt."
+    },
+    {
+      "id": "Dark:659",
+      "explanationDe": "Capacitors kann erst nach Coolant Shaft ausgelegt werden. Mit That Thing’s Operational darf Dark am Todesstern und dessen Orbit-System eine Battle Destiny hinzufügen. Light zieht beim Verlassen Bewegungs-Destiny plus Manöver; unter zwei geht das Schiff verloren."
+    },
+    {
+      "id": "Dark:660",
+      "explanationDe": "Coolant Shaft setzt Death Star II voraus. Dark darf an Death-Star-II-Locations kein Tallon Roll mit TIEs verwenden; eigene Nicht-Objective-Karten mit Occupation im Namen werden aufgehoben. Light verliert ein fortbewegtes Schiff, falls Bewegungs-Destiny plus Manöver unter eins liegt."
+    },
+    {
+      "id": "Dark:661",
+      "explanationDe": "Death Star II: Docking Bay: Dark spielt TIEs hier eine Force günstiger aus; Transit von hier ist für Dark kostenlos. Light zahlt acht Force für Transit hierher oder von hier, unabhängig vom Text anderer Docking Bays."
+    },
+    {
+      "id": "Dark:662",
+      "explanationDe": "Reactor Core setzt Capacitors voraus. Dark darf That Thing’s Operational aus Reserve ausspielen und mischt anschließend. Ominous Rumors ist ausgesetzt. Beim Angriff auf Death Star II erhält Light eins pro eigenem pilotierten Sternenjäger hier."
+    },
+    {
+      "id": "Dark:663",
+      "explanationDe": "Throne Room: Einmal im Spiel darf Dark Emperor’s Power aus Reserve auf die Hand nehmen und anschließend mischen. Die Site ist immun gegen Revolution."
+    },
+    {
+      "id": "Dark:1004",
+      "explanationDe": "Gall: Solange Dark besetzt, darf Dark einmal pro Battle ein gerade von einem Blaster oder Gewehr getroffenes Ziel sofort verlieren lassen. Permanente Waffen zählen nicht. Gall ist immun gegen Revolution."
+    },
+    {
+      "id": "Dark:1692",
+      "explanationDe": "Mon Calamari: Besetzt Dark mit einem Star Destroyer, sind gegnerische Star Cruiser überall zwei Force teurer und dürfen hier nicht ausgespielt werden. Light drain hier um eins geringer; mit eigenem Star Cruiser besetzt werden gegnerische Star Destroyer hier zwei Force teurer."
+    },
+    {
+      "id": "Dark:2371",
+      "explanationDe": "Sullust: Kontrolliert Dark das System, wenn Haven aufgehoben wird, verliert der Gegner acht Force. Sullust ist immun gegen Revolution."
+    },
+    {
+      "id": "Light:354",
+      "explanationDe": "Capital Support gilt teilweise beidseitig: Piloten sind an Bord von Großkampfschiffen günstiger, mit Admiral um zwei statt eins. Solche Schiffe mit Pilot-Charakter erhalten Immunität unter vier oder zwei zusätzliche Immunität. In deiner Kontrollphase verliert der Gegner Force für verwandte Battleground-Sites unter Kontrolle deiner Generäle."
+    },
+    {
+      "id": "Dark:2766",
+      "explanationDe": "We’re In Attack Position Now gilt mit seinen ersten Sätzen für beide Spieler: Piloten deployen an Bord eines Großkampfschiffs eine Force günstiger, Admiräle zwei Force günstiger. Ein Großkampfschiff mit Pilot-Charakter erhält Immunität unter vier oder zwei zusätzliche Immunität. In deiner Kontrollphase verliert der Gegner eins je verwandter Battleground-Site, die ein eigener General oder Commander kontrolliert und deren System du besetzt."
+    },
+    {
+      "id": "Light:484",
+      "explanationDe": "Combined Fleet Action: An jedem System erhalten Schiffe eines Spielers ohne Kombination aus Jäger und Großkampfschiff minus zwei Power. An Sites verwandter besetzter Systeme zieht der Gegner höchstens eine Battle Destiny. Einmal pro eigener Ausspielphase darfst du ein Combat Vehicle aus Reserve ausspielen und mischen."
+    },
+    {
+      "id": "Dark:204",
+      "explanationDe": "Battle Deployment: Beide Spieler benötigen am System Jäger und Großkampfschiff, um den Power-Abzug von zwei zu vermeiden. An verwandten Sites eigener besetzter Systeme hat der Gegner höchstens eine Battle Destiny. Einmal je eigener Ausspielphase Combat Vehicle aus Reserve ausspielen und mischen."
+    },
+    {
+      "id": "Light:514",
+      "explanationDe": "Concentrate All Fire: Jeder Jäger, der im Battle eine Waffe abfeuert, erhält drei Power für das Battle. Einmal pro Zug darfst du eine eigene Schiffswaffen-Destiny aufheben und neu ziehen. Eigene Charaktere an verwandten Sites erhalten bei vorhandener Immunität zwei zusätzliche Immunität und eins je Waffen-Destiny."
+    },
+    {
+      "id": "Dark:939",
+      "explanationDe": "Fighter Cover: Jäger beider Seiten erhalten nach Waffenfeuer drei Power für das Battle. Einmal pro Zug darfst du eine eigene Schiffswaffen-Destiny neu ziehen. An Sites eigener besetzter Systeme erhalten Charaktere vorhandene Immunität plus zwei und Waffen-Destiny plus eins."
+    },
+    {
+      "id": "Light:1227",
+      "explanationDe": "I’ll Take The Leader: Einzigartige Jäger ohne permanenten Piloten erhalten Immunität unter vier oder vorhandene Immunität plus zwei. Schiffe ohne Pilot-Charakter verlieren zwei Power. Eigene Drains an verwandten Docking Bays sind um eins erhöht; einmal pro Zug darf ein gerade am System verlorener eigener Jäger dorthin verlagert werden."
+    },
+    {
+      "id": "Dark:940",
+      "explanationDe": "Fighters Coming In: Einzigartige Jäger ohne permanenten Piloten erhalten Immunität oder zwei zusätzliche Immunität. Schiffe ohne Pilot-Charakter sind Power minus zwei. Verwandte Docking Bays eigener besetzter Systeme geben Drain plus eins; einmal pro Zug kann ein gerade verlorener eigener Jäger dorthin gerettet werden."
+    },
+    {
+      "id": "Light:2407",
+      "explanationDe": "Taking Them With Us: Bewaffnete Großkampfschiffe beider Spieler dürfen eine Battle Destiny ziehen, falls sonst keine möglich wäre. Einmal je Battle senkst du einen gegnerischen Großkampfschiff-Verteidigungswert um vier. An verwandten Sites sind eigene Nichtpiloten-Warriors deploy minus eins, Verteidigung plus zwei und Forfeit plus eins."
+    },
+    {
+      "id": "Dark:1319",
+      "explanationDe": "Intensify The Forward Batteries: Bewaffnete Großkampfschiffe ermöglichen eine sonst nicht zulässige Battle Destiny. Einmal pro Battle darfst du einen gegnerischen Großkampfschiff-Verteidigungswert um vier senken. Verwandte Sites eigener besetzter Systeme verbessern eigene Nichtpiloten-Warriors bei Ausspielkosten, Verteidigung und Forfeit."
+    },
+    {
+      "id": "Light:5972",
+      "explanationDe": "There Is Good In Him beginnt mit Luke aus Death Star II und seinem Lichtschwert an Chief Chirpa’s Hut, Landing Platform und I Feel The Conflict. Imperiale können Luke gefangen nehmen und das Objective drehen. I Can Save Him bedroht Dark mit Force-Verlust, wenn Vader Luke nicht eskortiert. Bei gemeinsamer Anwesenheit darfst du einmal pro eigenem Zug Vaders Übertritt mit Destiny über vierzehn versuchen."
+    },
+    {
+      "id": "Dark:6151",
+      "explanationDe": "Bring Him Before Me startet Throne Room, Insignificant Rebellion und Your Destiny. Der Imperator und gegnerischer Luke können aus Reserve günstiger ausgespielt werden. Vader nimmt Luke bei gemeinsamer Anwesenheit gefangen. Auf der Rückseite verlierst du am eigenen Zugende eine Force; das Thronsaal-Duell kann Luke mit Übertritts-Destiny über zwölf auf deine Seite bringen."
+    },
+    {
+      "id": "Dark:2510",
+      "explanationDe": "That Thing’s Operational liegt auf Reactor Core und gibt Death Star II Hyperspeed drei. Im besetzten Nicht-Endor-Orbit verliert der Gegner einmal je eigener Kontrollphase zwei Force plus eins je besetzter verwandter Battleground-Site. Gegnerische pilotierte Jäger im Reaktorkern können mit Destiny, Pilot und Waffenbonus über acht den Todesstern zerstören. Vorher dürfen Jäger entkommen; Dark verliert doppelte reguläre Force."
+    },
+    {
+      "id": "Light:2883",
+      "explanationDe": "You Must Confront Vader ist Jedi-Test 6. Spiele ihn auf den Tisch; Ziel ist Luke oder Leia als Schüler nach Test 5, ohne Mentor- oder Dagobah-Zwang. Einmal je eigener Bewegungsphase darf das Ziel mit Vader ein Duell aus je einer Destiny plus Ability austragen, auch als nicht eingefrorener Gefangener. Bis zum Abschluss werden selbst begonnene Battles an Vaders Site nach Zahlung aufgehoben; zu Beginn deines Zuges verliert der Gegner zwei Force, falls Vader keine Battleground-Site besetzt. Ein Sieg erhöht die Ability auf mindestens sechs: Das Ziel ist Jedi und immun gegen Attrition unter fünf; du erhältst in jedem Battle eine zusätzliche Battle Destiny. Auf Dagobah darf Save You It Can zusätzlich in der Ausspielphase verwendet werden."
+    },
+    {
+      "id": "Dark:2379",
+      "explanationDe": "Superlaser Mark II wird kostenlos auf Death Star II ausgelegt. Nur mit That Thing’s Operational darf er im Battle ein Großkampfschiff am Todesstern-System oder dessen Orbit-System kostenlos beschießen. Drei Destiny werden mit dem Verteidigungswert verglichen; nur ein höherer Gesamtwert trifft."
+    }
+  ]
+}

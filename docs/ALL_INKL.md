@@ -174,3 +174,7 @@ Nur sechs Dateien wurden übertragen. Alle 209 Manifest-Dateien stimmen auf dem 
 Am 20.12.2026 wurde **V3.0.0-preview.13**, Release **5880da44cf7dd325**, aus Implementierungscommit 6ad1a33 veröffentlicht. [Entwurfs-PR #117](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/117) vergrößert die Schlüsselkarten vor den kleineren Kartenrückseiten und ergänzt „Spiel starten“ direkt am ausgewählten Deck, einschließlich eigener Decks. Die bestehenden Startkarten- und Speicherbestätigungen bleiben erhalten.
 
 Alle elf Katalog-/Deck-/Vorbereitungsprüfungen, **1.274 Node-Tests und 20 Browserprüfungen** sind in Push- und PR-CI bestanden; die neuen Funktionen wurden zusätzlich auf der öffentlichen Domain mit vorhandenen Kartenscans geprüft. Nur fünf Dateien wurden übertragen. Alle 210 Manifest-Dateien stimmen auf dem Server überein; 209 zusätzlich über HTTPS. V2.19.3 und seine 84 veröffentlichten Spieldateien bleiben unverändert, alte Hash-Dateien bleiben erhalten. Genau 16 öffentliche Premiere-Drucktexte und keine privaten Prüfdateien. [Sicherung und Prüfbericht](V3_DECK_SELECTION.md#prüfung-und-veröffentlichung).
+
+## Endor in V3 veröffentlicht
+
+Am 20.12.2026 wurde V3.0.0-preview.14 mit Endor, 180 neuen Karten und je acht Themendecks veröffentlicht. Release 113387f0c6ad3f8d: 1.355 Node-Tests, 21 Browserprüfungen und 64 vollständige Testpartien bestanden; 213 Serverdateien und 212 öffentliche Dateien geprüft. V2.19.3 bleibt bytegleich erhalten. [Umfang und Abnahme](ENDOR_V3.md) · [Prüfprotokoll](endor-public-release.json).

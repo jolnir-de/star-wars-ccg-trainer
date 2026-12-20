@@ -31,7 +31,11 @@ Genau 16 Premiere-Drucktexte sind öffentlich; die übrigen **308 privaten Druck
 
 ## Prüfstand
 
-Die Veröffentlichung ist erst nach vollständiger Gesamtprüfung freigegeben. Der laufende Arbeitsstand und die Abnahme werden hier vor Abschluss ergänzt.
+Die Veröffentlichung ist erst nach vollständiger Gesamtprüfung freigegeben. Implementierung: `4c296e7`, saubere Test-Checkouts: `2e0468a`, Sparse-Location-Korrektur: `ae881fc`. [Draft-PR #118](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/118) richtet sich gegen den bisherigen Entwicklungsbranch `codex/v3-deck-selection-cards`.
+
+Bestanden sind elf Katalogprüfungen, 92 lokale fokussierte Tests einschließlich Deckeditor und V2-Isolation, zwei zusätzliche Drain-Schutzprüfungen sowie die Sparse-Board-Prüfung aller 180 Karten in sechs Phasen. Die [48 bisherigen Deck-Partien](v3-deck-matches.json), [acht SE-Partien](special-edition-matches.json) und [acht Endor-Partien](endor-matches.json) enden regulär mit jeweils 120 eindeutigen Karten. Die Endor-Partien umfassen alle 16 Decks, wechselnde Spielerseiten und drei Bot-Stile (283–595 Aktionen). Die Berichte sind an die tatsächlich getesteten Quellen gebunden.
+
+**Abnahme am 20. Dezember 2026:** [1.355/1.355 Node-Tests und 21/21 Browserprüfungen bestanden](https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/50631500201). Die lokal parallel gestarteten Gesamtläufe wurden nach dem frischen vollständigen CI-Erfolg geordnet beendet; ihre Teilergebnisse werden nicht als lokaler Gesamt-Pass ausgegeben. Die abschließende öffentliche Browserprüfung bestand zusätzlich in 26,2 Sekunden.
 
 - `node scripts/check-endor.mjs`: 180 öffentliche Karten, 180 Implementierungsfreigaben, deutsche Erklärungen, 16 Decks, jeweils 60 Karten, alle Endor-Karten über Decks erreichbar.
 - Gezielte Engine-Tests prüfen Regeln, Kosten, Quellen, echte Aktionsfolgen, Reserve-Karten, Abbrüche und ältere Formate.
@@ -39,3 +43,13 @@ Die Veröffentlichung ist erst nach vollständiger Gesamtprüfung freigegeben. D
 - V2-Quell- und Veröffentlichungsdateien werden gegen die unveränderte Baseline geprüft.
 
 Tests decken konkrete Abläufe und Kombinationen ab; sie sind kein vollständiger Beweis für jede mögliche Kartenkombination.
+
+## Veröffentlichung
+
+V3.0.0-preview.14, Release **113387f0c6ad3f8d**, ist auf [www.starwarsccg.de/v3.html](https://www.starwarsccg.de/v3.html) veröffentlicht. Das gebaute Paket hat dieselbe Releasekennung wie der erfolgreiche CI-Build. 16 geänderte Dateien einschließlich Manifest wurden übertragen, vorhandene Hash-Dateien bleiben für offene Partien erhalten. Alle 213 Manifest-Dateien sind auf dem Server identisch, 212 öffentlich abrufbare Dateien auch über HTTPS. Die .htaccess bleibt geschützt.
+
+Die öffentliche Abnahme bestätigt 13 HTML-Seiten, drei HTTPS-/www-Weiterleitungen, gzip, unveränderliche Asset-Caches und gesperrte private/Git-Pfade. Ein isolierter Browser startete Objective-Partien für Light und Dark, prüfte je acht Decks sowie die Objective-Seiten und setzte beide Partien nach Reload fort. Der V2-Spielstand blieb im Testkontext unverändert. V2.19.3 und seine 84 veröffentlichten Spieldateien sind bytegleich erhalten.
+
+Endor lädt zusätzlich rund 95 KiB gzip bei Bedarf (Katalog, Decks und ein Regel-Bundle); dies ist eine Dateigröße, keine gemessene Netzwerk-Ladezeit. Eine Datenbank wird weiterhin nicht benötigt.
+
+Vorheriger Stand 5880da44cf7dd325 wurde außerhalb des Webverzeichnisses gesichert (Dateirechte 600). [Abnahmeprotokoll mit Backup, Prüfsummen und Testzuordnung](endor-public-release.json). Keine offenen Abnahmefehler bekannt; kein direkter main-Push, Force-Push oder automatischer Merge.

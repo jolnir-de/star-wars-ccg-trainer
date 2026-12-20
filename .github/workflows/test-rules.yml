@@ -15,26 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # One-time refresh: runs the actual historical and Endor matches after
-      # the shared version/format boundary changed. Removed once reports land.
-      - name: Refresh Endor integration evidence
-        if: github.event_name == 'push' && github.ref == 'refs/heads/codex/v3-endor-expansion'
-        run: |
-          node scripts/v3-deck-audit.mjs --check || node scripts/v3-deck-audit.mjs
-          node scripts/v3-deck-matches.mjs --check || node scripts/v3-deck-matches.mjs
-          node scripts/special-edition-matches.mjs --check || node scripts/special-edition-matches.mjs
-          node scripts/endor-matches.mjs --check || node scripts/endor-matches.mjs
-      - name: Keep source-bound integration evidence
-        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/codex/v3-endor-expansion'
-        uses: actions/upload-artifact@v4
-        with:
-          name: endor-integration-evidence
-          path: |
-            docs/v3-deck-audit.json
-            docs/v3-deck-matches.json
-            docs/special-edition-matches.json
-            docs/endor-matches.json
-          retention-days: 7
       - name: Validate cards and starter decks
         run: |
           node scripts/import_premiere.mjs --check

@@ -15,6 +15,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Refresh actual regression evidence for Enhanced integration
+        if: github.event_name == 'push'
+        run: |
+          node scripts/v3-deck-audit.mjs
+          node scripts/v3-deck-matches.mjs
+          node scripts/special-edition-matches.mjs
+          node scripts/endor-matches.mjs
+          node scripts/death-star-ii-matches.mjs
+          node scripts/enhanced-matches.mjs
+      - name: Keep refreshed regression evidence
+        if: always() && github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: enhanced-rule-evidence
+          path: |
+            docs/v3-deck-audit.json
+            docs/v3-deck-matches.json
+            docs/special-edition-matches.json
+            docs/endor-matches.json
+            docs/death-star-ii-matches.json
+            docs/enhanced-matches.json
+            dist/*match-progress.json
+          retention-days: 7
       - name: Validate cards and starter decks
         run: |
           node scripts/import_premiere.mjs --check

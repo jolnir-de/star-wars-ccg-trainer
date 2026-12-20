@@ -1,6 +1,9 @@
 'use strict';
 const enhGameEnabled=()=>!!currentGame()&&(currentGame()?.cardRulesVersion??0)>=EnhancedRules.VERSION&&currentGame()?.playFormat===EnhancedRules.FORMAT;
 const enhEnabled=()=>!!state&&enhGameEnabled();
+// Combined character types are enabled only by this opt-in rule version.
+const enhSubtypeBase=PremiereUnits.hasSubtype;
+PremiereUnits.hasSubtype=(card,type)=>enhGameEnabled()?String(card?.subType??'').split('/').map(s=>s.trim()).includes(type):enhSubtypeBase(card,type);
 let enhCatalog=[],enhUpdating=false;
 const enhOwn=seOwn,enhUnits=enUnits,enhOwner=enOwner,enhEntry=enEntry,enhLive=enLive,enhTitle=EnhancedRules.title;
 const enhAll=enAll,enhAt=enAt,enhHas=enHas,enhEffects=enEffects,enhSame=enSame,enhOnPlanet=enOnPlanet,enhBattleground=enBattleground,enhControl=enControl,enhOccupy=enOccupy;

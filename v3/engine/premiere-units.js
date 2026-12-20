@@ -1,6 +1,7 @@
 const PremiereUnits = (() => {
   const trace=typeof V3CombatTrace==='undefined'?require('./combat-explanation.js'):V3CombatTrace;
-  const hasSubtype=(card,type)=>String(card?.subType??'').split('/').map(s=>s.trim()).includes(type);
+  // Older saved rule versions retain their exact subtype semantics.
+  const hasSubtype=(card,type)=>card?.subType===type;
   const capital = card => card?.type === 'Starship' && /^Capital\b/i.test(card.subType ?? '');
   const fighter = card => card?.type === 'Starship' && /^Starfighter\b/i.test(card.subType ?? '');
   const combat = card => card?.type === 'Vehicle' && /^Combat\b/.test(card.subType ?? '');

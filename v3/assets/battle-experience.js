@@ -1,6 +1,6 @@
 let weaponView=null,battleReviewReadOnly=null,v3AnimationSeen={};
-function v3BattleRefCard(ref){return ref?.id?combatSource(ref.id):null;}
-function v3BattlePicture(ref,classes=''){const card=v3BattleRefCard(ref),url=card?.images?.print??card?.image;return url?'<img class="'+escapeHTML(classes)+'" src="'+escapeHTML(url)+'" alt="'+escapeHTML(ref.name??'Karte')+'" loading="lazy">':'';}
+function v3BattleRefCard(ref){return ref?.id?(typeof findCatalogCard==='function'?findCatalogCard(ref.id):combatSource(ref.id)):null;}
+function v3BattlePicture(ref,classes=''){const card=v3BattleRefCard(ref),url=card?.images?.print??card?.image;return url?'<img class="'+escapeHTML(classes)+'" src="'+escapeHTML(url)+'" alt="'+escapeHTML(ref.name??'Karte')+'" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="v3-scan-unavailable" hidden>Bild vorübergehend nicht verfügbar · Karte anklicken</span>':'<span class="v3-scan-unavailable">Kein Kartenscan verfügbar</span>';}
 function v3BattleCard(side,card,hits,x){const hit=hits.has(card),ref=V3Battle.ref(card);return '<figure class="battle-card v3-fighter'+(hit?' is-hit':'')+'"><button type="button" class="v3-fighter-scan" onclick="openCardById(\''+escapeHTML(ref.id)+'\')" aria-label="'+escapeHTML(card.name)+' ansehen">'+v3BattlePicture(ref)+'</button><figcaption>'+escapeHTML(card.name)+(hit?'<span class="v3-hit-badge">GETROFFEN · Pflicht-Forfeit '+escapeHTML(battleForfeitValue(card,side)??'?')+'</span>':'')+'</figcaption></figure>';}
 function v3BattleIntro(stage,choiceSide,response){const text={initiation:'Kampf wird eröffnet: Reacts und Antworten klären.',weapons:'Waffen wählen, aufgedeckte Destiny prüfen und Treffer erkennen.',power:'Battle Destiny und weitere Ziehungen bestimmen Power und Attrition.',damage:'Treffer, Attrition und Battle Damage werden jetzt getrennt abgewickelt.'};return '<div class="v3-battle-briefing"><span class="v3-battle-kicker">'+(choiceSide===playerSide()?'DEINE ENTSCHEIDUNG':choiceSide?'GEGNER AM ZUG':'KAMPFABLAUF')+'</span><p>'+escapeHTML(text[stage]??'Kampfentscheidung')+'</p>'+(response?'<small>Ein Antwortfenster ist offen. Passen verzichtet nur auf diese Antwort.</small>':'')+'</div>';}
 function v3WeaponTrigger(action,label='Angriff erklären'){if(!action)return '';const {kind,side,args,gameId,revision}=action;return '<button type="button" class="v3-explain-weapon" aria-haspopup="dialog" onclick="openWeaponCalculation('+escapeHTML(JSON.stringify({kind,side,args,gameId,revision}))+')">'+escapeHTML(label)+'</button>';}
@@ -38,3 +38,51 @@ function v3ProtectionMarkup(r,side){const entries=r.protection?.[side];if(!entri
 function v3ForfeitTrigger(action){if(!['battleForfeit','talzForfeit','battleHandForfeit'].includes(action.kind))return '';const {kind,side,args,gameId,revision}=action;return '<button type="button" onclick="openForfeitCalculation('+escapeHTML(JSON.stringify({kind,side,args,gameId,revision}))+')">Forfeit erklären</button>';}
 function openForfeitCalculation(action){weaponView={forfeitAction:action};renderWeaponCalculation();el('weaponCalculationDialog').showModal();}
 function v3ForfeitSnapshotMarkup(r,side){const entries=r.forfeits?.[side];return entries?.length?'<details><summary>Forfeit-Werte bei Beginn der Schadensregulierung</summary>'+entries.map(e=>'<h4>'+combatCardMarkup(e.card)+' · '+combatNumber(e.value)+'</h4>'+v3EquationRows(e.rows)).join('')+'</details>':'';}
+
+// Read-only guidance over offered actions. Never inspect a hidden pile's top card.
+function v3DamageGuide(available,side=playerSide()){
+ const x=battleSession,debt=x?.damage?.debt[side];
+ if(!debt||x.damage.priority!==side)return null;
+ const kinds=['battleForfeit','talzForfeit','battleHandForfeit','battleForceLoss','passDamage','damageRelief','reduceForceLoss'];
+ const actions=available.filter(a=>a.side===side&&kinds.includes(a.kind));
+ if(!actions.length)return null;
+ const advice=v3AdviceModel(available),recommendation=advice.recommendation;
+ let recommended=recommendation&&available[recommendation.index];
+ const projected=plannedBotPosition(available,side,'balanced',{advisor:true}).actions;
+ const forfeits=actions.filter(a=>['battleForfeit','talzForfeit','battleHandForfeit'].includes(a.kind));
+ const best=items=>items.slice().sort((a,b)=>(advice.ranked.find(r=>r.index===available.indexOf(b))?.score??-Infinity)-(advice.ranked.find(r=>r.index===available.indexOf(a))?.score??-Infinity))[0];
+ const mandatory=forfeits.filter(a=>a.hit||a.charged);
+ const attrition=forfeits.filter(a=>debt.attrition>0&&!debt.immunity.includes(a.card));
+ const efficient=forfeits.filter(a=>{const p=projected[available.indexOf(a)];return a.kind==='battleForfeit'&&p&&Math.min(Math.max(0,debt.damage-(debt.forceOnly??0)),a.value)>=Math.max(2,p.unitPower+p.unitAbility+p.collateral*2);});
+ if(mandatory.length)recommended=best(mandatory);
+ else if(attrition.length&&!['damageRelief','reduceForceLoss'].includes(recommended?.kind))recommended=best(attrition);
+ else if(efficient.length&&!['damageRelief','reduceForceLoss'].includes(recommended?.kind))recommended=best(efficient);
+ const rows=actions.map(action=>{
+  const forfeiting=['battleForfeit','talzForfeit','battleHandForfeit'].includes(action.kind),force=action.kind==='battleForceLoss',pile=force?action.args[0]:null;
+  const value=forfeiting?action.value:force?1:null;
+  const regular=forfeiting||force;
+  const after=regular?{damage:forfeiting?Math.max(debt.forceOnly??0,debt.damage-value):Math.max(0,debt.damage-1),attrition:forfeiting?Math.max(0,debt.attrition-value):debt.attrition}:null;
+  const label=forfeiting?(action.kind==='battleHandForfeit'?'Hand-Forfeit · ':action.kind==='talzForfeit'?'Stellvertretender Forfeit · ':'Forfeit · ')+action.card.name+' ('+value+')':force?'Force verlieren · '+(action.card?.name??v3PileNames[pile]??pile):action.label??(action.kind==='passDamage'?'Schadensschritt abschließen':'Kartenwirkung einsetzen');
+  let reason='';
+  if(forfeiting){
+   reason=action.hit?'Pflichtverlust wegen Treffer. Sein wirksamer Forfeit kann gleichzeitig Battle Damage und Attrition decken.':action.charged?'Pflichtverlust durch Trooper Charge. Den Forfeit gleichzeitig auf beide Forderungen anrechnen.':debt.attrition>0&&!debt.immunity.includes(action.card)?'Deckt notwendige Attrition und gleichzeitig Battle Damage; spare dadurch einzelne Force-Verluste.':'Erhält Life Force, kostet aber diese Einheit und ihre weitere Power, Ability und Presence.';
+   if(action.kind==='talzForfeit')reason+=' Statt '+action.target.name+' wird diese Karte forfeitet.';
+   if(action.kind==='battleHandForfeit')reason+=' Nur die angebotene Kartenfähigkeit erlaubt hier den Forfeit-Wert aus der Hand; normales Verlieren einer Handkarte zählt nur 1.';
+   if(action.kind==='battleForfeit'&&((action.card.occupants?.length??0)+(action.card.weapons?.length??0)+(action.card.attachments?.length??0)))reason+=' Besatzung und angelegte Karten können mitbetroffen sein; beachte anschließende Regelentscheidungen.';
+  }else if(force){
+   const prevented=!debt.forceOnly&&forceLossAfterDoomed(side,1)===0;
+   reason=prevented?'Ein aktiver Karteneffekt verhindert den Kartenverlust; 1 Battle Damage wird trotzdem beglichen.':pile==='hand'?'Du gibst genau diese Handkarte auf und deckst 1 Battle Damage. Deine Life Force bleibt erhalten.':pile==='force'?'Die oberste verdeckte Karte der Force Pile geht verloren: 1 Battle Damage gedeckt, 1 verfügbare Force weniger für spätere Aktionen.':pile==='used'?'Die oberste verdeckte Karte der Used Pile geht verloren: 1 Battle Damage gedeckt. Sie kehrt später nicht ins Reserve Deck zurück.':'Die oberste verdeckte Karte des Reserve Decks geht verloren: 1 Battle Damage gedeckt. Der Vorrat für künftige Aktivierung und Destiny sinkt.';
+   reason+=' Damit ersetzt du weder Attrition noch einen Pflicht-Forfeit.';
+  }else if(action.kind==='passDamage')reason='Für diesen Schritt bestehen keine weiteren erfüllbaren Pflichtverluste. Passen bestätigt den Schritt; es überspringt keine Schulden.';
+  else reason='Kartenwirkung statt normaler Zahlung. Prüfe den angebotenen Kartentext, Kosten und mögliche Antworten.';
+  return {action,label,after,reason,recommended:action===recommended,forfeiting,pile};
+ });
+ return {debt,rows,recommended:rows.find(row=>row.recommended)??null,life:lifeForceRemaining(side)};
+}
+function v3DamageGuideMarkup(available){
+ const guide=v3DamageGuide(available);if(!guide)return '';
+ const {debt,rows,recommended}=guide;
+ const row=r=>'<article class="v3-damage-option"'+(r.recommended?' data-damage-recommended="true"':'')+'><h4>'+(r.recommended?'★ Empfehlung · ':'')+escapeHTML(r.label)+'</h4>'+(r.after?'<p class="v3-damage-projection">Reguläre Anrechnung: Battle Damage '+debt.damage+' → <b>'+r.after.damage+'</b> · Attrition '+debt.attrition+' → <b>'+r.after.attrition+'</b></p>':'')+'<p>'+escapeHTML(r.reason)+'</p><div>'+ruleButton(r.action,(r.recommended?'★ ':'')+r.label)+v3ForfeitTrigger(r.action)+'</div></article>';
+ const forfeits=rows.filter(r=>r.forfeiting),piles=rows.filter(r=>r.pile&&r.pile!=='hand'&&r.pile!=='sabacc'),hand=rows.filter(r=>!r.forfeiting&&['hand','sabacc'].includes(r.pile)),other=rows.filter(r=>!r.forfeiting&&!r.pile);
+ return '<section class="v3-damage-guide" aria-label="Hilfe zur Schadensregulierung"><h3>Verluste bewusst bezahlen</h3><p><b>'+debt.damage+' Battle Damage · '+debt.attrition+' Attrition offen</b> · Deine Life Force: '+guide.life+'</p><p>Beginne mit Pflichtverlusten durch Treffer oder Kartentexte. Forfeit wird gleichzeitig auf beide Forderungen angerechnet. Bezahle danach nötige Attrition mit Einheiten; den restlichen Battle Damage kannst du durch weitere Forfeits oder einzelne Karten aus Hand / Life Force begleichen.</p>'+(debt.forceOnly?'<p><b>'+debt.forceOnly+' Battle Damage muss durch Force-Verlust beglichen werden und kann nicht durch Forfeit sinken.</b></p>':'')+(recommended?'<p class="v3-damage-recommendation"><b>★ Vorschlag: '+escapeHTML(recommended.label)+'</b><br>'+escapeHTML(recommended.reason)+'</p>':'<p>Für die offenen Sonderaktionen gibt es keine eindeutige Empfehlung.</p>')+'<p class="hint">Die Empfehlung nutzt deine bekannten Karten und öffentliche Kampfwerte. Verdeckte Stapel werden nicht vorausgelesen. Die reguläre Anrechnung unten ist eine Orientierung; Karteneffekte und Antworten können sie ändern. Jede Zahlung bestätigst du selbst.</p>'+(forfeits.length?'<h4>Einheiten / angebotene Forfeits</h4><div class="v3-damage-options">'+forfeits.map(row).join('')+'</div>':'')+(piles.length?'<h4>Einzelne Force aus einem Stapel verlieren</h4><div class="v3-damage-options">'+piles.map(row).join('')+'</div>':'')+(hand.length?'<details class="v3-damage-hand"'+(hand.some(r=>r.recommended)?' open':'')+'><summary>Stattdessen eine konkrete Handkarte verlieren ('+hand.length+')</summary><div class="v3-damage-options">'+hand.map(row).join('')+'</div></details>':'')+other.map(row).join('')+'</section>';
+}

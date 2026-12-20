@@ -2,6 +2,9 @@
 const V3CompactActions=(()=>{
  const $=id=>document.getElementById(id),sig=V3CompactModel.signature;
  let game=null,epoch=0,choice={},context='',pinned=null,details=false,full=false,feedback='',tone='',queue=null,group=null,renderKey='',installed=false;
+ const collapseKey='swccg.v3.matchHelperCollapsed';
+ let collapsed=false;try{collapsed=localStorage.getItem(collapseKey)==='true';}catch{}
+ function setCollapsed(value){collapsed=!!value;try{localStorage.setItem(collapseKey,String(collapsed));}catch{}renderKey='';draw();}
  const phaseKinds=new Set(['activate','drain','draw','advance','retrieve','searchReserve','unitReserveSearch']);
  const names={activate:'Force aktivieren',drain:'Force Drain',draw:'Karte nachziehen',advance:'Phase / Zug abschließen',deploy:'Ausspielen',deployWithPilot:'Mit Pilot ausspielen',move:'Bewegen',transport:'Besatzung / Transport',equip:'Ausrüsten',battle:'Kampfvorschau'};
  const ready=()=>typeof document.querySelectorAll==='function'&&!!document.body;
@@ -58,7 +61,7 @@ const V3CompactActions=(()=>{
    if(!visible()||event.defaultPrevented||event.repeat||document.querySelector('dialog[open]'))return;
    const node=event.target;if(node?.isContentEditable||node?.matches?.('input,textarea'))return;
    if(event.altKey&&!event.ctrlKey&&!event.metaKey){
-    const key=event.key.toLowerCase();if(key==='a'){event.preventDefault();$('quickKind')?.focus();}else if(key==='t'){event.preventDefault();prepareAdvice();}else if(key==='m'){event.preventDefault();openGroup();}
+    const key=event.key.toLowerCase();if(key==='a'){event.preventDefault();setCollapsed(false);$('quickKind')?.focus();}else if(key==='t'){event.preventDefault();prepareAdvice();}else if(key==='m'){event.preventDefault();openGroup();}
    }else if(event.ctrlKey&&event.key==='Enter'&&node?.closest?.('#quickActionDock')){event.preventDefault();$('quickConfirm')?.click();}
    else if(event.key==='Escape'&&!node?.matches?.('select')){event.preventDefault();clearCardSelection();choice={};pinned=null;draw();}
   });
@@ -68,23 +71,25 @@ const V3CompactActions=(()=>{
  function draw(offers){
   if(!ready())return;sync();if(!visible())return;init();
   const available=offers??legalActions(state,playerSide()),m=model(available),advice=v3AdviceModel(available),tip=advice.recommendation;
-  $('phaseAdvisor').hidden=!details||!!state.cloudCitySabacc;
+  $('phaseAdvisor').hidden=collapsed||!details||!!state.cloudCitySabacc;
+  $('quickActionDock').dataset.collapsed=String(collapsed);
   const legacy=$('playmatSelection');legacy.dataset.compact=String(!full&&!legacy.closest('dialog')&&!blocked()&&!state.pendingCardView);
   const own=PremiereGame.zones(state,playerSide()),groupSlots=[...new Set(available.filter(a=>a.kind==='move').map(a=>a.from))].filter(slot=>new Set(groupMoveOptions(slot,available).map(a=>a.card)).size>=2);
-  const key=JSON.stringify([epoch,currentGame().revision,state.phase,m.selectedCard?.card.instanceId,m.kind,m.target,m.item?.key,details,full,feedback,queue?.state,queue?.remaining.length,blocked(),queue?.reason]);
+  const key=JSON.stringify([epoch,currentGame().revision,state.phase,m.selectedCard?.card.instanceId,m.kind,m.target,m.item?.key,collapsed,details,full,feedback,queue?.state,queue?.remaining.length,blocked(),queue?.reason]);
   if(key!==renderKey){
    renderKey=key;const item=m.item,a=item?.offer,version=currentGame().revision,id=currentGame().id;
    const prompt=blocked(),isComplex=!!a?.choices,tipOffer=tip&&available[tip.index],tipName=tipOffer?(tipOffer.card?.name??tipOffer.ship?.name??names[tipOffer.kind]??playmatActionLabel(tipOffer)):'';
    const explanation=prompt?'Offene Regelentscheidung: im zugehörigen Fenster fortsetzen.':state.activeSide!==playerSide()?'Gegner am Zug. Du siehst nur aktuell legale eigene Aktionen.':item?'Auswahl prüfen und ausdrücklich bestätigen.':m.ambiguous?'Mehrere Ausführungen sind möglich. Bitte eine Variante wählen.':m.records.length?'Aktion und Ziel auswählen. Es wird noch nichts bezahlt.':'Wähle eine Hand- oder Tischkarte, um ihre legalen Aktionen zu sehen.';
-   $('quickActionDock').innerHTML='<div class="quick-top"><div class="quick-copy"><strong>'+(state.activeSide===playerSide()?'Dein Zug':'Gegner am Zug')+' · '+escapeHTML(german[state.phase])+' · '+own.force.length+' Force</strong><span>'+escapeHTML(m.selectedCard?.card.name??'Hand- oder Tischkarte wählen')+'</span></div><div class="quick-buttons"><button id="quickAdvice" type="button" aria-expanded="'+details+'">Beratung '+(details?'ausblenden':'anzeigen')+'</button><button id="quickTip" type="button"'+(!tipOffer||prompt?' disabled':'')+'>★ Tipp vorbereiten</button><button id="quickDetails" type="button"'+(!m.selectedCard&&!prompt?' disabled':'')+'>Alle Aktionen</button></div></div>'
-    +'<div class="quick-fields"><label>Aktion<select id="quickKind"'+(!m.kinds.length?' disabled':'')+'>'+optionMarkup(m.kinds,m.kind,'Aktion wählen')+'</select></label>'
+   $('quickActionDock').innerHTML='<div class="quick-top"><div class="quick-copy"><strong>Partiehelfer · '+(state.activeSide===playerSide()?'Dein Zug':'Gegner am Zug')+' · '+escapeHTML(german[state.phase])+' · '+own.force.length+' Force</strong><span>'+escapeHTML(m.selectedCard?.card.name??'Hand- oder Tischkarte wählen')+'</span></div><button id="quickToggle" type="button" aria-expanded="'+!collapsed+'" aria-controls="quickDockBody">Partiehelfer '+(collapsed?'ausklappen':'einklappen')+'</button><div class="quick-buttons"'+(collapsed?' hidden':'')+'><button id="quickAdvice" type="button" aria-expanded="'+details+'">Beratung '+(details?'ausblenden':'anzeigen')+'</button><button id="quickTip" type="button"'+(!tipOffer||prompt?' disabled':'')+'>★ Tipp vorbereiten</button><button id="quickDetails" type="button"'+(!m.selectedCard&&!prompt?' disabled':'')+'>Alle Aktionen</button></div></div>'
+    +'<div id="quickDockBody"'+(collapsed?' hidden':'')+'><div class="quick-fields"><label>Aktion<select id="quickKind"'+(!m.kinds.length?' disabled':'')+'>'+optionMarkup(m.kinds,m.kind,'Aktion wählen')+'</select></label>'
     +'<label>Ziel<select id="quickTarget"'+(!m.targets.length?' disabled':'')+'>'+optionMarkup(m.targets,m.target,'Ziel wählen')+'</select></label>'
     +'<label class="quick-variant"'+(m.variants.length<=1?' hidden':'')+'>Ausführung<select id="quickVariant"'+(!m.variants.length?' disabled':'')+'>'+optionMarkup(m.variants.map((r,i)=>({key:r.key,label:r.label+' · '+r.cost+(m.variants.filter(v=>v.label===r.label&&v.cost===r.cost).length>1?' · Karte / Variante '+(i+1):'')})),m.item?.key??'','Variante wählen')+'</select></label>'
     +'<button id="quickConfirm" type="button" class="quick-main"'+(!a&&!prompt?' disabled':'')+'>'+(prompt?'Entscheidung öffnen':isComplex?'Ziele im Formular festlegen':a?.kind==='battle'?'Kampfvorschau':a?(a.kind==='advance'?(state.phase===5?'Zug beenden':'Phase wechseln'):a.kind==='draw'?'Karte ziehen':a.kind==='move'?'Bewegen':a.kind==='activate'?'Force aktivieren':'Ausführen')+' · '+escapeHTML(item.cost):'Ausführen')+'</button></div>'
     +'<div class="quick-summary"><p class="quick-reason">'+escapeHTML(item&&item.target!=='none'?'Ziel: '+item.targetLabel+'.':explanation)+(tip?' Tipp: '+escapeHTML(tipName)+'.':'')+'</p><div class="quick-shortcuts">'+(a?costTrigger(a):'')+['activate','drain','draw','advance'].filter(kind=>available.some(a=>a.kind===kind)&&!prompt).map(kind=>'<button type="button" data-quick-kind="'+kind+'">'+escapeHTML(names[kind])+'</button>').join('')+(groupSlots.length?'<button id="quickGroup" type="button">Mehrere bewegen</button>':'')+'<button id="quickClear" type="button">Auswahl aufheben</button></div></div>'
     +(queue?'<div class="quick-queue" role="status">'+(queue.done+Number(!!queue.inFlight))+' / '+queue.total+' begonnen · '+escapeHTML(queue.reason??'')+' <button id="quickResume" type="button"'+(blocked()||queue.state!=='pause'?' disabled':'')+'>Rest fortsetzen</button> <button id="quickDrop" type="button">Rest verwerfen</button></div>':'')
     +'<p id="quickFeedback" class="quick-feedback" role="status" aria-live="polite" data-tone="'+tone+'">'+escapeHTML(feedback)+'</p>'
-    +'<details class="quick-help"><summary>Tastatur & Hinweise</summary><p>Alt+A: Aktionsleiste · Alt+T: Tipp vorbereiten · Alt+M: Sammelbewegung · Strg+Enter in der Leiste: bestätigen · Escape: Auswahl aufheben. In Texteingaben und anderen Popups greifen diese Kürzel nicht. Gleiche Kartentitel folgen der Reihenfolge auf der Playmat. Vorschläge zahlen keine Force; endgültige Aktionen benötigen deine Bestätigung.</p></details>';
+    +'<details class="quick-help"><summary>Tastatur & Hinweise</summary><p>Alt+A: Aktionsleiste · Alt+T: Tipp vorbereiten · Alt+M: Sammelbewegung · Strg+Enter in der Leiste: bestätigen · Escape: Auswahl aufheben. In Texteingaben und anderen Popups greifen diese Kürzel nicht. Gleiche Kartentitel folgen der Reihenfolge auf der Playmat. Vorschläge zahlen keine Force; endgültige Aktionen benötigen deine Bestätigung.</p></details></div>';
+   $('quickToggle').onclick=()=>{setCollapsed(!collapsed);$('quickToggle').focus({preventScroll:true});};
    for(const [node,field]of [['quickKind','kind'],['quickTarget','target'],['quickVariant','item']])$(node).onchange=event=>{choice[field]=event.target.value;if(field==='kind'){choice.target='';choice.item='';}if(field==='target')choice.item='';draw();$(node)?.focus({preventScroll:true});};
    $('quickAdvice').onclick=()=>{details=!details;renderKey='';draw();if(details)$('phaseAdvisor').scrollIntoView({block:'nearest'});};
    $('quickTip').onclick=prepareAdvice;$('quickTip').title=tip?.reason??'Keine bewertete Empfehlung verfügbar';$('quickTip').setAttribute('aria-label','Tipp vorbereiten'+(tipName?': '+tipName:''));$('quickDetails').onclick=openDetails;$('quickClear').onclick=()=>{choice={};pinned=null;clearCardSelection();draw();};
@@ -98,6 +103,7 @@ const V3CompactActions=(()=>{
  }
  function prepareAdvice(){
   if(!visible()||blocked())return false;
+  if(collapsed)setCollapsed(false);
   const available=legalActions(state,playerSide()),tip=v3AdviceModel(available).recommendation,a=tip&&available[tip.index];if(!a)return false;
   const hand=PremiereGame.zones(state,playerSide()).hand,cards=handPlayCards(a,hand);
   selected=cards.length?hand.indexOf(cards[0]):-1;selectedTableCard=selected<0?a.card??null:null;

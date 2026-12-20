@@ -1,7 +1,8 @@
 const v3AdviceCache=V3Advisor.createCache();
 let v3AdviceShown=null;
 const v3AdviceRendered=new WeakMap();
-function v3AdviceFill(node,model,html){if(v3AdviceRendered.get(node)!==model){node.innerHTML=html;v3AdviceRendered.set(node,model);}}
+function v3AdviceFill(node,model,html){if(v3AdviceRendered.get(node)!==model){const open=node.querySelector?.('.advisor-fold')?.open??true;node.innerHTML=html;const fold=node.querySelector?.('.advisor-fold');if(fold)fold.open=open;v3AdviceRendered.set(node,model);}}
+const v3AdviceSection=(title,body)=>'<details class="advisor-fold" open><summary>'+escapeHTML(title)+'</summary>'+body+'</details>';
 function v3AdviceModel(available,side=playerSide()){
  const game=state.game;
  const key=[state.phase,state.activeSide,battleSession?.segment,PremiereGame.responseWindow(game)?.kind,available.map(a=>[a.kind,a.args,a.cost])];
@@ -45,7 +46,7 @@ function v3AdviceMarkup(model,available,compact=false){
 function renderV3Advisor(available){
  const model=v3AdviceModel(available);v3AdviceShown=model;
  const html=v3AdviceMarkup(model,available);
- const panel=el('phaseAdvisor');panel.hidden=!!state.cloudCitySabacc;v3AdviceFill(panel,model,'<h3>Dein Phasenberater</h3>'+html);
- const extra=el('extraActionAdvisor');extra.hidden=!model.required;v3AdviceFill(extra,model,extra.hidden?'':'<h3>Berater zur Entscheidung</h3>'+v3AdviceMarkup(model,available,true));
- const battle=el('battleAdvisor');battle.hidden=!battleSession||!!state.gameWinner;v3AdviceFill(battle,model,battle.hidden?'':'<h3>Dein Kampfberater</h3>'+v3AdviceMarkup(model,available,true));
+ const panel=el('phaseAdvisor');panel.hidden=!!state.cloudCitySabacc;v3AdviceFill(panel,model,v3AdviceSection('Dein Phasenberater',html));
+ const extra=el('extraActionAdvisor');extra.hidden=!model.required;v3AdviceFill(extra,model,extra.hidden?'':v3AdviceSection('Berater zur Entscheidung',v3AdviceMarkup(model,available,true)));
+ const battle=el('battleAdvisor');battle.hidden=!battleSession||!!state.gameWinner;v3AdviceFill(battle,model,battle.hidden?'':v3AdviceSection('Dein Kampfberater',v3AdviceMarkup(model,available,true)));
 }

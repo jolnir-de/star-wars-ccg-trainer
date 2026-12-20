@@ -55,12 +55,14 @@ Mit V3.0.0-preview.10 auf starwarsccg.de veröffentlicht: 1.252 Node-Tests, 17 B
 
 ## 5. Lernen und Stabilität
 
-- [ ] Kurze Zugauswertung mit gutem Schritt, verpasster Möglichkeit und Vorbereitung für den nächsten Zug anbieten.
-- [ ] Übungen zu Deckstrategien und schwierigen Mechaniken erstellen.
-- [ ] Wichtige Entscheidungen mit erklärten Alternativen wiedergeben.
-- [ ] Reproduzierbare Fehlerfälle und zufällige legale Aktionsfolgen prüfen; 120 eindeutige Karteninstanzen und deterministische Replays erhalten.
-- [ ] Die große V3-Session schrittweise in überschaubare Module aufteilen; V2 dabei unverändert erhalten.
-- [ ] Ladezeit, Reaktionszeit und Bot-Rechenzeit messen; V2/V3 sowie Erweiterungen nicht unnötig gegenseitig laden.
+- [x] Kurze Zugauswertung mit gutem Schritt, verpasster Möglichkeit und Vorbereitung für den nächsten Zug anbieten.
+- [x] Übungen zu Deckstrategien und schwierigen Mechaniken erstellen.
+- [x] Wichtige Entscheidungen mit erklärten Alternativen wiedergeben.
+- [x] Reproduzierbare Fehlerfälle und zufällige legale Aktionsfolgen prüfen; 120 eindeutige Karteninstanzen und deterministische Replays erhalten.
+- [x] Die große V3-Session schrittweise in überschaubare Module aufteilen; V2 dabei unverändert erhalten.
+- [x] Ladezeit, Reaktionszeit und Bot-Rechenzeit messen; V2/V3 sowie Erweiterungen nicht unnötig gegenseitig laden.
+
+Mit V3.0.0-preview.11 auf starwarsccg.de veröffentlicht: 1.262 Node-Tests, 18 Browserprüfungen und öffentliche Abnahme bestanden. [Umfang, Lehrpfade und Prüfbericht](docs/V3_LEARNING_STABILITY.md).
 
 ## 6. Deckeditor – ausdrücklich zuletzt
 

@@ -353,7 +353,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 
 .ongoing-effect{border-top:1px solid #46566b;padding:8px 0}.ongoing-effect:first-child{border-top:0}.ongoing-effect button{display:flex;align-items:center;gap:8px;text-align:left;width:100%;padding:5px;font-size:12px}.ongoing-effect img{width:42px;aspect-ratio:5/7;object-fit:contain}.ongoing-effect p{font-size:11px;line-height:1.45;margin:6px 0;color:#c0cddd}.ongoing-effects>div{max-height:320px;overflow:auto}
 </style>
-<link rel="stylesheet" href="v3/assets/battle-experience.css"><link rel="stylesheet" href="v3/assets/phase-advisor.css"><link rel="stylesheet" href="v3/assets/compact-actions.css">
+<link rel="stylesheet" href="v3/assets/battle-experience.css"><link rel="stylesheet" href="v3/assets/phase-advisor.css"><link rel="stylesheet" href="v3/assets/compact-actions.css"><link rel="stylesheet" href="v3/assets/study.css">
 <link rel="stylesheet" href="assets/starter-covers.css">
 <main>
 <section class="variant-notice" aria-label="V3 Entwicklungsversion"><div><strong>V3 · Entwicklungsversion</strong><p>Force Drain, Power und Ability mit nachvollziehbaren Quellen. V2 behält ihren eigenen Spielstand.</p></div><nav class="version-shortcuts" aria-label="Spielversion"><a href="v2.html">V2 weiterspielen →</a><a href="v3.html" aria-current="page">V3 · hier spielen</a></nav></section>
@@ -365,6 +365,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
         <option value="Dark">Dark Side</option>
       </select>
       <button id="configureGame" type="button" hidden>Neue Partie</button>
+      <button id="studyTurnButton" type="button" onclick="V3Study.open()" disabled>Zugrückblick</button><button type="button" id="studyCoursesButton" onclick="V3Courses.open()">Strategieübungen</button><button type="button" id="performanceButton" onclick="V3Performance.open()">Leistung &amp; Diagnose</button>
       <button id="resumeGame" type="button" hidden>Partie fortsetzen</button>
       <button id="restartGame" type="button" hidden>Szenario neu starten</button>
       <button id="reviewGame" type="button" aria-haspopup="dialog" hidden>Partie auswerten</button>
@@ -442,6 +443,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
     <button id="undoGame" type="button" aria-describedby="undoStatus">Schritt rückgängig</button>
     <small id="undoStatus" class="hint" role="status"></small>
   </section>
+  <div id="courseProgress" class="course-progress" hidden></div>
   <div id="setup" class="panel" style="display:none">
     <p class="hint">Du und der Bot wählen verdeckt. Beide Startorte werden gleichzeitig aufgedeckt. Bei gleichem Ortsnamen wählt ihr erneut. Anschließend werden die Decks gemischt und je acht Karten gezogen.</p>
     <div id="setupOptions"></div>
@@ -563,6 +565,9 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
     <p class="hint">V3 Premiere · Einzelpartie mit den 324 Premiere-Karten gegen den Bot.</p><p><a href="index.html">Zur bisherigen Alpha</a></p>
   </details>
 </main>
+<dialog id="studyTurnDialog" class="game-dialog" aria-labelledby="studyTurnTitle"><header class="dialog-header"><h2 id="studyTurnTitle">Dein Zugrückblick</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="studyTurnBody"></div></dialog>
+<dialog id="coursesDialog" class="game-dialog" aria-labelledby="coursesTitle"><header class="dialog-header"><h2 id="coursesTitle">Strategieübungen</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="coursesBody"></div></dialog>
+<dialog id="performanceDialog" class="game-dialog" aria-labelledby="performanceTitle"><header class="dialog-header"><h2 id="performanceTitle">Leistung &amp; Diagnose</h2><form method="dialog"><button autofocus>Schließen</button></form></header><div id="performanceBody"></div><button type="button" onclick="V3Performance.reset();V3Performance.open()">Messwerte zurücksetzen</button></dialog>
 <dialog id="gameReview" class="game-dialog" aria-labelledby="gameReviewTitle">
   <header class="dialog-header">
     <h2 id="gameReviewTitle">Partieauswertung</h2>
@@ -619,9 +624,9 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
   <div id="movementOptions"></div>
   <p id="movementStatus" class="hint movement-status" role="status" hidden></p>
 </dialog>
-<script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/engine/phase-advisor.js"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script src="v3/assets/phase-advisor.js"></script><script src="v3/assets/compact-action-model.js"></script><script src="v3/assets/compact-actions.js"></script><script>
+<script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/engine/phase-advisor.js"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script src="v3/assets/phase-advisor.js"></script><script src="v3/assets/compact-action-model.js"></script><script src="v3/assets/compact-actions.js"></script><script src="v3/assets/session-storage.js"></script><script src="v3/assets/study.js"></script><script src="v3/assets/courses.js"></script><script src="v3/assets/performance.js"></script><script>
 const german=['Aktivieren','Kontrolle','Ausspielen','Kampf','Bewegung','Nachziehen'];
-const trainerVersion='3.0.0-preview.10';
+const trainerVersion='3.0.0-preview.11';
 const lessonCompleteMessage='Übung abgeschlossen. Du kannst die Partie weiterspielen oder die Übung neu starten.';
 let supplementalCatalog=[];
 const cardBackUrls={
@@ -649,15 +654,19 @@ function ruleClick(action,handler='dispatchUI'){
 }
 function dispatchUI(action){
  if(V3Battle.blocks()&&action?.kind!=='battleReview')return false;
+ const started=V3Performance.clock();
  const hand=state&&PremiereGame.zones(state,playerSide()).hand,previous=hand?.[selected];
  const before=learningCheckpoint(action),compactBefore=globalThis.V3CompactActions?.beforeAction(action);
- const result=performAction(action);
+ const studyBefore=V3Study.before(action);
+ const result=V3Performance.measure('Regelaktion einschließlich Darstellung',()=>performAction(action));
  if(result)recordGameCommand({type:'action',kind:action.kind,side:action.side,args:action.args},reversibleLearningAction(action,before));
  if(result&&previous&&hand[selected]!==previous){
   selected=-1;
   render();
  }
  globalThis.V3CompactActions?.afterAction(action,!!result,compactBefore);
+ V3Study.after(studyBefore,!!result);
+ if(result)V3Performance.paint(started);
  return result;
 }
 function ruleButton(action,label,handler){
@@ -739,7 +748,7 @@ function openExtraAction(mode=null){extraActionMode=mode;extraActionDismissed=nu
 function selectJediTest(index,gameId,revision){closeExtraAction();return select(index,gameId,revision);}
 function syncExtraActionDialog(){
  const dialog=el('extraActionDialog');
- const otherDialog=['weaponCalculationDialog','costCalculationDialog','combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','starterDeckDialog','battlePreview','battleAnalysis','gameReview'].some(id=>el(id).open&&!(id==='battleAnalysis'&&V3Battle.review()&&V3Battle.pending()));
+ const otherDialog=['weaponCalculationDialog','costCalculationDialog','combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','starterDeckDialog','battlePreview','battleAnalysis','gameReview','studyTurnDialog','coursesDialog','performanceDialog'].some(id=>el(id).open&&!(id==='battleAnalysis'&&V3Battle.review()&&V3Battle.pending()));
  if(extraActionWanted&&extraActionDismissed!==extraActionKey&&!otherDialog){if(!dialog.open)dialog.showModal();}
  else if(!extraActionWanted&&dialog.open)dialog.close();
 }
@@ -1302,6 +1311,8 @@ function inspectCatalogCard(index){
  const card=Number.isInteger(index)?visibleCatalog()?.[index]:null;
  if(card)showCardWithStats(card);
 }
+
+function openCardById(id){inspectDeckCard(id);}
 
 function inspectDeckCard(id){
  const card=catalog.find(entry=>entry.id===id)??aNewHopeCatalog?.find(entry=>entry.id===id)??hothCatalog?.find(entry=>entry.id===id)??dagobahCatalog?.find(entry=>entry.id===id)??cloudCityCatalog?.find(entry=>entry.id===id)??jabbasPalaceCatalog?.find(entry=>entry.id===id)??specialEditionCatalog?.find(entry=>entry.id===id)??supplementalCatalog.find(entry=>entry.id===id);
@@ -2645,11 +2656,13 @@ function render(){
  if(el('costCalculationDialog').open)renderCostCalculation();
  if(el('weaponCalculationDialog').open)renderWeaponCalculation();
  globalThis.V3CompactActions?.render(available);
+ V3Study.render();
+ V3Courses.render();
  el('lastBattleReview').hidden=!state.v3BattleReport||!!battleSession;
 }
 
 function runBotStep(action){
- if(V3Battle.blocks()||action.gameId!==currentGame()?.id||action.revision!==currentGame()?.revision||!botNextStep())return false;
+ if(V3Battle.blocks()||action.gameId!==currentGame()?.id||action.revision!==currentGame()?.revision||!V3Performance.measure('Bot-Schritt einschließlich Darstellung',()=>botNextStep()))return false;
  recordGameCommand({type:'bot',repeatPhase:true,adaptive:true});
  return true;
 }
@@ -2657,7 +2670,7 @@ function runBotStep(action){
 const autoBotKey='swccg.v3.autoBot';
 let autoBotTimer=null;
 const automaticBot=()=>el('autoBot').checked&&!replayingGame&&!setupDecks&&state&&!state.gameWinner&&
- !launchOpen&&!battleOnPlaymat&&!V3Battle.blocks()&&!(el('battleAnalysis').open&&!battleSession&&!V3Battle.pending())&&!el('weaponCalculationDialog').open&&!el('battlePreview').open&&!el('cardInspector').open&&!el('starterDeckDialog').open&&!el('movementDialog').open&&!el('quickGroupDialog').open&&!el('gameReview').open&&!el('drainCalculationDialog').open&&!el('combatCalculationDialog').open&&!el('costCalculationDialog').open;
+ !launchOpen&&!battleOnPlaymat&&!V3Battle.blocks()&&!(el('battleAnalysis').open&&!battleSession&&!V3Battle.pending())&&!el('weaponCalculationDialog').open&&!el('battlePreview').open&&!el('cardInspector').open&&!el('starterDeckDialog').open&&!el('movementDialog').open&&!el('quickGroupDialog').open&&!el('gameReview').open&&!el('studyTurnDialog').open&&!el('coursesDialog').open&&!el('performanceDialog').open&&!el('drainCalculationDialog').open&&!el('combatCalculationDialog').open&&!el('costCalculationDialog').open;
 
 function offTurnBotInterrupt(available){
  if(!plannedBot()||(currentGame()?.cardRulesVersion??0)<23||state.activeSide!==playerSide()||pendingActionReason())return null;
@@ -2686,7 +2699,7 @@ function automaticBotAction(){
 
 function automaticBotDamageAction(){
  if(!el('autoBotDamage').checked||replayingGame||launchOpen||!state||state.gameWinner||setupDecks||battleSession?.segment!=='damage'||
-  ['weaponCalculationDialog','costCalculationDialog','combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','quickGroupDialog','starterDeckDialog','gameReview'].some(id=>el(id).open))return null;
+  ['weaponCalculationDialog','costCalculationDialog','combatCalculationDialog','drainCalculationDialog','cardInspector','movementDialog','quickGroupDialog','starterDeckDialog','gameReview','studyTurnDialog','coursesDialog','performanceDialog'].some(id=>el(id).open))return null;
  const offers=legalActions(state,botSide());
  if(!offers.length){
   // Damage priority alternates after every loss. Passing an empty player debt
@@ -2749,417 +2762,6 @@ presentGame=()=>{
  renderLaunch();
  scheduleAutomaticBot();
 };
-
-const saveKey='swccg.v3.autosave';
-const saveVersion=3;
-let deckChoices, formatDeckChoices, activeSave, resumeCandidate, lastSavedValue=null, activeSaveStored=false, replayingGame=false;
-let lessonDecks, undoAvailable=false, closedReview=null;
-
-const learningMode=()=>!!(state?.trainingBattle||state?.game?.lesson);
-const showLearningBotHand=()=>learningMode()&&el('showBotHand').checked;
-const lessonProgress=()=>state?.game?.lesson?
- PremiereLearning.progress(state.game.lesson,state.game.actions,!!battleSession):null;
-
-function renderLearning(){
- const active=learningMode()&&!state?.gameWinner,progress=lessonProgress();
- el('lessonPanel').hidden=!active;
- if(!active)return;
- const title=PremiereLearning.lesson(state.game?.lesson)?.title??'Lernmodus';
- el('lessonTitle').textContent=title+(progress?' · '+Math.min(progress.index+1,progress.total)+' / '+progress.total:'');
- el('lessonHint').textContent=progress?(progress.hint??lessonCompleteMessage):'';
- const canUndo=undoAvailable&&activeSave?.commands.length>(activeSave.exposureRevision??0)&&!showLearningBotHand();
- el('undoGame').disabled=!canUndo;
- el('undoStatus').textContent=canUndo?'':showLearningBotHand()?'Die offene Bot-Hand verhindert Rückgängig.':
-  'Verfügbar nach einer eigenen Aktion ohne neue Karteninformationen oder Zufallsziehung.';
-}
-
-function learningCheckpoint(action){
- if(!learningMode()||action?.side!==playerSide()||!['activate','advance','move'].includes(action.kind)||
-    action.kind==='activate'&&action.args.length!==1||showLearningBotHand()||pendingActionReason()||!state.game?.publicHistory)return null;
- const game=state.game;
- const own=PremiereGame.zones(state,playerSide()),bot=PremiereGame.zones(state,botSide());
- const cards=pile=>(pile??[]).map(card=>card.instanceId);
- return {random:game.randomState,revision:game.revision,turn:state.turn,phase:state.phase,events:game.publicHistory.length,
-  deck:cards(own.deck),force:cards(own.force),
-  unchanged:JSON.stringify([own.hand,own.lost,bot.deck,bot.hand,bot.force,bot.used,bot.lost].map(cards)),
-  used:cards(own.used)};
-}
-
-function reversibleLearningAction(action,before){
- if(!before||state.activeSide!==playerSide())return false;
- const after=learningCheckpoint(action);
- if(!after||before.random!==after.random||before.turn!==after.turn||after.revision!==before.revision+1||
-    before.unchanged!==after.unchanged)return false;
- const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- if(action.kind==='activate'){
-  const amount=action.args[0],remaining=before.deck.length-amount;
-  return remaining>=0&&after.events===before.events+1&&equal(before.deck.slice(0,remaining),after.deck)&&
-   equal([...before.force,...before.deck.slice(remaining).reverse()],after.force)&&equal(before.used,after.used);
- }
- if(!equal(before.deck,after.deck))return false;
- if(action.kind==='advance')return before.phase<5&&after.phase===before.phase+1&&after.events===before.events&&
-  equal(before.force,after.force)&&equal(before.used,after.used);
- const remaining=after.force.length;
- return after.events===before.events+1&&remaining<=before.force.length&&equal(before.force.slice(0,remaining),after.force)&&
-  equal([...before.used,...before.force.slice(remaining).reverse()],after.used);
-}
-
-function saveStatus(message){
- const status=el('gameSaveStatus');
- if(status.textContent!==message)status.textContent=message;
-}
-
-function parseSavedGame(value){
-  const saved=JSON.parse(value);
-  const lesson=PremiereLearning.lesson(saved?.lesson);
-  if(saved?.version!==saveVersion||saved.cardRevision!==REVISION||!Array.isArray(saved.commands)||
-     (saved.playFormat!==undefined&&(!Object.hasOwn(PremiereData.PLAY_FORMATS,saved.playFormat)||
-      !Number.isInteger(saved.cardRulesVersion)||saved.cardRulesVersion<PremiereData.EXPANSION_RULES_VERSION))||
-     ([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat].includes(saved.playFormat)?saved.expansionRevision!==REVISION||!!lesson:saved.expansionRevision!==undefined)||
-     (saved.playFormat===hothFormat&&saved.cardRulesVersion<PremiereData.HOTH_RULES_VERSION)||
-     (saved.playFormat===dagobahFormat&&saved.cardRulesVersion<PremiereData.DAGOBAH_RULES_VERSION)||
-     (saved.playFormat===cloudCityFormat&&saved.cardRulesVersion<PremiereData.CLOUD_CITY_RULES_VERSION)||
-     (saved.playFormat===jabbasPalaceFormat&&saved.cardRulesVersion<PremiereData.JABBAS_PALACE_RULES_VERSION)||
-     (saved.playFormat===specialEditionFormat&&saved.cardRulesVersion<PremiereData.SPECIAL_EDITION_RULES_VERSION)||
-     saved.commands.length>30000||
-     !Number.isInteger(saved.seed)||saved.seed<0||saved.seed>4294967295||typeof saved.trainingBattle!=='boolean'||
-     (saved.cardRulesVersion!==undefined&&(!Number.isInteger(saved.cardRulesVersion)||saved.cardRulesVersion<0||saved.cardRulesVersion>latestCardRulesVersion))||
-     (saved.botStrategyVersion!==undefined&&![0,1,2,3,4,latestBotStrategyVersion].includes(saved.botStrategyVersion))||
-     (saved.botStrategyVersion>=3?!PremiereBot.isStyle(saved.botPlayStyle):saved.botPlayStyle!==undefined)||
-     (saved.lesson!==undefined&&(!lesson||(saved.playerSide??'Light')!==(lesson.side??'Light')||
-      lesson.fixedSeed&&saved.seed!==lesson.seed))||
-     (saved.playerSide!==undefined&&!PremiereGame.sides.includes(saved.playerSide))||
-     (saved.playerSide==='Dark'&&!usesBotPlanner(saved.botStrategyVersion))||
-     (saved.peekDeadline!==undefined&&(!Number.isSafeInteger(saved.peekDeadline)||saved.peekDeadline<0))||
-     (saved.exposureRevision!==undefined&&(!Number.isInteger(saved.exposureRevision)||saved.exposureRevision<0||
-      saved.exposureRevision>saved.commands.length))){
-   throw new Error('Unbekannter Spielstand');
-  }
-  return saved;
-}
-
-function readSavedGame(){
- try {
-  lastSavedValue=localStorage.getItem(saveKey);
-  return lastSavedValue===null?null:parseSavedGame(lastSavedValue);
- }catch{
-  saveStatus('Der gespeicherte Spielstand konnte nicht geladen werden.');
-  return null;
- }
-}
-
-function saveActiveGame(){
- if(!activeSave||replayingGame)return;
- try {
-  if(localStorage.getItem(saveKey)!==lastSavedValue){
-   saveStatus('Ein anderer Tab hat den Spielstand geändert. Speichern pausiert.');
-   return;
-  }
-  const value=JSON.stringify(scenarioSnapshot());
-  localStorage.setItem(saveKey,value);
-  lastSavedValue=value;
-  activeSaveStored=true;
-  saveStatus('Partie automatisch gespeichert');
- }catch{
-  saveStatus('Automatisches Speichern im Browser fehlgeschlagen.');
- }
-}
-
-function recordGameCommand(command,allowUndo=false){
- if(!activeSave||replayingGame)return;
- activeSave.commands.push(command);
- undoAvailable=allowUndo;
- saveActiveGame();
- renderLearning();
-}
-
-function beginSavedScenario(seed,trainingBattle,decks,cardRulesVersion,botStrategyVersion,key,side,style,format){
- if(!start(seed,!key,trainingBattle,decks,cardRulesVersion,botStrategyVersion,side,style,format))return false;
- if(!key)return true;
- setupDecks.game.lesson=key;
- const lesson=PremiereLearning.lesson(key);
- const startingLocations={Dark:lesson.darkStart,Light:'Light:2447'};
- for(const chooser of [botSide(),playerSide()]){
-  const choice=legalActions(null,chooser).find(option=>option.card?.id===startingLocations[chooser]);
-  if(!performAction(choice,false))return false;
- }
- return requestAction('beginGame',playerSide(),[],false);
-}
-
-function activateSave(saved){
- activeSave=saved;
- closedReview=null;
- resumeCandidate=null;
- el('resumeGame').hidden=true;
- el('gameMode').value=saved.lesson??'';
- el('playerSideChoice').value=saved.playerSide??'Light';
- el('playerSideChoice').disabled=!!saved.lesson;
-}
-
-function startNewGame(seed,trainingBattle=false,key,keepLauncher=false){
- const lesson=PremiereLearning.lesson(key);
- const format=lesson?premiereFormat:launchFormat();
- const available=formatDeckChoices?.[format];
- if(!available)return false;
- const side=lesson?(lesson.side??'Light'):el('playerSideChoice').value||'Light';
- const fixed=key?lessonDecks[key]:null;
- const choices={light:selectedDeck('light',available),dark:selectedDeck('dark',available)};
- let matchSeed=lesson?.fixedSeed?lesson.seed:seed??lesson?.seed;
- if(!fixed&&!keepLauncher&&el('autoBotDeck').checked){
-  const opponent=PremiereGame.otherSide(side).toLowerCase();
-  const themes=available[opponent].filter(({deck})=>deck.theme&&(format!==hothFormat||deck.cards.some(card=>card.set===PremiereData.HOTH))&&(format!==dagobahFormat||deck.cards.some(card=>card.set===PremiereData.DAGOBAH))&&(format!==cloudCityFormat||deck.cards.some(card=>card.set===PremiereData.CLOUD_CITY))&&(format!==jabbasPalaceFormat||deck.cards.some(card=>card.set===PremiereData.JABBAS_PALACE))&&(format!==specialEditionFormat||deck.cards.some(card=>card.set===PremiereData.SPECIAL_EDITION)));
-  if(themes.length){
-   matchSeed??=Math.floor(Math.random()*4294967296);
-   const roll=PremiereGame.random({randomState:matchSeed});
-   choices[opponent]=themes[Math.floor(roll*themes.length)];
-  }
- }
- const {light,dark}=choices;
- const decks=fixed?.decks??{light:light.deck,dark:dark.deck};
- const definition=fixed?.definition??{schema:1,decks:{Light:light.definition,Dark:dark.definition}};
- const botVersion=key||keepLauncher?2:Number(el('botStrength').value)||latestBotStrategyVersion;
- const style=el('botPlayStyle').value||'balanced';
- el('showBotHand').checked=false;
- if(!beginSavedScenario(matchSeed,trainingBattle,decks,undefined,botVersion,key,side,style,format))return false;
- undoAvailable=false;
- activateSave({version:saveVersion,cardRevision:REVISION,cardRulesVersion:currentGame().cardRulesVersion,botStrategyVersion:currentGame().botStrategyVersion,
-  seed:currentGame().seed,trainingBattle,playerSide:side,decks:definition,commands:[],playFormat:format,
-  ...([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat].includes(format)?{expansionRevision:REVISION}:{}),...(key?{lesson:key}:{}),
-  ...(botVersion>=3?{botPlayStyle:style}:{})});
- activeSaveStored=false;
- launchOpen=keepLauncher;
- presentGame();
- return true;
-}
-
-function previewStartingLocations(){
- if(!setupDecks||!activeSave||activeSave.commands.length||PremiereLearning.lesson(el('gameMode').value)||launchOpen&&activeSaveStored)return;
- const stored=activeSaveStored;
- if(startNewGame(activeSave.seed,activeSave.trainingBattle,undefined,launchOpen)&&stored)saveActiveGame();
-}
-
-function replayScenario(saved,commands=saved.commands,verify=true){
- const previous={state,setupDecks,battleSession,undoAvailable};
- replayingGame=true;
- undoAvailable=false;
- try {
-  const format=saved.playFormat;
-  if([mixedFormat,hothFormat,dagobahFormat,cloudCityFormat,jabbasPalaceFormat,specialEditionFormat].includes(format)&&!formatDeckChoices?.[format])throw new Error('Erweiterung fehlt');
-  const scenarioCatalog=format===specialEditionFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog,...specialEditionCatalog]:format===jabbasPalaceFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog,...jabbasPalaceCatalog]:format===cloudCityFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog,...cloudCityCatalog]:format===dagobahFormat?[...catalog,...aNewHopeCatalog,...hothCatalog,...dagobahCatalog]:format===hothFormat?[...catalog,...aNewHopeCatalog,...hothCatalog]:format===mixedFormat?[...catalog,...aNewHopeCatalog]:format===premiereFormat?catalog:[...catalog,...supplementalCatalog];
-  const decks=readStarterDecks(saved.decks,scenarioCatalog,{format,cardRulesVersion:saved.cardRulesVersion??0});
-  if(!beginSavedScenario(saved.seed,saved.trainingBattle,decks,saved.cardRulesVersion??0,saved.botStrategyVersion??0,saved.lesson,
-     saved.playerSide,saved.botPlayStyle,format))
-   throw new Error('Ungültiger Spielstart');
-  for(const command of commands){
-   const before=learningCheckpoint(command);
-   const accepted=command.type==='bot'?botNextStep(command.repeatPhase===true,command.adaptive===true):
-    command.type==='action'&&Array.isArray(command.args)&&requestAction(command.kind,command.side,command.args);
-   if(!accepted)throw new Error('Ungültige Spielaktion');
-   undoAvailable=reversibleLearningAction(command,before);
-  }
-  if(verify&&(currentGame().revision!==saved.revision||currentGame().randomState!==saved.randomState))throw new Error('Abweichender Spielstand');
-  if(verify&&state?.pendingCardView?.mode==='scompPeek'&&state.pendingCardView.side===playerSide()){
-   // Replaying the peek rebuilds its choices but must never grant more viewing time.
-   const frame=state.pendingCardView;
-   frame.expiresAt=Math.min(frame.expiresAt,saved.peekDeadline??0);
-  }
- }catch{
-  ({state,setupDecks,battleSession,undoAvailable}=previous);
-  return false;
- }finally{
-  replayingGame=false;
- }
- return true;
-}
-
-function syncScenarioControls(saved){
- selectPlayFormat(saved.playFormat??premiereFormat);
- el('gameSeed').value=String(saved.seed);
- el('trainingBattle').checked=saved.trainingBattle;
- el('botPlayStyle').value=saved.botPlayStyle??'balanced';el('botStrength').value=String(saved.botStrategyVersion===3?3:saved.botStrategyVersion===4?4:5);
- for(const side of Object.keys(sideName)){
-  const id=deckId(currentGame().starterDecks[side]);
-  deckSelector(side).value=deckChoices[side].some(({deck})=>deckId(deck)===id)?id:'starter';
- }
-}
-
-function resumeGameFromUI(){
- const saved=resumeCandidate;
- if(!saved)return false;
- if(saved.playFormat===specialEditionFormat&&!formatDeckChoices?.[specialEditionFormat])return ensureSpecialEditionFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Special Edition konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
- if(saved.playFormat===jabbasPalaceFormat&&!formatDeckChoices?.[jabbasPalaceFormat])return ensureJabbasPalaceFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Jabba’s Palace konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
- if(saved.playFormat===cloudCityFormat&&!formatDeckChoices?.[cloudCityFormat])return ensureCloudCityFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Cloud City konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
- if(saved.playFormat===dagobahFormat&&!formatDeckChoices?.[dagobahFormat])return ensureDagobahFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Dagobah konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
- if(saved.playFormat===hothFormat&&!formatDeckChoices?.[hothFormat])return ensureHothFormat().then(()=>resumeGameFromUI()).catch(()=>{saveStatus('Hoth konnte nicht geladen werden. Bitte erneut fortsetzen.');return false;});
- el('showBotHand').checked=false;
- if(!replayScenario(saved)){
-  saveStatus('Diese Partie konnte mit der aktuellen Version nicht fortgesetzt werden.');
-  return false;
- }
- activateSave(saved);
- launchOpen=false;
- activeSaveStored=true;
- syncScenarioControls(saved);
- saveStatus('Gespeicherte Partie fortgesetzt');
- presentGame();
- return true;
-}
-
-function startFromUI(){
- const input=el('gameSeed');
- if(!input.validity.valid){input.reportValidity();return;}
- if(lastSavedValue!==null&&!confirm('Neue Partie starten? Der bisherige Spielstand wird ersetzt.'))return;
- const key=el('gameMode').value||undefined;
- if(startNewGame(input.value?Number(input.value):undefined,el('trainingBattle').checked,key))saveActiveGame();
-}
-
-function undoLearningStep(){
- if(!learningMode()||!undoAvailable||!activeSave||pendingActionReason()||showLearningBotHand()||
-    activeSave.commands.length<=(activeSave.exposureRevision??0))return false;
- const commands=activeSave.commands.slice(0,-1);
- if(!replayScenario(activeSave,commands,false)){
-  saveStatus('Die Aktion konnte nicht rückgängig gemacht werden.');
-  return false;
- }
- activeSave={...activeSave,commands};
- saveActiveGame();
- presentGame();
- return true;
-}
-
-function scenarioSnapshot(){
- if(!activeSave||!currentGame())return null;
- const {revision,randomState}=currentGame();
- const snapshot={...activeSave,commands:activeSave.commands.slice(),revision,randomState};
- const frame=state?.pendingCardView;
- if(frame?.mode==='scompPeek'&&frame.side===playerSide())snapshot.peekDeadline=frame.expiresAt;
- else delete snapshot.peekDeadline;
- return snapshot;
-}
-
-function currentReview(result){
- return {result,turn:state?.turn??0,seed:currentGame()?.seed,
-  force:PremiereGame.sides.map(side=>state?.[side==='Light'?'deck':'botDeck']?.some(PremiereGame.isReserveInsert)?
-   '?':lifeForceRemaining(side)),
-  events:currentGame()?.publicHistory?.slice()??[],scenario:scenarioSnapshot()};
-}
-
-function openGameReview(){
- const review=closedReview??(state?.gameWinner?currentReview(state.gameWinner):null);
- if(!review)return false;
- const result={Light:'Light Side gewinnt',Dark:'Dark Side gewinnt',Simultaneous:'Unentschieden',stopped:'Partie manuell beendet'};
- el('gameReviewSummary').textContent=[result[review.result],'Seed '+review.seed,'Runden '+review.turn,
-  'Life Force · Light '+review.force[0]+' / Dark '+review.force[1]].join(' · ');
- el('gameReviewEvents').innerHTML=review.events.map(({turn,side,phase,message})=>
-  '<li><small>Runde '+turn+' · '+escapeHTML(side)+' · '+escapeHTML(german[phase])+'</small><div>'+escapeHTML(message)+'</div></li>').join('');
- el('exportGame').hidden=!review.scenario;
- el('exportGame').onclick=review.scenario?()=>exportScenario(review.scenario):null;
- if(!el('gameReview').open)el('gameReview').showModal();
- return true;
-}
-
-function exportScenario(scenario){
- const url=URL.createObjectURL(new Blob([JSON.stringify(scenario,null,2)],{type:'application/json'}));
- const link=document.createElement('a');
- link.href=url;
- link.download='swccg-v3-partie-'+scenario.seed+'.json';
- link.click();
- URL.revokeObjectURL(url);
-}
-
-function importScenario(value){
- let saved;
- try{saved=parseSavedGame(value);}catch{
-  saveStatus('Die Datei enthält kein unterstütztes Szenario.');
-  return false;
- }
- if(saved.playFormat===specialEditionFormat&&!formatDeckChoices?.[specialEditionFormat])return ensureSpecialEditionFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Special Edition konnte nicht geladen werden.');return false;});
- if(saved.playFormat===jabbasPalaceFormat&&!formatDeckChoices?.[jabbasPalaceFormat])return ensureJabbasPalaceFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Jabba’s Palace konnte nicht geladen werden.');return false;});
- if(saved.playFormat===cloudCityFormat&&!formatDeckChoices?.[cloudCityFormat])return ensureCloudCityFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Cloud City konnte nicht geladen werden.');return false;});
- if(saved.playFormat===dagobahFormat&&!formatDeckChoices?.[dagobahFormat])return ensureDagobahFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Dagobah konnte nicht geladen werden.');return false;});
- if(saved.playFormat===hothFormat&&!formatDeckChoices?.[hothFormat])return ensureHothFormat().then(()=>importScenario(value)).catch(()=>{saveStatus('Hoth konnte nicht geladen werden.');return false;});
- if((activeSave||lastSavedValue!==null)&&!confirm('Szenario laden und die bisherige Partie ersetzen?'))return false;
- el('showBotHand').checked=false;
- if(!replayScenario(saved)){
-  saveStatus('Das Szenario enthält ungültige Decks oder Aktionen.');
-  return false;
- }
- activateSave(saved);
- launchOpen=false;
- activeSaveStored=false;
- syncScenarioControls(saved);
- saveActiveGame();
- presentGame();
- return true;
-}
-
-function restartScenario(){
- const saved=scenarioSnapshot()??closedReview?.scenario;
- if(!saved||!confirm('Dieses Szenario mit denselben Decks und demselben Seed neu starten?'))return false;
- const opening={...saved,commands:[]};
- delete opening.exposureRevision;
- el('showBotHand').checked=false;
- if(!replayScenario(opening,opening.commands,false)){
-  saveStatus('Das Szenario konnte nicht neu gestartet werden.');
-  return false;
- }
- activateSave(opening);
- launchOpen=false;
- syncScenarioControls(opening);
- saveActiveGame();
- presentGame();
- return true;
-}
-
-function endGameFromUI(){
- if(!currentGame()||state?.gameWinner||!confirm('Laufende Partie beenden und ihren lokalen Spielstand löschen?'))return false;
- const review=currentReview('stopped');
- let otherSave=false,removed=false;
- try{
-  if(activeSaveStored){
-   if(localStorage.getItem(saveKey)===lastSavedValue){
-    localStorage.removeItem(saveKey);
-    lastSavedValue=null;
-    removed=true;
-   }else otherSave=true;
-  }
- }catch{
-  const message='Der lokale Spielstand konnte nicht gelöscht werden.';
-  saveStatus(message);
-  if(el('battleAnalysis').open)el('battlePriority').textContent=message;
-  return false;
- }
- activeSave=null;
- activeSaveStored=false;
- undoAvailable=false;
- closedReview=review;
- resumeCandidate=otherSave?readSavedGame():null;
- state=setupDecks=battleSession=null;
- launchOpen=true;
- launchFaction=null;
- el('gameMode').value='';
- selectPlayFormat(premiereFormat);
- presentGame();
- el('setup').style.display='none';
- el('gameTable').hidden=true;
- el('controlPanel').style.display='none';
- el('outOfPlay').hidden=true;
- el('phaseHelp').hidden=true;
- el('lessonPanel').hidden=true;
- el('forceControls').hidden=true;
- el('drainLossControls').hidden=true;
- el('playerReactControls').hidden=true;
- el('playerCustodyControls').hidden=true;
- el('step').disabled=true;
- el('stats').textContent='';
- el('gameMessage').hidden=false;
- el('instruction').textContent='Partie beendet';
- el('hint').textContent='Du kannst die Partie auswerten, das Szenario neu starten oder eine neue Partie beginnen.';
- el('resumeGame').hidden=!resumeCandidate;
- saveStatus(otherSave?'Der Autosave wurde in einem anderen Tab geändert.':removed?'Lokaler Spielstand gelöscht':'');
- el('launchTitle').focus({preventScroll:true});
- return true;
-}
 
 async function readLocalJson(path){
  const response=await fetch(path,{cache:/\.[a-f0-9]{12}\.json$/.test(path)?'default':'no-cache'});
@@ -3238,6 +2840,7 @@ async function load(){try{
   renderLaunch();
  }else startNewGame(undefined,false,undefined,true);
  el('viewCatalog').disabled=false;
+ V3Performance.ready();
  }catch(e){
   starterDecks=null;
   el('start').disabled=true;
@@ -3321,6 +2924,7 @@ el('movementDialog').onclose=afterAuxiliaryDialog;
 el('costCalculationDialog').onclose=()=>{costView=null;afterAuxiliaryDialog();};
 el('combatCalculationDialog').onclose=()=>{combatView=null;afterAuxiliaryDialog();};
 el('drainCalculationDialog').onclose=()=>{shownDrainSite=null;afterAuxiliaryDialog();};
+for(const id of ['studyTurnDialog','coursesDialog','performanceDialog'])el(id).onclose=afterAuxiliaryDialog;
 el('gameReview').onclose=afterAuxiliaryDialog;
 el('viewBattlePlaymat').onclick=showBattlePlaymat;
 el('returnToBattle').onclick=returnToBattle;
@@ -3333,5 +2937,7 @@ el('extraActionDialog').oncancel=event=>{event.preventDefault();closeExtraAction
 el('extraActionDialog').onclose=scheduleAutomaticBot;
 el('autoBotDamage').onchange=scheduleAutomaticBot;
 el('battleAnalysis').oncancel=event=>{if(!closeBattle())event.preventDefault();};
+const renderV3Unmeasured=render;
+render=function(...args){return V3Performance.measure('Darstellung',()=>renderV3Unmeasured.apply(this,args));};
 load();
 </script></html>

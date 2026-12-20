@@ -43,6 +43,7 @@ export async function savedPosition(spec,value){
  if(spec.format?.startsWith('premiere-a-new-hope-hoth-dagobah-cloud-city'))for(const name of ["rules","card-rules","session","space","sabacc","captives","devices","freezing","locations","weather-vane","units","weapons","effects","abilities","reacts","interrupts","battle","duels","storage","timing","layout","support","captive-battle","reactions","answers","information","drains","nabrun","limits","bot"])run(readFileSync(new URL('v3/engine/cloud-city-'+name+'.js',root),'utf8'));
  if(spec.format==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace')for(const name of ["rules","card-rules","session","layout","units","abilities","locations","creatures","weapons","devices","effects","sabacc","interrupts","battle","captives","storage","support","reacts","vehicles","timing","combinations","answers","droids","numbers","attacks","personas","choices","mindscan","bot"])run(readFileSync(new URL('v3/engine/jabbas-palace-'+name+'.js',root),'utf8'));
  run(readFileSync(new URL('v3/assets/drain-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/combat-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/cost-explanation.js',root),'utf8'));run(readFileSync(new URL('v3/assets/battle-experience.js',root),'utf8'));
+ for(const name of ['session-storage','study','courses','performance'])run(readFileSync(new URL('v3/assets/'+name+'.js',root),'utf8'));
  run(inline);
  if(value){storage.clear();storage.set(run('saveKey'),value)}
  await run('load()');
@@ -53,6 +54,7 @@ export async function savedPosition(spec,value){
   const result=qaFinishSetup();if(!result)return result;
   const game=state.game,pool=[...state.locations.filter(Boolean),...PremiereGame.sides.flatMap(side=>{const z=PremiereGame.zones(state,side);return [...z.deck,...z.hand,...z.force,...z.used,...z.lost]})];
   qaAllInstances.clear();for(const card of pool)qaAllInstances.set(card.instanceId,card.id);
+  if(game.lesson)return result;
   state=PremiereGame.createState(game,pool.filter(c=>c.owner==='Light'),pool.filter(c=>c.owner==='Dark'),[],[],${JSON.stringify(spec.active??'Light')});
   for(const side of PremiereGame.sides){const z=PremiereGame.zones(state,side);z.deck.push(...z.hand.splice(0));}
   const take=id=>{for(const side of PremiereGame.sides)for(const name of ['deck','hand','force','used','lost']){const pile=PremiereGame.zones(state,side)[name],i=pile.findIndex(c=>c.id===id);if(i>=0)return pile.splice(i,1)[0]}throw Error('Fixture missing '+id)};

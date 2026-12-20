@@ -1,0 +1,448 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "110",
+  "cards": [
+    {
+      "id": "Light:317",
+      "sourceId": 317,
+      "side": "Light",
+      "set": "110",
+      "gempId": "110_1",
+      "rawFront": {
+        "ability": "4",
+        "armor": "4",
+        "characteristics": [
+          "Alderaanian",
+          "spy",
+          "female"
+        ],
+        "deploy": "6",
+        "destiny": "1",
+        "forfeit": "7",
+        "gametext": "Deploys only to a site (-2 on Tatooine or Coruscant) as an Undercover Spy. While undercover at an opponent's site, prevents opponent from modifying or canceling your Force Drains at opponent's related sites. Immune to Attrition < 3.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Light/large/boushh.gif",
+        "lore": "Leia obtained the armor of a notorious mercenary to sneak onto Coruscant. She later assumed the same role to spy on Jabba. Fearless and inventive. Jabba's kind of scum.",
+        "power": "3",
+        "subType": "Rebel",
+        "title": "•Boushh",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Leia"
+      ],
+      "rulings": [
+        "May persona replace Leia only at a site (Boushh still goes Undercover).",
+        "May be persona replaced (will no longer be Undercover)."
+      ],
+      "explanationDe": "Boushh darf nur an eine Site deployen, auf Tatooine oder Coruscant um 2 Force günstiger, und beginnt als Undercover-Spionin. An einer gegnerischen Site schützt sie eigene Drains an anderen verwandten gegnerischen Sites vor gegnerischer Änderung oder Aufhebung. Ihre Attrition-Immunität gilt unter 3. Persona-Ersatz durch eine andere Leia beendet Undercover."
+    },
+    {
+      "id": "Light:1649",
+      "sourceId": 1649,
+      "side": "Light",
+      "set": "110",
+      "gempId": "110_2",
+      "rawFront": {
+        "ability": "5",
+        "deploy": "7",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "7",
+        "gametext": "Deploys -2 on Tatooine. Power -2 when present with Vader. Adds 2 to power of anything he pilots. When in battle, may target one opponent's alien present. Draw destiny. Target returns to opponent's hand if destiny > ability. Immune to attrition < 4.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Light/large/masterluke.gif",
+        "lore": "Until being reunited with Yoda, Luke suspected that he had completed his training. Has a strong influence on the weak minded.",
+        "power": "6",
+        "subType": "Rebel",
+        "title": "•Master Luke",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Luke"
+      ],
+      "explanationDe": "Master Luke deployt auf Tatooine um 2 Force günstiger und hat bei anwesendem Vader Power -2. Als Pilot gibt er Power +2. Im Battle darf er einen anwesenden gegnerischen Alien wählen: eine Destiny über dessen Ability schickt den Alien auf die gegnerische Hand. Er ist gegen Attrition unter 4 immun."
+    },
+    {
+      "id": "Light:2206",
+      "sourceId": 2206,
+      "side": "Light",
+      "set": "110",
+      "gempId": "110_3",
+      "rawFront": {
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Protocol Droid"
+        ],
+        "forfeit": "4",
+        "gametext": "Deploys only to a Jabba's Palace site. Once per game, when replacing another C-3PO, retrieve 3 Force. When in battle with your other droid and a Rebel, adds one battle destiny. R2-D2 deploys and moves for free to same location.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Light/large/seethreepio.gif",
+        "lore": "C-3PO was Jabba's 'khan chita,' or translator. Survived more battles than most members of the Alliance. Wasn't informed of R2-D2's role in the rescue of Han.",
+        "power": "1",
+        "subType": "Droid",
+        "title": "•See-Threepio",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "C-3PO"
+      ],
+      "explanationDe": "See-Threepio deployt ausschließlich an Jabba's-Palace-Sites. Einmal im Spiel birgt sein Persona-Ersatz eines anderen C-3PO drei Force. Mit einem weiteren eigenen Droiden und einem Rebel im Battle addiert er eine Battle-Destiny. R2-D2 darf kostenlos an seinen Standort deployen oder sich dorthin bewegen."
+    },
+    {
+      "id": "Light:6044",
+      "sourceId": 6044,
+      "side": "Light",
+      "set": "110",
+      "gempId": "110_4",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "You Can Either Profit By This...: Deploy Tatooine:Jabba's Palace and Audience Chamber (with Han frozen there, he may not be moved when frozen). Opponent may deploy up to two aliens at Audience Chamber. {While} this side up, opponent may not Force Drain at Audience Chamber and you may not Force drain at Tatooine locations. You may not play Frozen Assets. Luke, C-3PO and R2-D2 are deploy -2 at Jabba's Palace sites (Master Luke deploys for free instead). {Flip} this card if Han is on Tatooine and not a captive. {Place} out of play if Tatooine is 'blown away.' Or Be Destroyed: {Immediately} retrieve 5 Force (or 10 if Han has power < 4) once per game. {While} this side up, cancels game text of Bad Feeling Have I. Your unpiloted starfighters may deploy to exterior Tatooine locations. During your control phase, opponent loses 1 Force for each battleground location occupied by Han, Luke, Leia, Chewie, or Lando. {Flip} this card if Han is captured or not on table. {Place} out of play if Tatooine is 'blown away.'",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Light/large/youcaneitherprofitbythis.gif",
+        "title": "You Can Either Profit By This... / Or Be Destroyed",
+        "type": "Objective"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "You Can Either Profit By This...: Deploy Tatooine:Jabba's Palace and Audience Chamber (with Han frozen there, he may not be moved when frozen). Opponent may deploy up to two aliens at Audience Chamber. {While} this side up, opponent may not Force Drain at Audience Chamber and you may not Force drain at Tatooine locations. You may not play Frozen Assets. Luke, C-3PO and R2-D2 are deploy -2 at Jabba's Palace sites (Master Luke deploys for free instead). {Flip} this card if Han is on Tatooine and not a captive. {Place} out of play if Tatooine is 'blown away.' Or Be Destroyed: {Immediately} retrieve 5 Force (or 10 if Han has power < 4) once per game. {While} this side up, cancels game text of Bad Feeling Have I. Your unpiloted starfighters may deploy to exterior Tatooine locations. During your control phase, opponent loses 1 Force for each battleground location occupied by Han, Luke, Leia, Chewie, or Lando. {Flip} this card if Han is captured or not on table. {Place} out of play if Tatooine is 'blown away.'",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Light/large/orbedestroyed.gif",
+        "title": "You Can Either Profit By This... / Or Be Destroyed",
+        "type": "Objective"
+      },
+      "explanationDe": "Dieses Objective beginnt auf Seite 0. Lege Tatooine: Jabba’s Palace und Audience Chamber aus deinem regulären 60-Karten-Deck aus; wähle einen eigenen Han aus diesem Deck und lege ihn dort als eingefrorenen Gefangenen unter dunkler Kontrolle aus. Solange er eingefroren ist, darf er nicht bewegt werden. Die dunkle Seite darf anschließend null, einen oder zwei eigene Aliens aus ihrem Reserve Deck kostenlos dort auslegen. Es werden keine Ersatzkarten erzeugt. Befreie Han mit den normalen Gefangenenregeln, beispielsweise während deiner Kontrollphase bei eigener Kontrolle der Audience Chamber. Beide Seiten und der einmalige Bergungsstatus bleiben in gespeicherten Partien erhalten.",
+      "faceExplanationsDe": {
+        "front": "Seite 0: Gegnerische Force Drains in Audience Chamber und eigene Force Drains auf Tatooine sind verboten; dies ist eine Verhinderung, kein Aufheben eines begonnenen Drains. Frozen Assets darf mit diesem Objective auf keiner Seite ausgespielt werden. An Jabba’s-Palace-Sites kosten eigene Luke-, C-3PO- und R2-D2-Personas zwei Force weniger; Master Luke ist stattdessen kostenlos. Sobald Han auf Tatooine und kein Gefangener ist, wird sofort auf Seite 7 gedreht. Wenn Tatooine zerstört wird, verlässt das Objective das Spiel.",
+        "back": "Seite 7: Hole beim ersten Umdrehen sofort fünf Force zurück, beziehungsweise zehn bei Han mit Power unter vier. Spätere Wechsel auf Seite 7 bergen nichts mehr. Der Spieltext von Bad Feeling Have I ist aufgehoben. Eigene unbemannte Sternenjäger dürfen an äußeren Tatooine-Orten zu normalen Kosten ausliegen. Während der eigenen Kontrollphase verliert der Gegner eine Force pro Battleground-Ort, den Han, Luke, Leia, Chewie oder Lando besetzt; mehrere dieser Helden am selben Ort zählen einmal. Han gefangen oder nicht auf dem Tisch dreht auf Seite 0 zurück. Tatooines Zerstörung entfernt das Objective."
+      }
+    },
+    {
+      "id": "Dark:311",
+      "sourceId": 311,
+      "side": "Dark",
+      "set": "110",
+      "gempId": "110_5",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Black Sun agent",
+          "bounty hunter"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "forfeit": "3",
+        "gametext": "Adds 2 to power of anything he pilots. Permanent weapon is •Bossk's Mortar Gun (may fire for free; draw destiny; may subtract or add 1 if at same site as a bounty; choose one character with that destiny number present to be captured.)",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/bosskwithmortargun.gif",
+        "lore": "Trandoshan bounty hunter. Modified his mortar gun to fire stun cartridges for live captures. Uses non-fragmentary capture rounds to minimize collateral damage.",
+        "power": "4",
+        "subType": "Alien",
+        "title": "•Bossk With Mortar Gun",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Bossk",
+        "Bossk's Mortar Gun"
+      ],
+      "rulings": [
+        "Choosing a character counts as 'targeting a character with a weapon' and so is countered by (for example) Blaster Deflection.",
+        "May not target inactive cards or owner's cards."
+      ],
+      "explanationDe": "Bossk gibt als Pilot Power +2. Sein permanentes Mortar Gun feuert kostenlos. Nach einer Destiny darf an derselben Site wie eine Bounty der Wert um 1 erhöht oder gesenkt werden. Ein anwesender gegnerischer aktiver Charakter mit passender gedruckter Destiny darf gefangen genommen werden. Diese Auswahl ist ein Waffenziel und erlaubt entsprechende Antworten."
+    },
+    {
+      "id": "Dark:6206",
+      "sourceId": 6206,
+      "side": "Dark",
+      "set": "110",
+      "gempId": "110_6",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Court Of The Vile Gangster: Deploy Audience Chamber, Great Pit Of Carkoon and Dungeon. {While} this side up, once during each of your deploy phases, may deploy one docking bay or [Independent Starship] starship from Reserve Deck; reshuffle. Bounty Hunters are forfeit +2 and immune to Goo Nee Tay. You may not play Scanning Crew. Each player loses 1 Force at end of each of their deploy phases unless that player has a non-droid character at a Tatooine battleground site. {Flip} this card if you have two captives (or a captive of ability > 2) at any Jabba's Palace site(s). I Shall Enjoy Watching You Die: {While} this side up, once during each of your deploy phases, may deploy Sarlacc, Rancor or Rancor Pit from Reserve Deck; reshuffle. Captives targeted by trap door are immediately relocated to Rancor Pit (do not draw destiny) and Trap Door may not be canceled. Opponent loses Force equal to forfeit value of each opponent's character eaten by a Rancor or Sarlacc (place that character out of play). {Flip} this card if you have no captives at Tatooine sites and opponent has no character at same site as Rancor.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/courtofthevilegangster.gif",
+        "title": "Court Of The Vile Gangster / I Shall Enjoy Watching You Die",
+        "type": "Objective"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "Court Of The Vile Gangster: Deploy Audience Chamber, Great Pit Of Carkoon and Dungeon. {While} this side up, once during each of your deploy phases, may deploy one docking bay or [Independent Starship] starship from Reserve Deck; reshuffle. Bounty Hunters are forfeit +2 and immune to Goo Nee Tay. You may not play Scanning Crew. Each player loses 1 Force at end of each of their deploy phases unless that player has a non-droid character at a Tatooine battleground site. {Flip} this card if you have two captives (or a captive of ability > 2) at any Jabba's Palace site(s). I Shall Enjoy Watching You Die: {While} this side up, once during each of your deploy phases, may deploy Sarlacc, Rancor or Rancor Pit from Reserve Deck; reshuffle. Captives targeted by trap door are immediately relocated to Rancor Pit (do not draw destiny) and Trap Door may not be canceled. Opponent loses Force equal to forfeit value of each opponent's character eaten by a Rancor or Sarlacc (place that character out of play). {Flip} this card if you have no captives at Tatooine sites and opponent has no character at same site as Rancor.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/ishallenjoywatchingyoudie.gif",
+        "title": "Court Of The Vile Gangster / I Shall Enjoy Watching You Die",
+        "type": "Objective"
+      },
+      "rulings": [
+        "A frozen captive (such as from Profit) counts as an ability = 0 captive towards the Flip condition.",
+        "When deploying a starship from Reserve Deck, if the starship is unpiloted, may combine it with a pilot from hand, allowing deployment to a system or sector.",
+        "Once the player initiates the action to deploy a card from Reserve Deck, they must deploy something if possible. On the 0-side, player is <u>required</u> to combine an unpiloted starship with a pilot from hand if that is the only possible option.",
+        "If the attempt to deploy a card from Reserve Deck fails, opponent verifies Reserve Deck (not hand). On the 0-side, a judge may be called to review hand and Reserve Deck to confirm that no starship + pilot deployment was possible."
+      ],
+      "explanationDe": "Dieses Objective beginnt mit Audience Chamber, Great Pit Of Carkoon und Dungeon aus dem eigenen regulären 60-Karten-Deck. Seine Suchaktionen legen die gewählte Karte regelgerecht zu normalen Kosten aus und mischen anschließend den Reserve Deck. Ein unbemanntes unabhängiges Schiff muss nötigenfalls mit einem geeigneten Piloten aus der Hand kombiniert werden. Die Suchauswahl ist nur für den suchenden Spieler sichtbar. Scanning Crew darf mit diesem Objective auf keiner Seite ausgespielt werden.",
+      "faceExplanationsDe": {
+        "front": "Seite 0: Einmal pro eigener Ausspielphase darf eine Docking Bay oder ein unabhängiges Raumschiff aus dem Reserve Deck ausgelegt werden. Eigene Kopfgeldjäger haben Forfeit +2 und sind gegen Goo Nee Tay immun. Am Ende jeder Ausspielphase verliert deren aktiver Spieler eine Force, sofern er keinen eigenen Nichtdroiden-Charakter an einer Tatooine-Battleground-Site hat. Auf Seite 7 drehen, sobald die dunkle Seite insgesamt zwei Gefangene oder einen Gefangenen mit Ability über zwei an Jabba’s-Palace-Sites hält. Eingefrorene Gefangene haben hierfür Ability null.",
+        "back": "Seite 7: Einmal pro eigener Ausspielphase darf Sarlacc, Rancor oder Rancor Pit aus dem Reserve Deck regelgerecht ausgelegt werden. Trap Door ist nicht aufhebbar. Wird ein beweglicher Gefangener damit anvisiert, fällt er sofort ohne Destiny-Ziehung in die Rancor Pit und wird dort auf seiner eigenen Seite freigelassen. Eingefrorener Profit-Han bleibt unbeweglich. Frisst Rancor oder Sarlacc einen gegnerischen Charakter, verlässt dieser das Spiel und der Gegner verliert Force in Höhe seines Forfeit-Wertes. Auf Seite 0 zurückdrehen, wenn keine eigenen Gefangenen an Tatooine-Sites mehr vorhanden sind und kein gegnerischer Charakter am selben Ort wie ein Rancor steht."
+      }
+    },
+    {
+      "id": "Dark:703",
+      "sourceId": 703,
+      "side": "Dark",
+      "set": "110",
+      "gempId": "110_7",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Black Sun agent",
+          "bounty hunter",
+          "blaster",
+          "Corellian"
+        ],
+        "deploy": "5",
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "forfeit": "3",
+        "gametext": "Adds 2 to the power of anything he pilots. Permanent weapon is •Dengar's Blaster Carbine (may target a character, creature or vehicle for free; draw destiny; target hit, and its forfeit = 0, if destiny +1 > defense value; may be fired twice per battle).",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/dengarwithblastercarbine.gif",
+        "lore": "Corellian bounty hunter. Skilled athlete. Expert shot. Has worked many times for Jabba the Hutt. Carries a long-standing grudge against Han Solo.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•Dengar With Blaster Carbine",
+        "type": "Character",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Dengar With Blaster Carbine (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "personas": [
+        "Dengar",
+        "Dengar's Blaster Carbine"
+      ],
+      "explanationDe": "Dengar gibt als Pilot Power +2. Seine permanente Blaster Carbine zielt kostenlos auf Charaktere, Kreaturen und Fahrzeuge. Destiny +1 über der Verteidigung bedeutet Treffer und Forfeit 0. Die Waffe darf genau zweimal pro Battle feuern."
+    },
+    {
+      "id": "Dark:1247",
+      "sourceId": 1247,
+      "side": "Dark",
+      "set": "110",
+      "gempId": "110_8",
+      "rawFront": {
+        "characteristics": [
+          "Independent (starship)"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "forfeit": "4",
+        "gametext": "May add 2 passengers. Permanent pilot is •IG-88, who adds 2 to power and 3 to maneuver. May initiate battle. When in a battle you initiate, adds one battle destiny. Ion Cannon may deploy aboard.",
+        "hyperspeed": "3",
+        "icons": [
+          "Independent",
+          "Pilot",
+          "Nav Computer",
+          "Scomp Link",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/ig88inig2000.gif",
+        "lore": "Starship adapted to the assassin droid's specifications. Flight controls linked directly to processing unit. Real-time relays minimize response time.",
+        "maneuver": "3",
+        "power": "3",
+        "subType": "Starfighter: Trilon Aggressor",
+        "title": "•IG-88 In IG-2000",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "IG-2000",
+        "IG-88"
+      ],
+      "rulings": [
+        "Canceling IG-2000's game text or excluding it from battle could result in a battle ending immediately (in cases where its game text is required for the battle to occur)."
+      ],
+      "explanationDe": "IG-2000 nimmt zwei Passagiere auf. Der permanente IG-88 erhöht Power um 2 und Maneuver um 3. Das Schiff darf ein Battle initiieren und addiert eine Battle-Destiny in einem von dir begonnenen Battle. Ion Cannon darf an Bord deployen."
+    },
+    {
+      "id": "Dark:1395",
+      "sourceId": 1395,
+      "side": "Dark",
+      "set": "110",
+      "gempId": "110_9",
+      "rawFront": {
+        "ability": "3",
+        "armor": "5",
+        "characteristics": [
+          "Black Sun agent",
+          "bounty hunter",
+          "scout"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "When in battle, if opponent draws more than one battle destiny, may cancel one. Once per turn, when firing a rifle or blaster, may target for free and add 2 to total weapon destiny. May be targeted by Hidden Weapons. May 'fly' (landspeeed = 3).",
+        "icons": [
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/jodokast.gif",
+        "lore": "Bounty Hunter and scout. Perfectionist. Equipped with mandalorian armor and a jet pack. He doesn't mind being mistaken for Boba Fett. Occasionally works for Black Sun.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•Jodo Kast",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "May cancel any opponent's battle destiny except the first one. This works even if the first destiny was substituted (e.g. by Darklighter Spin).",
+        "If firing a repeating weapon (e.g. Light Repeating Blaster Rifle), only the first shot can be made free. The text can be used to add 2 to weapon destiny on a repeat firing instead, but it won't be free.",
+        "Jodo is not a 'character with Mandalorian Armor' so if his game text is canceled, he may not use Hidden Weapons."
+      ],
+      "explanationDe": "Jodo darf im Battle eine gegnerische Battle-Destiny nach der ersten aufheben. Einmal pro Zug kann er beim Feuern eines Gewehrs oder Blasters kostenlos zielen und die gesamte Waffen-Destiny um 2 erhöhen. Bei Wiederholungswaffen bleibt nur das erste Feuern kostenlos. Hidden Weapons darf ihn anvisieren. Sein Flug erlaubt Landspeed 3."
+    },
+    {
+      "id": "Dark:1644",
+      "sourceId": 1644,
+      "side": "Dark",
+      "set": "110",
+      "gempId": "110_10",
+      "rawFront": {
+        "ability": "5",
+        "characteristics": [
+          "spy",
+          "female"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "7",
+        "gametext": "Adds 2 to power of anything she pilots. Power +2 if Emperor on table. May be targeted by Vader's Obsession and Epic Duel instead of Vader. Once per game, may deploy a weapon on her from Reserve Deck; reshuffle. Immune to attrition < 4.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/marajadetheemperorshand.gif",
+        "lore": "Spy. Ordered to kill Luke Skywalker. Assumed the identity of a dancer named 'Arica' in order to sneak into Jabba's palace.",
+        "power": "4",
+        "subType": "Alien/Imperial",
+        "title": "•Mara Jade, The Emperor's Hand",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Mara Jade"
+      ],
+      "rulings": [
+        "May use Vader's Obsession on its own in place of Vader.",
+        "May use Vader's Obsession in conjunction with Epic Duel in place of Vader.",
+        "May <u>not</u> use The Circle Is Now Complete in place of Vader, with or without Epic Duel."
+      ],
+      "explanationDe": "Mara zählt als Alien und Imperial. Als Pilotin gibt sie Power +2, mit dem Imperator im Spiel erhält sie selbst Power +2. Vader's Obsession und Epic Duel dürfen sie statt Vader anvisieren; The Circle Is Now Complete darf das nicht. Einmal pro Spiel darf eine legal bezahlte Waffe aus Reserve auf sie deployen; anschließend mischen. Immun gegen Attrition unter 4."
+    },
+    {
+      "id": "Dark:1645",
+      "sourceId": 1645,
+      "side": "Dark",
+      "set": "110",
+      "gempId": "110_11",
+      "rawFront": {
+        "characteristics": [
+          "lightsaber"
+        ],
+        "destiny": "1",
+        "gametext": "Use 1 Force to deploy on Mara Jade. May add 1 to Force Drain where present. May target a character or creature for free. Draw two destiny. Target hit, and its forfeit = 0, if total destiny > defense value.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/marajadeslightsaber.gif",
+        "lore": "As part of her training to become the Emperor's hand, Mara Jade learned from Palpatine himself how to effectively fight with a lightsaber.",
+        "subType": "Character",
+        "title": "•Mara Jade's Lightsaber",
+        "type": "Weapon",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Mara Jade's Lightsaber"
+      ],
+      "explanationDe": "Maras Lichtschwert kostet 1 Force und deployt nur auf Mara Jade. Wo sie anwesend ist, darf es den eigenen Force Drain um 1 erhöhen. Es zielt kostenlos auf Charaktere oder Kreaturen. Zwei Destiny über der Verteidigung treffen und setzen den Forfeit-Wert des Ziels auf 0."
+    },
+    {
+      "id": "Dark:2914",
+      "sourceId": 2914,
+      "side": "Dark",
+      "set": "110",
+      "gempId": "110_12",
+      "rawFront": {
+        "characteristics": [
+          "Independent (starship)"
+        ],
+        "deploy": "6",
+        "destiny": "1",
+        "errataSymbol": "E1",
+        "forfeit": "5",
+        "gametext": "May add 1 pilot and 3 passengers. Permanent pilot is •Zuckuss, who provides ability of 4 and adds 2 to power. Unless opponent has total ability > 6 piloting here, may reset opponent's total battle destiny here to 0.",
+        "hyperspeed": "5",
+        "icons": [
+          "Independent",
+          "Pilot",
+          "Nav Computer",
+          "Scomp Link",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/zuckussinmisthunter.gif",
+        "lore": "Zuckuss is a dangerous adversary, especially when aboard his own starship. Mystical omens enable the Gand to predict enemy maneuvers in starship combat.",
+        "maneuver": "3",
+        "power": "2",
+        "subType": "Starfighter: Byblos G-1A Transport",
+        "title": "•Zuckuss In Mist Hunter",
+        "type": "Starship",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Zuckuss In Mist Hunter (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "personas": [
+        "Mist Hunter",
+        "Zuckuss"
+      ],
+      "explanationDe": "Mist Hunter nimmt einen zusätzlichen Piloten und drei Passagiere auf. Der permanente Zuckuss liefert Ability 4 und Power +2. Solange die gesamte gegnerische Pilot-Ability hier nicht über 6 liegt, darf die gesamte gegnerische Battle-Destiny auf 0 gesetzt werden. Die Entscheidung ist optional."
+    }
+  ]
+}

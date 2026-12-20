@@ -1,5 +1,7 @@
 const PremiereUnits = (() => {
   const trace=typeof V3CombatTrace==='undefined'?require('./combat-explanation.js'):V3CombatTrace;
+  // Older saved rule versions retain their exact subtype semantics.
+  const hasSubtype=(card,type)=>card?.subType===type;
   const capital = card => card?.type === 'Starship' && /^Capital\b/i.test(card.subType ?? '');
   const fighter = card => card?.type === 'Starship' && /^Starfighter\b/i.test(card.subType ?? '');
   const combat = card => card?.type === 'Vehicle' && /^Combat\b/.test(card.subType ?? '');
@@ -282,7 +284,7 @@ const PremiereUnits = (() => {
   }
 
   function registerExpansion({capacities=[],pilots=[]}={}){for(const [id,spec]of capacities){if(capacity.has(id))throw Error('Capacity already registered: '+id);capacity.set(id,{...spec});}for(const [id,spec]of pilots){if(matchingPilots.has(id))throw Error('Pilot already registered: '+id);matchingPilots.set(id,spec.slice());}}
-  return {registerExpansion,active, accepts, add, bantha, bountyHunter, canEscort, canUseWeapon, capital, crawler, enclosed, fighter, hasDock, hasSkill, landspeedCost, matchingBattleDestiny, matchingPilot, trainingPower,
+  return {registerExpansion,hasSubtype,active, accepts, add, bantha, bountyHunter, canEscort, canUseWeapon, capital, crawler, enclosed, fighter, hasDock, hasSkill, landspeedCost, matchingBattleDestiny, matchingPilot, trainingPower,
     canUseDevice,rUnit,recordDeviceUse,recordWeaponUse, remove, restrainingBolt, roles, stats, textSuppressed, tie, tube, usesMultipleWeapons};
 })();
 

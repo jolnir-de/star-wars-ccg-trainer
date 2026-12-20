@@ -1,6 +1,6 @@
 'use strict';
-const ds2Enabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=38&&currentGame()?.playFormat===DeathStarIIRules.FORMAT;
-const ds2GameEnabled=()=>!!currentGame()&&(currentGame()?.cardRulesVersion??0)>=38&&currentGame()?.playFormat===DeathStarIIRules.FORMAT;
+const ds2Enabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=38&&[DeathStarIIRules.FORMAT,PremiereData.ENHANCED_FORMAT].includes(currentGame()?.playFormat);
+const ds2GameEnabled=()=>!!currentGame()&&(currentGame()?.cardRulesVersion??0)>=38&&[DeathStarIIRules.FORMAT,PremiereData.ENHANCED_FORMAT].includes(currentGame()?.playFormat);
 const ds2Own=enOwn,ds2Units=enUnits,ds2Owner=enOwner,ds2Entry=enEntry,ds2Live=enLive,ds2Title=DeathStarIIRules.title;
 let ds2Catalog=[],ds2Updating=false;
 const ds2All=enAll,ds2At=enAt,ds2Has=enHas,ds2Effects=enEffects,ds2Same=enSame,ds2OnPlanet=enOnPlanet,ds2Battleground=enBattleground,ds2Control=enControl,ds2Occupy=enOccupy;

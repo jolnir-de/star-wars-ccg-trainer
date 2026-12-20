@@ -63,18 +63,18 @@ isSpyCharacter=function(card){return seEnabled()&&seIsbAgent(card,seOwner(card))
 crewDeployCost=function(card,side,loc,...args){
  let cost=seObjectiveBase.cost(card,side,loc,...args);if(!seEnabled())return cost;
  for(const owner of PremiereGame.sides){const o=seObjective(owner);if(!o||o.outOfPlay)continue;
-  if(o.card.id===seObjectiveIds.dbo&&card.subType==='Imperial'&&sePlanet(loc,'dantooine')||o.card.id===seObjectiveIds.ralltiir&&card.subType==='Rebel'&&sePlanet(loc,'ralltiir'))cost+=costTerm(2,o.card,'Objective: gegnerische Charaktere deploy +2',state.locations.indexOf(loc));
+  if(o.card.id===seObjectiveIds.dbo&&PremiereUnits.hasSubtype(card,"Imperial")&&sePlanet(loc,'dantooine')||o.card.id===seObjectiveIds.ralltiir&&card.subType==='Rebel'&&sePlanet(loc,'ralltiir'))cost+=costTerm(2,o.card,'Objective: gegnerische Charaktere deploy +2',state.locations.indexOf(loc));
   if(o.card.id===seObjectiveIds.training&&!o.flipped&&owner===side&&ccPersona(card,'Yoda'))cost+=costTerm(-2,o.card,'Mind What You Have Learned: Yoda deploy −2',state.locations.indexOf(loc));
  }return costFloor(cost);
 };
 cardPowerModifier=function(card,side,slot,...args){let power=seObjectiveBase.power(card,side,slot,...args);if(!seEnabled())return power;const o=seObjective(side);
- if(o&&!o.outOfPlay&&o.flipped&&[seObjectiveIds.uprising,seObjectiveIds.occupation].includes(o.card.id)&&SpecialEditionRules.matchingPlanet(card)===o.planet&&sitePlanet(state.locations[slot])===o.planet&&sePresent(PremiereGame.otherSide(side),slot).some(c=>side==='Light'?c.subType==='Imperial'||/AT-AT/i.test(c.subType??''):c.subType==='Rebel'))power+=combatTerm(2,o.card,'Befreiter / kontrollierter Planet: passende Operative Power +2');
+ if(o&&!o.outOfPlay&&o.flipped&&[seObjectiveIds.uprising,seObjectiveIds.occupation].includes(o.card.id)&&SpecialEditionRules.matchingPlanet(card)===o.planet&&sitePlanet(state.locations[slot])===o.planet&&sePresent(PremiereGame.otherSide(side),slot).some(c=>side==='Light'?PremiereUnits.hasSubtype(c,"Imperial")||/AT-AT/i.test(c.subType??''):c.subType==='Rebel'))power+=combatTerm(2,o.card,'Befreiter / kontrollierter Planet: passende Operative Power +2');
  return power;
 };
 cardForfeitValueAt=function(card,side,slot,...args){let value=seObjectiveBase.forfeit(card,side,slot,...args);const o=seObjective(side);if(seEnabled()&&o&&!o.outOfPlay&&o.flipped&&[seObjectiveIds.uprising,seObjectiveIds.occupation].includes(o.card.id)&&SpecialEditionRules.matchingPlanet(card)===o.planet&&sitePlanet(state.locations[slot])===o.planet)value+=V3Forfeit.add(2,o.card,'Befreiter / kontrollierter Planet: Operative Forfeit +2');return value;};
 battleImmunity=function(side,card,slot,...args){let value=seObjectiveBase.immunity(side,card,slot,...args);if(!seEnabled())return value;const enemy=PremiereGame.otherSide(side),o=seObjective(side);
- if(seBack(enemy,seObjectiveIds.rescue)&&(card.subType==='Imperial'||card.type==='Character'&&card.side==='Dark'&&cardAbility(card)>5||card.type==='Starship'&&card.characteristics?.includes('Imperial (starship)')))return V3Protection.set(0,seObjective(enemy).card,'Sometimes I Amaze Even Myself: Immunität aufgehoben');
- if(seBack(side,seObjectiveIds.carbon)&&(card.subType==='Alien'||card.type==='Starship')||seBack(side,seObjectiveIds.dbo)&&card.type==='Starship'&&/Squadron/i.test(card.subType??''))value=V3Protection.max(value,4,o.card,'Objective: Immun gegen Attrition < 4');
+ if(seBack(enemy,seObjectiveIds.rescue)&&(PremiereUnits.hasSubtype(card,"Imperial")||card.type==='Character'&&card.side==='Dark'&&cardAbility(card)>5||card.type==='Starship'&&card.characteristics?.includes('Imperial (starship)')))return V3Protection.set(0,seObjective(enemy).card,'Sometimes I Amaze Even Myself: Immunität aufgehoben');
+ if(seBack(side,seObjectiveIds.carbon)&&(PremiereUnits.hasSubtype(card,"Alien")||card.type==='Starship')||seBack(side,seObjectiveIds.dbo)&&card.type==='Starship'&&/Squadron/i.test(card.subType??''))value=V3Protection.max(value,4,o.card,'Objective: Immun gegen Attrition < 4');
  return value;
 };
 battleDestinyDrawCount=function(side,slot,...args){let count=seObjectiveBase.destiny(side,slot,...args);if(!seEnabled()||count===null)return count;const o=seObjective(side);if(!o||o.outOfPlay||!o.flipped)return count;

@@ -28,7 +28,7 @@ cardForfeitValueAt=function(card,side,slot,...args){
  const flaps=seTimed(side,'flaps');if(flaps&&card.type==='Vehicle'&&/^(Combat|Shuttle)/i.test(card.subType??''))value+=V3Forfeit.add(2,flaps.source,'Maneuvering Flaps: Forfeit +2');
  const failure=seActiveEffects('Light:1661').find(e=>e.target===card);if(failure)return V3Forfeit.set(0,failure.card,'Mechanical Failure: Forfeit 0',card);
  const uh=seActiveEffects(side==='Light'?'Light:2663':'Dark:1783',side)[0],blocked=uh&&seAll().some(e=>sePalace(e.slot)&&e.card.subType===(side==='Light'?'Rebel':'Imperial'));
- if(uh&&!blocked&&card.subType==='Alien'&&card.uniquenessLimit!==1&&(side==='Dark'||sePalace(slot)))value+=V3Forfeit.add(1,uh.card,'Palast ohne eigene Militärfraktion: nicht einzigartiger Alien Forfeit +1');
+ if(uh&&!blocked&&PremiereUnits.hasSubtype(card,"Alien")&&card.uniquenessLimit!==1&&(side==='Dark'||sePalace(slot)))value+=V3Forfeit.add(1,uh.card,'Palast ohne eigene Militärfraktion: nicht einzigartiger Alien Forfeit +1');
  return value;
 };
 craftDeployCost=function(card,loc,side,...args){
@@ -40,8 +40,8 @@ craftDeployCost=function(card,loc,side,...args){
 crewDeployCost=function(card,side,loc,...args){
  let cost=seEffectModifierBase.cost(card,side,loc,...args);if(!seEnabled())return cost;
  const enemy=PremiereGame.otherSide(side),goo=seActiveEffects('Light:1056',enemy)[0];if(goo&&card.type==='Character'&&cardAbility(card)>2)cost+=costTerm(2,goo.card,'Goo Nee Tay: Ability > 2 deploy +2');
- const uh=seActiveEffects('Light:2663',enemy)[0];if(uh&&sePalace(state.locations.indexOf(loc))&&card.subType==='Imperial'&&!seAll().some(e=>sePalace(e.slot)&&e.card.subType==='Rebel'))cost+=costTerm(2,uh.card,'Uh-oh!: Imperial deploy +2 im Palast');
- const bargain=seActiveEffects('Dark:1783',enemy)[0];if(bargain&&card.subType==='Rebel'&&!seAll().some(e=>sePalace(e.slot)&&e.card.subType==='Imperial'))cost+=costTerm(2,bargain.card,'No Bargain: Rebel deploy +2');
+ const uh=seActiveEffects('Light:2663',enemy)[0];if(uh&&sePalace(state.locations.indexOf(loc))&&PremiereUnits.hasSubtype(card,"Imperial")&&!seAll().some(e=>sePalace(e.slot)&&e.card.subType==='Rebel'))cost+=costTerm(2,uh.card,'Uh-oh!: Imperial deploy +2 im Palast');
+ const bargain=seActiveEffects('Dark:1783',enemy)[0];if(bargain&&card.subType==='Rebel'&&!seAll().some(e=>sePalace(e.slot)&&PremiereUnits.hasSubtype(e.card,"Imperial")))cost+=costTerm(2,bargain.card,'No Bargain: Rebel deploy +2');
  return costFloor(cost);
 };
 weaponDeployCost=function(weapon,host,...args){

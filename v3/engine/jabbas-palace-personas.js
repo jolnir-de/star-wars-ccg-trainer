@@ -14,9 +14,9 @@ function jpReplacementAllowed(card,entry,side){
 }
 function jpReplacementAttachmentAllowed(item,card){
  if(item.type==='Weapon')return weaponDeployCost(item,card)!==null;
- if(item.id==='Dark:1394')return card.subType==='Alien'&&!ccPersona(card,'Boba Fett')&&!ccPersona(card,'Jabba');
+ if(item.id==='Dark:1394')return PremiereUnits.hasSubtype(card,"Alien")&&!ccPersona(card,'Boba Fett')&&!ccPersona(card,'Jabba');
  if(['Light:126','Light:1138','Light:1151'].includes(item.id))return PremiereUnits.rUnit(card);
- if(item.id==='Dark:1637')return ['Alien','Imperial'].includes(card.subType)&&!ccPersona(card,'Boba Fett')&&!ccPersona(card,'Vader');
+ if(item.id==='Dark:1637')return ['Alien','Imperial'].some(type=>PremiereUnits.hasSubtype(card,type))&&!ccPersona(card,'Boba Fett')&&!ccPersona(card,'Vader');
  if(item.id==='Dark:1192')return ['smuggler','gambler','thief'].some(t=>characterTraits(card).includes(t));
  if(item.id==='Dark:2697')return card.subType==='Rebel'&&cardAbility(card)>2;
  if(item.id==='Dark:316')return card.type==='Character'&&!isDroid(card);

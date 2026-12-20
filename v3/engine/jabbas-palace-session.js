@@ -1,5 +1,5 @@
 'use strict';
-const jpEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=34&&[JabbasPalaceRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'].includes(currentGame()?.playFormat);
+const jpEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=34&&[JabbasPalaceRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT].includes(currentGame()?.playFormat);
 const jpTitle=JabbasPalaceRules.title,jpPalace=JabbasPalaceRules.palace,jpDesert=JabbasPalaceRules.desert,jpSpecies=JabbasPalaceRules.species;
 const jpLive=card=>ccText(card),jpOwn=ccOwn,jpUnits=ccUnits,jpEntry=ccEntry,jpAt=ccAt,jpControl=ccControl;
 const jpAll=(side,id)=>jpUnits().filter(e=>!e.unavailable&&(!side||e.side===side)&&(!id||e.card.id===id)&&jpLive(e.card));

@@ -54,7 +54,7 @@ function ccEffectOptions(side,window=null){
    if(card.id==='Dark:316'&&entry.side===enemy&&host.type==='Character'&&!isDroid(host))add(card,index,[i],host.name,{host});
    if(card.id==='Dark:2697'&&host.subType==='Rebel'&&cardAbility(host)>2)add(card,index,[i],host.name,{host});
    if(card.id==='Dark:1210'&&entry.side===enemy&&CloudCityRules.gambler(host))add(card,index,[i],host.name,{host});
-   if(card.id==='Dark:2699'&&entry.side===side&&['Imperial','Alien'].includes(host.subType))add(card,index,[i],host.name,{host,cost:3});
+   if(card.id==='Dark:2699'&&entry.side===side&&['Imperial','Alien'].some(type=>PremiereUnits.hasSubtype(host,type)))add(card,index,[i],host.name,{host,cost:3});
   });
  });return out;
 }
@@ -125,7 +125,7 @@ ccTiming.push(event=>{
   if(event==='turn:end'){
    if(id==='Dark:1701'&&owner===enemy)loss(side,1);
    if(id==='Light:2670'&&owner===enemy&&effect.host.cloudCityBattledTurn!==turn&&ccUnits().some(entry=>entry.side===owner&&!entry.unavailable&&cardAbility(entry.card)>3))loss(side,2);
-   if(id==='Light:737'&&owner===enemy){const target=ccEntry(effect.host);if(target&&ccPresent(side,target.slot).some(card=>/ig-88/.test(ccTitle(effect.host))?PremiereUnits.bountyHunter(card):card.subType==='Imperial'))tasks.push(next=>{loseTableCard(target.side,target.slot,target.card);next();});}
+   if(id==='Light:737'&&owner===enemy){const target=ccEntry(effect.host);if(target&&ccPresent(side,target.slot).some(card=>/ig-88/.test(ccTitle(effect.host))?PremiereUnits.bountyHunter(card):PremiereUnits.hasSubtype(card,"Imperial")))tasks.push(next=>{loseTableCard(target.side,target.slot,target.card);next();});}
    if(effect.forceBarrier===side&&turn>=effect.expires)tasks.push(next=>{hothCancelEffect(effect);next();});
   }
  }return tasks;

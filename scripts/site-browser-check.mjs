@@ -24,9 +24,34 @@ test('built fan homepage, guides and hashed game run without remote images', {ti
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => requests.push(request.url()));
     await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    await page.emulateMedia({reducedMotion: 'no-preference'});
     await page.goto(origin + '/');
     await page.getByRole('heading', {level: 1}).waitFor();
     assert.match(await page.locator('.fan-notice').textContent(), /inoffizielles Fanprojekt/);
+    const flights = page.locator('.home-flight-scene');
+    await page.waitForFunction(() => document.querySelector('.home-flight-scene').dataset.running === 'true');
+    assert.equal(await flights.getAttribute('aria-hidden'), 'true');
+    await page.waitForFunction(() => [...document.querySelectorAll('.home-starter img')].every(image => image.complete && image.naturalWidth === 298));
+    const flightCanvas = page.locator('.flight-canvas');
+    const firstFrame = await flightCanvas.screenshot();
+    await page.waitForTimeout(150);
+    assert.notDeepEqual(await flightCanvas.screenshot(), firstFrame, '3D models actually move');
+    await page.getByRole('button', {name: 'Animation pausieren', exact: true}).click();
+    const frozenFrame = await flightCanvas.screenshot();
+    await page.waitForTimeout(150);
+    assert.deepEqual(await flightCanvas.screenshot(), frozenFrame, 'Pause stops the 3D renderer');
+    await page.reload();
+    await page.getByRole('button', {name: 'Animation fortsetzen', exact: true}).waitFor();
+    assert.equal(await flights.getAttribute('data-running'), 'false', 'Pause preference survives reload');
+    await page.getByRole('button', {name: 'Animation fortsetzen', exact: true}).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await flights.getAttribute('data-running'), 'true');
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.waitForFunction(() => document.querySelector('.home-flight-scene').dataset.running === 'false');
+    assert.equal(await flights.isVisible(), false, 'Respect reduced motion');
+    assert.equal(await page.locator('.flight-control').isVisible(), false);
+    await page.emulateMedia({reducedMotion: 'no-preference'});
+    await page.waitForFunction(() => document.querySelector('.home-flight-scene').dataset.running === 'true');
     assert.equal(requests.filter(url => /engine\/|data\/|https:\/\//.test(url)).length, 0, 'Homepage must not load game or external assets');
     await page.waitForFunction(()=>[...document.querySelectorAll('.home-starter img')].every(image=>image.complete&&image.naturalWidth===298));
     assert.equal(await page.locator('.home-editions [data-banner-edition]').count(),6);
@@ -35,7 +60,7 @@ test('built fan homepage, guides and hashed game run without remote images', {ti
     }
     await page.evaluate(()=>scrollTo(0,0));
     await page.screenshot({path: '.hosting-qa-desktop.png', fullPage: true});
-    for (const width of [360, 768, 1440]) {
+    for (const width of [320, 360, 768, 1440]) {
       await page.setViewportSize({width, height: 900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Homepage overflow at ' + width);
     }
@@ -223,6 +248,20 @@ test('built fan homepage, guides and hashed game run without remote images', {ti
     await page.waitForFunction(()=>state?.game?.playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city');
     assert.deepEqual(await cloudSignature(),beforeCloud);
     assert.deepEqual(errors, []);
+    const fallback = await browser.newContext({reducedMotion: 'no-preference'});
+    try {
+      await fallback.addInitScript(() => {
+        const original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(type, ...options) { return type === 'webgl' ? null : original.call(this, type, ...options); };
+      });
+      const fallbackPage = await fallback.newPage();
+      await fallbackPage.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+      await fallbackPage.goto(origin + '/');
+      await fallbackPage.waitForFunction(() => document.querySelector('.home-flight-scene').hidden);
+      assert.equal(await fallbackPage.locator('.flight-control').isVisible(), false, 'No unusable control without WebGL');
+      assert.equal(await fallbackPage.getByRole('heading', {level: 1}).isVisible(), true);
+      assert.equal(await fallbackPage.locator('.hero .actions a[href="v3.html"]').isVisible(), true, 'Game remains reachable without WebGL');
+    } finally { await fallback.close(); }
   } finally {
     try { await browser?.close(); }
     finally {

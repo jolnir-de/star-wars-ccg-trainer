@@ -41,7 +41,7 @@ craftDeployCost=function(card,loc,side,pilot=null){
 dagoCraftStats=function(card,slot,stats){
  stats=dagoPassiveBase.stats(card,slot,stats);
  if(card.id==='Dark:2598'&&card.dagobahBombingRun!==undefined&&battleSession?.site===slot)stats.power+=combatTerm(2,card,'Karten-Spieltext','craftPower');
- if(card.id==='Dark:906'&&state.locations.some((loc,site)=>loc?.id==='Dark:908'&&PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,site).some(unit=>unit.subType==='Imperial'&&characterTraits(unit).includes('leader')))))stats.power+=combatTerm(state.locations.filter(loc=>/^executor:/.test(dagoTitle(loc))).length,card,'Karten-Spieltext','craftPower');
+ if(card.id==='Dark:906'&&state.locations.some((loc,site)=>loc?.id==='Dark:908'&&PremiereGame.sides.some(actor=>PremiereLocations.presentCards(state,actor,site).some(unit=>PremiereUnits.hasSubtype(unit,"Imperial")&&characterTraits(unit).includes('leader')))))stats.power+=combatTerm(state.locations.filter(loc=>/^executor:/.test(dagoTitle(loc))).length,card,'Karten-Spieltext','craftPower');
  if(card.dagobahDisabledUntil>=state.game.timing.turn)stats.power=V3CombatTrace.reset('craftPower',0,card,'Vorübergehend deaktiviert: Power 0');
  if(dagoEffects('Dark:1221').some(effect=>effect.host===card)&&Number.isFinite(stats.maneuver)){const frame=PremiereGame.responseWindow(state.game);if(frame?.target===card&&frame.interrupt==='tractorBeam'||frame?.shot?.target===card&&/ion/i.test(frame.shot.weapon.name))stats.maneuver+=V3CombatTrace.term('maneuver',Math.max(0,stats.maneuver-2)-stats.maneuver,dagoEffects('Dark:1221').find(e=>e.host===card)?.card,'Ziel-Effect: Maneuver-Abzug');}
  return stats;
@@ -53,7 +53,7 @@ dagoPowerModifier=function(card,side,slot){
  return value;
 };
 hothForfeit=function(card,side,slot){let value=dagoPassiveBase.forfeit(card,side,slot);if(!dagobahEnabled())return value;if(characterTraits(card).includes('ugnaught'))for(const [site,loc] of state.locations.entries()){if(loc?.id==='Light:113'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,side,site,cardAbility)===true)value+=V3Forfeit.add(2,loc,'Kontrolliertes Bespin: Ugnaught-Bonus',site);if(loc?.id==='Dark:112'&&side===dagoLocationPlayer(site,'Dark')&&PremiereLocations.control(state,PremiereGame.otherSide(side),site,cardAbility)===true)value+=V3Forfeit.add(-1,loc,'Gegner kontrolliert Bespin: Ugnaught-Abzug',site);}
- if(card.subType==='Imperial'&&dagoEffects('Light:2089').some(effect=>effect.host===card||effect.target===card))value+=V3Forfeit.add(-4,dagoEffects('Light:2089').find(effect=>effect.host===card||effect.target===card)?.card,'Restraining Order: Imperial-Forfeit -4');
+ if(PremiereUnits.hasSubtype(card,"Imperial")&&dagoEffects('Light:2089').some(effect=>effect.host===card||effect.target===card))value+=V3Forfeit.add(-4,dagoEffects('Light:2089').find(effect=>effect.host===card||effect.target===card)?.card,'Restraining Order: Imperial-Forfeit -4');
  return value;
 };
 cardForfeitValueAt=((before)=>function(card,side,slot){return dagobahEnabled()&&dagoSetZeroForfeit(card,side,slot)?V3Forfeit.set(0,v3DagoForfeitSource(card,side,slot),'Gegnerischer Pilot am Ort: Forfeit 0',card):before(card,side,slot);})(cardForfeitValueAt);
@@ -119,7 +119,7 @@ function dagoNeedaTarget(effect,needa,side){
  const entry=dagoEntry(needa),target=effect.card.migTarget??effect.target;
  if(!entry||!target||target===needa||typeof target!=='object'||target.type!=='Character'||(target.controller??target.owner??target.side)!==side||!dagoUtinniAllowed(effect.card,effect.site,needa))return false;
  if(effect.card.id==='Light:2863')return true;
- if(effect.card.id==='Dark:1857')return needa.subType==='Imperial';
+ if(effect.card.id==='Dark:1857')return PremiereUnits.hasSubtype(needa,"Imperial");
  if(effect.card.id==='Dark:1673')return sitePlanet(state.locations[entry.slot])===sitePlanet(state.locations[effect.site]);
  if(effect.card.id==='Light:2089')return !dagoPromoted(needa)&&state.battledCardsThisTurn?.includes(needa);
  if(effect.card.id==='Light:2800')return !dagoPromoted(needa)&&/\bemperor\b/i.test(needa.lore??'');
@@ -279,7 +279,7 @@ function dagoRetargetAllowed(effect,entry,sameForce=true){
  const mission=locationEffectRule(effect.card)?.mission;
  if(mission&&mission!=='tactical-recall')return missionTargets(mission,owner).some(target=>target.target===card);
  switch(effect.card.id){
-  case 'Dark:1401':return card.subType==='Alien';
+  case 'Dark:1401':return PremiereUnits.hasSubtype(card,"Alien");
   case 'Dark:2397':return card.type==='Character'&&card.warrior&&state.battledCardsThisTurn?.includes(card);
   case 'Light:2563':return card.id==='Dark:654';
   case 'Dark:2330':return card.captured===true;
@@ -290,7 +290,7 @@ function dagoRetargetAllowed(effect,entry,sameForce=true){
   case 'Dark:2572':return card.type==='Character'&&characterTraits(card).includes('female');
   case 'Dark:2772':return card.type==='Weapon'&&entry.carriers.some(host=>host.type==='Vehicle'||PremiereUnits.fighter(host));
   case 'Light:151':return entry.side!==owner&&PremiereUnits.capital(card);
-  case 'Light:2089':return card.subType==='Imperial'&&!dagoPromoted(card)&&state.battledCardsThisTurn?.includes(card);
+  case 'Light:2089':return PremiereUnits.hasSubtype(card,"Imperial")&&!dagoPromoted(card)&&state.battledCardsThisTurn?.includes(card);
   case 'Light:2143':return PremiereUnits.fighter(card)&&entry.slot===dagoSystemSlot(effect.site);
   case 'Light:2800':return card.type==='Character'&&!dagoPromoted(card)&&/\bemperor\b/i.test(card.lore??'');
   case 'Dark:918':return entry.side!==owner&&card.dagobahApprentice===true&&DagobahRules.dagobah(loc);
@@ -322,7 +322,7 @@ function dagoRelocateEffectAllowed(effect,to){
   case 'Light:150':return DagobahRules.asteroid(loc)&&PremiereLocations.control(state,owner,to,cardAbility)===true;
   case 'Light:151':return DagobahRules.asteroid(loc);
   case 'Light:2143':return dagoTitle(loc)==='big one'&&dagoEntry(effect.target)?.slot===dagoSystemSlot(to);
-  case 'Light:838':return isExteriorPlanetSite(loc)&&PremiereLocations.presentCards(state,owner,to).some(unit=>['Rebel','Alien'].includes(unit.subType));
+  case 'Light:838':return isExteriorPlanetSite(loc)&&PremiereLocations.presentCards(state,owner,to).some(unit=>['Rebel','Alien'].some(type=>PremiereUnits.hasSubtype(unit,type)));
   case 'Light:1808':case 'Dark:1253':return isSite(loc);
   case 'Light:2741':return true;
   case 'Dark:2721':return ['executor: holotheatre','death star: conference room'].includes(text);

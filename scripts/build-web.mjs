@@ -20,10 +20,12 @@ export const v2SourceAssets = ['assets/favicon.svg', 'assets/site.css', 'assets/
   ...cloudCityModules,...jabbasPalaceModules,
   ...['premiere', 'a-new-hope', 'hoth','dagobah','cloud-city','jabbas-palace', 'premiere-starter-decks', 'premiere-themed-decks',
     'premiere-supplemental-cards', 'premiere-card-notes', 'play-format-decks','hoth-decks','dagobah-decks','cloud-city-decks','jabbas-palace-decks','deck-overview'].map(name => `data/${name}.json`)];
+const homepageAssets = ['assets/home-flights.css', 'assets/home-flights.js', 'assets/falcon-cockpit.css', 'assets/falcon-cockpit.js', 'assets/falcon-cockpit.webp'];
 const digest = body => createHash('sha256').update(body).digest('hex');
 const deathStarIIModules=["v3/engine/death-star-ii-rules.js","v3/engine/death-star-ii-session.js","v3/engine/death-star-ii-characters.js","v3/engine/death-star-ii-fleet.js","v3/engine/death-star-ii-locations.js","v3/engine/death-star-ii-orders.js","v3/engine/death-star-ii-objectives.js","v3/engine/death-star-ii-epic.js","v3/engine/death-star-ii-training.js","v3/engine/death-star-ii-effects.js"];
-export const v3SourceAssets=v2SourceAssets.filter(path=>/^(engine|data)\//.test(path)||path==='assets/playfield-views.js').map(path=>'v3/'+path).concat(['v3/assets/deck-selection.css','v3/assets/deck-library.js','v3/assets/deck-editor.js','v3/assets/deck-editor.css','v3/assets/session-storage.js','v3/assets/study.js','v3/assets/performance.js','v3/assets/courses.js','v3/assets/study.css','v3/engine/phase-advisor.js','v3/assets/phase-advisor.js','v3/assets/phase-advisor.css','v3/assets/compact-action-model.js','v3/assets/compact-actions.js','v3/assets/compact-actions.css','v3/engine/drain-explanation.js','v3/engine/combat-explanation.js','v3/engine/cost-explanation.js','v3/engine/battle-experience.js','v3/assets/combat-explanation.js','v3/assets/combat-explanation.css','v3/assets/cost-explanation.css','v3/assets/cost-explanation.js','v3/assets/battle-experience.js','v3/assets/battle-experience.css','v3/assets/drain-explanation.css','v3/assets/drain-explanation.js',...specialEditionModules,'v3/data/special-edition.json','v3/data/special-edition-decks.json',...endorModules,'v3/data/endor.json','v3/data/endor-decks.json',...deathStarIIModules,'v3/data/death-star-ii.json','v3/data/death-star-ii-decks.json']);
-const bundles=[{files:cloudCityModules,prefix:'engine/cloud-city-all'},{files:jabbasPalaceModules,prefix:'engine/jabbas-palace-all'},
+const enhancedModules=['rules','session','units','cloud-objectives','palace-objectives'].map(name=>'v3/engine/enhanced-'+name+'.js');
+export const v3SourceAssets=v2SourceAssets.filter(path=>/^(engine|data)\//.test(path)||path==='assets/playfield-views.js').map(path=>'v3/'+path).concat(['v3/assets/deck-selection.css','v3/assets/deck-library.js','v3/assets/deck-editor.js','v3/assets/deck-editor.css','v3/assets/session-storage.js','v3/assets/study.js','v3/assets/performance.js','v3/assets/courses.js','v3/assets/study.css','v3/engine/phase-advisor.js','v3/assets/phase-advisor.js','v3/assets/phase-advisor.css','v3/assets/compact-action-model.js','v3/assets/compact-actions.js','v3/assets/compact-actions.css','v3/engine/drain-explanation.js','v3/engine/combat-explanation.js','v3/engine/cost-explanation.js','v3/engine/battle-experience.js','v3/assets/combat-explanation.js','v3/assets/combat-explanation.css','v3/assets/cost-explanation.css','v3/assets/cost-explanation.js','v3/assets/battle-experience.js','v3/assets/battle-experience.css','v3/assets/drain-explanation.css','v3/assets/drain-explanation.js',...specialEditionModules,'v3/data/special-edition.json','v3/data/special-edition-decks.json',...endorModules,'v3/data/endor.json','v3/data/endor-decks.json',...deathStarIIModules,'v3/data/death-star-ii.json','v3/data/death-star-ii-decks.json',...enhancedModules,'v3/data/enhanced-premiere.json','v3/data/enhanced-cloud-city.json','v3/data/enhanced-jabbas-palace.json','v3/data/enhanced-decks.json']);
+const bundles=[{files:enhancedModules,prefix:'v3/engine/enhanced-all'},{files:cloudCityModules,prefix:'engine/cloud-city-all'},{files:jabbasPalaceModules,prefix:'engine/jabbas-palace-all'},
   {files:cloudCityModules.map(path=>'v3/'+path),prefix:'v3/engine/cloud-city-all'},
   {files:specialEditionModules,prefix:'v3/engine/special-edition-all'},
   {files:endorModules,prefix:'v3/engine/endor-all'},
@@ -55,7 +57,7 @@ export async function buildWeb(output) {
     if (!/^[a-z0-9-]+$/.test(e.id)) throw new Error('Ungültige Banner-Edition.');
     return `assets/edition-banners/${e.id}.svg`;
   });
-  for (const source of [...bannerFiles, 'assets/edition-banners.js', ...v2SourceAssets, ...v3SourceAssets, 'assets/version-picker.css', ...collectorFiles, 'data/editions.json', 'assets/collectors.css', 'assets/collectors.js']) {
+  for (const source of [...bannerFiles, 'assets/edition-banners.js', ...v2SourceAssets, ...v3SourceAssets, ...homepageAssets, 'assets/version-picker.css', ...collectorFiles, 'data/editions.json', 'assets/collectors.css', 'assets/collectors.js']) {
     // One optional request instead of thirty serial script requests. All original
     // URLs map to this bundle; the existing script loader deduplicates the URL.
     const bundle=bundles.find(group=>group.files.includes(source));
@@ -66,10 +68,10 @@ export async function buildWeb(output) {
       for(const original of bundle.files)mapping.set(original,path);
       await emit(path,body,'asset');continue;
     }
-    let body = (await readFile(resolve(root, source), 'utf8')).replaceAll('\r\n', '\n');
+    let body = source.endsWith('.webp') ? await readFile(resolve(root, source)) : (await readFile(resolve(root, source), 'utf8')).replaceAll('\r\n', '\n');
     if (source.endsWith('.json')) body = JSON.stringify(JSON.parse(body));
     if (source === 'data/editions.json' || source === 'assets/edition-banners.js') for (const [original, hashed] of mapping) body = body.replaceAll(original, hashed);
-    const path = source.replace(/\.(js|json|css|svg)$/, `.${digest(body).slice(0, 12)}.$1`);
+    const path = source.replace(/\.(js|json|css|svg|webp)$/, `.${digest(body).slice(0, 12)}.$1`);
     mapping.set(source, path);
     await emit(path, body, 'asset');
   }

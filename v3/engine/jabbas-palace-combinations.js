@@ -10,7 +10,7 @@ hothEffectOptions=function(side,window=null){
  jpOwn(side).hand.forEach((card,index)=>{
   const add=(args,label,extra={})=>out.push({card,index,choice:[index,...args],label:card.name+' · '+label,cost:0,...extra});
   if(jpJawaLeader(side,card)&&withinDeploymentLimit(card,side)){add(['free'],'Kostenlos auslegen',{jpJawa:true});if(forceBudget(side)>=6&&forceBudget(PremiereGame.otherSide(side))>=6)add(['both'],'6 Force je Spieler verwenden',{cost:6,jpJawa:true,opposingCost:6});}
-  if(card.id==='Light:1913'&&state.jpPlastoidEffect&&withinDeploymentLimit(card,side))for(const [i,e]of jpUnits().entries())if(e.side===side&&!e.unavailable&&['Rebel','Alien'].includes(e.card.subType)&&state.locations[e.slot]?.locationTags?.includes('Mobile')&&jpAt(side,e.slot,'Light:828'))add([i],e.card.name+' verkleiden',{host:e.card,jpPlastoid:true});
+  if(card.id==='Light:1913'&&state.jpPlastoidEffect&&withinDeploymentLimit(card,side))for(const [i,e]of jpUnits().entries())if(e.side===side&&!e.unavailable&&['Rebel','Alien'].some(type=>PremiereUnits.hasSubtype(e.card,type))&&state.locations[e.slot]?.locationTags?.includes('Mobile')&&jpAt(side,e.slot,'Light:828'))add([i],e.card.name+' verkleiden',{host:e.card,jpPlastoid:true});
   if(card.id==='Light:2646'&&jpDoallyn(side)&&withinDeploymentLimit(card,side))for(const [i,e]of jpUnits().entries())if(e.side===side&&!e.unavailable&&e.card.type==='Character'&&sitePlanet(state.locations[e.slot])==='tatooine')add([i],e.card.name+' ausrüsten',{host:e.card,jpMask:true});
  });return out;
 };

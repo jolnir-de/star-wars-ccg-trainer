@@ -3,7 +3,7 @@ function jpDeviceOptions(side){
  const out=[],own=jpOwn(side),all=jpUnits();if(!jpEnabled())return out;
  if(state.activeSide===side&&state.phase===2&&!battleSession)own.hand.forEach((card,index)=>{
   if(card.type!=='Device'||card.set!=='6'||!withinDeploymentLimit(card,side))return;const cost=card.id==='Dark:1394'?3:0;if(cost>forceBudget(side))return;
-  all.forEach((e,i)=>{if(e.side!==side||e.unavailable||e.card.type!=='Character')return;const valid=card.id==='Dark:1394'?e.card.subType==='Alien'&&!ccPersona(e.card,'Boba Fett')&&!ccPersona(e.card,'Jabba'):PremiereUnits.rUnit(e.card);if(!valid)return;
+  all.forEach((e,i)=>{if(e.side!==side||e.unavailable||e.card.type!=='Character')return;const valid=card.id==='Dark:1394'?PremiereUnits.hasSubtype(e.card,"Alien")&&!ccPersona(e.card,'Boba Fett')&&!ccPersona(e.card,'Jabba'):PremiereUnits.rUnit(e.card);if(!valid)return;
    out.push(jpOption(card,'deviceDeploy',[index,i],e.card.name,()=>{spendForce(side,cost);own.hand.splice(own.hand.indexOf(card),1);ccInstallItem(side,card,e.card,e.slot,'device');openDeploymentReaction(side,[card]);return true;},{cost,host:e.card,site:e.slot}));
   });
  });

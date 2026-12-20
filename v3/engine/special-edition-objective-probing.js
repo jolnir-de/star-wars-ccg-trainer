@@ -39,7 +39,7 @@ battleAttritionAgainst=function(side,...args){let value=seObjectiveFinishingBase
 hothBattleDestinyResult=function(side,draws,totals,...args){
  const result=seObjectiveFinishingBase.destiny(side,draws,totals,...args);
  if(seBack(side,seObjectiveIds.ralltiir)){
-  const extra=state.locations.filter((loc,i)=>sePlanet(loc,'ralltiir')&&seAll(side).some(e=>e.slot===i&&e.card.subType==='Imperial'&&PremiereLocations.occupy(state,side,i,cardAbility))).length,key=side.toLowerCase();
+  const extra=state.locations.filter((loc,i)=>sePlanet(loc,'ralltiir')&&seAll(side).some(e=>e.slot===i&&PremiereUnits.hasSubtype(e.card,"Imperial")&&PremiereLocations.occupy(state,side,i,cardAbility))).length,key=side.toLowerCase();
   if(Number.isFinite(battleSession?.[key+'Destiny'])){battleSession[key+'Destiny']+=extra;(battleSession.seTotalDestinyRows??=[]).push(V3Battle.row(extra,seObjective(side).card,'Ralltiir: von Imperialen besetzte Orte'));}
  }return result;
 };

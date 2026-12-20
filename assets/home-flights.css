@@ -1,0 +1,7 @@
+.home-flight-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.home-flight-scene~.topbar,.home-flight-scene~main,.home-flight-scene~footer{position:relative;z-index:1}
+.flight-canvas{display:block;width:100%;height:100%;opacity:.54}
+.flight-control{position:fixed;right:18px;bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #53667c;border-radius:22px;background:#0b1524ed;color:#c3d1df;font:500 12px/1.5 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 18px #0005}
+.flight-control[hidden]{display:none}.flight-control:hover{border-color:#e9c46d;color:#fff}.flight-control:focus-visible{outline:3px solid #e9c46d;outline-offset:4px}.flight-control-icon{display:inline-grid;place-items:center;width:16px;height:20px;font-size:14px}
+@media(max-width:600px){.flight-canvas{opacity:.4}.flight-control{right:12px;bottom:12px;min-width:44px;min-height:44px;justify-content:center;padding:8px}.flight-control-label{display:none}}
+@media(prefers-reduced-motion:reduce){.home-flight-scene,.flight-control{display:none!important}}

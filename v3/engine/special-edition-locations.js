@@ -40,29 +40,29 @@ forceDrainEffects=function(side,slot,...args){
 };
 function sePrefect(slot,side){
  const planet=sitePlanet(state.locations[slot]);if(!planet||!isSite(state.locations[slot]))return null;
- return state.locations.find((loc,i)=>loc?.id==='Dark:2318'&&sePlanet(loc,planet)&&seLocationOwner(i)===side&&seOwnSiteText(i,side)&&seSameSide(side,i,c=>c.subType==='Imperial'&&seTrait(c,'leader')));
+ return state.locations.find((loc,i)=>loc?.id==='Dark:2318'&&sePlanet(loc,planet)&&seLocationOwner(i)===side&&seOwnSiteText(i,side)&&seSameSide(side,i,c=>PremiereUnits.hasSubtype(c,"Imperial")&&seTrait(c,'leader')));
 }
 cardPowerModifier=function(card,side,slot,...args){
  let value=seLocationBase.power(card,side,slot,...args);if(!seEnabled())return value;
  const loc=state.locations[slot],own=sePrintedOwn(slot,side),present=PremiereLocations.present(state,card,slot);
  if(loc?.set==='7'&&seOwnSiteText(slot,side)){
-  if(loc.id==='Light:443'&&own&&card.subType==='Alien')value+=combatTerm(1,loc,'Core Tunnel: Alien Power +1');
-  if(['Light:1400','Dark:1399'].includes(loc.id)&&own&&(card.subType==='Alien'||card.type==='Vehicle'&&card.subType==='Creature'))value+=combatTerm(1,loc,'Jungle: Alien / Kreaturenfahrzeug Power +1');
-  if(loc.id==='Light:2321'&&!own&&card.subType==='Imperial'||loc.id==='Dark:2320'&&!own&&card.subType==='Rebel')value+=combatTerm(-1,loc,'Spaceport Street: gegnerische Charakter-Power −1');
-  if(loc.id==='Dark:456'&&own&&card.subType==='Alien')value+=combatTerm(1,loc,'Port Town District: Alien Power +1');
+  if(loc.id==='Light:443'&&own&&PremiereUnits.hasSubtype(card,"Alien"))value+=combatTerm(1,loc,'Core Tunnel: Alien Power +1');
+  if(['Light:1400','Dark:1399'].includes(loc.id)&&own&&(PremiereUnits.hasSubtype(card,"Alien")||card.type==='Vehicle'&&card.subType==='Creature'))value+=combatTerm(1,loc,'Jungle: Alien / Kreaturenfahrzeug Power +1');
+  if(loc.id==='Light:2321'&&!own&&PremiereUnits.hasSubtype(card,"Imperial")||loc.id==='Dark:2320'&&!own&&card.subType==='Rebel')value+=combatTerm(-1,loc,'Spaceport Street: gegnerische Charakter-Power −1');
+  if(loc.id==='Dark:456'&&own&&PremiereUnits.hasSubtype(card,"Alien"))value+=combatTerm(1,loc,'Port Town District: Alien Power +1');
   if(['Light:2457','Dark:2456'].includes(loc.id)&&own&&seTrait(card,'jawa'))value+=combatTerm(loc.id==='Light:2457'?1:2,loc,'Jawa Canyon: Jawa-Power');
   if(loc.id==='Light:2437'&&own&&/\bT-16\b/i.test(card.subType??''))value+=combatTerm(2,loc,'Beggar’s Canyon: T-16 Power +2');
  }
- if(card.subType==='Imperial'){const prefect=sePrefect(slot,side);if(prefect)value+=combatTerm(1,prefect,'Spaceport Prefect’s Office mit Imperial-Anführer');}
+ if(PremiereUnits.hasSubtype(card,"Imperial")){const prefect=sePrefect(slot,side);if(prefect)value+=combatTerm(1,prefect,'Spaceport Prefect’s Office mit Imperial-Anführer');}
  return value;
 };
 cardForfeitValueAt=function(card,side,slot,...args){
  let value=seLocationBase.forfeit(card,side,slot,...args);if(!seEnabled()||value===null)return value;const loc=state.locations[slot],own=sePrintedOwn(slot,side),add=(n,c,label)=>{value+=V3Forfeit.add(n,c,label);};
  if(loc?.set==='7'&&seOwnSiteText(slot,side)){
-  if(loc.id==='Light:443'&&!own&&card.subType==='Alien')add(-1,loc,'Core Tunnel: gegnerische Aliens Forfeit −1');
+  if(loc.id==='Light:443'&&!own&&PremiereUnits.hasSubtype(card,"Alien"))add(-1,loc,'Core Tunnel: gegnerische Aliens Forfeit −1');
   if(loc.id==='Light:2457'&&own&&seTrait(card,'jawa'))add(2,loc,'Jawa Canyon: Jawa Forfeit +2');
  }
- if(card.subType==='Imperial'){const prefect=sePrefect(slot,side);if(prefect)add(1,prefect,'Spaceport Prefect’s Office mit Imperial-Anführer');}
+ if(PremiereUnits.hasSubtype(card,"Imperial")){const prefect=sePrefect(slot,side);if(prefect)add(1,prefect,'Spaceport Prefect’s Office mit Imperial-Anführer');}
  if(PremiereUnits.capital(card)&&/corellian corvette/i.test(card.subType))for(const [i,c]of state.locations.entries())if(c?.id==='Dark:965'&&seOwnSiteText(i,PremiereGame.otherSide(side))&&sePrintedOwn(i,PremiereGame.otherSide(side))&&seOccupy(PremiereGame.otherSide(side),i))add(-4,c,'Fondor besetzt: gegnerische Corellian Corvette Forfeit −4');
  return Math.max(0,value);
 };
@@ -81,7 +81,7 @@ forceFromLocations=function(side,...args){
 PremiereLocations.conditions=function(game,slot,side){
  const conditions=seLocationBase.conditions(game,slot,side);if(!seEnabled()||game!==state)return conditions;const c=game.locations[slot],own=sePrintedOwn(slot,side);if(!c||!seOwnSiteText(slot,side))return conditions;
  if(['Light:2317','Dark:2316','Dark:565','Dark:909'].includes(c.id)){
-  const cost=['Light:2317','Dark:2316'].includes(c.id)?own?2:3:c.id==='Dark:565'?own?sePresent(side,slot).some(c=>c.subType==='Imperial')?0:1:3:own?0:7;
+  const cost=['Light:2317','Dark:2316'].includes(c.id)?own?2:3:c.id==='Dark:565'?own?sePresent(side,slot).some(c=>PremiereUnits.hasSubtype(c,"Imperial"))?0:1:3:own?0:7;
   return {...conditions,dockingBay:true,transitCost:cost};
  }return conditions;
 };
@@ -116,6 +116,6 @@ battleAttritionAgainst=function(side,...args){
 };
 conversionTarget=function(side,index){
  let target=seLocationBase.convert(side,index);if(target>=0&&seEnabled()&&state.locations[target]?.id==='Dark:671'){
-  const owner=seLocationOwner(target);if(seOwnSiteText(target,owner)&&seSameSide(owner,target,c=>c.subType==='Imperial'))return -1;
+  const owner=seLocationOwner(target);if(seOwnSiteText(target,owner)&&seSameSide(owner,target,c=>PremiereUnits.hasSubtype(c,"Imperial")))return -1;
  }return target;
 };

@@ -27,7 +27,7 @@ function seKeepBlownAwayEffect(effect,site){
  seRecord(actual.card,actual.card.name+' wird nach der Systemzerstörung auf die gegnerische Tischseite verlagert: betroffene Karten deploy +8 und ohne Attrition-Immunität.');return true;
 }
 function seBlownAffiliation(card,side){
- return seEnabled()?seActiveEffects().filter(e=>e.seBlownBonus&&e.target===side&&(e.card.id==='Light:766'?(card.type==='Character'&&card.subType==='Imperial'||card.type==='Starship'&&card.characteristics?.includes('Imperial (starship)')):(card.type==='Character'&&card.subType==='Rebel'||card.type==='Starship'&&card.characteristics?.includes('Rebel (starship)')))):[];
+ return seEnabled()?seActiveEffects().filter(e=>e.seBlownBonus&&e.target===side&&(e.card.id==='Light:766'?(card.type==='Character'&&PremiereUnits.hasSubtype(card,"Imperial")||card.type==='Starship'&&card.characteristics?.includes('Imperial (starship)')):(card.type==='Character'&&card.subType==='Rebel'||card.type==='Starship'&&card.characteristics?.includes('Rebel (starship)')))):[];
 }
 crewDeployCost=function(card,side,loc,...args){let value=seDeathStarBase.cost(card,side,loc,...args);if(value===null)return value;for(const e of seBlownAffiliation(card,side))value+=costTerm(8,e.card,'Nach Systemzerstörung: Deploy +8');return value;};
 craftDeployCost=function(card,loc,side,...args){let value=seDeathStarBase.craftCost(card,loc,side,...args);if(value===null)return value;for(const e of seBlownAffiliation(card,side))value+=costTerm(8,e.card,'Nach Systemzerstörung: Schiffs-Deploy +8');return value;};

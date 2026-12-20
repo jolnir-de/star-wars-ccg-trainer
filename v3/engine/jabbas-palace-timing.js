@@ -6,12 +6,12 @@ ccTiming.push(event=>{
 });
 jpInterruptProviders.push(({card,side,all,window,offer})=>{
  if(card.id!=='Dark:2630'||window?.kind!=='jpDeployEnd'||side!==window.side)return;
- for(const [i,e]of all.entries())if(e.card.type==='Character'&&/audience chamber$/.test(jpTitle(state.locations[e.slot]))&&PremiereLocations.physicalPlace(e)===e.slot&&!(jpBoShuda(e.slot)&&ccOwner(e.card)==='Light'&&e.card.subType==='Alien'))offer('trapDoor',[i],e.card.name+' durch Trap Door fallen lassen',(_parent,done)=>drawDestinySeries(side,'jpTrapDoor',1,2,d=>{
+ for(const [i,e]of all.entries())if(e.card.type==='Character'&&/audience chamber$/.test(jpTitle(state.locations[e.slot]))&&PremiereLocations.physicalPlace(e)===e.slot&&!(jpBoShuda(e.slot)&&ccOwner(e.card)==='Light'&&PremiereUnits.hasSubtype(e.card,"Alien")))offer('trapDoor',[i],e.card.name+' durch Trap Door fallen lassen',(_parent,done)=>drawDestinySeries(side,'jpTrapDoor',1,2,d=>{
   if(d.length&&PremiereBattle.total(d)>cardAbility(e.card)){if(e.card.captured){if(detachTableCard(e.side,e.slot,e.card))rallyCaptive(e.card,window.pit);}else jpRelocate(e.card,window.pit);}done();
  }));
 });
 const jpTimingBase={damage:battleDamageAction,deploy:openDeploymentReaction,draws:battleDestinyDrawCount,board:boardDeployCost,device:PremiereUnits.canUseDevice,weapon:PremiereUnits.canUseWeapon,cancel:hothCancelEffect};
-battleDamageAction=function(side,kind,args){const card=kind==='battleForfeit'?battleSession?.participants?.[side]?.[args[0]]:null,slot=battleSession?.site,chevin=jpEnabled()&&card?.id==='Dark:393'&&ccPresent(side,slot).some(c=>c!==card&&c.subType==='Alien'&&characterTraits(c).includes('leader')),ephant=jpEnabled()&&card?.id==='Dark:878'&&ccPresent(side,slot).some(c=>ccPersona(c,'Jabba')),x=battleSession;
+battleDamageAction=function(side,kind,args){const card=kind==='battleForfeit'?battleSession?.participants?.[side]?.[args[0]]:null,slot=battleSession?.site,chevin=jpEnabled()&&card?.id==='Dark:393'&&ccPresent(side,slot).some(c=>c!==card&&PremiereUnits.hasSubtype(c,"Alien")&&characterTraits(c).includes('leader')),ephant=jpEnabled()&&card?.id==='Dark:878'&&ccPresent(side,slot).some(c=>ccPersona(c,'Jabba')),x=battleSession;
  const result=jpTimingBase.damage(side,kind,args);if(result&&x?.damage?.debt?.[side]){if(chevin||ephant)x.damage.debt[side].attrition=0;if(ephant)x.damage.debt[side].damage=0;}return result;
 };
 PremiereUnits.canUseWeapon=function(game,host,...args){return !(jpEnabled()&&host?.id==='Light:183')&&jpTimingBase.weapon(game,host,...args);};

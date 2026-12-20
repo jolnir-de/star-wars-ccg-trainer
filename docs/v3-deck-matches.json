@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceFingerprint": "6969a7b0651c26b47ea51b873aa996bd701fd86518f63c707c0cb69e44699c70",
+  "sourceFingerprint": "aebc8e501bc64b5f18a79a028121130ed3a3b31f5a22a8fea88e4e8d073efb1c",
   "method": "48 Paarungen decken alle 96 Decks ab. Strategischer Gegner (4) gegen Lerngegner (3), wechselnde Seiten, drei Spielstile. Legale Engine-Aktionen, 120 eindeutige Instanzen vor jeder Entscheidung. Einzelne Siege sind keine statistische Spielstärkemessung.",
   "matches": [
     {

@@ -1,5 +1,5 @@
 'use strict';
-const jpAlienWarrior=host=>host?.subType==='Alien'&&PremiereUnits.hasSkill(host,'warrior');
+const jpAlienWarrior=host=>PremiereUnits.hasSubtype(host,"Alien")&&PremiereUnits.hasSkill(host,'warrior');
 PremiereWeapons.registerExpansion([
  ...['Light:1699','Dark:1698'].map(id=>[id,{deploy:host=>jpAlienWarrior(host)?sitePlanet(state.locations[jpEntry(host)?.slot])==='tatooine'?0:1:null,cost:0,bonus:2,effect:'jpForfeit',targets:['Character'],onlyPrintedTargets:true}]),
  ...['Light:2714','Dark:2713'].map(id=>[id,{deploy:host=>jpAlienWarrior(host)?3:null,cost:1,effect:'jpVibro',targets:['Character'],onlyPrintedTargets:true}]),

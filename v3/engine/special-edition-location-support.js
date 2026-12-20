@@ -8,15 +8,15 @@ crewDeployCost=function(card,side,loc,...args){
  const add=(n,c,label)=>{cost+=costTerm(n,c,label,slot);};
  if(source?.set==='7'&&seOwnSiteText(slot,side)){
   const ours=sePrintedOwn(slot,side);
-  if(source.id==='Dark:456'&&ours&&card.subType==='Alien')add(-1,source,'Port Town District: Alien deploy −1');
+  if(source.id==='Dark:456'&&ours&&PremiereUnits.hasSubtype(card,"Alien"))add(-1,source,'Port Town District: Alien deploy −1');
   if(source.id==='Light:559'&&!ours&&card.pilot)add(-2,source,'Coruscant: eigene Piloten deploy −2');
   if(source.id==='Light:2437'&&!ours&&(seTrait(card,'tusken raider')||seName(card,'Womp Rat')))add(-1,source,'Beggar’s Canyon: Womp Rat / Tusken Raider deploy −1');
   if(['Light:2317','Dark:2316'].includes(source.id)&&!ours&&card.pilot)add(1,source,'Spaceport Docking Bay: gegnerische Piloten deploy +1');
   if(source.id==='Dark:571'&&ours&&ccPersona(card,'Emperor'))return costSet(0,source,'Imperial Square: Emperor deployt kostenlos');
  }
  if(isSpyCharacter(card))for(const e of seGlobalLocation('Light:314',side,i=>sePrintedOwn(i,side)&&sePlanet(loc,'bothawui')))add(-1,e.card,'Bothawui: Spy am System oder verwandter Site deploy −1');
- if(card.subType==='Imperial'&&isSite(loc))for(const e of seGlobalLocation('Dark:571',side,i=>sePrintedOwn(i,side)&&seSameSide(side,i,c=>seTrait(c,'moff'))))add(-1,e.card,'Imperial Square mit Moff: Imperials an Sites deploy −1');
- if(card.subType==='Imperial')for(const e of seGlobalLocation('Light:559',enemy,i=>sePrintedOwn(i,enemy)&&seControl(enemy,i)&&sePresent(enemy,i).some(c=>c.subType==='Rebel'||c.characteristics?.includes('Rebel (starship)'))))add(2,e.card,'Coruscant unter Rebel-Kontrolle: Imperials deploy +2');
+ if(PremiereUnits.hasSubtype(card,"Imperial")&&isSite(loc))for(const e of seGlobalLocation('Dark:571',side,i=>sePrintedOwn(i,side)&&seSameSide(side,i,c=>seTrait(c,'moff'))))add(-1,e.card,'Imperial Square mit Moff: Imperials an Sites deploy −1');
+ if(PremiereUnits.hasSubtype(card,"Imperial"))for(const e of seGlobalLocation('Light:559',enemy,i=>sePrintedOwn(i,enemy)&&seControl(enemy,i)&&sePresent(enemy,i).some(c=>c.subType==='Rebel'||c.characteristics?.includes('Rebel (starship)'))))add(2,e.card,'Coruscant unter Rebel-Kontrolle: Imperials deploy +2');
  return costFloor(cost);
 };
 characterLocationAllowed=function(card,loc,...args){

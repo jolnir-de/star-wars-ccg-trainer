@@ -44,7 +44,8 @@ if(typeof module!=='undefined')module.exports=V3CombatTrace;
 else globalThis.V3CombatTrace=V3CombatTrace;
 // Only public catalog templates are consulted for an already-public rule flag.
 function combatSource(id){
- const lists=[catalog,typeof aNewHopeCatalog==='undefined'?null:aNewHopeCatalog,typeof hothCatalog==='undefined'?null:hothCatalog,typeof dagobahCatalog==='undefined'?null:dagobahCatalog,typeof cloudCityCatalog==='undefined'?null:cloudCityCatalog,typeof jabbasPalaceCatalog==='undefined'?null:jabbasPalaceCatalog,typeof specialEditionCatalog==='undefined'?null:specialEditionCatalog];
+ if(String(id).startsWith('enh:weapon:'))id=id.slice('enh:weapon:'.length);
+ const lists=[catalog,typeof aNewHopeCatalog==='undefined'?null:aNewHopeCatalog,typeof hothCatalog==='undefined'?null:hothCatalog,typeof dagobahCatalog==='undefined'?null:dagobahCatalog,typeof cloudCityCatalog==='undefined'?null:cloudCityCatalog,typeof jabbasPalaceCatalog==='undefined'?null:jabbasPalaceCatalog,typeof specialEditionCatalog==='undefined'?null:specialEditionCatalog,typeof endorCatalog==='undefined'?null:endorCatalog,typeof deathStarIICatalog==='undefined'?null:deathStarIICatalog,typeof enhancedCatalog==='undefined'?null:enhancedCatalog];
  if(!combatSource.lists||lists.some((list,i)=>list!==combatSource.lists[i])){combatSource.lists=lists;combatSource.cards=new Map(lists.flatMap(list=>list??[]).map(c=>[c.id,c]));}return combatSource.cards.get(id);
 }
 const combatTerm=(value,source,label='Karten-Spieltext',channel='modifierPower',site)=>V3CombatTrace.term(channel,value,source,label,site);

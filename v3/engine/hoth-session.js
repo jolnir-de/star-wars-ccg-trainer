@@ -69,7 +69,7 @@ function hothCharacterPower(card,side,slot) {
  if(on('Dark:368')&&all.some(unit=>locationTitle(unit)==='darth vader'))bonus+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
  if(on('Dark:1029')&&all.some(unit=>unit.id==='Dark:62'))bonus+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
  if(hoth&&card.id!=='Light:1018'&&card.subType==='Rebel'&&has('Light:1018'))bonus+=combatTerm(1,present.find(c=>c.id==='Light:1018'),'Karten-Spieltext','modifierPower');
- if(hoth&&card.subType==='Imperial'&&entries.some(entry=>entry.card.id==='Dark:1029'&&!PremiereUnits.textSuppressed(entry.card)))bonus+=combatTerm(1,entries.find(e=>e.card.id==='Dark:1029').card,'Karten-Spieltext','modifierPower');
+ if(hoth&&PremiereUnits.hasSubtype(card,"Imperial")&&entries.some(entry=>entry.card.id==='Dark:1029'&&!PremiereUnits.textSuppressed(entry.card)))bonus+=combatTerm(1,entries.find(e=>e.card.id==='Dark:1029').card,'Karten-Spieltext','modifierPower');
  if(isDroid(card)&&!isPowerDroid(card)&&present.some(unit=>unit!==card&&unit.id==='Light:815'&&!PremiereUnits.textSuppressed(unit)))bonus+=combatTerm(1,present.find(c=>c.id==='Light:815'),'Karten-Spieltext','modifierPower');
  if(on('Light:1404')&&['hoth','yavin 4'].includes(sitePlanet(state.locations[slot])))bonus+=combatTerm(entries.filter(entry=>entry.side===side&&entry.card!==card&&isDroid(entry.card)).length,card,'Karten-Spieltext','modifierPower');
  if(on('Light:1621')&&locationTitle(state.locations[slot])==='tatooine: cantina')bonus+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
@@ -131,7 +131,7 @@ function hothDrainTerms(side,slot) {
  const generator=PremiereLocations.ruleEntriesAt(state,slot,side,'hothGeneratorDrainPenalty')[0];
  if(generator&&state.locations.some(HothRules.generator))add(-1,generator.card,'Main Power Generators liegen aus',generator.slot,generator.via);
  const imperial=PremiereLocations.ruleEntriesAt(state,slot,side,'hothImperialDrain')[0];
- if(imperial&&PremiereLocations.presentCards(state,side,slot).some(card=>card.subType==='Imperial'))add(1,imperial.card,'Imperial am Standort',imperial.slot,imperial.via);
+ if(imperial&&PremiereLocations.presentCards(state,side,slot).some(card=>PremiereUnits.hasSubtype(card,"Imperial")))add(1,imperial.card,'Imperial am Standort',imperial.slot,imperial.via);
  const effect=hothEffects('Light:805',side)[0];if(isSystem(loc)&&effect)add(2,effect.card,'Globaler System-Bonus',effect.site??null);
  return rows;
 }
@@ -173,7 +173,7 @@ function hothBattleDestinyResult(side,draws,totals) {
  const enemy=PremiereGame.otherSide(side),members=battleCandidates(enemy,battleSession.site);
  const penalty=members.filter(card=>!PremiereUnits.textSuppressed(card)&&
   (card.id==='Light:1391'&&members.some(unit=>unit.subType==='Rebel'&&characterTraits(unit).includes('leader'))||
-   card.id==='Dark:1521'&&members.some(unit=>unit.subType==='Imperial'&&characterTraits(unit).includes('leader')))).length;
+   card.id==='Dark:1521'&&members.some(unit=>PremiereUnits.hasSubtype(unit,"Imperial")&&characterTraits(unit).includes('leader')))).length;
  if(Number.isFinite(battleSession[key+'Destiny']))battleSession[key+'Destiny']=Math.max(0,battleSession[key+'Destiny']-penalty);
 }
 function hothWeaponDestiny(side,shot) {
@@ -355,7 +355,7 @@ function hothMovementAllowed(side,card,from,to,kind) {
     (entry.card.id==='Light:2128'&&[from,to].includes(entry.slot)||entry.card.id==='Light:1621'&&sitePlanet(state.locations[entry.slot])==='hoth'&&HothRules.echo(state.locations[to]))))return false;
  }
  const walk=card=>[card,...(card.occupants??[]).flatMap(entry=>walk(entry.card))],moving=card?walk(card):[];
- if(from!==to&&isSite(state.locations[from])&&card?.type==='Character'&&['Imperial','Alien'].includes(card.subType)&&
+ if(from!==to&&isSite(state.locations[from])&&card?.type==='Character'&&['Imperial','Alien'].some(type=>PremiereUnits.hasSubtype(card,type))&&
    (HothRules.echo(state.locations[to])||sitePlanet(state.locations[to])==='yavin 4'&&state.locations[to].locationTags?.includes('Interior'))&&
    PremiereLocations.entries(state,PremiereGame.otherSide(side)).some(entry=>entry.slot===from&&!entry.unavailable&&entry.card.id==='Light:2606'&&!PremiereUnits.textSuppressed(entry.card)))return false;
  if(hothEffects('Dark:2541').length&&Number.isInteger(from)&&[from,to].some(slot=>/hoth: echo docking bay/.test(locationTitle(state.locations[slot]))&&PremiereLocations.conditions(state,slot,side).night)&&
@@ -384,7 +384,7 @@ function hothEffectOptions(side,window=null) {
      add(card,index,[i],'High Anxiety auf '+entry.card.name,{host:entry.card,missing:window.card,site:entry.slot});
    if(card.id==='Dark:1706'&&['hothMissing','characterLost'].includes(window.kind)&&/han solo/i.test(window.card?.name??window.fallen?.name??''))
     for(const [i,entry] of all.entries())if(!entry.unavailable&&/chewbacca/.test(locationTitle(entry.card)))add(card,index,[i],'Mournful Roar auf '+entry.card.name,{host:entry.card,site:entry.slot});
-   if(card.id==='Dark:327'&&window.kind==='hothMoved'&&window.side===side&&window.card.subType==='Imperial'&&HothRules.echo(state.locations[window.site]))add(card,index,[],'nach Betreten der Echo Base auslegen',{tableOnly:true});
+   if(card.id==='Dark:327'&&window.kind==='hothMoved'&&window.side===side&&PremiereUnits.hasSubtype(window.card,"Imperial")&&HothRules.echo(state.locations[window.site]))add(card,index,[],'nach Betreten der Echo Base auslegen',{tableOnly:true});
    return;
   }
   if(state.phase!==2||battleSession)return;

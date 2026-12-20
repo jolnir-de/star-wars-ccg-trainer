@@ -6,7 +6,7 @@ function dagoEffectOptions(side,window=null){
   if(card.set!=='4'||card.type!=='Effect'||(card.owner??card.side)!==side)return;
   if(window){
    if(card.id==='Light:708'&&window.kind==='dagobahUsed'&&state.activeSide===side)add(card,index,[],'Alle Used Piles sofort zurückmischen',{tableOnly:true});
-   if(card.id==='Light:2089'&&window.kind==='battleEnd'&&window.winner===side)for(const [targetIndex,target] of all.entries())if(target.card.subType==='Imperial'&&window.participants?.[target.side]?.includes(target.card))for(const [vaderIndex,vader] of all.entries())if(/darth vader/.test(dagoTitle(vader.card)))add(card,index,[vaderIndex,targetIndex],target.card.name+' zu Vader schicken',{host:vader.card,target:target.card});
+   if(card.id==='Light:2089'&&window.kind==='battleEnd'&&window.winner===side)for(const [targetIndex,target] of all.entries())if(PremiereUnits.hasSubtype(target.card,"Imperial")&&window.participants?.[target.side]?.includes(target.card))for(const [vaderIndex,vader] of all.entries())if(/darth vader/.test(dagoTitle(vader.card)))add(card,index,[vaderIndex,targetIndex],target.card.name+' zu Vader schicken',{host:vader.card,target:target.card});
    if(card.id==='Dark:1583'&&['characterLost','equipmentLost'].includes(window.kind)&&window.fallen?.pilot&&isSystem(state.locations[window.site]))add(card,index,[],window.fallen.name+' im All festhalten',{site:window.site,pilot:window.fallen});
    if(card.id==='Light:157'&&window.kind==='dagobahTurnStart'&&window.side===side)for(const [i,entry] of all.entries())if(entry.side===side&&entry.card.dagobahApprentice&&!entry.unavailable)add(card,index,[i],entry.card.name+' bis zum nächsten Zug ruhen lassen',{host:entry.card,restUntil:state.game.timing.turn+2});
    return;
@@ -22,7 +22,7 @@ function dagoEffectOptions(side,window=null){
     if(target.unavailable)return;
     if(card.id==='Light:151'?target.side===enemy&&PremiereUnits.capital(target.card):target.side===side&&PremiereUnits.fighter(target.card)&&target.slot===dagoSystemSlot(site))add(card,index,[site,targetIndex],target.card.name+' → '+loc.name,{site,target:target.card,originalSystem:target.slot});
    });
-   if(card.id==='Light:838'&&isExteriorPlanetSite(loc)&&PremiereLocations.presentCards(state,side,site).some(unit=>['Rebel','Alien'].includes(unit.subType)))add(card,index,[site],loc.name+' · Characters deployen',{site,cost:2});
+   if(card.id==='Light:838'&&isExteriorPlanetSite(loc)&&PremiereLocations.presentCards(state,side,site).some(unit=>['Rebel','Alien'].some(type=>PremiereUnits.hasSubtype(unit,type))))add(card,index,[site],loc.name+' · Characters deployen',{site,cost:2});
    if(card.id==='Light:1808'&&isSite(loc)&&forceFromLocations(enemy).count-forceFromLocations(side).count>=3)add(card,index,[site],loc.name+' · Force nur mit Presence',{site,cost:4});
    if(['Light:2124','Dark:2123'].includes(card.id)&&sector)for(const direction of [-1,1])add(card,index,[site,direction],loc.name+' · Richtung '+direction,{site,direction});
    if(card.id==='Light:2352'&&isSite(loc)&&DagobahRules.dagobah(loc)&&dagoOwn(enemy).hand.length)add(card,index,[site],loc.name+' · zwei Handkarten verdecken',{site,cost:2});
@@ -40,7 +40,7 @@ function dagoEffectOptions(side,window=null){
    if(card.id==='Light:2286'&&PremiereUnits.hasSkill(host,'smuggler'))add(card,index,[i],host.name+' · Smuggler’s Blues',{host});
    if(card.id==='Light:2872'&&(host.id==='Light:2865'||entry.side===side&&host.type==='Character'&&cardAbility(host)>3))add(card,index,[i],host.name+' · Gimer Stick',{host,cost:host.id==='Light:2865'?0:2});
    if(card.id==='Light:2873'&&host.type==='Character')add(card,index,[i],host.name+' · Yoda’s Hope',{host});
-   if(card.id==='Dark:937'&&host.subType==='Imperial'&&cardAbility(host)<5&&all.some(other=>!other.unavailable&&other!==entry&&PremiereLocations.physicalPlace(other)===PremiereLocations.physicalPlace(entry)&&(/vader|emperor/.test(dagoTitle(other.card))||other.side===side&&characterTraits(other.card).some(trait=>['admiral','general','moff'].includes(trait)))))add(card,index,[i],host.name+' befördern',{host});
+   if(card.id==='Dark:937'&&PremiereUnits.hasSubtype(host,"Imperial")&&cardAbility(host)<5&&all.some(other=>!other.unavailable&&other!==entry&&PremiereLocations.physicalPlace(other)===PremiereLocations.physicalPlace(entry)&&(/vader|emperor/.test(dagoTitle(other.card))||other.side===side&&characterTraits(other.card).some(trait=>['admiral','general','moff'].includes(trait)))))add(card,index,[i],host.name+' befördern',{host});
    if(card.id==='Dark:951'&&entry.side===side&&/Star Destroyer/.test(host.subType))add(card,index,[i],host.name+' zum Flaggschiff machen',{host,cost:2});
    if(card.id==='Dark:1221'&&entry.side===enemy&&host.type==='Starship'&&host.uniquenessLimit===1&&PremiereLocations.occupy(state,side,entry.slot,cardAbility)!==true)add(card,index,[i],host.name+' verfolgen',{host});
    if(card.id==='Dark:1115'&&host.type==='Character'){

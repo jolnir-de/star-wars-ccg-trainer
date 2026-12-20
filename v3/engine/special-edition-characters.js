@@ -21,8 +21,8 @@ function seCharacterPower(card,side,slot){
  if(id==='Light:1760')return seMusicians(side,slot).some(c=>c!==card)?3:0;
  if(id==='Light:2018')return planet==='ralltiir'&&isSite(loc)?2:0;
  if(['Light:2228','Dark:2236'].includes(id))return seCity(slot)?2:0;
- if(id==='Light:2486')return opponents.some(c=>c.subType==='Alien'&&cardAbility(c)>3)?3:0;
- if(id==='Light:2822')return Number(planet==='kashyyyk'||/jungle|forest/.test(seTitle(loc)))+Number(opponents.concat(present).some(c=>c.subType==='Imperial'));
+ if(id==='Light:2486')return opponents.some(c=>PremiereUnits.hasSubtype(c,"Alien")&&cardAbility(c)>3)?3:0;
+ if(id==='Light:2822')return Number(planet==='kashyyyk'||/jungle|forest/.test(seTitle(loc)))+Number(opponents.concat(present).some(c=>PremiereUnits.hasSubtype(c,"Imperial")));
  if(id==='Light:2850')return planet==='yavin 4'&&isSite(loc)?0:-1;
  if(id==='Dark:320')return /cantina/.test(seTitle(loc))?2:0;
  if(['Dark:542','Dark:2235'].includes(id))return planet==='death star'?0:-1;
@@ -43,7 +43,7 @@ cardPowerModifier=function(card,side,slot,...args){
  const enemy=PremiereGame.otherSide(side);
  if(seTrait(card,'jawa'))for(const e of seAll(enemy,'Dark:750').filter(e=>e.slot===slot))power+=combatTerm(-1,e.card,'Dodo Bodonawieedo schwächt gegnerische Jawas');
  if(seTrait(card,'musician')){const umpass=seAll(side,'Dark:2668').find(e=>e.slot===slot&&e.card!==card);if(umpass)power+=combatTerm(2,umpass.card,'Umpass-stay unterstützt andere Musiker');}
- if(seNight(slot)&&isSite(state.locations[slot])&&['Imperial','Alien'].includes(card.subType)){const tooex=seAll(side,'Dark:3').find(e=>e.slot===slot&&PremiereLocations.physicalPlace(e)===slot);if(tooex)power+=combatTerm(2,tooex.card,'2X-7KPR bei Nighttime');}
+ if(seNight(slot)&&isSite(state.locations[slot])&&['Imperial','Alien'].some(type=>PremiereUnits.hasSubtype(card,type))){const tooex=seAll(side,'Dark:3').find(e=>e.slot===slot&&PremiereLocations.physicalPlace(e)===slot);if(tooex)power+=combatTerm(2,tooex.card,'2X-7KPR bei Nighttime');}
  return power;
 };
 cardForfeitValueAt=function(card,side,slot,...args){
@@ -54,7 +54,7 @@ cardForfeitValueAt=function(card,side,slot,...args){
  if(seLive(card)&&card.id==='Light:2850'&&sePresent(side,slot).some(c=>c.subType==='Rebel'&&seTrait(c,'leader')))add(2,card,'Yavin 4 Trooper mit Rebel-Anführer');
  if(seLive(card)&&card.id==='Dark:2145'&&sitePlanet(state.locations[slot])==='coruscant')add(2,card,'Rystall auf Coruscant');
  if(card.pilot){const lobel=seAll(PremiereGame.otherSide(side),'Dark:1560').find(e=>e.slot===slot);if(lobel)add(-2,lobel.card,'Lobel schwächt gegnerische Piloten');}
- if(card.subType==='Alien'&&card.uniquenessLimit!==1){const jabba=seAll(side,'Dark:1344').find(e=>sePalace(e.slot)&&seSetupMatch(state.locations[e.slot],'Audience Chamber'));if(jabba)add(2,jabba.card,'Jabba in Audience Chamber');}
+ if(PremiereUnits.hasSubtype(card,"Alien")&&card.uniquenessLimit!==1){const jabba=seAll(side,'Dark:1344').find(e=>sePalace(e.slot)&&seSetupMatch(state.locations[e.slot],'Audience Chamber'));if(jabba)add(2,jabba.card,'Jabba in Audience Chamber');}
  if(seTrait(card,'musician')){const greeata=seAll(side,'Dark:1072').find(e=>seSetupMatch(state.locations[e.slot],'Audience Chamber')&&e.card!==card);if(greeata)add(3,greeata.card,'Greeata in Audience Chamber');}
  if(card.type==='Starship'&&/\bTIE\/ln\b/i.test(card.subType)){const vengeance=seAll(side,'Dark:2712').find(e=>e.slot===slot);if(vengeance)add(2,vengeance.card,'Vengeance unterstützt TIE/lns');}
  if(card.seCharmed?.turn===state.game.timing.turn)return V3Forfeit.set(0,card.seCharmed.source,'Rystall: verzaubert bis Zugende',card);
@@ -82,7 +82,7 @@ crewDeployCost=function(card,side,loc,...args){
   if(['Light:2228','Dark:2236'].includes(card.id)&&seCity(slot)&&seSamePlanet(side,'bespin',c=>ccPersona(c,'Lando')))return costSet(0,card,'Stadtwache deployt kostenlos mit Lando auf Bespin');
  }
  for(const e of seAll(side)){if(e.slot!==slot)continue;const c=e.card;
-  if(c.id==='Dark:1344'&&card.subType==='Alien')add(-1,c,'Jabba: Alien deploy −1');
+  if(c.id==='Dark:1344'&&PremiereUnits.hasSubtype(card,"Alien"))add(-1,c,'Jabba: Alien deploy −1');
   if(c.id==='Dark:1072'&&c.id!==card.id&&seTrait(card,'rodian'))add(-1,c,'Greeata: andere Rodians deploy −1');
   if(c.id==='Dark:1612'&&PremiereUnits.bountyHunter(card)){if(ccPersona(card,'Boba Fett'))return costSet(0,c,'Lyn Me: Boba Fett deployt kostenlos');add(-1,c,'Lyn Me: Bounty Hunter deploy −1');}
   if(c.id==='Dark:2233'&&planet==='hoth'&&seTrait(card,'snowtrooper'))add(-1,c,'Bursk: Snowtrooper deploy −1');
@@ -107,14 +107,14 @@ craftStats=function(card,slot,...args){
 battleImmunity=function(side,card,slot,...args){
  let value=seCharacterBase.immunity(side,card,slot,...args);if(!seEnabled())return value;
  if(seLive(card)){
-  if(card.id==='Light:337')value=V3Protection.max(value,PremiereGame.sides.flatMap(s=>sePresent(s,slot)).filter(c=>c.subType==='Imperial').length,card,'Bron Burs: Zahl der anwesenden Imperials');
-  if(card.id==='Light:1666')value=V3Protection.max(value,sePresent(side,slot).filter(c=>c.subType==='Alien').length,card,'Melas: Zahl eigener anwesender Aliens');
+  if(card.id==='Light:337')value=V3Protection.max(value,PremiereGame.sides.flatMap(s=>sePresent(s,slot)).filter(c=>PremiereUnits.hasSubtype(c,"Imperial")).length,card,'Bron Burs: Zahl der anwesenden Imperials');
+  if(card.id==='Light:1666')value=V3Protection.max(value,sePresent(side,slot).filter(c=>PremiereUnits.hasSubtype(c,"Alien")).length,card,'Melas: Zahl eigener anwesender Aliens');
   if(card.id==='Light:683'&&(card.weapons??[]).some(w=>/blaster/i.test(w.name)&&seLive(w)))value=V3Protection.max(value,5,card,'Debnoli mit Blaster');
   if(card.id==='Dark:1632'&&seNight(slot))value=V3Protection.max(value,4,card,'Makurth bei Nighttime');
   if(card.id==='Dark:2233'&&battleSession&&sitePlanet(state.locations[slot])==='hoth')value=V3Protection.max(value,3,card,'Bursk im Battle auf Hoth');
  }
  if(seTrait(card,'musician')){const support=seAll(side,'Dark:2668').find(e=>e.slot===slot&&e.card!==card);if(support)value=V3Protection.max(value,3,support.card,'Umpass-stay schützt andere Musiker');}
- if(seNight(slot)&&isSite(state.locations[slot])&&['Alien','Imperial'].includes(card.subType)){const source=seAll(side,'Dark:3').find(e=>e.slot===slot);if(source)value=V3Protection.max(value,3,source.card,'2X-7KPR bei Nighttime');}
+ if(seNight(slot)&&isSite(state.locations[slot])&&['Alien','Imperial'].some(type=>PremiereUnits.hasSubtype(card,type))){const source=seAll(side,'Dark:3').find(e=>e.slot===slot);if(source)value=V3Protection.max(value,3,source.card,'2X-7KPR bei Nighttime');}
  if(seIncomCraft(card)){const eng=seAll(side,'Light:1297').filter(e=>seIncomRelated(e,slot)).sort((a,b)=>Number(seIncomEmpowered(b,side))-Number(seIncomEmpowered(a,side)))[0];if(eng)value=V3Protection.max(value,seIncomEmpowered(eng,side)?5:3,eng.card,'Incom Engineer am gleichen / verwandten Ort');}
  if(PremiereUnits.capital(card)){const r3=seCrew(card).find(o=>o.card.id==='Light:1998'&&seLive(o.card));if(r3)value=V3Protection.max(value,4,r3.card,'R3-T2 an Bord');}
  if(PremiereUnits.tie(card)&&seOnCloud(slot)){const p=seCrew(card).find(o=>o.role==='pilot'&&o.card.id==='Dark:1864'&&seLive(o.card));if(p)value=V3Protection.max(value,seName(card,'Obsidian 10')?6:4,p.card,'OS-72-10 steuert TIE im Cloud-Sektor');}

@@ -103,9 +103,9 @@ function hothInterruptOptions(side,window=null) {
    const persona=(cards,name)=>cards.some(unit=>unit.personas?.includes(name)||new RegExp(name==='Chewie'?'chewbacca':name==='Han'?'han solo':name==='Luke'?'luke skywalker|commander luke':'leia').test(locationTitle(unit)));
    if(card.id==='Light:2137') {
     if(persona(members,'Luke')&&persona(members,'Chewie'))offer(card,index,'rugDestiny',[],'zwei Battle Destiny addieren');
-    if(members.some(unit=>unit.subType==='Rebel')&&members.some(unit=>unit.subType==='Alien'))offer(card,index,'rugPower',[],'Power +4');
+    if(members.some(unit=>unit.subType==='Rebel')&&members.some(unit=>PremiereUnits.hasSubtype(unit,"Alien")))offer(card,index,'rugPower',[],'Power +4');
    }
-   if(card.id==='Light:615'&&rival.filter(unit=>unit.subType==='Imperial'&&cardAbility(unit)>2).length>=2||
+   if(card.id==='Light:615'&&rival.filter(unit=>PremiereUnits.hasSubtype(unit,"Imperial")&&cardAbility(unit)>2).length>=2||
      card.id==='Dark:995'&&persona(rival,'Han')&&persona(rival,'Chewie')||card.id==='Dark:2187'&&persona(rival,'Han')&&persona(rival,'Leia'))
     offer(card,index,'reduceBattle',[],'gegnerische Attrition und gesamte Power um zwei Destiny senken',{cost:card.id==='Light:615'?2:0});
    if(card.id==='Dark:2209')members.forEach((target,i)=>{if(isDroid(target))offer(card,index,'selfDestruct',[i],target.name+' opfern: Attrition hier aufheben',{target,site:battleSession.site});});

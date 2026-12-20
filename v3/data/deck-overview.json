@@ -1050,6 +1050,156 @@
           }
         }
       ]
+    },
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii-enhanced": {
+      "light": [
+        {
+          "id": "enhanced-minenkolonie",
+          "name": "Landos freie Minenkolonie",
+          "cover": {
+            "id": "Light:5817",
+            "name": "Quiet Mining Colony / Independent Operation",
+            "image": "https://res.starwarsccg.org/cards/EnhancedCloudCity-Light/large/quietminingcolony.gif"
+          }
+        },
+        {
+          "id": "enhanced-falconrettung",
+          "name": "Falcon-Rettung: bewaffnet",
+          "cover": {
+            "id": "Light:402",
+            "name": "•Chewie With Blaster Rifle",
+            "image": "https://res.starwarsccg.org/cards/EnhancedCloudCity-Light/large/chewiewithblasterrifle.gif"
+          }
+        },
+        {
+          "id": "enhanced-lichtschwerter",
+          "name": "Skywalkers Mut · Enhanced",
+          "cover": {
+            "id": "Light:1598",
+            "name": "•Luke With Lightsaber",
+            "image": "https://res.starwarsccg.org/cards/EnhancedPremiere-Light/large/lukewithlightsaber.gif"
+          }
+        },
+        {
+          "id": "enhanced-hans-befreiung",
+          "name": "Han muss frei sein",
+          "cover": {
+            "id": "Light:6044",
+            "name": "You Can Either Profit By This... / Or Be Destroyed",
+            "image": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Light/large/youcaneitherprofitbythis.gif"
+          }
+        },
+        {
+          "id": "enhanced-droidenplan",
+          "name": "Artoos Geheimplan · Enhanced",
+          "cover": {
+            "id": "Light:2206",
+            "name": "•See-Threepio",
+            "image": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Light/large/seethreepio.gif"
+          }
+        },
+        {
+          "id": "enhanced-schmuggler",
+          "name": "Lando und die Schmuggler",
+          "cover": {
+            "id": "Light:1469",
+            "name": "•Lando In Millennium Falcon",
+            "image": "https://res.starwarsccg.org/cards/EnhancedCloudCity-Light/large/landoinmillenniumfalcon.gif"
+          }
+        },
+        {
+          "id": "enhanced-allianzflotte",
+          "name": "Allianzflotte · Verstärkung",
+          "cover": {
+            "id": "Light:1100",
+            "name": "•Han With Heavy Blaster Pistol",
+            "image": "https://res.starwarsccg.org/cards/EnhancedPremiere-Light/large/hanwithheavyblasterpistol.gif"
+          }
+        },
+        {
+          "id": "enhanced-palasthelden",
+          "name": "Palasthelden mit Lichtschwertern",
+          "cover": {
+            "id": "Light:1807",
+            "name": "•Obi-Wan With Lightsaber",
+            "image": "https://res.starwarsccg.org/cards/EnhancedPremiere-Light/large/obiwanwithlightsaber.gif"
+          }
+        }
+      ],
+      "dark": [
+        {
+          "id": "enhanced-bespindeal",
+          "name": "Ein Deal unter Vaders Kontrolle",
+          "cover": {
+            "id": "Dark:6699",
+            "name": "This Deal Is Getting Worse All The Time / Pray I Don't Alter It Any Further",
+            "image": "https://res.starwarsccg.org/cards/EnhancedCloudCity-Dark/large/thisdealisgettingworseallthetime.gif"
+          }
+        },
+        {
+          "id": "enhanced-kopfgeldflotte",
+          "name": "Fetts Kopfgeldflotte",
+          "cover": {
+            "id": "Dark:290",
+            "name": "•Boba Fett In Slave I",
+            "image": "https://res.starwarsccg.org/cards/EnhancedCloudCity-Dark/large/bobafettinslavei.gif"
+          }
+        },
+        {
+          "id": "enhanced-jabbas-hof",
+          "name": "Der Hof des Gangsters",
+          "cover": {
+            "id": "Dark:6206",
+            "name": "Court Of The Vile Gangster / I Shall Enjoy Watching You Die",
+            "image": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/courtofthevilegangster.gif"
+          }
+        },
+        {
+          "id": "enhanced-kerkerjagd",
+          "name": "Dengars bewaffnete Kerkerjagd",
+          "cover": {
+            "id": "Dark:703",
+            "name": "•Dengar With Blaster Carbine",
+            "image": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/dengarwithblastercarbine.gif"
+          }
+        },
+        {
+          "id": "enhanced-bestien",
+          "name": "Kopfgeld für die Bestien",
+          "cover": {
+            "id": "Dark:311",
+            "name": "•Bossk With Mortar Gun",
+            "image": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/bosskwithmortargun.gif"
+          }
+        },
+        {
+          "id": "enhanced-mara",
+          "name": "Mara im Schatten des Imperators",
+          "cover": {
+            "id": "Dark:1644",
+            "name": "•Mara Jade, The Emperor's Hand",
+            "image": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/marajadetheemperorshand.gif"
+          }
+        },
+        {
+          "id": "enhanced-flottenjaeger",
+          "name": "Kopfgeldjäger im Flottenverband",
+          "cover": {
+            "id": "Dark:2914",
+            "name": "•Zuckuss In Mist Hunter",
+            "image": "https://res.starwarsccg.org/cards/EnhancedJabbasPalace-Dark/large/zuckussinmisthunter.gif"
+          }
+        },
+        {
+          "id": "enhanced-korridorfalle",
+          "name": "Bewils bewaffnete Korridorfalle",
+          "cover": {
+            "id": "Dark:636",
+            "name": "•Darth Vader With Lightsaber",
+            "image": "https://res.starwarsccg.org/cards/EnhancedPremiere-Dark/large/darthvaderwithlightsaber.gif"
+          }
+        }
+      ]
     }
   }
 }

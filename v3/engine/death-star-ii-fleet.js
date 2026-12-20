@@ -73,7 +73,7 @@ battleImmunity=function(side,c,slot,...args){let n=ds2FleetBase.immunity(side,c,
  if(pilots[c.id]&&ds2FleetPilot(c,pilots[c.id][0]))max(pilots[c.id][1]);
  if(c.id==='Light:1152')max(ds2FleetPilot(c,'Ackbar')?10:8);
  if(c.id==='Light:1302')max(ds2FleetCrew(c).some(o=>o.card.subType==='Rebel'&&seTrait(o.card,'leader'))?4:3);
- if(c.id==='Dark:410')max(ds2FleetAboard(c,'Thrawn')?6:ds2FleetCrew(c).some(o=>o.card.subType==='Imperial'&&seTrait(o.card,'leader'))?5:4);
+ if(c.id==='Dark:410')max(ds2FleetAboard(c,'Thrawn')?6:ds2FleetCrew(c).some(o=>PremiereUnits.hasSubtype(o.card,"Imperial")&&seTrait(o.card,'leader'))?5:4);
  if(c.id==='Light:1054'){const l=ds2FleetPilot(c,'Lando'),nn=ds2FleetPilot(c,'Nien Nunb');if(l||nn)max(l&&nn?6:4);}
  if(c.id==='Light:1067'&&ds2FleetPilot(c,/salm|kian/))max(4);
  if(c.id==='Light:1068'){const a=ds2FleetPilot(c,/telsij/),b=ds2FleetPilot(c,/karie neth/);if(a||b)max(a&&b?5:3);}

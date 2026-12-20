@@ -21,7 +21,7 @@ openDeploymentReaction=function(side,cards,...args){
  return seEffectEventBase.deployed(side,cards,...args);
 };
 captureCharacter=function(card,slot){const result=seEffectEventBase.capture(card,slot);if(result&&seEnabled())for(const e of seTable().filter(e=>e.card.id==='Dark:2427'&&e.host===card))dagoOriginalEffect(e).seBountyCaptured=true;return result;};
-resolveCustody=function(option){const pending=state.pendingCustody?.[0],result=seEffectEventBase.custody(option);if(result&&seEnabled()&&pending&&option.args[0]==='seize'&&(PremiereUnits.bountyHunter(option.escort)||option.escort.subType==='Imperial'))for(const e of seTable().filter(e=>e.card.id==='Dark:2427'&&e.host===pending.card&&e.seBountyCaptured))dagoOriginalEffect(e).seBountySeized=true;return result;};
+resolveCustody=function(option){const pending=state.pendingCustody?.[0],result=seEffectEventBase.custody(option);if(result&&seEnabled()&&pending&&option.args[0]==='seize'&&(PremiereUnits.bountyHunter(option.escort)||PremiereUnits.hasSubtype(option.escort,"Imperial")))for(const e of seTable().filter(e=>e.card.id==='Dark:2427'&&e.host===pending.card&&e.seBountyCaptured))dagoOriginalEffect(e).seBountySeized=true;return result;};
 ccCaptiveReward=function(card,escort,slot){
  const result=seEffectEventBase.reward(card,escort,slot);
  if(seEnabled()&&seName(state.locations[slot],'Death Star: Detention Block Corridor'))for(const e of seTable().filter(e=>e.card.id==='Dark:2427'&&e.host===card&&e.seBountyCaptured&&e.seBountySeized)){
@@ -30,7 +30,7 @@ ccCaptiveReward=function(card,escort,slot){
 };
 clearCaptivity=function(card){if(seEnabled())for(const e of seTable().filter(e=>e.card.id==='Dark:2427'&&e.host===card)){delete dagoOriginalEffect(e).seBountyCaptured;delete dagoOriginalEffect(e).seBountySeized;}return seEffectEventBase.clear(card);};
 counterResponses=function(side,window){const options=seEffectEventBase.counter(side,window);return seEnabled()&&seName(window.card,'Shocking Information')&&seHasEffect(window.side,'Light:2185')?options.filter(o=>o.interrupt!=='sense'):options;};
-function seBoShudaProtected(effect){return seEnabled()&&seName(effect.card,'Bo Shuda')&&(seActiveEffects('Light:2663').length&&!seAll().some(e=>sePalace(e.slot)&&e.card.subType==='Rebel')||seGlobalLocation('Light:2453','Light',i=>sePrintedOwn(i,'Light')&&seOccupy('Light',i)&&sePresent('Light',i).some(c=>c.subType==='Alien')).length>0);}
+function seBoShudaProtected(effect){return seEnabled()&&seName(effect.card,'Bo Shuda')&&(seActiveEffects('Light:2663').length&&!seAll().some(e=>sePalace(e.slot)&&e.card.subType==='Rebel')||seGlobalLocation('Light:2453','Light',i=>sePrintedOwn(i,'Light')&&seOccupy('Light',i)&&sePresent('Light',i).some(c=>PremiereUnits.hasSubtype(c,"Alien"))).length>0);}
 cancelTableEffect=function(effect,...args){if(seBoShudaProtected(effect))return false;if(seEnabled()&&effect.seRepairShip){loseOwnedCard(effect.seRepairShip,seOwner(effect.card),'support');delete effect.seRepairShip;}return seEffectEventBase.cancelTable(effect,...args);};
 cancelLocationEffect=function(site,effect,...args){return seBoShudaProtected(effect)?false:seEffectEventBase.cancelSite(site,effect,...args);};
 // The actual pile inspection marks the Interrupt, not a guess from its title.

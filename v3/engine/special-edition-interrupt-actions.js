@@ -16,7 +16,7 @@ function seStartingEffects(side,source,done){
 }
 function seSabaccVariant(card){return seEnabled()&&['Light:2639','Dark:2638'].includes(card?.id);}
 function seTrooperSabaccEligible(e){return !e.unavailable&&e.card.type==='Character'&&isSite(state.locations[e.slot])&&PremiereLocations.present(state,e.card,e.slot)&&(seTrait(e.card,'gambler')||seTrait(e.card,'trooper'));}
-function seTrooperSabaccWild(card){const player=state.cloudCitySabacc.players[card.owner??card.side];return card.type==='Character'&&['Rebel','Imperial'].includes(card.subType)&&seTrait(card,'leader')||card.type==='Weapon'&&seTrait(player,'trooper');}
+function seTrooperSabaccWild(card){const player=state.cloudCitySabacc.players[card.owner??card.side];return card.type==='Character'&&['Rebel','Imperial'].some(type=>PremiereUnits.hasSubtype(card,type))&&seTrait(card,'leader')||card.type==='Weapon'&&seTrait(player,'trooper');}
 const seActionInterruptBase={shot:weaponShot,options:hothInterruptOptions,finishPile:finishPileInterrupt,allowed:ccCardPlayAllowed,ability:battleAbilityAt,live:PremiereUnits.textSuppressed,bonus:attackRunBonus};
 hothInterruptOptions=function(side,window=null){
  const out=seActionInterruptBase.options(side,window);if(!seEnabled()||window||battleSession||state.cloudCitySabacc||!PremiereGame.sides.every(s=>PremiereGame.reserveCards(seOwn(s).deck).length>=2))return out;
@@ -56,7 +56,7 @@ ccInterruptProviders.push(ctx=>{
    if(rivals.some(e=>e.card.type==='Starship')&&power(side)>2*power(enemy)&&!rivals.some(e=>e.card.type==='Character'&&cardAbility(e.card)>5||(e.card.weapons??[]).some(w=>w.subType==='Starship'&&seLive(w))))offer('overwhelmed',[slot],'Alle gegnerischen Schiffe bei '+loc.name+' in die Used Pile legen',(_p,done)=>{for(const e of rivals.filter(e=>e.card.type==='Starship'&&!e.carriers.length))seReturnWholeUnit(e.card);done();},{pile:'Lost'});
   }
   if(card.id==='Dark:1368'&&!PremiereGame.wasUsed(state.game,'game','se:Twerps:'+side)){
-   const n=seAll(side).filter(e=>e.card.type==='Character'&&e.card.subType==='Alien'&&seTrait(e.card,'leader')&&seBattleground(e.slot)&&isSite(state.locations[e.slot])&&sePresent(side,e.slot).includes(e.card)&&seContributesRetrieval(e.card)).length;
+   const n=seAll(side).filter(e=>e.card.type==='Character'&&PremiereUnits.hasSubtype(e.card,"Alien")&&seTrait(e.card,'leader')&&seBattleground(e.slot)&&isSite(state.locations[e.slot])&&sePresent(side,e.slot).includes(e.card)&&seContributesRetrieval(e.card)).length;
    if(n)offer('twerpsRetrieve',[],'Einmal im Spiel: '+n+' Force für anwesende Alien-Anführer zurückholen',(_p,done)=>{PremiereGame.useOnce(state.game,'game','se:Twerps:'+side);PremiereGame.retrieveForce(state,side,n,()=>done());},{pile:'Lost'});
   }
  }

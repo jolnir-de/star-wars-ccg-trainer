@@ -11,7 +11,7 @@ seProviders.push(side=>{
   },{cost:deviceCost,site:slot,target}));};
   if(card.id==='Dark:961'){state.locations.forEach((loc,slot)=>{if(seOnCloud(slot)&&!PremiereLocations.effectsAt(state,slot).some(e=>e.card.id===card.id))add(null,slot);});return;}
   if(card.id==='Dark:1155'){
-   if(!seAll(side).some(e=>PremiereUnits.bountyHunter(e.card)||e.card.subType==='Imperial'&&seTrait(e.card,'leader')))return;
+   if(!seAll(side).some(e=>PremiereUnits.bountyHunter(e.card)||PremiereUnits.hasSubtype(e.card,"Imperial")&&seTrait(e.card,'leader')))return;
    for(const e of seUnits().filter(e=>e.side!==side&&e.card.type==='Starship'&&(!e.unavailable||e.card.concealed)))add(e.card,e.slot);return;
   }
   for(const e of seAll(side))if(e.card.type==='Character'&&e.card.subType==='Rebel')add(e.card,e.slot);

@@ -61,6 +61,6 @@ seContinuousProviders.push(()=>{
  for(const e of seActiveEffects('Light:1661').filter(e=>seEntry(e.target)?.slot===e.site&&!e.seReached&&!e.seMechanicalQueued)){
   const effect=dagoOriginalEffect(e);effect.seMechanicalQueued=true;(state.hothDeferred??=[]).push(()=>{delete effect.seMechanicalQueued;seTryMechanical(effect);});
  }
- const bargain=seActiveEffects('Dark:1783')[0];if(bargain&&!seAll().some(e=>sePalace(e.slot)&&e.card.subType==='Imperial'))for(const e of seTable().filter(e=>seName(e.card,'Revolution')))hothCancelEffect(dagoOriginalEffect(e));
+ const bargain=seActiveEffects('Dark:1783')[0];if(bargain&&!seAll().some(e=>sePalace(e.slot)&&PremiereUnits.hasSubtype(e.card,"Imperial")))for(const e of seTable().filter(e=>seName(e.card,'Revolution')))hothCancelEffect(dagoOriginalEffect(e));
  const uh=seActiveEffects('Light:2663')[0];if(uh&&!seAll().some(e=>sePalace(e.slot)&&e.card.subType==='Rebel'))for(const e of seTable().filter(e=>seName(e.card,'Expand The Empire')&&sePalace(e.site)))hothCancelEffect(dagoOriginalEffect(e));
 });

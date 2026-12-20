@@ -8,7 +8,7 @@ Der Einzelspieler-Trainer bleibt zunächst eine statische Website. HTML, CSS, Ja
 
 **Eine Datenbank ist für weitere Editionen keine Voraussetzung.** Das erste Veröffentlichungspaket lag bei etwa 403 KiB gzip. Mit sechs spielbaren Editionen werden der erste Spielstart (höchstens 600 KiB gzip), die verzögert geladenen Dagobah-Regeln und -Decks (höchstens 180 KiB) und das gesamte Code-/Datenpaket einschließlich Sammlerlisten und Anleitungen (höchstens 1000 KiB) getrennt geprüft. Editionsbanner haben ein eigenes Budget und laden bei Bedarf. Cloud-City-Karten, Decks und Regeln benötigen zusammen 105.206 Bytes gzip bei Bedarf; die Regeln werden im öffentlichen Paket zu einer Skriptdatei gebündelt. Jabba’s-Palace-Katalog, Decks und gebündelte Regeln benötigen zusätzlich 96.186 Bytes gzip bei Bedarf; die gemeinsame Deckübersicht beträgt 2.940 Bytes gzip. Externe Kartenbilder zählen separat. Die genauen Größen stehen im Buildbericht und in `release.json`; sie sind keine gemessenen Netzwerk- oder Ladezeitwerte.
 
-V3 ergänzt getrennt Special Edition, Endor und Death Star II: neun Formate bis Death Star II, 1.874 Karten und zusätzliche verzögert geladene Regeln. Der bestehende Start bleibt auf 600 KiB gzip begrenzt. Für das V3-Paket gelten getrennte Grenzen von 1.000 KiB vor Special Edition, 1.200 KiB einschließlich Special Edition und 1.400 KiB einschließlich Endor und 1.600 KiB einschließlich Death Star II; die jeweiligen Editionspakete bleiben unter 200 KiB und wird nicht beim normalen Spielstart geladen.
+V3 ergänzt getrennt Special Edition, Endor, Death Star II und die drei Enhanced-Premiumsets: zehn Formate mit bis zu 1.904 Karten und zusätzlichen verzögert geladenen Regeln. Der bestehende Start bleibt auf 600 KiB gzip begrenzt. Für das V3-Paket gelten getrennte Grenzen von 1.000 KiB vor Special Edition, 1.200 KiB einschließlich Special Edition und 1.400 KiB einschließlich Endor und 1.600 KiB einschließlich Death Star II und 1.800 KiB einschließlich Enhanced; die jeweiligen Editionspakete bleiben unter 200 KiB und wird nicht beim normalen Spielstart geladen.
 
 Für spätere Editionen:
 
@@ -39,9 +39,11 @@ node scripts/build-v3-deck-overview.mjs --check
 node scripts/prepare-special-edition.mjs --check
 node scripts/check-endor.mjs
 node scripts/check-death-star-ii.mjs
+node scripts/check-enhanced.mjs
 node scripts/special-edition-matches.mjs --check
 node scripts/endor-matches.mjs --check
 node scripts/death-star-ii-matches.mjs --check
+node scripts/enhanced-matches.mjs --check
 node --test
 npm run test:browser
 node scripts/build-web.mjs --output dist/all-inkl-release
@@ -200,3 +202,9 @@ Die öffentliche Browserabnahme bestätigt beide Spielseiten, acht Decks je Seit
 Am 20.12.2026 wurde **V3.0.0-preview.16**, Release **a0254a8c9eb7d7d9**, aus dem geprüften Stand `7232933` veröffentlicht. [Entwurfs-PR #120](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/120) ergänzt den einklappbaren Partiehelfer, deckabhängige Jedi-Ausbildung, Endor-/DSII-Kampfbilder und konkrete Hilfe zur Schadensregulierung. Zwölf Katalogprüfungen, 1.461 Node-Tests und 23 Browserprüfungen sind bestanden; eine zusätzliche öffentliche Browserabnahme bestätigt Zahlung und Fortsetzen.
 
 Das CI-Paket stimmt mit dem lokalen Build überein. Nach einer Sicherung mit Modus 600 wurden acht Dateien einschließlich Manifest übertragen. Alle 216 Serverdateien und 215 öffentliche Dateien sind hashgeprüft, ebenso die sechs bisherigen V3-Hash-Assets für offene Partien. V2.19.3 und seine 84 veröffentlichten Dateien wurden nicht übertragen und bleiben bytegleich. Genau 16 Premiere-Drucktexte sind öffentlich; die übrigen 308 bleiben privat. [Umfang und Abnahme](V3_MATCH_ASSISTANCE.md) · [Prüfprotokoll](v3-match-assistance-public-release.json).
+
+## Enhanced-Premiumkarten in V3
+
+Am 20. Dezember 2026 wurde **V3.0.0-preview.17**, Release **bfa91ff28e50125d**, aus dem geprüften Stand `1f72200` veröffentlicht. [Entwurfs-PR #123](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/123) ergänzt 30 Karten und je acht Enhanced-Deckvarianten mit dem optionalen Pool von 1.904 Karten. Die inzwischen veröffentlichten 3D-Vorbeiflüge und das Falcon-Cockpit bleiben erhalten.
+
+13 Katalogprüfungen, 1.525 Node-Tests, 25 Browserprüfungen, 12.288 Starthände und 80 vollständige Partien sind bestätigt. Das CI-Artefakt stimmt mit dem lokalen Build überein. Nach einer Sicherung mit Modus 600 wurden 30 Dateien einschließlich Manifest übertragen. Alle 226 Serverdateien und 225 öffentlichen Dateien sind hashgeprüft, ebenso 22 ersetzte bisherige V3-Hash-Assets. V2.19.3 und seine 84 veröffentlichten Spieldateien wurden nicht übertragen und bleiben unverändert. Genau 16 Premiere-Drucktexte sind öffentlich, 308 bleiben privat. Beide Spielseiten wurden öffentlich mit den neuen Objectives gestartet und identisch fortgesetzt. [Umfang und Abnahme](ENHANCED_V3.md) · [Prüfprotokoll](enhanced-public-release.json).

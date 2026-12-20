@@ -25,12 +25,12 @@ hothBattleDestinyResult=function(side,draws,totals){
  const key=side.toLowerCase()+'Destiny';if(Number.isFinite(battleSession[key]))battleSession[key]+=rows.reduce((n,r)=>n+r.value,0);
  (battleSession.seBattleDestinyRows??={})[side]=rows;return result;
 };
-characterLocationAllowed=function(card,loc,...args){if(seEnabled()&&card.id==='Light:2612'&&!(isSite(loc)&&sePresent(PremiereGame.otherSide(seOwner(card)),state.locations.indexOf(loc)).some(c=>c.subType==='Imperial')))return false;return seCharacterCombinationBase.deployAllowed(card,loc,...args);};
+characterLocationAllowed=function(card,loc,...args){if(seEnabled()&&card.id==='Light:2612'&&!(isSite(loc)&&sePresent(PremiereGame.otherSide(seOwner(card)),state.locations.indexOf(loc)).some(c=>PremiereUnits.hasSubtype(c,"Imperial"))))return false;return seCharacterCombinationBase.deployAllowed(card,loc,...args);};
 openDeploymentReaction=function(side,cards,...args){if(seEnabled())for(const c of cards)if(c.id==='Light:2612'){c.undercover=true;c.tableSide=PremiereGame.otherSide(side);}return seCharacterCombinationBase.deploy(side,cards,...args);};
 spyActions=function(side){return seCharacterCombinationBase.undercover(side).filter(o=>!seEnabled()||o.card?.id!=='Light:2612'||o.args[0]!=='break');};
 breakSpyCover=function(card){const capture=seEnabled()&&card.id==='Light:2612'&&card.undercover&&!state.seVoluntaryCoverBreak&&(state.game.rootAction??state.activeSide)!==(card.owner??card.side),entry=seEntry(card),result=seCharacterCombinationBase.breakCover(card);if(result&&capture&&entry)captureCharacter(card,entry.slot);return result;};
 crewDeployCost=function(card,side,loc,...args){let value=seCharacterCombinationBase.cost(card,side,loc,...args);if(value===null||!seEnabled())return value;
- if(card.subType==='Imperial')for(const e of seUnits().filter(e=>e.side!==side&&e.card.id==='Light:2612'&&e.card.undercover&&!e.card.inactive&&!e.card.captured&&!e.card.missing&&e.slot!==state.locations.indexOf(loc)&&sePlanet(loc,sitePlanet(state.locations[e.slot]))))value+=costTerm(1,e.card,'TK-422 Undercover: Imperials an verwandten Sites deploy +1',state.locations.indexOf(loc));
+ if(PremiereUnits.hasSubtype(card,"Imperial"))for(const e of seUnits().filter(e=>e.side!==side&&e.card.id==='Light:2612'&&e.card.undercover&&!e.card.inactive&&!e.card.captured&&!e.card.missing&&e.slot!==state.locations.indexOf(loc)&&sePlanet(loc,sitePlanet(state.locations[e.slot]))))value+=costTerm(1,e.card,'TK-422 Undercover: Imperials an verwandten Sites deploy +1',state.locations.indexOf(loc));
  return value;
 };
 cardForfeitValueAt=function(card,side,slot,...args){let value=seCharacterCombinationBase.forfeit(card,side,slot,...args);if(value===null||!seEnabled())return value;

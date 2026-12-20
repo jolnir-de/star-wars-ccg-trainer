@@ -10,7 +10,7 @@ function enNativeDeployReact(card,side,site){
  if(['Light:902','Dark:2181','Dark:2502'].includes(card.id))return true;
  if(card.id==='Dark:2231')return enForest(site);
  if(card.id==='Dark:2499')return /forest/i.test(enTitle(state.locations[site]))||isSite(state.locations[site])&&enOnPlanet(site,'endor');
- return card.type==='Character'&&card.subType==='Imperial'&&enAt(side,site,'Dark:1623').length>0&&seSetupMatch(state.locations[site],'Bunker');
+ return card.type==='Character'&&PremiereUnits.hasSubtype(card,"Imperial")&&enAt(side,site,'Dark:1623').length>0&&seSetupMatch(state.locations[site],'Bunker');
 }
 ccNativeReact=function(card,side,site){return enEnabled()&&enNativeDeployReact(card,side,site)||enReactBase.native(card,side,site);};
 crewDeployCost=function(card,side,loc,...args){

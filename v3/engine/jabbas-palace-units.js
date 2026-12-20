@@ -8,9 +8,9 @@ function jpLocationCost(card,side,loc){
  const slot=state.locations.indexOf(loc);let change=0;
  if(loc?.id==='Dark:1355'&&side===jpSource(slot,'Dark')&&isDroid(card))change+=costTerm(-1,loc,'Standort: Droiden-Discount',slot);
  if(loc?.id==='Dark:1357'&&side===jpSource(slot,'Dark')&&card.id==='Dark:232')change+=costTerm(-3,loc,'Standort: Jabba-Discount',slot);
- if(loc?.id==='Dark:1357'&&side===jpSource(slot,'Light')&&jpControl(side,slot)&&card.subType==='Alien')change+=costTerm(-2,loc,'Kontrollierte Site: Alien-Discount',slot);
- if(card.subType==='Imperial'&&!JabbasPalaceRules.female(card))for(const source of jpAll(PremiereGame.otherSide(side),'Light:1092').filter(e=>e.slot===slot||adjacentSites(e.slot,slot)))change+=costTerm(2,source.card,'Imperial-Aufschlag in der Nähe',source.slot);
- if(card.subType==='Alien'&&JabbasPalaceRules.nonunique(card)&&jpAtAudience(side,'Light:2507'))change+=costTerm(-1,jpAll(side,'Light:2507').find(e=>jpTitle(state.locations[e.slot]).includes('audience chamber'))?.card,'Nicht-einzigartiger Alien: Botschafter-Discount');
+ if(loc?.id==='Dark:1357'&&side===jpSource(slot,'Light')&&jpControl(side,slot)&&PremiereUnits.hasSubtype(card,"Alien"))change+=costTerm(-2,loc,'Kontrollierte Site: Alien-Discount',slot);
+ if(PremiereUnits.hasSubtype(card,"Imperial")&&!JabbasPalaceRules.female(card))for(const source of jpAll(PremiereGame.otherSide(side),'Light:1092').filter(e=>e.slot===slot||adjacentSites(e.slot,slot)))change+=costTerm(2,source.card,'Imperial-Aufschlag in der Nähe',source.slot);
+ if(PremiereUnits.hasSubtype(card,"Alien")&&JabbasPalaceRules.nonunique(card)&&jpAtAudience(side,'Light:2507'))change+=costTerm(-1,jpAll(side,'Light:2507').find(e=>jpTitle(state.locations[e.slot]).includes('audience chamber'))?.card,'Nicht-einzigartiger Alien: Botschafter-Discount');
  if(characterTraits(card).includes('musician')&&jpAtAudience(side,'Light:1660'))change+=costTerm(-1,jpAll(side,'Light:1660').find(e=>jpTitle(state.locations[e.slot]).includes('audience chamber'))?.card,'Musiker-Discount');
  if(card.id==='Dark:1346'&&['tatooine','nal hutta'].includes(sitePlanet(loc)??jpTitle(loc)))change+=costTerm(-2,card,'Eigener Planet-Discount',slot);
  if(['Light:2274','Dark:2273'].includes(card.id)&&sitePlanet(loc)==='tatooine')change+=costTerm(-1,card,'Eigener Tatooine-Discount',slot);
@@ -61,7 +61,7 @@ cardPowerModifier=function(card,side,slot,...args){
  if(card.id==='Light:962'&&jpAtAudience(side,'Light:730'))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
  if(card.id==='Light:1339'&&jpAtAudience(side,'Light:1690'))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
  if(card.id==='Light:722'&&(title==='tatooine: mos eisley'||loc?.locationTags?.includes('Mobile')||PremiereLocations.conditions(state,slot,side).dockingBay))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
- if(card.id==='Light:828'&&all.some(c=>c.subType==='Imperial'))value+=combatTerm(3,card,'Karten-Spieltext','modifierPower');
+ if(card.id==='Light:828'&&all.some(c=>PremiereUnits.hasSubtype(c,"Imperial")))value+=combatTerm(3,card,'Karten-Spieltext','modifierPower');
  if(card.id==='Light:1449'&&jpPalace(loc))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
  if(card.id==='Light:2903'&&CloudCityRules.city(loc))value+=combatTerm(2,card,'Karten-Spieltext','modifierPower');
  if(['Light:1329','Light:2247'].includes(card.id)&&/swamp/.test(title))value+=combatTerm(1,card,'Karten-Spieltext','modifierPower');
@@ -94,8 +94,8 @@ cardForfeitValueAt=function(card,side,slot,...args){let value=jpUnitBase.forfeit
  if(jpSpecies(card,'tusken raider')&&jpAtAudience(side,'Dark:2488'))value+=V3Forfeit.add(2,v3AudienceSource(side,'Dark:2488'),'Tusken-Unterstützung in Audience Chamber');
  if(jpSpecies(card,'corellian')&&jpAtAudience(side,'Light:1890'))value+=V3Forfeit.add(JabbasPalaceRules.nonunique(card)?2:1,v3AudienceSource(side,'Light:1890'),'Corellian-Unterstützung in Audience Chamber');
  if(card.type==='Character'&&PremiereUnits.hasSkill(card,'pilot'))for(const e of jpAll(PremiereGame.otherSide(side),'Light:2263').filter(e=>e.slot===slot))value+=V3Forfeit.add(-2,e.card,'Pilot-Abzug am Ort');
- if(card.subType==='Alien'&&card.uniquenessLimit===1&&jpUnits().some(e=>e.slot===slot&&e.card.id==='Light:1945'&&e.card.captured&&side!==e.card.owner))value+=V3Forfeit.add(-2,jpUnits().find(e=>e.slot===slot&&e.card.id==='Light:1945'&&e.card.captured&&side!==e.card.owner)?.card,'Gefangener am Ort: Alien-Abzug');
- if(card.subType==='Alien'&&jpAtAudience(side,'Dark:1346')&&card.id!=='Dark:1346')value+=V3Forfeit.add(1,v3AudienceSource(side,'Dark:1346'),'Jabba in Audience Chamber');
+ if(PremiereUnits.hasSubtype(card,"Alien")&&card.uniquenessLimit===1&&jpUnits().some(e=>e.slot===slot&&e.card.id==='Light:1945'&&e.card.captured&&side!==e.card.owner))value+=V3Forfeit.add(-2,jpUnits().find(e=>e.slot===slot&&e.card.id==='Light:1945'&&e.card.captured&&side!==e.card.owner)?.card,'Gefangener am Ort: Alien-Abzug');
+ if(PremiereUnits.hasSubtype(card,"Alien")&&jpAtAudience(side,'Dark:1346')&&card.id!=='Dark:1346')value+=V3Forfeit.add(1,v3AudienceSource(side,'Dark:1346'),'Jabba in Audience Chamber');
  if(loc?.id==='Light:1358'&&side===jpSource(slot,'Dark')&&card.id==='Dark:1009')value+=V3Forfeit.add(1,loc,'Standortbonus für Giran');
  return V3Forfeit.floor(value);
 };
@@ -115,7 +115,7 @@ battleImmunity=function(side,card,slot,...args){let value=jpUnitBase.immunity(si
  if(card.id==='Light:784')value=V3Protection.max(value,jpAll(side).filter(e=>characterTraits(e.card).includes('musician')).length,card,'Anzahl eigener Musiker auf dem Tisch');
  if(card.id==='Light:1447')value=V3Protection.max(value,ccPresent(side,slot).filter(c=>characterTraits(c).includes('musician')).length,card,'Anzahl eigener Musiker am Ort');
  if(jpAt(side,slot,'Light:128')&&ccPresent(side,slot).some(c=>jpTitle(c)==='vaporator'))value=V3Protection.max(value,3,v3PublicSource('Light:128',side,slot),'Vaporator mit Dote am Ort');
- if(state.locations[slot]?.id==='Light:1354'&&side===jpSource(slot,'Dark')&&card.subType==='Alien'&&characterTraits(card).includes('leader'))return V3Protection.set(Infinity,state.locations[slot],'Site schützt Alien-Leader vollständig');
+ if(state.locations[slot]?.id==='Light:1354'&&side===jpSource(slot,'Dark')&&PremiereUnits.hasSubtype(card,"Alien")&&characterTraits(card).includes('leader'))return V3Protection.set(Infinity,state.locations[slot],'Site schützt Alien-Leader vollständig');
  if(card.weapons?.some(w=>w.id==='Dark:764'&&jpLive(w)))value=V3Protection.max(value,5,card.weapons.find(w=>w.id==='Dark:764'&&jpLive(w)),'Angelegte Waffe: Immunität < 5');
  return value;
 };

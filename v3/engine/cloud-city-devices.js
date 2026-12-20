@@ -29,7 +29,7 @@ function ccDeviceOptions(side){
   if(['Dark:380','Dark:1320'].includes(card.id))state.locations.forEach((loc,site)=>{if(card.id==='Dark:380'?/cloud city: carbonite chamber/.test(ccTitle(loc)):PremiereLocations.prison(loc))add(null,site,[site]);});
   else all.forEach((entry,i)=>{
    const target=entry.card;if(entry.side!==side||entry.unavailable||target.type!=='Character')return;
-   const allowed=card.id==='Light:244'?ccIsDisarmed(target):card.id==='Light:592'?target.subType==='Alien'&&cardAbility(target)<3:card.id==='Light:1476'?true:card.id==='Dark:243'?PremiereUnits.canEscort(target):card.id==='Dark:1637'?['Imperial','Alien'].includes(target.subType)&&!ccPersona(target,'Vader')&&!ccPersona(target,'Boba Fett'):false;
+   const allowed=card.id==='Light:244'?ccIsDisarmed(target):card.id==='Light:592'?PremiereUnits.hasSubtype(target,"Alien")&&cardAbility(target)<3:card.id==='Light:1476'?true:card.id==='Dark:243'?PremiereUnits.canEscort(target):card.id==='Dark:1637'?['Imperial','Alien'].some(type=>PremiereUnits.hasSubtype(target,type))&&!ccPersona(target,'Vader')&&!ccPersona(target,'Boba Fett'):false;
    if(allowed)add(target,entry.slot,[i]);
   });
  });return out;

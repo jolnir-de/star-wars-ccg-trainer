@@ -20,6 +20,7 @@ export const v2SourceAssets = ['assets/favicon.svg', 'assets/site.css', 'assets/
   ...cloudCityModules,...jabbasPalaceModules,
   ...['premiere', 'a-new-hope', 'hoth','dagobah','cloud-city','jabbas-palace', 'premiere-starter-decks', 'premiere-themed-decks',
     'premiere-supplemental-cards', 'premiere-card-notes', 'play-format-decks','hoth-decks','dagobah-decks','cloud-city-decks','jabbas-palace-decks','deck-overview'].map(name => `data/${name}.json`)];
+const homepageAssets = ['assets/home-flights.css', 'assets/home-flights.js'];
 const digest = body => createHash('sha256').update(body).digest('hex');
 const deathStarIIModules=["v3/engine/death-star-ii-rules.js","v3/engine/death-star-ii-session.js","v3/engine/death-star-ii-characters.js","v3/engine/death-star-ii-fleet.js","v3/engine/death-star-ii-locations.js","v3/engine/death-star-ii-orders.js","v3/engine/death-star-ii-objectives.js","v3/engine/death-star-ii-epic.js","v3/engine/death-star-ii-training.js","v3/engine/death-star-ii-effects.js"];
 const enhancedModules=['rules','session','units','cloud-objectives','palace-objectives'].map(name=>'v3/engine/enhanced-'+name+'.js');
@@ -56,7 +57,7 @@ export async function buildWeb(output) {
     if (!/^[a-z0-9-]+$/.test(e.id)) throw new Error('Ungültige Banner-Edition.');
     return `assets/edition-banners/${e.id}.svg`;
   });
-  for (const source of [...bannerFiles, 'assets/edition-banners.js', ...v2SourceAssets, ...v3SourceAssets, 'assets/version-picker.css', ...collectorFiles, 'data/editions.json', 'assets/collectors.css', 'assets/collectors.js']) {
+  for (const source of [...bannerFiles, 'assets/edition-banners.js', ...v2SourceAssets, ...v3SourceAssets, ...homepageAssets, 'assets/version-picker.css', ...collectorFiles, 'data/editions.json', 'assets/collectors.css', 'assets/collectors.js']) {
     // One optional request instead of thirty serial script requests. All original
     // URLs map to this bundle; the existing script loader deduplicates the URL.
     const bundle=bundles.find(group=>group.files.includes(source));

@@ -70,6 +70,8 @@ Mit V3.0.0-preview.11 auf starwarsccg.de veröffentlicht: 1.262 Node-Tests, 18 B
 
 Mit V3.0.0-preview.12 auf starwarsccg.de veröffentlicht: 1.272 Node-Tests, 19 Browserprüfungen und öffentliche Abnahme bestanden. [Bedienung, Datensicherung und Prüfbericht](docs/V3_DECK_EDITOR.md).
 
+Die Deckauswahl wurde anschließend in V3.0.0-preview.13 um größere Schlüsselkarten und den Direktstart am ausgewählten Deck verbessert. [Umfang und Abnahme](docs/V3_DECK_SELECTION.md).
+
 Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem Laptop. Genau 16 geprüfte Premiere-Drucktexte sind öffentlich; die V3-Katalogkopie enthält dieselben freigegebenen Texte und keine zusätzlichen Transkriptionen.
 
 ## Special Edition – zusätzlich beauftragte Erweiterung

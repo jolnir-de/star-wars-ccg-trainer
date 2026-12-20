@@ -258,6 +258,7 @@ function resumeGameFromUI(){
 }
 
 function startFromUI(){
+ if(V3Decks.pending())return false;
  const input=el('gameSeed');
  if(!input.validity.valid){input.reportValidity();return;}
  if(lastSavedValue!==null&&!confirm('Neue Partie starten? Der bisherige Spielstand wird ersetzt.'))return;

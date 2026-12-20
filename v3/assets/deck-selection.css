@@ -1,0 +1,22 @@
+/* V3 only: the key card leads, the faction back stays behind it. */
+#launchDeckGrid .launch-deck-visual{--deck-front:64px;--deck-back:38px;--deck-stack:82px;position:relative;flex:0 0 var(--deck-stack);width:var(--deck-stack);height:102px;padding:0;isolation:isolate}
+#launchDeckGrid .launch-deck-visual>.launch-original-cover{position:absolute;left:3px;top:3px;width:var(--deck-back);height:auto;transform:rotate(-10deg);z-index:0;filter:drop-shadow(0 3px 4px #0008)}
+#launchDeckGrid .launch-deck-feature{position:absolute;left:14px;top:8px;right:auto;bottom:auto;width:var(--deck-front);transform:rotate(3deg);z-index:1}
+#launchDeckGrid .launch-deck-feature .launch-art{width:100%;border-radius:4px;box-shadow:0 4px 10px #0009}
+#launchDeckGrid .launch-deck-feature .launch-art-fallback{font-size:10px;overflow-wrap:anywhere}
+.launch-deck-actions{display:flex;gap:4px;align-items:stretch;min-width:0}
+.launch-deck-actions>button{flex:1;min-width:0;width:auto;min-height:36px;padding:6px;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+#launchScreen [data-launch-start][hidden]{display:none}
+#launchScreen [data-launch-start]{font-weight:750}
+#launchScreen .custom-deck-row{flex-wrap:wrap}
+#launchScreen .custom-deck-row>button:first-child{flex-basis:200px}
+@media(max-width:620px){
+ #launchDeckGrid .launch-deck-visual{--deck-front:48px;--deck-back:28px;--deck-stack:62px;height:80px}
+ #launchDeckGrid .launch-deck-feature{left:11px;top:8px}
+ #launchDeckGrid .launch-deck-feature .launch-art-fallback{font-size:9px}
+ .launch-deck-actions>button{font-size:11px;min-height:40px;padding:5px}
+ #launchScreen .custom-deck-row>button:first-child{flex-basis:100%}
+ #launchScreen .custom-deck-row>button:not(:first-child){flex:1}
+}
+
+@media(max-width:430px){#launchDeckGrid .launch-deck{flex-direction:column;justify-content:center;gap:5px}#launchDeckGrid .launch-deck-copy{text-align:center}#launchDeckGrid .launch-deck-copy strong{font-size:12px}}

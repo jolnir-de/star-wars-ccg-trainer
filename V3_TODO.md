@@ -80,3 +80,10 @@ Die 308 privaten Premiere-Drucktexte bleiben außerhalb des Repositorys auf dem 
 - [x] Je acht zusätzliche 60-Karten-Themendecks mit Cover, Strategie und Bot-Plan bereitstellen; alle SE-Karten über die Decks verfügbar machen.
 - [x] SE-Kartenregeln, deutsche Erklärungen und beide Objective-Seiten in Aktionen, Karten-Popup und Autosave integrieren.
 - [x] Abschließende Gesamtprüfungen und Veröffentlichung auf www.starwarsccg.de mit öffentlicher Abnahme bestätigen. [Prüfstand](docs/SPECIAL_EDITION_V3.md)
+
+## Endor – nächste reguläre Erweiterung
+
+- [x] Eigenes V3-Format Premiere bis Endor mit 180 neuen Karten und kumulativ 1.692 Karten anlegen; V2 unverändert erhalten.
+- [x] Je acht zusätzliche 60-Karten-Themendecks mit Cover, Strategie und Bot-Plan entwerfen; alle Endor-Karten über Decks erreichbar machen.
+- [x] Scouts, Ewoks, Fahrzeuge, Waffen, Effects, Interrupts, Objectives und Schildgenerator mit deutschen Erklärungen und Replay integrieren.
+- [ ] Gesamtprüfungen, vollständige Testpartien, PR und Veröffentlichung auf www.starwarsccg.de mit öffentlicher Abnahme abschließen. [Prüfstand](docs/ENDOR_V3.md)

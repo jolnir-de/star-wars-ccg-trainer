@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "Light:42",
+      "explanationDe": "Für 2 Macht auf einen eigenen Scout-Krieger spielen. Kostenlos auf Charakter, Kreatur oder Fahrzeug am gleichen oder benachbarten Ort feuern; eine Schicksalskarte ziehen. Ist der Krieger allein und das Ziel benachbart, +2. Ein Ergebnis über dem Verteidigungswert trifft."
+    },
+    {
+      "id": "Light:256",
+      "explanationDe": "Für 2 Macht auf eigenen Scout-Krieger spielen. Für 1 Macht auf Charakter, Kreatur oder Fahrzeug feuern; eine Schicksalskarte über dem Verteidigungswert trifft. Wiederholtes Feuern kostet jeweils 2 Macht."
+    },
+    {
+      "id": "Light:375",
+      "explanationDe": "Einmal pro eigener Ausspielphase eine Artilleriewaffe oder einen Portable Fusion Generator aus dem Reserve Deck am selben Ort ausspielen; danach mischen. Kann eine Medium Repeating Blaster Cannon allein kostenlos bewegen."
+    },
+    {
+      "id": "Light:396",
+      "explanationDe": "Auf Endor Ausspielkosten −2. Als Pilot +2 Fahrzeug-/Schiffsstärke. Bei Waffen-Zielauswahl darf Chewbacca brüllen: Verteidigungswert 4. In der eigenen Ausspielphase auf Endor Lumat und/oder Wuta hier kostenlos aus dem Reserve Deck ausspielen; mischen."
+    },
+    {
+      "id": "Light:399",
+      "explanationDe": "Kostenlos auf Chewie oder für 4 Macht auf einen anderen eigenen Wookiee spielen. Für 3 Macht, mit Chewie kostenlos, auf Charakter, Kreatur oder Fahrzeug feuern. Zwei Schicksalskarten; Summe über Verteidigung trifft. Von Chewie Getroffene haben Verfall 0."
+    },
+    {
+      "id": "Light:404",
+      "explanationDe": "Nur nach Endor oder an den Ort von Chewie oder einem gegnerischen AT-ST ausspielen. Platz für zusammen zwei Piloten oder Passagiere. Andere AT-ST am gleichen Ort haben Stärke −1. Mit Chewie als Pilot immun gegen Zermürbung unter 4."
+    },
+    {
+      "id": "Light:407",
+      "explanationDe": "Nur auf Endor ausspielen. Stärke und Verfall +1 je hellem Machtsymbol am gleichen Endor-Ort. Einmal pro eigener Ausspielphase einen nicht einzigartigen Ewok aus dem Reserve Deck hier auf Endor ausspielen; mischen."
+    },
+    {
+      "id": "Light:536",
+      "explanationDe": "Verhindert gegnerische Reaktionen zum gleichen Ort. Einmal pro eigener Ausspielphase ein Gerät aus dem Reserve Deck am gleichen Schauplatz ausspielen; mischen. Eigene Rebels mit Fähigkeit unter 3 und Rebels der Endor-Edition sind gegen Scanning Crew geschützt."
+    },
+    {
+      "id": "Light:537",
+      "explanationDe": "Eigene Charaktere am gleichen Schauplatz dürfen keinen Verfall verlieren; von Echo Med Lab aus gilt das auch für Hoth-Orte. Mit eigenem FX-Droiden einmal pro Zug einen gerade hier forfeiteten Charakter in den Ablagestapel statt Verluststapel legen."
+    },
+    {
+      "id": "Light:543",
+      "explanationDe": "Jede Schicksalsziehung seiner Charakterwaffen +1. Hat Janse gerade mit A280 Sharpshooter Rifle einen Charakter am Nachbarort anvisiert, wird sein dafür gespieltes Sorry About The Mess zum Used Interrupt."
+    },
+    {
+      "id": "Light:544",
+      "explanationDe": "An einem äußeren Kampfgebiet mit einem anderen eigenen Scout kosten gegnerische Charaktere, Fahrzeuge und Schiffe am gleichen Ort +2 Macht zum Ausspielen, bei Goo Nee Tay auf dem Tisch nur +1."
+    },
+    {
+      "id": "Light:644",
+      "explanationDe": "Ausspielkosten auf Tydirium, Endor oder Dagobah −3. Darf in Mind What You Have Learned Luke dauerhaft durch Leia ersetzen, auch beim Suchen im Reserve Deck. An äußeren Orten ein zusätzliches helles Machtsymbol. Immun gegen Zermürbung unter 4."
+    },
+    {
+      "id": "Light:776",
+      "explanationDe": "Stärke +1 in Wald, Dschungel oder an äußeren Endor-Orten. In einer Schlacht an einem äußeren Ort gegen einen nicht einzigartigen Alien eine zusätzliche Schicksalskarte nur zur Stärke, höchstens eine gegnerische Kampfschicksalsziehung und Immunität gegen Zermürbung unter 4."
+    },
+    {
+      "id": "Light:848",
+      "explanationDe": "Außerhalb Endors Stärke −1. Während dieser Trooper auf Endor ist, sind Lieutenant Page und eigene Rebel-Scouts mit Fähigkeit unter 3 am gleichen und benachbarten äußeren Ort gegen Zermürbung unter 2 immun."
+    },
+    {
+      "id": "Light:896",
+      "explanationDe": "Für 1 Macht auf eigenen Ewok spielen. Für 1 Macht auf Charakter oder Kreatur feuern und eine Schicksalskarte ziehen; +1 pro anderem anwesenden Ewok mit Ewok Bow. Über Verteidigungswert trifft."
+    },
+    {
+      "id": "Light:897",
+      "explanationDe": "Auf einen äußeren Endor-Ort spielen; keine Energiequelle nötig. Ein eigener anwesender Ewok darf kostenlos ein gepanzertes Fahrzeug hier oder benachbart anvisieren. Eine Schicksalskarte +1 pro anwesendem Ewok; über Verteidigungswert lässt das Fahrzeug abstürzen."
+    },
+    {
+      "id": "Light:899",
+      "explanationDe": "Ein Ewok als Fahrer. Einmal pro Zug in einer Schlacht einen anwesenden Charakter oder eine Kreatur anvisieren und Schicksal ziehen; Ergebnis −1 über Verteidigungswert trifft."
+    },
+    {
+      "id": "Light:902",
+      "explanationDe": "Nur auf Endor ausspielen. Stärke und Verfall +1 je hellem Symbol am gleichen Endor-Ort. Darf als Reaktion ausspielen; kostenlos als Reaktion zu einer Schlacht mit eigenem einzigartigem Ewok bewegen."
+    },
+    {
+      "id": "Light:903",
+      "explanationDe": "Für 2 Macht auf eigenen Ewok, auf Ewok Spearman kostenlos. Stärke +1. Für 1 Macht Charakter oder Kreatur anvisieren; beide Spieler ziehen Schicksal. Eigenes Ergebnis plus Ewok-Stärke über gegnerischem Ergebnis setzt Zielstärke bzw. Wildheit bis Zugende auf 0."
+    },
+    {
+      "id": "Light:904",
+      "explanationDe": "Nur auf Endor ausspielen. Stärke und Verfall +1 je hellem Symbol am gleichen Endor-Ort. Auf Endor mit anderem Ewok eine Kampfschicksalskarte, falls sonst keine gezogen werden könnte."
+    },
+    {
+      "id": "Light:905",
+      "explanationDe": "Nur auf Endor ausspielen. Stärke und Verfall +1 je hellem Symbol am gleichen Endor-Ort. Beim Forfeit am Ort eines eigenen Ewoks mit Fähigkeit über 1 darf er sämtliche restliche Zermürbung erfüllen, sofern er dafür eingesetzt werden darf."
+    },
+    {
+      "id": "Light:915",
+      "explanationDe": "Auf besetzten inneren Ort spielen; gegen Overload immun. In den Ablagestapel legen, wenn der Gegner den Ort kontrolliert. Nach dort verlorener gegnerisch initiierter Schlacht optional Schicksal ziehen: über 4 verlieren alle Karten außer Effekten hier, sonst verliert die Ladung."
+    },
+    {
+      "id": "Light:1020",
+      "explanationDe": "Einmal pro eigener Ausspielphase einen Scout mit Fähigkeit unter 3 aus dem Reserve Deck auf die Hand nehmen; mischen. Im eigenen War Room oder an Bord eines Großkampfschiffs erhöht Madine bestehende Zermürbungsimmunität aller eigenen Scouts um 1."
+    },
+    {
+      "id": "Light:1025",
+      "explanationDe": "Auf Falcon, Tydirium oder Endor Ausspielkosten −2. Als Pilot +3 Stärke. In einer Schlacht mit Chewie oder einem anderen eigenen Scout an einem äußeren Ort für 2 Macht eine gerade gezogene gegnerische Kampfschicksalskarte aufheben. Immun gegen Zermürbung unter 3."
+    },
+    {
+      "id": "Light:1057",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. Verluste durch Machtentzug am gleichen oder benachbarten Endor-Ort muss der Gegner soweit möglich aus dem Reserve Deck bezahlen."
+    },
+    {
+      "id": "Light:1416",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. An einem Endor-Ort anwesend erhöht Kazak den eigenen Machtentzug um 1 an jedem Endor-Ort mit einem anderen eigenen anwesenden Ewok."
+    },
+    {
+      "id": "Light:1526",
+      "explanationDe": "Jede Schicksalsziehung seiner Charakterwaffen +1; getroffene Charaktere haben Verfall −3. Mit A280 Sharpshooter Rifle darf er für jeweils 2 Macht wiederholt auf dasselbe Ziel feuern."
+    },
+    {
+      "id": "Light:1532",
+      "explanationDe": "Jede eigene Kampfschicksalsziehung +1, wenn Page am Ort mit Derlin, Cracken oder Madine ist oder an einem äußeren Planetenort mit mindestens zwei anderen eigenen Scouts. Eigene Rebel-Scouts kosten am gleichen äußeren Ort −1, außer Rebel Landing Site."
+    },
+    {
+      "id": "Light:1574",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. Während Logray auf Endor ist, gesamte Kampfschicksalssumme +1, wo ein eigener Ewok an einem Endor-Ort kämpft."
+    },
+    {
+      "id": "Light:1610",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. Während Lumat auf Endor ist, gesamte Waffenschicksalssumme +1 für eigene Ewoks mit Ewok-Waffen an Endor-Orten."
+    },
+    {
+      "id": "Light:1695",
+      "explanationDe": "Im eigenen War Room verringert Mon Mothma jede gegnerische Kampfschicksalsziehung an Systemen um 1 und erhöht Verfall aller eigenen nicht einzigartigen Rebels um 2. In eigener Ausspielphase einen nicht einzigartigen Rebel aus dem Reserve Deck ausspielen; mischen."
+    },
+    {
+      "id": "Light:1860",
+      "explanationDe": "Nach einer gewonnenen Schlacht mit Orrimaarko gegen einen Imperial verliert der Gegner 2 Macht. Immun gegen Zermürbung unter 3, in Wald, Dschungel oder an äußerem Endor-Ort unter 4."
+    },
+    {
+      "id": "Light:1895",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. Darf nur Speeder Bikes pilotieren. Einmal pro eigener Kontrollphase Free Ride aus dem Reserve Deck auf die Hand nehmen; mischen."
+    },
+    {
+      "id": "Light:2007",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. Darf anwesend einen gerade als Kreaturenangriffsziel gewählten Charakter ersetzen. Bei Angriff oder Verteidigung gegen Kreaturen Stärke +2 und optional eine zusätzliche Schicksalskarte."
+    },
+    {
+      "id": "Light:2130",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. Während Romba auf Endor ist, eigene Machterzeugung +1 an jedem Endor-Ort mit anwesendem Ewok."
+    },
+    {
+      "id": "Light:2225",
+      "explanationDe": "Bewegungsreichweite 2. Andere eigene Scouts am gleichen äußeren Ort dürfen ihn mit Reichweite 2 kostenlos begleiten. Bestehende Zermürbungsimmunität aller eigenen dort anwesenden Scouts +1."
+    },
+    {
+      "id": "Light:2226",
+      "explanationDe": "Nach gegnerischer Schlachtinitiative am gleichen äußeren Ort, wenn sämtliche eigene Fähigkeit dort von Scouts stammt, darf die oberste Reserve-Karte aufgedeckt werden: einen Scout kostenlos hier ausspielen, jede andere Karte zurücklegen."
+    },
+    {
+      "id": "Light:2232",
+      "explanationDe": "Am Bunker erhöht Junkin das Ergebnis von Deactivate The Shield Generator pro Explosive Charge hier um 1. Seine Concussion Grenade trifft keine eigenen Charaktere; optional +1 oder −1 auf ihre Schicksalsziehung."
+    },
+    {
+      "id": "Light:2328",
+      "explanationDe": "Ein Pilot und ein Passagier. Reaktionsbewegung möglich. Pilotiert sind das Bike und Scouts an Bord gegen Zermürbung unter 4 immun; Pilotenstärke ist 0. Bei Verlust dürfen Charaktere an Bord abspringen und aussteigen."
+    },
+    {
+      "id": "Light:2492",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. Während Teebo auf Endor ist, Verfall aller eigenen Ewoks an Endor-Orten +1, mit anwesendem Logray +2."
+    },
+    {
+      "id": "Light:2582",
+      "explanationDe": "Auf Endor Ausspielkosten −2. Zermürbung gegen den Gegner +1 je eigenem Ewok in derselben Schlacht. Bei Verlust vom Tisch während einer Schlacht darf Threepio in den Ablagestapel. An gleichem und verwandten Orten sind Charaktere aus Cloud City, Jabba’s Palace und Endor gegen Bad Feeling Have I geschützt."
+    },
+    {
+      "id": "Light:2655",
+      "explanationDe": "Darf auch ohne Presence oder Machtsymbole ausspielen; das gilt ebenso für eigene Charaktere an Bord. Zwei Piloten und sechs Passagiere. Am System kosten eigene Scouts an Bord −1. Tydirium gilt stets als gestohlen."
+    },
+    {
+      "id": "Light:2808",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. In einer Schlacht einen anwesenden gegnerischen Charakter anvisieren und Schicksal ziehen; Ergebnis über dessen Fähigkeit schließt ihn aus der Schlacht aus."
+    },
+    {
+      "id": "Light:2835",
+      "explanationDe": "Nur auf Endor ausspielen; Stärke und Verfall +1 je hellem Symbol hier. Einmal pro eigener Ausspielphase an äußerem Endor-Ort für 2 Macht einen Endor-Ort aus dem Reserve Deck ausspielen; mischen."
+    },
+    {
+      "id": "Light:2904",
+      "explanationDe": "Ein Pilot, zwei Passagiere und ein Fahrzeug; Schiffsandockfähigkeit. Permanenter Pilot mit Fähigkeit 1. Quad Laser Cannon und Surface Defense Cannon dürfen an Bord ausspielen und kostenlos feuern; Surface Defense Cannon auch bei gelandetem Transport."
+    },
+    {
+      "id": "Dark:164",
+      "explanationDe": "Für 1 Macht auf eigenen AT-ST spielen. Für 1 Macht auf Charakter, Kreatur oder Fahrzeug feuern; Schicksalskarte ziehen, gegen Charaktere oder Kreaturen +1. Über Verteidigung trifft. Wiederholtes Feuern kostet je 2 Macht."
+    },
+    {
+      "id": "Dark:166",
+      "explanationDe": "Als Kampffahrzeugpilot +2 Stärke. In Schlachten im AT-ST Verfall +1, eine Kampfschicksalskarte falls sonst keine möglich, und kumulativ Zermürbung gegen den Gegner +1."
+    },
+    {
+      "id": "Dark:242",
+      "explanationDe": "Als Speeder-Bike-Pilot +3 Stärke. Außerhalb Wald, Dschungel und Endor Stärke −1. An Bord eines Bikes Verfall +2. Einmal pro eigener Ausspielphase ein Speeder Bike aus dem Reserve Deck am gleichen Ort ausspielen; mischen."
+    },
+    {
+      "id": "Dark:473",
+      "explanationDe": "Am Bunker oder Endor-Kampfgebiet kann Ominous Rumors nicht aufgehoben werden. Eigene Endor-Trooper dürfen als Reaktion zum gleichen Ort ziehen."
+    },
+    {
+      "id": "Dark:496",
+      "explanationDe": "Als Kampffahrzeugpilot +3 Stärke. In Tempest 1 oder nicht einzigartigem AT-AT eine zusätzliche Kampfschicksalskarte. Mit Veers oder Tagge in einer Schlacht für 2 Macht eine gerade gezogene eigene Kampfschicksalskarte aufheben und neu ziehen."
+    },
+    {
+      "id": "Dark:535",
+      "explanationDe": "Als Speeder-Bike-Pilot +3 Stärke; in dessen Schlacht gesamte Kampfschicksalssumme +1. In einer Local Trouble-Schlacht zusätzlich eine Schicksalskarte zur Gesamtstärke."
+    },
+    {
+      "id": "Dark:540",
+      "explanationDe": "Einmal pro eigener Kontrollphase Special Delivery aus dem Reserve Deck auf die Hand nehmen; mischen. Special Delivery ist gegen Alter immun. Vollendet Drazin Special Delivery, darf er zwei zusätzliche Karten auf die Hand nehmen."
+    },
+    {
+      "id": "Dark:541",
+      "explanationDe": "Als Speeder-Bike-Pilot oder Fahrer beliebiger Fahrzeuge +3 Stärke. In einer Schlacht mit Irol an einem Ort eine zusätzliche Kampfschicksalskarte. An mobilen, inneren oder Raumhafenorten Stärke +1."
+    },
+    {
+      "id": "Dark:547",
+      "explanationDe": "Als Speeder-Bike-Pilot +3 Stärke. Beim Scout Blaster gesamte Waffenschicksalssumme +1. In einer Schlacht mit Barich als Pilot oder Fahrer darf Misik den Fahrzeug-Manöverwert zur Gesamtstärke addieren."
+    },
+    {
+      "id": "Dark:548",
+      "explanationDe": "Als Speeder-Bike-Pilot +3 Stärke. Einmal pro eigener Kontrollphase vermissten gegnerischen Charakter am gleichen Ort anvisieren. Schicksal ziehen, bewaffnet mit Blaster +2; über Fähigkeit wird das Ziel gefangen."
+    },
+    {
+      "id": "Dark:825",
+      "explanationDe": "Mit Blaster bewaffnet Stärke +2; dessen Feuerkosten −1. Verfall jedes Stormtroopers mit Fähigkeit unter 2 am gleichen Ort +2."
+    },
+    {
+      "id": "Dark:1462",
+      "explanationDe": "Mit Sienar Fleet Systems auf dem Tisch Ausspielkosten −1. Ein Pilot und sechs Passagiere; permanenter Pilot mit Fähigkeit 1. Start und Landung kostenlos."
+    },
+    {
+      "id": "Dark:1518",
+      "explanationDe": "Kostenlos an Bord von Blizzard Scout 1 ausspielen. Kampffahrzeug als Pilot +2 Stärke, im AT-ST +3. Als Pilot von Tempest Scout 1 eine Kampfschicksalskarte falls sonst keine möglich. Verhindert gegnerische Reaktionen zum oder vom gleichen Ort."
+    },
+    {
+      "id": "Dark:1527",
+      "explanationDe": "Als Pilot beliebiger Fahrzeuge/Schiffe oder Swoop-Fahrer +2 Stärke. In einer Schlacht an äußerem Ort Zermürbung gegen Gegner +2 je anwesendem Paar aus eigenem Biker Scout und Trooper ohne Biker-Scout-Eigenschaft."
+    },
+    {
+      "id": "Dark:1533",
+      "explanationDe": "Mit anwesendem Stormtrooper Stärke +2. You Rebel Scum gegen einen Rebel am gleichen Ort ist Used und gegen Sense immun. Immun gegen Zermürbung unter Anzahl anwesender Stormtrooper."
+    },
+    {
+      "id": "Dark:1543",
+      "explanationDe": "Als Kampffahrzeugpilot +2 Stärke. Jede Waffenschicksalsziehung dieses Fahrzeugs +1, in Tempest Scout 2 oder mit anwesendem Marquand +2."
+    },
+    {
+      "id": "Dark:1623",
+      "explanationDe": "Gesamtstärke +1 je eigenem anwesendem Trooper. Auf Endor Ergebnis von Deactivate The Shield Generator −1 und eigene Trooper dort Verfall +1. Am Bunker dürfen Imperials dort als Reaktion ausspielen."
+    },
+    {
+      "id": "Dark:1625",
+      "explanationDe": "Als Kampffahrzeugpilot +3 Stärke. Pilotieren Marquand und Watts dasselbe Kampffahrzeug, optional eine zusätzliche Kampfschicksalskarte und vorhandene Zermürbungsimmunität des Fahrzeugs +2."
+    },
+    {
+      "id": "Dark:1756",
+      "explanationDe": "Ausspielkosten an mobilen Orten −1, außer Cloud City. Als Schlachtverteidiger Stärke +1, an innerem Ort +2. Gegen einen Operative höchstens eine gegnerische Kampfschicksalskarte."
+    },
+    {
+      "id": "Dark:1757",
+      "explanationDe": "Gegnerisches Bergen durch On The Edge und Off The Edge −3. Am Bunker gegnerische Charakter-Ausspielkosten zu Endor-Orten +2, außer Ewoks, Spione, Scouts und Rebel Landing Site."
+    },
+    {
+      "id": "Dark:1758",
+      "explanationDe": "Mit Hewex Verfall +2. Am Bunker oder an Bord eines Sternzerstörers bei Endor kumulativ Ausspielkosten gegnerischer Schiffe und Nicht-Ewok-Fahrzeuge nach Endor oder eigenen mobilen Orten in Endor-Umlaufbahn +1."
+    },
+    {
+      "id": "Dark:1759",
+      "explanationDe": "Mit anwesendem Scomp-Anschluss, wenn Never Tell Me The Odds gerade die Reserve-Spitze erreicht, optional einmalig je eigenen Charakter pro Schauplatz schützen: dessen Schicksalszahl bis Zugende +3."
+    },
+    {
+      "id": "Dark:2181",
+      "explanationDe": "Kostenlos auf eigenen Biker Scout oder für 2 Macht auf anderen eigenen Krieger spielen; auch als Reaktion. Für 1 Macht, mit Spion oder Scout kostenlos, auf Charakter/Kreatur feuern. Schicksal über Verteidigung trifft."
+    },
+    {
+      "id": "Dark:2224",
+      "explanationDe": "Als Pilot +2 Stärke, auf Speeder Bike +3. Mit anderem eigenen Biker Scout nach Kampfschicksalsziehungen, sofern Zermürbung entstand, optional eine Kampfschicksalskarte ziehen und deren Wert von eigener Zermürbung und gegnerischer Gesamtstärke abziehen."
+    },
+    {
+      "id": "Dark:2229",
+      "explanationDe": "Als Speeder-Bike-Pilot +3 Stärke. Mit Avarik in einer Schlacht gesamte Kampfschicksalssumme +2. Beim Forfeit am Ort eines anderen eigenen Biker Scouts sämtliche restliche Zermürbung und Kampfschaden erfüllen; Zermürbungsverbote bleiben wirksam."
+    },
+    {
+      "id": "Dark:2231",
+      "explanationDe": "Als Reaktion für Ausspielkosten −1 zu Wald, Dschungel oder äußerem Endor-Ort ausspielen. Als Speeder-Bike-Pilot +3 Stärke. Wird sein Fahrzeug durch High-speed Tactics oder Get Alongside That One anvisiert, eigene Schicksalsziehung +2."
+    },
+    {
+      "id": "Dark:2238",
+      "explanationDe": "Solange Tarl Ziel-Trooper von Spice Mines Of Kessel ist, ist der Utinni-Effekt gegen Alter immun; bei Erfüllung +4 geborgene Macht. Gegnerisches Bergen mit Noble Sacrifice −3."
+    },
+    {
+      "id": "Dark:2240",
+      "explanationDe": "Darf kostenlos zu einer gerade selbst initiierten Schlacht an einem Kampfgebiet ausspielen."
+    },
+    {
+      "id": "Dark:2327",
+      "explanationDe": "Ein Pilot und ein Passagier. Reaktionsbewegung möglich. Pilotiert sind das Bike und Scouts an Bord gegen Zermürbung unter 4 immun; Pilotenstärke ist 0. Bei Verlust dürfen Charaktere an Bord abspringen und aussteigen."
+    },
+    {
+      "id": "Dark:2329",
+      "explanationDe": "Für 1 Macht auf eigenes Speeder Bike oder 2 auf eigenen Swoop spielen. Fahrzeugstärke +2. Kostenlos auf Charakter, Kreatur oder Fahrzeug feuern. Eine Schicksalskarte +1 über Verteidigungswert trifft."
+    },
+    {
+      "id": "Dark:2495",
+      "explanationDe": "Ein Pilot und acht Passagiere. Immun gegen Zermürbung unter 4. Bewegungsreichweite darf nicht erhöht werden. Permanenter Pilot mit Fähigkeit 2. Jede eigene Waffenschicksalsziehung +1."
+    },
+    {
+      "id": "Dark:2496",
+      "explanationDe": "Ein Pilot oder Passagier. Reaktionsbewegung kostet 1 zusätzliche Macht. Permanenter Pilot mit Fähigkeit 1. Eigene Elite Squadron Stormtroopers kosten am gleichen Ort −1 zum Ausspielen."
+    },
+    {
+      "id": "Dark:2497",
+      "explanationDe": "Zusammen zwei Piloten oder Passagiere. Kostenlose Reaktionsbewegung. Mit Arnet als Pilot gegen Zermürbung unter 4 immun und Zermürbung gegen Gegner hier +1."
+    },
+    {
+      "id": "Dark:2498",
+      "explanationDe": "Auf Endor Ausspielkosten −1. Zusammen zwei Piloten oder Passagiere. Reaktionsbewegung möglich. Mit Marquand als Pilot gegen Zermürbung unter 3 immun. Eigene Scouts dürfen als Reaktion hierher ziehen."
+    },
+    {
+      "id": "Dark:2499",
+      "explanationDe": "Als Reaktion zu Wald- oder Endor-Ort ausspielen oder bewegen. Ein Pilot oder Passagier. Permanenter Pilot mit Fähigkeit 2."
+    },
+    {
+      "id": "Dark:2500",
+      "explanationDe": "Ein Pilot oder Passagier. Permanenter Pilot mit Fähigkeit 1. AT-ST Dual Cannon kostenlos an Bord ausspielen; darf benachbarte Orte anvisieren."
+    },
+    {
+      "id": "Dark:2501",
+      "explanationDe": "Ein Pilot oder Passagier. Reaktionsbewegung möglich. Permanenter Pilot mit Fähigkeit 1. Eigene Gesamtstärke in Schlachten hier +1 pro anderem eigenen anwesendem pilotiertem Kampffahrzeug."
+    },
+    {
+      "id": "Dark:2502",
+      "explanationDe": "Als Reaktion Ausspielkosten −2. Kostenlose Reaktionsbewegung. Permanente Piloten mit zusammen Fähigkeit 2."
+    }
+  ]
+}

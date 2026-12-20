@@ -8,6 +8,8 @@ Der Einzelspieler-Trainer bleibt zunächst eine statische Website. HTML, CSS, Ja
 
 **Eine Datenbank ist für weitere Editionen keine Voraussetzung.** Das erste Veröffentlichungspaket lag bei etwa 403 KiB gzip. Mit sechs spielbaren Editionen werden der erste Spielstart (höchstens 600 KiB gzip), die verzögert geladenen Dagobah-Regeln und -Decks (höchstens 180 KiB) und das gesamte Code-/Datenpaket einschließlich Sammlerlisten und Anleitungen (höchstens 1000 KiB) getrennt geprüft. Editionsbanner haben ein eigenes Budget und laden bei Bedarf. Cloud-City-Karten, Decks und Regeln benötigen zusammen 105.206 Bytes gzip bei Bedarf; die Regeln werden im öffentlichen Paket zu einer Skriptdatei gebündelt. Jabba’s-Palace-Katalog, Decks und gebündelte Regeln benötigen zusätzlich 96.186 Bytes gzip bei Bedarf; die gemeinsame Deckübersicht beträgt 2.940 Bytes gzip. Externe Kartenbilder zählen separat. Die genauen Größen stehen im Buildbericht und in `release.json`; sie sind keine gemessenen Netzwerk- oder Ladezeitwerte.
 
+V3 ergänzt getrennt Special Edition und Endor: acht Formate bis Endor, 1.692 Karten und zusätzliche verzögert geladene Regeln. Der bestehende Start bleibt auf 600 KiB gzip begrenzt. Für das V3-Paket gelten getrennte Grenzen von 1.000 KiB vor Special Edition, 1.200 KiB einschließlich Special Edition und 1.400 KiB einschließlich Endor; Endor selbst bleibt unter 200 KiB und wird nicht beim normalen Spielstart geladen.
+
 Für spätere Editionen:
 
 1. Jede Edition erhält ihren eigenen Katalog, ihre Regeln, Deckdefinitionen und Prüfungen.

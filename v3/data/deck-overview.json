@@ -750,6 +750,156 @@
           }
         }
       ]
+    },
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor": {
+      "light": [
+        {
+          "id": "endor-rebellen-stosstrupp",
+          "name": "Rebellen-Stoßtrupp",
+          "cover": {
+            "id": "Light:5838",
+            "name": "Rebel Strike Team / Garrison Destroyed",
+            "image": "https://res.starwarsccg.org/cards/Endor-Light/large/rebelstriketeam.gif"
+          }
+        },
+        {
+          "id": "endor-solos-waldkommando",
+          "name": "Solos Waldkommando",
+          "cover": {
+            "id": "Light:1025",
+            "name": "•General Solo",
+            "image": "https://res.starwarsccg.org/cards/Endor-Light/large/generalsolo.gif"
+          }
+        },
+        {
+          "id": "endor-chirpas-stamm",
+          "name": "Chirpas Stamm",
+          "cover": {
+            "id": "Light:407",
+            "name": "•Chief Chirpa",
+            "image": "https://res.starwarsccg.org/cards/Endor-Light/large/chiefchirpa.gif"
+          }
+        },
+        {
+          "id": "endor-lograys-waldgeister",
+          "name": "Lograys Waldgeister",
+          "cover": {
+            "id": "Light:1574",
+            "name": "•Logray",
+            "image": "https://res.starwarsccg.org/cards/Endor-Light/large/logray.gif"
+          }
+        },
+        {
+          "id": "endor-janses-scharfschuetzen",
+          "name": "Janses Scharfschützen",
+          "cover": {
+            "id": "Light:543",
+            "name": "•Corporal Janse",
+            "image": "https://res.starwarsccg.org/cards/Endor-Light/large/corporaljanse.gif"
+          }
+        },
+        {
+          "id": "endor-leias-verdeckte-landung",
+          "name": "Leias verdeckte Landung",
+          "cover": {
+            "id": "Light:644",
+            "name": "•Daughter Of Skywalker",
+            "image": "https://res.starwarsccg.org/cards/Endor-Light/large/daughterofskywalker.gif"
+          }
+        },
+        {
+          "id": "endor-mothmas-endor-korridor",
+          "name": "Mothmas Endor-Korridor",
+          "cover": {
+            "id": "Light:1695",
+            "name": "•Mon Mothma",
+            "image": "https://res.starwarsccg.org/cards/Endor-Light/large/monmothma.gif"
+          }
+        },
+        {
+          "id": "endor-madines-spaehernetz",
+          "name": "Madines Spähernetz",
+          "cover": {
+            "id": "Light:1020",
+            "name": "•General Crix Madine",
+            "image": "https://res.starwarsccg.org/cards/Endor-Light/large/generalcrixmadine.gif"
+          }
+        }
+      ],
+      "dark": [
+        {
+          "id": "endor-imperialer-aussenposten",
+          "name": "Imperialer Außenposten",
+          "cover": {
+            "id": "Dark:6281",
+            "name": "Endor Operations / Imperial Outpost",
+            "image": "https://res.starwarsccg.org/cards/Endor-Dark/large/endoroperations.gif"
+          }
+        },
+        {
+          "id": "endor-igars-kampfgruppe",
+          "name": "Igars Kampfgruppe",
+          "cover": {
+            "id": "Dark:496",
+            "name": "•Commander Igar",
+            "image": "https://res.starwarsccg.org/cards/Endor-Dark/large/commanderigar.gif"
+          }
+        },
+        {
+          "id": "endor-arnets-waldpatrouille",
+          "name": "Arnets Waldpatrouille",
+          "cover": {
+            "id": "Dark:1518",
+            "name": "•Lieutenant Arnet",
+            "image": "https://res.starwarsccg.org/cards/Endor-Dark/large/lieutenantarnet.gif"
+          }
+        },
+        {
+          "id": "endor-barichs-speeder-jagd",
+          "name": "Barichs Speeder-Jagd",
+          "cover": {
+            "id": "Dark:2224",
+            "name": "•Sergeant Barich",
+            "image": "https://res.starwarsccg.org/cards/Endor-Dark/large/sergeantbarich.gif"
+          }
+        },
+        {
+          "id": "endor-oberks-fangkommando",
+          "name": "Oberks Fangkommando",
+          "cover": {
+            "id": "Dark:548",
+            "name": "•Corporal Oberk",
+            "image": "https://res.starwarsccg.org/cards/Endor-Dark/large/corporaloberk.gif"
+          }
+        },
+        {
+          "id": "endor-bunker-sicherheitsdienst",
+          "name": "Bunker-Sicherheitsdienst",
+          "cover": {
+            "id": "Dark:1623",
+            "name": "•Major Hewex",
+            "image": "https://res.starwarsccg.org/cards/Endor-Dark/large/majorhewex.gif"
+          }
+        },
+        {
+          "id": "endor-sturmtruppen-waldfront",
+          "name": "Sturmtruppen-Waldfront",
+          "cover": {
+            "id": "Dark:825",
+            "name": "•••Elite Squadron Stormtrooper",
+            "image": "https://res.starwarsccg.org/cards/Endor-Dark/large/elitesquadronstormtrooper.gif"
+          }
+        },
+        {
+          "id": "endor-endor-blockade",
+          "name": "Endor-Blockade",
+          "cover": {
+            "id": "Dark:1462",
+            "name": "Lambda-Class Shuttle",
+            "image": "https://res.starwarsccg.org/cards/Endor-Dark/large/lambdaclassshuttle.gif"
+          }
+        }
+      ]
     }
   }
 }

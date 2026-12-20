@@ -111,7 +111,7 @@ seContinuousProviders.push(()=>{
   if(id===seObjectiveIds.isb){const agents=seAll(side).filter(e=>seIsbAgent(e.card,side));if(!o.flipped&&(agents.length>=4||state.locations.filter((c,i)=>c?.locationTags?.includes('Rebel Base')&&seControl(side,i)&&agents.some(e=>e.slot===i)).length>=2))seObjectiveChange(side,true,'ISB-Aufbau erfüllt');else if(o.flipped&&!agents.length)seObjectiveChange(side,false,'kein ISB-Agent auf dem Tisch');}
   if(id===seObjectiveIds.hunt){const vader=seAll(side).find(e=>ccPersona(e.card,'Vader'));if(!o.flipped&&vader&&seBattleground(vader.slot)&&isSite(state.locations[vader.slot])&&!seJediAtBattleground(enemy))seObjectiveChange(side,true,'Vader an Battleground-Site, kein gegnerischer Jedi / Luke an einem Battleground');else if(o.flipped&&(!vader||seJediAtBattleground(enemy)))seObjectiveChange(side,false,'Vader fehlt oder gegnerischer Jedi / Luke an einem Battleground');}
   if(id===seObjectiveIds.rescue){const leia=seUnits().find(e=>e.card.instanceId===o.leiaInstanceId);if(leia&&o.flipped&&leia.card.captured)seObjectiveChange(side,false,'Leia gefangen');}
-  if(id===seObjectiveIds.training&&!o.flipped&&seAll(side).some(e=>ccPersona(e.card,'Luke')&&dagoTests(e.card).some(t=>t.dagobahJediTest===5)))seObjectiveChange(side,true,'Luke hat Jedi-Test 5 abgeschlossen');
+  if(id===seObjectiveIds.training&&!o.flipped&&seAll(side).some(e=>seTrainingTarget(e.card,side)&&dagoTests(e.card).some(t=>t.dagobahJediTest===5)))seObjectiveChange(side,true,seTrainingPersona(side)+' hat Jedi-Test 5 abgeschlossen');
  }
 });
 seProviders.push(side=>{

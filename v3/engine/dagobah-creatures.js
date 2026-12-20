@@ -106,8 +106,8 @@ const dagoCreatureChoiceBefore=finishCreatureChoice;
 finishCreatureChoice=function(frame,...args){
  if(!dagobahEnabled()||frame.mode!=='creatureTargetSide')return dagoCreatureChoiceBefore(frame,...args);
  const choose=()=>{const pool=creaturePrey(frame.entry).filter(entry=>entry.side===args[0]);if(!pool.length){state.pendingCardView=null;frame.resume?.();return;}
-  const target=pool[Math.floor(PremiereGame.random(state.game)*pool.length)],selected={kind:'dagobahCreatureSelected',side:frame.entry.side,site:frame.entry.slot,target:target.card,creature:frame.entry.card};state.pendingCardView=null;
-  withShipWeaponResponse(selected,result=>{if(result?.retarget){choose();return;}withShipWeaponResponse({kind:'dagobahCreatureInitiated',side:frame.entry.side,site:frame.entry.slot,target:target.card,creature:frame.entry.card},initiated=>{if(initiated?.cancelled){(state.creatureAttacksThisTurn??=[]).push(frame.entry.card);frame.resume?.();return;}startCreatureFight(frame.entry,target.side,[target.card],target,frame.resume);});});
+  let target=pool[Math.floor(PremiereGame.random(state.game)*pool.length)];const selected={kind:'dagobahCreatureSelected',side:frame.entry.side,site:frame.entry.slot,target:target.card,creature:frame.entry.card};state.pendingCardView=null;
+  withShipWeaponResponse(selected,result=>{if(result?.retarget){choose();return;}if(typeof endorEnabled==='function'&&endorEnabled()&&result?.endorRabinEntry)target=result.endorRabinEntry;withShipWeaponResponse({kind:'dagobahCreatureInitiated',side:frame.entry.side,site:frame.entry.slot,target:target.card,creature:frame.entry.card},initiated=>{if(initiated?.cancelled){(state.creatureAttacksThisTurn??=[]).push(frame.entry.card);frame.resume?.();return;}startCreatureFight(frame.entry,target.side,[target.card],target,frame.resume);});});
  };choose();return true;
 };
 hothCreatureClashes=function(){

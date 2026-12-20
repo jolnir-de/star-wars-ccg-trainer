@@ -619,7 +619,7 @@ function hothRespond(side,option,window) {
   window.passes=0;window.priority=PremiereGame.otherSide(side);return true;
  }
  if(option.ability==='tauntaunSacrifice') {option.rider.exposureProtectionTurn=state.game.timing.turn;loseTableCard(side,option.entry.slot,option.card);window.passes=0;window.priority=PremiereGame.otherSide(side);return true;}
- if(option.ability==='cancelWindow') {spendForce(side,1);PremiereGame.cancelResponse(state.game,window);settleCancelledResponse(state.game);log(option.label+'.');return true;}
+ if(option.ability==='cancelWindow') {spendForce(side,1);PremiereGame.cancelResponse(state.game,window,side);settleCancelledResponse(state.game);log(option.label+'.');return true;}
  const own=PremiereGame.zones(state,side),target=option.target,at=own.lost.indexOf(target);
  if(at<0)return false;
  window.passes=0;window.priority=PremiereGame.otherSide(side);
@@ -639,10 +639,10 @@ function hothRespond(side,option,window) {
  if(option.lossCost)hothForceLoss(side,option.lossCost,'hothRescueCost',attempt);else attempt();
  return true;
 }
-function hothMoved(side,card,from,to) {
+function hothMoved(side,card,from,to,movement) {
  const moved=[card];
  for(const unit of moved)delete unit.hothDoublePower;
- for(const unit of moved)if(['Character','Vehicle','Starship'].includes(unit.type))queueRuleResponse({kind:'hothMoved',side,card:unit,from,site:to});
+ for(const unit of moved)if(['Character','Vehicle','Starship'].includes(unit.type))queueRuleResponse({kind:'hothMoved',side,card:unit,from,site:to,...(typeof endorEnabled==='function'&&endorEnabled()&&movement?{movement}:{})});
 }
 function hothWeaponInRange(weapon,from,to,place=from) {
  if(place!==from||sitePlanet(state.locations[from])!==sitePlanet(state.locations[to]))return false;
@@ -721,9 +721,9 @@ function hothResolveShot(side,shot,total,draws,complete) {
   else if(hit){shot.target.crashed=true;log(shot.target.name+' stürzt durch die Harpune ab.');}
   shot.v3Comparisons={mode:'harpoon',value,targetCrashed:hit&&value!==0,selfCrashed:value===0};record(shot.defense,hit);
  }else if(shot.effect==='concussion') {
-  if(value===0){const entry=PremiereLocations.findEntry(state,shot.host);if(entry)loseTableCard(entry.side,entry.slot,entry.card);}
+  if(value===0){const entry=PremiereLocations.findEntry(state,shot.host);if(entry&&!(typeof endorGrenadeImmune==='function'&&endorGrenadeImmune(side,shot,entry)))loseTableCard(entry.side,entry.slot,entry.card);}
   else if(Number.isFinite(value))for(const entry of hothAllUnits().slice())if(entry.slot===site&&PremiereLocations.presentAt(entry,site)&&
-    ['Character','Weapon','Device'].includes(entry.card.type)&&PremiereBattle.printedDestiny(entry.card)===value&&PremiereLocations.findEntry(state,entry.card))loseTableCard(entry.side,site,entry.card);
+    ['Character','Weapon','Device'].includes(entry.card.type)&&!(typeof endorGrenadeImmune==='function'&&endorGrenadeImmune(side,shot,entry))&&PremiereBattle.printedDestiny(entry.card)===value&&PremiereLocations.findEntry(state,entry.card))loseTableCard(entry.side,site,entry.card);
   const grenade=PremiereLocations.findEntry(state,shot.weapon);if(grenade)loseTableCard(grenade.side,grenade.slot,grenade.card);
   shot.v3Comparisons={mode:'destinyMatch',value};record(null,Number.isFinite(value));log('Concussion Grenade · Destiny '+(value??'fehlgeschlagen')+'.');
  }else if(shot.effect==='atgar') {

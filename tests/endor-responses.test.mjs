@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {harness} from './support/endor-harness.mjs';
+test('Careful Planning and Combat Readiness activate a chosen amount after an actual generic destiny draw',()=>{
+ for(const [side,id]of [['Light','Light:381'],['Dark','Dark:480']]){
+  const h=harness();h.set('f',{side,id});h.run("endorSites(['Light:852']);seOwn(f.side).board[0]=[card(f.side==='Light'?'Light:848':'Dark:242')];seOwn(f.side).hand.push(card(f.id));seOwn(f.side).deck.splice(0,Infinity,...pile(f.side,6));seOwn(f.side).deck.at(-1).destiny=3;globalThis.before=seOwn(f.side).force.length;globalThis.w={kind:'battle',side:PremiereGame.otherSide(f.side),site:0};battleSession={site:0,initiator:w.side,participants:{Light:state.light[0].slice(),Dark:state.dark[0].slice()}};globalThis.offer=ccInterruptOptions(f.side,w).find(o=>o.card.id===f.id);");assert.ok(h.run('offer'),id);h.run('offer.jpResolve(w,()=>{});');assert.equal(h.run('seOwn(f.side).force.length'),h.run('before'),id);assert.equal(h.run('state.pendingCardView.choices.some(c=>Number(c.args[0])===0)'),false,id);h.run('state.pendingCardView.choose(state.pendingCardView.choices.find(c=>Number(c.args[0])===2));');assert.equal(h.run('seOwn(f.side).force.length-before'),2,id);assert.equal(h.run('seOwn(f.side).deck.length'),3,id);
+ }
+});
+test('A zero activation result or an exhausted Reserve finishes without an unnecessary zero-Force choice',()=>{
+ for(const [count,destiny]of [[3,0],[1,3]]){
+  const h=harness();h.set('f',{count,destiny});h.run("endorSites(['Light:852']);state.hand=[card('Light:381')];state.deck=pile('Light',f.count);state.deck.at(-1).destiny=f.destiny;globalThis.w={kind:'battle',side:'Dark',site:0},done=0,offer=ccInterruptOptions('Light',w).find(o=>o.mode.endsWith(':battleActivate'));offer.jpResolve(w,()=>done++);");
+  assert.equal(h.run('done'),1);assert.equal(h.run('state.pendingCardView==null'),true);
+ }
+});
+test('Ewok And Roll reacts to an actual arriving AT-ST, crashes strictly above armor and requires an Ewok physically present',()=>{
+ const h=harness();h.run("endorSites(['Light:852']);state.light[0]=[card('Light:904')];state.dark[0]=[card('Dark:2496')];globalThis.vehicle=state.dark[0][0];state.hand=[card('Light:895')];state.deck=[card('Light:904')];state.deck[0].destiny=5;globalThis.w={kind:'hothMoved',side:'Dark',card:vehicle,from:1,site:0,movement:'Landspeed'};globalThis.offer=ccInterruptOptions('Light',w).find(o=>o.card.id==='Light:895');");assert.ok(h.run('offer'));h.run('offer.jpResolve(w,()=>{});');assert.equal(h.run('vehicle.crashed'),true);assert.equal(h.run('state.botLost.includes(vehicle)'),false);h.run("state.light[0]=[];");assert.equal(h.run("ccInterruptOptions('Light',w).some(o=>o.card.id==='Light:895')"),false);
+});
+test('Freeze pays before counterplay and bars only the arriving Rebel through the turn',()=>{
+ const h=harness();h.run("endorSites(['Light:852']);state.dark[0]=[card('Dark:242')];state.dark[0][0].weapons=[card('Dark:2181')];state.light[0]=[card('Light:848')];state.botHand=[card('Dark:982')];globalThis.rebel=state.light[0][0],w=PremiereGame.openResponse(state.game,{kind:'hothMoved',side:'Light',card:rebel,from:1,site:0,movement:'Landspeed'});globalThis.before=state.botForce.length,offer=ccInterruptOptions('Dark',w).find(o=>o.card.id==='Dark:982');");assert.ok(h.run('offer'));assert.equal(h.run('offer.cost'),1);h.run("announceHothInterrupt('Dark',offer,w);while(PremiereGame.responseWindow(state.game)?.kind==='interrupt'){const top=PremiereGame.responseWindow(state.game);resolveResponsePass(top.priority);}");assert.equal(h.run('state.botForce.length'),h.run('before-1'));assert.equal(h.run('barredThisTurn(rebel)'),true);h.run('state.game.timing.turn++;');assert.equal(h.run('barredThisTurn(rebel)'),false);
+});
+test('Lost In The Wilderness rejects a drain site occupied by an opposing craft',()=>{
+ const h=harness();h.run("endorSites(['Light:852']);state.dark[0]=[card('Dark:242')];state.hand=[card('Light:1584')];globalThis.w={kind:'drain',side:'Dark',site:0};globalThis.offer=ccInterruptOptions('Light',w).find(o=>o.card.id==='Light:1584');");assert.ok(h.run('offer'));h.run("state.dark[0].push(card('Dark:2327'));");assert.equal(h.run("ccInterruptOptions('Light',w).some(o=>o.card.id==='Light:1584')"),false);
+});
+test('Main Course cancellation is Used and immune to Sense, while normal named cancellations preserve their declared piles',()=>{
+ const h=harness();h.run("endorSites(['Light:852']);state.botHand=[card('Dark:1620')];globalThis.target=card(catalog.find(c=>seName(c,'Frozen Assets')).id),w=PremiereGame.openResponse(state.game,{kind:'effect',side:'Light',card:target});globalThis.offer=ccInterruptOptions('Dark',w).find(o=>o.card.id==='Dark:1620');");assert.ok(h.run('offer'));assert.equal(h.run('offer.rule.pile'),'Used');assert.equal(h.run('offer.immuneSense||offer.seSenseImmune'),true);h.run('offer.jpResolve(w,()=>{});');assert.equal(h.run('w.cancelled'),true);
+});
+test('Here We Go Again and Counterattack require an opponent-initiated finished battle rather than any old battle at that site',()=>{
+ for(const [side,id]of [['Light','Light:1129'],['Dark','Dark:577']]){
+  const h=harness();h.set('f',{side,id});h.run("endorSites(['Light:852']);state.light[0]=[card('Light:848')];state.dark[0]=[card('Dark:242')];seOwn(f.side).hand.push(card(f.id));state.endorBattleMeta={site:0,initiator:PremiereGame.otherSide(f.side)};globalThis.w={kind:'finishedBattle',side:'Light',site:0,winner:f.side,participants:{Light:state.light[0].slice(),Dark:state.dark[0].slice()}};");assert.ok(h.run('ccInterruptOptions(f.side,w).find(o=>o.card.id===f.id)'),id);h.run('state.endorBattleMeta.initiator=f.side;');assert.equal(h.run('ccInterruptOptions(f.side,w).some(o=>o.card.id===f.id)'),false,id);
+ }
+});
+
+test('Freeze caps actual battle damage at four only for its owner at that site this turn, while preserving attrition',()=>{
+ const h=harness();h.run("endorSites(['Light:852']);state.light[0]=[card('Light:848')];state.dark[0]=[card('Dark:242')];state.dark[0][0].weapons=[card('Dark:2181')];state.botHand=[card('Dark:982')];globalThis.w={kind:'hothMoved',side:'Light',card:state.light[0][0],from:1,site:0};globalThis.offer=ccInterruptOptions('Dark',w).find(o=>o.card.id==='Dark:982');");assert.ok(h.run('offer'));h.run("offer.jpResolve(w,()=>{});battleSession={site:0,segmented:true,initiator:'Light',lightDestiny:30,darkDestiny:1,powerDestiny:{Light:0,Dark:0},attritionDestiny:{Light:0,Dark:0},battleDrawSucceeded:{Light:true,Dark:true},participants:{Light:state.light[0].slice(),Dark:state.dark[0].slice()}};globalThis.limited=battleDamagePreview();state.game.timing.turn++;globalThis.expired=battleDamagePreview();");assert.equal(h.run('limited.darkDamage'),4);assert.ok(h.run('expired.darkDamage>4'));assert.equal(h.run('limited.darkAttrition'),h.run('expired.darkAttrition'));
+});
+test('Wilderness cancellation marks exactly one real character missing only strictly above the opposing character count',()=>{
+ const h=harness();h.run("endorSites(['Light:852']);state.dark[0]=[card('Dark:242'),card('Dark:242')];state.hand=[card('Light:1584')];state.deck=[card('Light:904')];state.deck[0].destiny=3;globalThis.w=PremiereGame.openResponse(state.game,{kind:'drain',side:'Dark',site:0});globalThis.offer=ccInterruptOptions('Light',w).find(o=>o.card.id==='Light:1584');");assert.ok(h.run('offer'));h.run('offer.jpResolve(w,()=>{});');assert.equal(h.run('w.cancelled'),true);assert.equal(h.run('state.pendingCardView.choices.length'),2);h.run('state.pendingCardView.choose(state.pendingCardView.choices[1]);');assert.equal(h.run('state.dark[0].filter(c=>c.missing).length'),1);assert.equal(h.run('state.dark[0][1].missing'),true);
+});

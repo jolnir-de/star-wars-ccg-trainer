@@ -1,0 +1,33 @@
+'use strict';
+function endorTurnTerms(card,key){
+ if(!endorEnabled())return [];const seen=new Set();return (card?.endorTurnModifiers??[]).filter(row=>row.key===key&&row.until>=state.game.timing.turn&&!seen.has(row.source.id)&&seen.add(row.source.id));
+}
+function endorSetTurnTerms(card,source,values){for(const [key,value]of Object.entries(values))(card.endorTurnModifiers??=[]).push({key,value,until:state.game.timing.turn,source:V3Battle.ref(source)});}
+function endorGlobalTurnTerms(side,key){const seen=new Set();return !endorEnabled()?[]:(state.endorGlobalTurns??[]).filter(row=>row.side===side&&row.key===key&&row.until>=state.game.timing.turn&&!seen.has(row.source.id)&&seen.add(row.source.id));}
+function endorSetGlobalTurn(side,source,key,value=1){(state.endorGlobalTurns??=[]).push({side,key,value,until:state.game.timing.turn,source:V3Battle.ref(source)});}
+const endorInterruptTurnBase={stats:craftStats,barred:barredThisTurn,power:cardPowerModifier,forfeit:cardForfeitValueAt,weapon:hothWeaponDestiny,landspeed:endorCharacterLandspeed};
+barredThisTurn=function(card){return endorEnabled()&&card?.endorFreezeUntil===state.game.timing.turn||endorInterruptTurnBase.barred(card);};
+craftStats=function(card,slot,...args){const result=endorInterruptTurnBase.stats(card,slot,...args);if(!endorEnabled()||!result.powered)return result;for(const key of ['power','maneuver','landspeed'])if(Number.isFinite(result[key]))for(const row of endorTurnTerms(card,key))result[key]+=V3CombatTrace.term(key==='power'?'craftPower':key,row.value,row.source,'Interrupt: '+key+' bis Zugende');return result;};
+cardPowerModifier=function(card,side,slot,...args){let value=endorInterruptTurnBase.power(card,side,slot,...args);if(!endorEnabled()||card.type!=='Character')return value;for(const row of endorTurnTerms(card,'power'))value+=combatTerm(row.value,row.source,'Interrupt: ausgewählter Charakter Power bis Zugende');if(card.uniquenessLimit===1&&(endorScout(card)||isSpyCharacter(card)))for(const row of endorGlobalTurnTerms(side,'uniqueScoutPower'))value+=combatTerm(row.value*(state.creatureAttack?.attacking&&state.creatureAttack.fighters.includes(card)?2:1),row.source,'Einzigartige Scouts und Spies: Power bis Zugende');return value;};
+cardForfeitValueAt=function(card,side,slot,...args){let value=endorInterruptTurnBase.forfeit(card,side,slot,...args);if(!endorEnabled())return value;const rows=[...endorTurnTerms(card,'forfeit'),...(endorEwok(card)?endorGlobalTurnTerms(side,'ewokForfeit'):[])];for(const row of rows)value+=V3Forfeit.add(row.value,row.source,'Interrupt: Forfeit bis Zugende');const zero=endorTurnTerms(card,'forfeitZero')[0];return zero?V3Forfeit.set(0,zero.source,'Dead Ewok: Forfeit bis Zugende auf 0 gesetzt',card):value;};
+hothWeaponDestiny=function(side,shot,...args){let value=endorInterruptTurnBase.weapon(side,shot,...args);for(const row of endorTurnTerms(shot.host,'weaponDestiny'))value+=v3WeaponTerm(row.value,row.source,'Scout-Interrupt: jeder Waffen-Destiny-Draw +1');return value;};
+endorCharacterLandspeed=function(card,normal){const value=endorInterruptTurnBase.landspeed(card,normal);return card.type!=='Character'?value:value+endorTurnTerms(card,'landspeed').reduce((n,r)=>n+r.value,0);};
+function endorAccelerateTarget(entry){return entry.card.type==='Vehicle'&&craftStats(entry.card,entry.slot).powered&&(endorBike(entry.card)&&seHasCrew(entry.card,(c,role)=>role==='pilot'&&endorBikerScout(c))||/\bswoop\b/.test(seTitle(entry.card)));}
+ccInterruptProviders.push(({card,index,side,window,add})=>{
+ if(!endorEnabled()||card.id!=='Dark:52'||window||!endorTopLevelInterrupt(side))return;
+ for(const entry of endorAll(side).filter(endorAccelerateTarget))add(card,index,'jp:endor:accelerate',[entry.card.instanceId],entry.card.name+': Power +1, Maneuver +2 und Landspeed +1 bis Zugende',{pile:'Used',target:entry.card,jpResolve:(_p,done)=>{endorSetTurnTerms(entry.card,card,{power:1,maneuver:2,landspeed:1});done();}});
+});
+ccInterruptProviders.push(({card,index,side,enemy,own,window,add})=>{
+ if(!endorEnabled()||card.set!=='8'||window||!endorTopLevelInterrupt(side))return;
+ const offer=(key,target,label,resolve,pile='Used')=>add(card,index,'jp:endor:'+key,target?[target.instanceId]:[],label,{pile,target,jpResolve:(_p,done)=>{resolve(done);}});
+ if(['Light:944','Dark:1877','Light:2823','Dark:2182'].includes(card.id))for(const e of endorAll(side).filter(e=>e.card.type==='Character')){
+  const fire=['Light:944','Dark:1877'].includes(card.id),scout=card.id==='Dark:1877'?endorBikerScout(e.card):endorScout(e.card),loc=state.locations[e.slot];if(!scout||!(fire?isSite(loc)&&loc.locationTags.includes('Exterior'):isExteriorPlanetSite(loc)))continue;
+  offer(fire?'scoutFire':'scoutSpeed',e.card,e.card.name+(fire?': Power und Waffen-Destiny je +1':': Landspeed +1'),done=>{endorSetTurnTerms(e.card,card,fire?{power:1,weaponDestiny:1}:{landspeed:1});done();});
+ }
+ if(['Light:2905','Dark:813'].includes(card.id))offer('ewokForfeit',null,'Alle passenden Ewoks: Forfeit '+(card.id==='Light:2905'?'+1':'−1')+' bis Zugende',done=>{endorSetGlobalTurn(card.id==='Light:2905'?side:enemy,card,'ewokForfeit',card.id==='Light:2905'?1:-1);done();});
+ if(card.id==='Dark:813')for(const e of endorAll(enemy).filter(e=>e.card.type==='Character'))offer('characterForfeit',e.card,e.card.name+': Forfeit −2 bis Zugende',done=>{endorSetTurnTerms(e.card,card,{forfeit:-2});done();});
+ if(card.id==='Dark:647')for(const e of endorAll().filter(e=>e.card.type==='Character'&&e.card.subType==='Alien'))offer('alienForfeitZero',e.card,e.card.name+': Forfeit 0 bis Zugende',done=>{endorSetTurnTerms(e.card,card,{forfeitZero:true});done();},'Lost');
+ if(['Dark:813','Dark:2830'].includes(card.id))for(const e of endorAll().filter(e=>card.id==='Dark:813'?endorEwok(e.card):ccPersona(e.card,'Leia')))offer('cancelText',e.card,e.card.name+': Spieltext bis Zugende aufheben',done=>{e.card.endorTextOffUntil=state.game.timing.turn;done();},card.id==='Dark:813'?'Lost':'Used');
+ if(['Light:2403','Dark:2288'].includes(card.id))offer('uniqueScoutPower',null,'Einzigartige Scouts und Spies bis Zugende verstärken',done=>{endorSetGlobalTurn(side,card,'uniqueScoutPower');done();},'Lost');
+ if(['Light:2905','Light:2795'].includes(card.id)){const filter=c=>card.id==='Light:2905'?/ewok/i.test(c.name):ccPersona(c,'C-3PO'),targets=own.lost.filter(filter);if(targets.length)offer('retrieveNamed',null,'Eine benannte Karte zurückholen',done=>seChoose(side,card,'EndorInterruptRetrieve',targets.map(c=>({args:[c.instanceId],card:c,label:c.name+' in Used zurückholen'})),choice=>PremiereGame.retrieveCard(state,side,own.lost.indexOf(choice.card),()=>done())),'Lost');}
+});

@@ -1,0 +1,3481 @@
+{
+  "schema": 1,
+  "edition": "endor",
+  "sourceRevision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "status": "in_progress",
+  "releaseApproval": false,
+  "ruleHolds": [
+    "Dark:1043"
+  ],
+  "note": "Quellengebundener Arbeitsstand. Keine operative Abnahme durch Dateinamen oder Textvorkommen; jeder Nachweis und jede Klausel wird einzeln geprüft.",
+  "cards": [
+    {
+      "id": "Light:42",
+      "sourceHash": "5a4b743b74dd377d9c20f4165abe0eb8fb6c2c3d40b73d14e14dff44b988fd8c",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Use 2 Force to deploy on your scout warrior. May target a character, creature or vehicle at same or adjacent site for free. Draw destiny. Add 2 if warrior is alone and target is at an adjacent site. Target hit if total destiny > defense value.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:74",
+      "sourceHash": "17a38a606e4a75c52bfe9ace3ff633a51b810b135e069addb583268f1f0555ab",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. When you fire two weapons (except lightsabers) in a battle, your total power is +5. Also, whenever opponent retrieves X cards, opponent must first use X Force or that retrieval is canceled. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Dark has the option to decline and cancel the retrieval.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "The amount of Force used ('X') equals the retrieval amount initiated, even if the Lost pile has fewer than X cards.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:2",
+          "sourceKey": "ruling:2",
+          "text": "If Dark is to search their Lost Pile to retrieve card(s) that meet specific criteria, Dark searches first, then pays for Aim High only if they find valid card(s) and choose to retrieve.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:211",
+      "sourceHash": "0b418b234f5ce6f7ef8db9c110e245a5b91a02d6b731edc7a16a67b190dd19ed",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. You may initiate battles for free. Also, for either player to initiate a Force drain, that player must first use 3 Force unless that player occupies a battleground site (except a holosite) and a battleground system. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:256",
+      "sourceHash": "0e496c4d725229f23bc9fca3fc1d45edee377ecf1308b2e2da37051154b24e2e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Use 2 Force to deploy on your scout warrior. May target a character, creature or vehicle using 1 Force. Draw destiny. Target hit if destiny > defense value. May fire repeatedly for 2 Force each time.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:375",
+      "sourceHash": "7a56abd14ed8b603f79e10a0fc84e75c09c7e0cda4eb69a7f1d6b655be116a17",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Once during each of your deploy phases, may deploy one artillery weapon or Portable Fusion Generator to same site from Reserve Deck; reshuffle. May move Medium Repeating Blaster Cannon by himself (for free).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:381",
+      "sourceHash": "43e499d638e5958a6a32f0fca0dad175080e451b0f041eca39f4f17333aefba6",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: If a battle was just initiated, draw destiny and activate up to that much Force. STARTING: If you have not deployed an Objective, deploy from Reserve Deck one battleground site (or two <> sites) related to your starting location. Place Interrupt in Reserve Deck.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "If deploying two generic sites, they must be battlegrounds.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "The site(s) deployed must be related to the owner's starting location and must be battlegrounds immediately upon deploying.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:2",
+          "sourceKey": "ruling:2",
+          "text": "The site(s) may be deployed even if the starting location was converted, or failed to convert an opponent's starting location.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:389",
+      "sourceHash": "080e9aebc62c94e65b6a728142aeb9155dd2889bb35ec2153ef838c88592e424",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: If you occupy with a capital starship, Force generation +2 for you here. Mon Mothma deploys -2 at any Chandrila location. Dark: If you control with two Star Destroyers, Force drain +1 here. If you control with no capital starships, Force drain -1 here.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:396",
+      "sourceHash": "26e40ab9f635f6886da374ac337c0627e7476c67b7335aa3adf4ba883717004f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys -2 on Endor. Adds 2 to power of anything he pilots. When targeted by a weapon, may 'roar' (defense value = 4). When on Endor during your deploy phase, may deploy Lumat and/or Wuta for free here from Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:399",
+      "sourceHash": "a11c377788ca85063c4171fd488259a51ba91fa624eb71813127f5d51fb1da72",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Chewie, or use 4 Force to deploy on your other Wookiee. May target a character, creature or vehicle using 3 Force (for free if Chewie firing). Draw two destiny. Target hit if total destiny > defense value. If hit by Chewie, target's forfeit = 0.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:404",
+      "sourceHash": "49b81ae0ca785a52fe34c40bcf8952e11b57e4a84e186788f0560bfa97141618",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy only to Endor or same site as Chewie or opponent's AT-ST. May add 2 pilots or passengers. Subtracts 1 from power of other AT-STs at same site. Immune to attrition < 4 when Chewie piloting.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:407",
+      "sourceHash": "dfb541f5929115a7c339c28ce70c16a2088a130a7f51a12040d3edf59238d9b2",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. Once during each of your deploy phases, may deploy one non-unique Ewok to same Endor site from Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:507",
+      "sourceHash": "ac7c7624ce4efea00fccc6ab23d365e7f45d37034f213b4bbc09004e3119f05e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on your side of table. Each of your non-unique Rebels armed with a non-unique blaster is forfeit +2, adds 1 to his total weapon destiny and, where present, cumulatively adds 1 to total battle destiny. (Immune to Alter while your non-unique blaster is on table.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:536",
+      "sourceHash": "9a83c0b5e1c217462f29ee785b784c1488dc5edd13ee345be11564a1528c6d2b",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Prevents opponent from 'reacting' to same site. Once during each of your deploy phases, may deploy one device to same location from Reserve Deck; reshuffle. Rebels of ability < 3 and [Endor] Rebels are immune to Scanning Crew.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "The device may deploy on (for example) a character at the location.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:537",
+      "sourceHash": "e0716c12ffbf4107930125a62f2ecf14919154cd0b6c1108e21ab696c3d3b3df",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Prevents your characters from having their forfeit reduced at same location (and at Hoth sites if Delevar is at Echo Med Lab). When with your FX droid, once per turn allows your character just forfeited from same site to be placed in Used Pile.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:543",
+      "sourceHash": "c11b6161ea0a41648cd423cfca567aa7600731b688566882f0b4156210d4bbf1",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "When firing a character weapon, adds 1 to each weapon destiny draw. If Janse just targeted with an A280 Sharpshooter Rifle at a character at an adjacent site and is using Sorry About The Mess, it is a Used Interrupt.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:544",
+      "sourceHash": "7a7fe0886998751f74f9ca989c27939d37985b2844cf8142b90e7cd4d21c22a7",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "When present at an exterior site battleground site with your other scout, adds 2 (or 1 if Goo Nee Tay on table) to deploy cost of opponent's characters, vehicles and starships to same site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:573",
+      "sourceHash": "cc0803ecc6cdde3fc17c5d950691fa7032536b04f458d768aadba6644c9fa938",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Leia if That's One is on table. I Know is a Used Interrupt. Once per battle, when Leia is battling with Han and Chewie and you are about to draw a card for battle or weapon destiny, you may instead use Leia's ability number.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:581",
+      "sourceHash": "14f522cd334f7334342faf3a658a2dee7821b5e40eb68bf517b4c10f95e0f8b0",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: If your shuttle (including a shuttle vehicle) is in battle, add one battle destiny. LOST: If your starfighter just landed at a site where opponent has no presence, deploy scouts (and weapons on those scouts) aboard it (capacity permitting) from Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "The USED function works even if the shuttle (or shuttle vehicle) is landed or unpiloted.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:644",
+      "sourceHash": "0f06a967c658ab938d9cd4a548e548a6536b9dfff4e2fdbf2f1b2c0e6a1cbc01",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys -3 on Tydirium, Endor or Dagobah. May be targeted instead of Luke by Mind What You Have Learned (that card then targets Leia instead of Luke for remainder of game). While at any exterior site, adds one [Light side] icon. Immune to attrition < 4.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "If searching Reserve Deck with Mind What You Have Learned, may be deployed instead of Luke (thus retargeting the Objective to Leia for remainder of game).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "If on table and Mind What You Have Learned currently targeting Luke, may (as a top-level action) retarget the Objective to Leia for remainder of game.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:2",
+          "sourceKey": "ruling:2",
+          "text": "Both sides of the Objective are retargeted to Leia instead of Luke.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:646",
+      "sourceHash": "30eb0f3d026d1dcb59b7f054aaf3a83830d6a58da8921c943cdf84e8ae5cb8b3",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Bunker. Once during your control phase, if you control Bunker with a Rebel, you may attempt to 'blow away' Bunker as follows: Charges! Come On, Come On!: Draw two destiny. Add 3 to total for each Explosive Charge on Bunker. Move! Move! Move!: If total destiny > 12, your characters here may relocate to Back Door for free, Bunker and Landing Platform (if on table) are 'blown away,' opponent loses 8 Force and this card is lost.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:776",
+      "sourceHash": "d91940474dbfe333ca6e4365cdcaec54f6e23aff8c00be78c8ebf2b2be639611",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Power +1 when at a forest, jungle or exterior Endor site. When in battle at an exterior site against a non-unique alien, adds one destiny to power only, prevents opponent from drawing more than one battle destiny and is immune to attrition < 4.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:843",
+      "sourceHash": "34253312009372660f95b1838ba0cba32a858d9d318e5bd2b51b8e3562e132c3",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: Force drain -1 here. To move your starship here from Sullust, Rendezvous Point or Haven requires -1 Force. Dark: If you have no Imperials on Endor, Force drain -1 here.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:844",
+      "sourceHash": "9e9a92bca4a16d26a2a331b1205cbc12bb9b4212380cfec3011d8ce265b47f12",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Cancel Tatooine Occupation, Cloud City Occupation or Rebel Base Occupation. (Immune to Sense.) OR During your activate phase, activate 1 Force for each Endor battleground you occupy.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:848",
+      "sourceHash": "75ca98ed1bf6f050f4812d160aa09b90edc2a2b84bc363c2afbd84842cc00ffc",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Power -1 while not on Endor. While Endor Scout Trooper is on Endor, Lieutenant Page and each of your Rebel scouts of ability < 3 at same and adjacent exterior sites are immune to attrition < 2.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:852",
+      "sourceHash": "b33363b20800c939e133e9d9c9a63f027cca5dfce5965eff33f69cc14e1a1a77",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: During your move phase, you may move from Back Door to Bunker (or vice versa). Dark: If you control, during your move phase, you may move from Back Door to Bunker (or vice versa).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:854",
+      "sourceHash": "7d6b8ef5aab71ce876d65ffb3805f4d0ab882b9a94f3af578ad1337bf2848003",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: Force drain +1 here. If you initiate a battle here, add one battle destiny. Dark: Once per game, you may deploy Endor Shield from Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:855",
+      "sourceHash": "d66675a43fd77bd8f4d5f2fbbeaab29216a0718c3b73cdb322ef0b1b0394bae1",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: Your Ewoks are deploy -1 here. Chief Chirpa deploys free here. Dark: If you control Chief Chirpa's Hut, Ewoks at Endor sites are forfeit -1.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:858",
+      "sourceHash": "da4a8e0ec1c420a35722de6211adb4daf7330c51319692cde96726fe4ff838a2",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: No starships or vehicles here except speeder bikes, AT-STs, Ewok gliders and creature vehicles. Dark: No starships or vehicles here except speeder bikes, AT-STs, Ewok gliders and creature vehicles.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:860",
+      "sourceHash": "8171e0f17ab0f9fc0acd1f7ea92a7a84f3b163db4d83c1fb442b35d24e547405",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: No starships or vehicles here. Ewok devices and Ewok weapons deploy -1 here. Dark: No starships or vehicles here. If no Ewoks on Endor, Force drain +1 here.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:863",
+      "sourceHash": "7f684a55323bf3d57fa08c6c808b55ab317ce77bd2b33a562629382b0af2b9cc",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: Your character movement from here (except for Ewoks and scouts) requires +1 landspeed. Dark: Your character movement from here (except for Yuzzum and scouts) requires +1 landspeed.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:864",
+      "sourceHash": "fd6ece06b21e528ffc93eb21ef1b201db048a621c76f71e11793666ea66d0641",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: During your move phase, your scouts may move between here and any exterior Endor site. Dark: If you occupy, opponent's Hidden Forest Trail game text is canceled.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:866",
+      "sourceHash": "33ef5426d4b80a025b612f8abff8c97ca6edeb72cc75e936e0422600e54df325",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: Your docking bay transit from here requires 2 Force. Dark: Your docking bay transit from here requires 1 Force (free if your Imperial present).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:867",
+      "sourceHash": "0daca802b9aec2a7d950089f5bbe49acfeb5ef0b5da82513ffba0aee7e95859e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Light: Your starfighters land here for free. Your droids and [Endor] Rebels are deploy -1 here. Dark: If you occupy, opponent's Rebel Landing Site game text is canceled.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:895",
+      "sourceHash": "c7daecfd3db76f7c4e720e5283b23a4ba4015f081dcbae675479ccfd6753c816",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If opponent's creature vehicle or AT-ST just deployed or moved to where your Ewok is present, draw destiny. Creature vehicle lost if destiny > defense value. AT-ST crashed if destiny +2 > armor. OR If your Ewok is defending a battle, add 2 to your total power.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:896",
+      "sourceHash": "bc54384c50081fe617d949197dca970544bf690a300a2520f5a81ccdb2d1fa5e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Use 1 Force to deploy on your Ewok. May target a character or creature using 1 Force. Draw destiny. Add 1 for each other Ewok present who is armed with an Ewok Bow. Target hit if total destiny > defense value.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:897",
+      "sourceHash": "f0beefe762173e6c2bff48abd8d8dad75ca90fc566297a653b3810114c246de3",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on an exterior Endor site. Does not require a power source. Your Ewok present may target a vehicle with armor at same or adjacent site for free. Draw destiny. Add 1 for each Ewok present. Target crashes if total destiny > defense value.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:899",
+      "sourceHash": "3b6478b0dfc0536580395113f2e998b017d3fbed65b88e44ed1b2e6814bb17a7",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 1 driver (must be an Ewok). Once per turn, when in battle, may target a character or creature present. Draw destiny. Target hit if destiny -1 > defense value.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:900",
+      "sourceHash": "508481f8f5392b0f6eec377fd6f684cca96afaeb4d0567b9ee49ab1fcfd7ac2a",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If opponent's transport vehicle or AT-ST just deployed or moved to an Endor site, draw destiny. Add 1 for each of your Ewoks present. Vehicle lost if total destiny -1 > defense value. OR Lose 1 Force to take into hand a card you just drew for battle or weapon destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:901",
+      "sourceHash": "376e23b80cc751d6fb42994d1d72a9c5667b9ab3b212d842c5d1c73b4d5fda6b",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If your Ewok is present with an escorted captive, draw destiny. Add 2 if Ewok is a scout. If total destiny > escort's defense value, captive is released. OR If your Ewok is defending a battle, up to three of your Ewoks at one exterior site may move as a 'react' (for free).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:902",
+      "sourceHash": "ca5bfc935f87305aa65a3183e33cafce6bcc9551dc30d202a88d6a5a30aab22e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. May deploy as a 'react'. May move as a 'react' (for free) to a battle where you have a unique (•) Ewok.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:903",
+      "sourceHash": "ef041ecfc80592a8f4ecc55e0079dcc73489dc1c087f7733d36e2a5497f8ed5f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Use 2 Force to deploy on your Ewok (free on Ewok Spearman). Adds 1 to power. May target a character or creature using 1 Force. Both players draw destiny. Target's power or ferocity for remainder of turn = 0 if your destiny + Ewok's power > opponent's destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:904",
+      "sourceHash": "805dbc8ec562e6f2cbed2d9559d567912ee151d59bce3dc56f5346c3823cca14",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. When on Endor and present with any other Ewok, draws one battle destiny if not able to otherwise.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:905",
+      "sourceHash": "f5588c8ff08aa7275f4a5da69d231b624b0203c279f08cf1ec275cb27efc5ef0",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each [Light Side] icon at same Endor site. When forfeited at same site as your Ewok of ability > 1, may satisfy all remaining attrition against you.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "If prevented from being used to satisfy attrition (e.g. by Precision Targeting), his text will not satisfy all remaining attrition.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:915",
+      "sourceHash": "78f80730b7740016512055170e22261df259c28287f9fc5c89056be024a165e7",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on an interior site you occupy. Immune to Overload. Place in Used Pile if opponent controls this site. If you just lost a battle opponent initiated here, may draw destiny. All cards (except Effects) here are lost if destiny > 4 (otherwise, Charge lost).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:944",
+      "sourceHash": "3c548d0232dab8622320bf580e3bbed6c70480ac2bf8ee458d28ceff5b43cdc1",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "During a battle, if you have weapons at at least 2 sites adjacent to that battle, add 3 to your total power and add one battle destiny. OR For remainder of turn, your scout at an exterior site is power +1 and adds 1 to each of that character's weapon destiny draws.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:963",
+      "sourceHash": "8d5a5bac187e0e017d5dd04d15d55e2da44a9e3a8b08961d68fd0fb428f7f444",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: Cancel Early Warning Network or It's An Older Code. OR During your deploy phase, deploy one starship (deploy -1) and/or one pilot to a system even without presence or Force icons. LOST: Take one Tydirium or Tantive IV into hand from Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:980",
+      "sourceHash": "cab82f09b58469b7d0f3bd52890aef2f70cf47205b37089ae15ff515534e35ab",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If you control a location where opponent has a speeder bike, AT-ST or skiff, steal that vehicle (any characters aboard are lost). OR Peek at one card randomly selected from opponent's hand. If that card is a speeder bike, AT-ST or skiff, steal it into hand.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1020",
+      "sourceHash": "588c4591dec200b1462bead53fd3535623263d73ffc30cfc7806ca05452ec77a",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Once during each of your deploy phases, may take one scout of ability < 3 into hand from Reserve Deck; reshuffle. While at your war room or aboard your capital starship, adds 1 to immunity to attrition of all your scouts who have immunity.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "His lore does not make him a member of Rogue Squadron.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1025",
+      "sourceHash": "b79d7ca9a728fc251f21c36472c9d283cb3a2c5e5a8a083947eae3f77ca194b1",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys -2 on Falcon, Tydirium or Endor. Adds 3 to power of anything he pilots. When in battle with Chewie (or another of your scouts at an exterior site), may use 2 Force to cancel one opponent's battle destiny just drawn. Immune to attrition < 3.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1032",
+      "sourceHash": "50998cebb6c41ba6ede9040f1342afb2e7e040d4ab88f355a51a4fd09923aed2",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Target two non-creature vehicles with maneuver (one yours, one opponent's) present at same site. Both players draw destiny; add your vehicle's maneuver to your total. Lowest total loses vehicle. OR Your speeder bike piloted by Luke or a scout adds one battle destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1057",
+      "sourceHash": "5aae92a8c1df16c26875ce720ee3aad0f4d51cda3c1954d68a41cb2632c5cced",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. When opponent is losing Force from Force drains at same or adjacent Endor site, lost Force must come from Reserve Deck if possible.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1129",
+      "sourceHash": "f3994da93bc96ca5f4ec0d8f1af5970dfd82f9063dcf7849434173ac69015777",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If a battle that opponent initiated just ended, initiate a new battle at same location. 'Reacts' are allowed only for opponent, but cards may not 'react' away or hide from battle. Loser ignores battle damage. If your droid present there, add one battle destiny (two if C-3PO).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Allows cards to participate in another battle and fire weapons again.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "Does not allow cards to 'react' a second time in one turn.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:2",
+          "sourceKey": "ruling:2",
+          "text": "The player who played this Interrupt initiated the battle and by default gets first action of each segment.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:3",
+          "sourceKey": "ruling:3",
+          "text": "A card excluded from the previous battle is not necessarily excluded from the new battle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1213",
+      "sourceHash": "6711f628c63e4a9cb30138b59f5b2adc717c606411a5144e9fb0f7697cb19e48",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If opponent just initiated a battle where opponent has more than double your power, target your highest-ability character in that battle. Draw destiny. If destiny < target's ability, deploy one character there from hand (for free).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1216",
+      "sourceHash": "8045b5bf2f8aaca9175dfaef96e715f1fced4e9a56377ec43e36f4063208073a",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. Your non-unique scouts are forfeit +1. During every draw phase, unless opponent's character of destiny < 4 occupies a battleground site, opponent loses 1 Force. Effect canceled unless your characters of destiny < 4 occupy two battleground sites.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1217",
+      "sourceHash": "3f5573bac8acd9c0ccd852a4f48c510de90d958cfe01b4f47e472d951673545f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If Leia and Han are in a battle together, add two battle destiny. OR If opponent just initiated a battle against Han, you may 'react' by deploying there (for free) Leia and/or her matching weapon from hand and/or Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1224",
+      "sourceHash": "d17e4adf6b2fc4ceb34a18de9bdf89030d423f48f638ee73075b0c7a57391086",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Han or your war room. Once during each of your deploy phases, may take one That's One, Count Me In or I'm With You Too into hand from Reserve Deck; reshuffle. While Han is at an exterior battleground site, he is immune to attrition < 4.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1317",
+      "sourceHash": "ca02d1c2f86a4b2059c0180d45f27eceee9b6bc83889b91f1cb70e1102884045",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. Unique (•) Rebels of ability < 3 are forfeit +2. Nabrun Leids and Elis Helrot are limited to owner's move phase and exterior sites. Once during each of your deploy phases, may deploy one docking bay from Reserve Deck; reshuffle. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Read this as owner's move phase and <u>any</u> exterior sites (not as owner's move phase and <u>owner's</u> exterior sites).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "For Nabrun and Elis, the origin site and the destination site must <u>both</u> be exterior (interior/exterior sites such as Death Star: Docking Bay are allowed).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1416",
+      "sourceHash": "1a4f73dce7da661a1283e76b06bacd75dbe670d4a22e60ef91c058c6e2f976ff",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. When present at an Endor site, adds 1 to your Force drains at each Endor site where another of your Ewoks is present.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1526",
+      "sourceHash": "4830e087b812907d35e2352e1f4d385a21bf54d6b6b96a39d88488b50f82856f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 1 to each of his character weapon destiny draws (characters he 'hits' are forfeit -3). When firing an A280 Sharpshooter Rifle, may fire repeatedly at same target for 2 Force each time.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1532",
+      "sourceHash": "ce0cfc06e1f22ee852f548d1b232ddbf08df54c4827f7bd0613f92bac4eec9b1",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 1 to each of your battle destiny draws when with Derlin, Cracken or Madine at a site (or when with at least two of your other scouts at an exterior planet site). Your Rebel scouts deploy -1 to same exterior site (except Rebel Landing Site).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1574",
+      "sourceHash": "ec343f6b885d716b3067c3509a517983ec8d4fd56384e1bcbcf99fd0b0d09e66",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. When on Endor, adds 1 to total battle destiny wherever you have any Ewok at an Endor site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1584",
+      "sourceHash": "367d63380210f66d42d3f150473cc5b34b2beed100001a8481fc2b39e551dcf0",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Cancel a Force drain at an exterior planet site where opponent has no vehicles or starships. Draw destiny. If destiny > number of opponent's characters at that site, choose one of those characters to be missing.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1610",
+      "sourceHash": "ded255ffe9b344f9b8a2162a88e1289e80a68ea303528d8c45e22c874c4d5e87",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. When on Endor, adds 1 to total weapon destiny whenever you have any Ewok using an Ewok weapon at an Endor site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1695",
+      "sourceHash": "dd99cc140c45572eff9651346a8072089b18cbf0640863950910d535e9ce1fe6",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "While at your war room, subtracts 1 from each opponent's battle destiny at all system locations and adds 2 to forfeit of all non-unique rebels. During your deploy phase, may deploy one non-unique Rebel from Reserve Deck and reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "'Former member of the Imperial Senate' in lore makes her a senator.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1860",
+      "sourceHash": "6da03c256b8b2c8d975d5ff2a55b566a84af8022ff8be68c8de3de1ab63ee546",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "When Orrimaarko is in a battle you just won against an Imperial, opponent must lose 2 Force. Immune to attrition < 3 (or < 4 when present at a forest, jungle or exterior Endor site).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:1895",
+      "sourceHash": "98ef836d51c322446ddc3ad0685af988a535a022b140b8fc1373b31d2c553b1d",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each light side icon at same Endor site. May pilot only speeder bikes. Once during each of your control phases, may take one Free Ride into hand from Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2007",
+      "sourceHash": "75197073cc125114d001d42426a9079ad1238140d02fae06943c32a3e76cf145",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. Where present, may substitute for a character just selected to be attacked by a creature. When attacking or being attacked, power +2 and may add one destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2022",
+      "sourceHash": "2d0704462b9377226d98e78e13458735391675fa837f8f296a226192cf876514",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "At the beginning of your deploy phase, if you occupy an Endor or rebel base site, deploy up to 5 troopers there from Reserve Deck(those troopers deploy -1) and reshuffle. You may not deploy any other characters or starships this turn.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:5838",
+      "sourceHash": "ce9a58fbe9c5f54a42167dfd5b1117688d2049db02505d688599dff5cc3a9b5d",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy Endor system and Rebel Landing Site. {While} this side up, opponent loses no more than 1 Force from each of your Force drains at Endor locations. Once during each of your deploy phases, may use 2 Force to take one Bunker or Deactivate The Shield Generator into hand from Reserve Deck; reshuffle. {Flip} this card if Bunker 'blown away' or if, during your move phase, you control three exterior Endor sites (with two Rebel scouts at each). {Place} out of play if Endor 'blown away.'",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "back",
+          "sourceKey": "back",
+          "text": "{While} this side up, at each Endor site where you have a Rebel scout, your Force drains may not be modified or canceled by opponent, except by a 'react'. Rebel scouts are immune to attrition < 4. Once during each of your draw phases, may retrieve one Rebel scout of ability < 3. Your Epic Event destiny draws are each +2. {Flip} this card (unless Bunker 'blown away') if, during an opponent's move phase, opponent controls three exterior Endor sites or Endor system. {Place} out of play if Endor is 'blown away'.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2130",
+      "sourceHash": "67aea07dad62cfa555884bdf0e5079f905ff1fb5835eb02c6e835d9eb124bec0",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each Light side icon at same Endor site. When on Endor, adds 1 to your Force generation at each Endor site with an Ewok present.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2225",
+      "sourceHash": "9e1d1acb2538009226474b11c6482b9520171cea6b12639868c9ee90bb2ef035",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Landspeed = 2. Allows your other scouts present at same exterior site to move with him (using landspeed = 2) for free. Adds 1 to immunity to attrition of all your scouts present at same exterior site who have immunity.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2226",
+      "sourceHash": "6a9bb703988bf127bc73dba3f76b83363ba77a7af94d72646fef932f73e53287",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "When opponent has just initiated a battle at same exterior site and all your ability here is provided by scouts, may reveal top card of Reserve Deck. If that card is a scout, may deploy it here for free (otherwise, replace on top of Reserve Deck).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2232",
+      "sourceHash": "fa2f3e4ef066607b7d47a96c814a7385e2db9b038ba098dd6dc730569ad2f7c0",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "When at Bunker, adds 1 to Deactivate The Shield Generator total for each Explosive Charge here. When Junkin uses a Concussion Grenade, all your characters are immune to that grenade and you may add or subtract 1 from weapon destiny draw.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2311",
+      "sourceHash": "f58db717d0e1a63e80cfb555ea230f4af0f2022ba872216d53c0492e571ea398",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: Use 1 Force to take into hand one vehicle, weapon or interrupt with 'Ewok' in the title from Reserve Deck; reshuffle. LOST: If your Ewok is defending a battle, add one battle destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2328",
+      "sourceHash": "4e899c6eb16b3b7453d7029726429d3eb6b998208f8ee707ff34a8845c20dba3",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 1 pilot and 1 passenger. May move as a 'react'. When piloted, vehicle and scouts aboard are immune to attrition < 4. Pilot's power = 0. If lost, characters aboard may 'jump off' (disembark).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2386",
+      "sourceHash": "da8a64c146217ea8d0c1bf580bb5e9171736b37eb7442b4d80439f7e9a2c59d0",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Cancel Counter Assault. OR Use 4 Force to cancel opponent's Force drain at an exterior Endor site. Deploy (for free) from Reserve Deck any number of non-unique Ewoks to that site (Dark Side characters, vehicles and starships here may 'escape' to Used Pile).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2403",
+      "sourceHash": "ba7de66cae4fb3e4b61d7511605ae0727dc2417c21d88c235d5a057fda9843d9",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: If all of your ability in a battle is provided by scouts and/or spies, they each add 1 to your total battle destiny (limit +6). LOST: For remainder of turn, your unique (•) scouts and unique (•) spies are each power +1 (or +2 while being attacked by a creature).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2492",
+      "sourceHash": "8835b755689cca7ea5ec927e69849b5e1ea3fe111c0dd4fe2975d8bb48496947",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each [Light Side] icon at same Endor site. While on Endor, adds 1 (or 2 if present with Logray) to forfeit of each of your Ewoks at Endor sites.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2512",
+      "sourceHash": "1e983a186708855d474a707cab518db15af1d3392e6e1bdd6996bf9489699b65",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Chewie. He is immune to attrition < 4 at exterior sites. Visored Vision is immune to Sense. While at same battleground site as Han, Chewie adds 1 to each of his weapon destiny draws and Life Debt is a Used Interrupt during a battle there.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2569",
+      "sourceHash": "00ce1685f0189fed0087cbaf04b82a136aa27c14848b34a67c7dba1ee362149f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If Han and Leia are present together at a battleground site (and neither is Undercover), choose one of the following: Your Force drain is +1 at that site this turn. OR Opponent's Force drains at related locations are -1 next turn. OR Cancel This Is Still Wrong.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2582",
+      "sourceHash": "f4283c242570412f0b2154c153c65c99e1647bc2be216ab55d7dfea8a7b15604",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys -2 on Endor. Adds 1 to attrition against opponent for each Ewok in battle at same site. If just lost from table during battle, may go to Used Pile. At same and related sites, Cloud city icon, Jabba's Palace icon, and Endor icon characters are immune to Bad Feeling Have I.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2586",
+      "sourceHash": "a2485eac02ac0854c80f554dd549c6f39c2368e2fd83ea07772cc3e4281072b6",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Take one automated weapon into hand from Reserve Deck; reshuffle. OR Add 1 to Deactivate The Shield Generator total. OR Cancel Trooper Charge, Blasted Droid, Trooper Assault or Dark Jedi Presence.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2655",
+      "sourceHash": "8d3349fc34fb9d49505ea2a35596b186293c34e8fc43f2af58cada5cef201896",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May deploy (and your characters may deploy aboard) even without presence or Force icons. May add 2 pilots and 6 passengers. While Tydirium is at a system location, your scouts deploy -1 aboard.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "This starship is always considered to be stolen (e.g. for Bodhi Rook).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2795",
+      "sourceHash": "aae47ce15ddb722cc8e74f02fd33940d95ce0c594113fe724d48ec4f9ecc115c",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: Take one or two communications or protocol droids (or one of each) into hand from Reserve Deck; reshuffle. LOST: Retrieve C-3PO. OR If C-3PO is in battle at a site, add one battle destiny (or two if with three Ewoks).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2808",
+      "sourceHash": "1b2a7ae13ccd5f28a413b5ff2a294e861b4c75fedef32440b34a979602eff1b9",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each [Light Side Force] icon at same Endor site. When in battle, may target one opponent's character present. Draw destiny. Target excluded from battle if destiny > ability.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2819",
+      "sourceHash": "41eea516ec53fd3ac07c5c3716edb6a99c40d189e4516dd9ca9ff2340188736a",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Use 2 Force to deploy on an Endor site where you have an Ewok. Moves like a character. Adds one [Light Side Force] icon while your Ewok is present. Effect lost if you initiate a battle here or opponent controls this location.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2823",
+      "sourceHash": "9967179ee5aacd907e0b4c5fc4e81906986112f2bc4432e1f40edc6561e6ca5c",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Add 1 to landspeed of your scout at an exterior planet site for remainder of turn. OR If Han is with Leia or Chewie in battle, draw one destiny and subtract it from opponent's attrition against you.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2835",
+      "sourceHash": "e23aba1623b093d935e21550cf7df1ecc06abb3f87e35a0ddb1b0387761c6c85",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys only on Endor. Power and forfeit +1 for each [Light Side Force] icon at same Endor site. Once during each of your deploy phases, if at an exterior Endor site, may use 2 Force to deploy an Endor site from Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2904",
+      "sourceHash": "23406eac9835e4fbf7a5940bf516ff3f7ed556c438e23e6439b8903ddac2e389",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 1 pilot, 2 passengers and 1 vehicle. Has ship-docking capability. Permanent pilot provides ability of 1. Quad Laser Cannon and Surface Defense Cannon may deploy (and fire free) aboard.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "A Surface Defense Cannon aboard will fire for free while the YT-1300 Transport is landed.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Light:2905",
+      "sourceHash": "699ed85baaffb1522805e689ab0d1a9882b95bfa546ac76d8680383a36c7f4df",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: Add 1 to forfeit of each of your Ewoks for remainder of turn. LOST: Retrieve one card with 'Ewok' in the title. OR Cancel Dead Ewok, Imperial Tyranny or Empire's New Order.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:52",
+      "sourceHash": "50e1e9092213c0b2d6207861272871cdbecaf277d5345740e3e96cc0b75f38f5",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 2 to maneuver, 1 to power and 1 to landspeed of either your speeder bike piloted by a biker scout or your swoop for remainder of turn. (Interrupt may even affect the result just after a destiny draw targeting the vehicle's maneuver.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:101",
+      "sourceHash": "cc35730e5f04acdb2f705835a71ff5fe41fd56803473741ec554fe37ec891c56",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Cancel a Force drain at an exterior planet site where opponent has no vehicles or starships. Draw destiny. If destiny > number of opponent's characters at that site, choose one of those characters to be missing.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:106",
+      "sourceHash": "95d5a3f5497bc1cdf0b064d858cdd05d6019abc5ad8c822a35cea265a4ff23c2",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on your side of table. Stormtroopers (except biker scouts) have armor = 4. Also, your blaster rifles, Stormtrooper Utility Belts and Blaster Scopes are deploy -1 and are destiny +2 when drawn for weapon or battle destiny. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:124",
+      "sourceHash": "e92863148ae2c8e1403a900743cef90a8f38f144a8b1da3d35653cddc6b0705a",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Carida system. Your speeder bikes piloted by biker scouts are power +1 and forfeit +1 and may follow (for free) an opponent's vehicle or character that just moved from same site (if within range). (Immune to Alter while you occupy Carida.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:164",
+      "sourceHash": "0fb5cb5a2c1b6bc014532379089c20f2f098e5970f6592c8963631b3003046bc",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Use 1 Force to deploy on your AT-ST. May target a character, creature or vehicle for 1 Force. Draw destiny. Add 1 if targeting a character or creature. Target hit if total destiny > defense value. May fire repeatedly for 2 Force each time.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:166",
+      "sourceHash": "a5e17fdddcb727265f7c23fd30dbaa75b40dadd846c428ee1186bcecc9b50daf",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 2 to power of any combat vehicle he pilots. When piloting an AT-ST in battle, adds 1 to his forfeit, draws one battle destiny if not able to otherwise and cumulatively adds 1 to your attrition against opponent.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:208",
+      "sourceHash": "fd38884364457471764e059965578ef8898fb75a192cbc58abc8f1328acd3fb0",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. You may initiate battles for free. Also (unless Battle Plan on table), for either player to initiate a Force drain, that player must first use 3 Force unless that player occupies a battleground site (except a holosite) and a battleground system. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:241",
+      "sourceHash": "a7b4f4ad2d410298fc0d5bc731ada88aa15aaabc0be40849e4a45da04a0ed965",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on your side of table. Biker scouts have armor = 3 and are immune to Scramble. Also, Scout Blaster, Comlink, DH-17 blaster and Blaster Rack deploy for free and are destiny +2 when drawn for weapon or battle destiny (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:242",
+      "sourceHash": "2263d25e9d5b9cf3cb5b322f5214e52d5b74aad1ecd15c1640cd449b80daadac",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 3 to power of any speeder bike he pilots. Power -1 while not at a forest, jungle or Endor site. Forfeit +2 aboard a speeder bike. Once during each of your deploy phases, may deploy a speeder bike to same site from Reserve Deck; reshuffle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:383",
+      "sourceHash": "27e61bda4f0dca47f894546d5a3748a761026673414a41257ae3d26fac16603d",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: If you occupy, once during each of your control phases, you may lose 1 Force to retrieve one trooper into hand. Light: Force drain -1 here. If you do not occupy, all your troopers are forfeit -1.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:423",
+      "sourceHash": "39543b6c375864b6a211e4a10cccb94bb9ccaac3d242cc6c1fa10fb5aee768e2",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Back Door. Opponent may not deploy or move to Bunker. Effect canceled if opponent controls Back Door or Landing Platform or if you initiate at Force drain at Bunker. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:473",
+      "sourceHash": "13272eafb661050751ca6a62377d66eb0503ebbd9b81741284b3b70b86f5a986",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "While at Bunker or an Endor battleground site, prevents Ominous Rumors from being canceled. Your [Endor] troopers may move as a 'react' to same site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:480",
+      "sourceHash": "68f4503db9d71c08b52d9d3700284072d2f9d06c34a622835cc19140858957d7",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: If a battle was just initiated, draw destiny and activate up to that much Force. STARTING: If you have not deployed an Objective, deploy from Reserve Deck one battleground site (or two <> sites) related to your starting location. Place Interrupt in Reserve Deck.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "If deploying two generic sites, they must be battlegrounds.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "The site(s) deployed must be related to the owner's starting location and must be battlegrounds immediately upon deploying.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:2",
+          "sourceKey": "ruling:2",
+          "text": "The site(s) may be deployed even if the starting location was converted, or failed to convert an opponent's starting location.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:496",
+      "sourceHash": "38dea0c968d306d9cd4cbdd68fba5bd0c1f9be890c8da76a76e4a6419c2fdd82",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 3 to power of any combat vehicle he pilots. When piloting Tempest 1 or a non-unique AT-AT, adds one battle destiny. When in battle with Veers or Tagge, may use 2 Force to cancel and redraw one just-drawn battle destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:510",
+      "sourceHash": "0b6839871fd34b9a6a2f45cb77e7937cd2e5c997a1bcf904ea9d747aec24c40f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If your warrior just fired a DH-17 blaster or scout blaster during a battle, draw destiny: (0) no effect, (1-3) target may not use weapons this turn, (4+) target is power and forfeit = 0 this battle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:535",
+      "sourceHash": "29dda36e5e9544acb08eec4ab25c26bf827b1c0343f0485f10767cb76e696910",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 3 to power of any speeder bike he pilots (when piloting it in battle, also adds 1 to your total battle destiny). When in a Local Trouble battle, adds one destiny to your total power.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:540",
+      "sourceHash": "1235f7213125382713be71d03bc50191a1ea94a3311a2ce11502b1242d0e3344",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Once during each of your control phases, may take one Special Delivery into hand from Reserve Deck; reshuffle. Special Delivery is immune to Alter. When Drazin completes Special Delivery, you may take two additional cards into hand.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:541",
+      "sourceHash": "37468a4bbec092d4bb4e6746bd1a25e4ff85e7217a9510141f8ad744968f4024",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 3 to power of any speeder bike he pilots or anything he drives. When in battle with Irol at a site, adds one battle destiny. Power +1 at any mobile, interior or spaceport site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:547",
+      "sourceHash": "cd9033ebc8505747090cede060eb35c1aa3749ef75f2747ba3cb92533609bf6d",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 3 to power of any speeder bike he pilots. When firing a Scout Blaster, adds 1 to his total weapon destiny. When with Barich in a battle and piloting or driving a vehicle, may add that vehicle's maneuver to your total power.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:548",
+      "sourceHash": "2a0f905409a51570d6b641a13b219c79ff9abbb88104c5f49f738f7024c9eff6",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 3 to power of any speeder bike he pilots. Once during each of your control phases, may target one opponent's missing character at same site. Draw destiny. Add 2 if Oberk is armed with a blaster. Target captured if total destiny > ability.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "This card is not a commander.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:577",
+      "sourceHash": "8c27b0c576b1417d58d6bff1c6bd42e747b9b17539e281a0c33e934d20284fb4",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If a battle that opponent initiated just ended, initiate a new battle at same location. 'Reacts' are allowed only for opponent, but cards may not 'react' away or hide from battle. Loser ignores battle damage. If your trooper present there, add one battle destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Allows cards to participate in another battle and fire weapons again.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "Does not allow cards to 'react' a second time in one turn.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:2",
+          "sourceKey": "ruling:2",
+          "text": "The player who played this Interrupt initiated the battle and by default gets first action of each segment.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:3",
+          "sourceKey": "ruling:3",
+          "text": "A card excluded from the previous battle is not necessarily excluded from the new battle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:588",
+      "sourceHash": "e2e3db469c8be31d965de3ab474b1c5127422be19ff82a77bc415090070f785a",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. When you fire two weapons (except lightsabers) in a battle, your total power is +5. Also, S-foils and Maneuvering Flaps are suspended where you have either a weapon present or a starship (or vehicle) with maneuver > 3 present. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "If a weapon firing is canceled, that weapon did not fire and does not count towards Crossfire.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:647",
+      "sourceHash": "5ce9f2aec6ce1a0877f8ee31ea3ea46c86fbe60bf8b6e9df1bd339572c39b518",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Reduce any alien's forfeit to 0 for remainder of turn. OR If you have two Imperials present at a site, draw destiny. Add 1 for each of your blasters present. If total destiny > number of Ewoks present at same site, those Ewoks are lost.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:6259",
+      "sourceHash": "95875ffa2ba017f3a28878cc5547522220492245f3d1345b49de729ce6cf2403",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If a battle was just initiated, and two of your troopers are armed with weapons, target one opponent's character present. Draw destiny: (0-2) no effect, (3-4) target is power = 0 for remainder of turn, (5+) target captured.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "The values listed are ranges, for example a draw of 3.5 fulfills the 3-4 range.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "If a draw doesn't fit any range (such as a draw of 2.5), no result.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:803",
+      "sourceHash": "20d3b2bd6edfcc6c9d144b506421484f9aa2de06d699c192e0c6d36fe04e3c06",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on an interior site that has a Scomp link. While you occupy this site, once per battle you may deploy a non-unique Imperial starship as a 'react' (for free if starfighter) to the related system from Reserve Deck; reshuffle. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:813",
+      "sourceHash": "e00343f6fd8d8246c9f090d167e4fc90342808e0f84230a96dd8f4011f60165b",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: For remainder of turn, subtract 1 from forfeit of each opponent's Ewok (or subtract 2 from any one opponent's character). LOST: Cancel one Ewok's game text for remainder of turn. OR Cancel Sound The Attack.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:825",
+      "sourceHash": "75d900be5181fa74d0154f8fec4a8ab897d11105e8bed50b18777b45a38fd8f5",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Power +2 while armed with a blaster. When using a blaster, subtracts 1 from Force required to fire it. Adds 2 to forfeit of each stormtrooper of ability < 2 at same site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:836",
+      "sourceHash": "7958da596fd1ea6828acb313645d3d8fe552bb8565493705fb093d5c17feb108",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. Droid Merchant game text is canceled. Also, while none of your ability on table is provided by aliens, retrieve 1 Force after each battle in which opponent's alien is lost (or 2 if Ewok, Elom or operative). (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:842",
+      "sourceHash": "7518782b9ea2d01e56ff7309c0462cd1741214ae225438a22730e1c48121c3e4",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: If you control, for each of your starships here, your total power is +1 in battles at Endor site. Light: If you have no Ewoks on Endor, Force drain -1 here. To move or deploy your starship to here requires +1 Force.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:846",
+      "sourceHash": "57402b58971aceb19e725057c5bb704b58d4233480e3528fd1f0308f0f4d2233",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Cancel Tatooine Celebration, Cloud City Celebration or Coruscant Celebration. (Immune to Sense.) OR During your activate phase, activate 1 Force for each Endor battleground you occupy.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:6281",
+      "sourceHash": "3b9097b684fce8353f29890442aca14561ee3d223805a48fb74091ccf057e1d9",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy Endor system, Bunker and Landing Platform. {While} this side up, once during each of your control phases, may take one Ominous Rumors or Establish Secret Base into hand from Reserve Deck; reshuffle. {Flip} this card if Ominous Rumors and Establish Secret Base are both on table. {Place} out of play if an Endor location is 'blown away'.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "back",
+          "sourceKey": "back",
+          "text": "{While} this side up, at each Endor site where you have a biker scout or a piloted AT-ST, your Force drains may not be modified or canceled by opponent, except by a 'react'. Opponent draws no more than one battle destiny in each battle. Your AT-STs are immune to attrition < 3. Once during each of your draw phases, you may retrieve one biker scout. {Flip} this card if Ominous Rumors and Establish Secret Base are not both on table. {Place} out of play if an Endor location is 'blown away.'",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:850",
+      "sourceHash": "c9a07ea1e6292f5f7ebdd602961f3fb3452768abee2d515850b0a782e96b84a8",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: Your aliens are deploy -1 here (or -2 if Yuzzum). If your Yuzzum present, Force drain +1 here. Light:",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:851",
+      "sourceHash": "a4fd92b9d6d97360810806f6b193bbf630e0fa3bf952c49a39c4dc9e954603f3",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: During your move phase, you may move from Back Door to Bunker (or vice versa). Light: If you control, during your move phase, you may move from Back Door to Bunker (or vice versa).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:853",
+      "sourceHash": "616c31e74c58b372a389fc82e86919f91190c8ec2c89d289fcf4e31f9fa1570c",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: Once per game, you may deploy Endor Shield from Reserve Deck; reshuffle. Light: You may move here only from Back Door. While you control, Endor Shield is suspended.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Light can only move to this site if they are at the Back Door when they are initiating their movement.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:856",
+      "sourceHash": "e5c9d1c4a8be1f25e1df4b4db562e341b82d2ad39918e304fb424378d78917cc",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: Your Yuzzum are each power +1 here. If your Imperial is present, Force drain +1 here. Light: Your Ewoks are each deploy +1 here. If your Ewok present, Force drain +1 here.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:857",
+      "sourceHash": "18c268ce972cd30129a4e1c35f594f539e2f71c5a2448c825b7c64c6c006bb1f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: No starships or vehicles here except speeder bikes, AT-STs, Ewok gliders and creature vehicles. Light: No starships or vehicles here except speeder bikes, AT-STs, Ewok gliders and creature vehicles.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:859",
+      "sourceHash": "504cbe795ed20096cfd8e82584a13cc6ad15914268c95f260f3475ea7a07c4b1",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: No starships or vehicles here. If no Ewoks on Endor, Force drain +1 here. Light: No starships or vehicles here. If your Ewok present, Force drain +1 here.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:861",
+      "sourceHash": "240e30b6d706eb9f73c2de2a47e1e110d8bcaf17a62ef9ad1f16848842277a59",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: Your vehicles are each power +1 here. Force drain +1 here. Light: Your vehicles are each power +1 here.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:862",
+      "sourceHash": "0eadd3abb2c307774c1a00e5b1bd0d15c6ebb60d0e8779a203836a185a181c5c",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: Your character movement from here (except for Yuzzum and scouts) requires +1 landspeed. Light: Your character movement from here (except for Ewok and scouts) requires +1 landspeed.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:865",
+      "sourceHash": "970a16dc718d7c04d6aa441386cc57436f33abaeaed1535478a8677d79eb3714",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Dark: Your docking bay transit from here requires 1 Force (free if your Imperial present). Light: Your docking bay transit from here requires 7 Force. Your transit to here requires +9 Force.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:885",
+      "sourceHash": "8e69e2f12ab87a73856e2d75d111bbd826a94ed87cdbb47bd2284e79ab111590",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Endor system if your biker scouts and/or AT-STs control three Endor sites. Your Force drain here is +1 for each Endor site your biker scout or AT-ST controls (limit +3). Place Effect in Used Pile if opponent controls this system. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:982",
+      "sourceHash": "8c6c38aef00a49c71802b2a1a6598b3c99f336915354a334ea50eb9ea14ab456",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If a Rebel just deployed or moved to a site where you have a trooper present armed with a weapon, use 1 Force. For remainder of turn, that Rebel may not battle or move and battle damage against you is limited to 4 at that location.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1043",
+      "sourceHash": "489ceb8f3148479b1c8029e359155a81316ccf6dd2d9cce17c00153d2aa5415f",
+      "status": "source-blocked",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If opponent just initiated a battle at an exterior site with double your total power, reveal top 3 cards of your Reserve Deck. If any of those cards are scouts or speeder bikes, deploy them for free to that battle (replace others on top of Reserve Deck in same order).",
+          "status": "source-blocked",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "The revealed cards may be deployed in any order.",
+          "status": "source-blocked",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1144",
+      "sourceHash": "f4f4a82ae15e168c6dd64c564839190f7e260e266d5619532e3777d861344c26",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Target two non-creature vehicles with maneuver (one yours, one opponent's) present at same site. Both players draw destiny, add your vehicle's maneuver to your total. Lowest total loses vehicle. OR You speeder bike piloted by a biker scout adds one battle destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1161",
+      "sourceHash": "d10e4e1001938dd3ee70c4eb3d4c936c88b6b70caed5a0f0e743e95104e4ed41",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: If opponent's card present with your vehicle of landspeed > 2 has just begun to move as a 'react', cancel that 'react'. LOST: Select one opponent's vehicle present with your vehicle of landspeed > 2 to be power = 0 for remainder of turn.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1256",
+      "sourceHash": "9db428a1b6708a71af70e5f92a2fd3c5039fb7bea44ab7fa46b41abf3e3d2ef2",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on your side of table. Each of your non-unique Imperials armed with a non-unique blaster is forfeit +2, adds 1 to his total weapon destiny and, where present, cumulatively adds 1 to total battle destiny. (Immune to Alter while your non-unique blaster is on table.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1258",
+      "sourceHash": "1931ce3d61b8bf222c15bd71e38739d977bc298de1a6abbff843605594007967",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. Unique (•) Imperials of ability < 3 are forfeit +2. Nabrun Leids and Elis Helrot are limited to owner's move phase and exterior sites. Once during each of your deploy phases, may deploy one docking bay from Reserve Deck; reshuffle. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Read this as owner's move phase and <u>any</u> exterior sites (not as owner's move phase and <u>owner's</u> exterior sites).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "For Nabrun and Elis, the origin site and the destination site must <u>both</u> be exterior (interior/exterior sites such as Death Star: Docking Bay are allowed).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1288",
+      "sourceHash": "44a8319c809cb061ee2f80eeffe21a2d9903e43de526b7d57a408dec6fd23426",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If an opponent's alien is defending a battle against your non-unique Imperial, add one battle destiny. If an opponent's Ewok, Elom or operative is defending, also add 3 to your total power. OR Add 2 to your total weapon destiny when targeting a non-unique alien.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1335",
+      "sourceHash": "261d3ab7da18199a9ab40dc7505d95ccdbf2457645ed33efdcc18006c4b94fcf",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: If opponent just landed a starship at an exterior site, you may deploy up to three related sites from your Reserve Deck; reshuffle. LOST: Use 2 Force to 'scan' (reveal) opponent's hand. You may place one starship you find there in opponent's Used Pile.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1462",
+      "sourceHash": "fb176373cf7b5e27d20144fc1794bfc405832572300c3cf90a3487cb4b12b296",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy -1 if Sienar Fleet Systems on table. May add 1 pilot and 6 passengers. Permanent pilot provides ability of 1. Takes off and lands for free.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1518",
+      "sourceHash": "51a16b438bb52df1ff6ad65c33db752c5da29840048d607753d830d42b6f884f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploys free aboard Blizzard Scout 1. Adds 2 to power of any combat vehicle he pilots (or 3 if an AT-ST). When piloting Tempest Scout 1, draws one battle destiny if not able to otherwise. Opponent may not 'react' to or from same site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "This card is not a general.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "This card is not a commander ('commanded' doesn't count).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1527",
+      "sourceHash": "6ef14cb2ed3cd648d211882d806545a2d1c792a8115ae5a33f278d38f2fda960",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 2 to power of anything he pilots or any swoop he drives. When in battle at an exterior site, adds 2 to attrition against opponent for each of your biker scout/trooper (non-biker scout) pairs present.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1533",
+      "sourceHash": "255a324aa0377a51c2e28b8606906b3072351f195f00ab8811378ff07d20c8d9",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Power +2 while present with a stormtrooper. You Rebel Scum target a Rebel at same site is a Used Interrupt and is immune to Sense. Immune to attrition < number of stormtroopers present.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1543",
+      "sourceHash": "9b66918fe9a3b8fc55e21f82d199eeaa610aaefd0f8faab112704e82f3c4e94e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 2 to power of any combat vehicle he pilots. Adds 1 to each weapon destiny draw of any combat vehicle he pilots (or 2 if on Tempest Scout 2 or if present with Marquand).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1620",
+      "sourceHash": "e926112049bcd7081eab322bc22a13154b732ec76a1821ff403a4e5aad804074",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: Cancel Frozen Assets. (Immune to Sense.) LOST: If opponent's alien and Rebel are in battle together without a protocol droid, draw one destiny (or two if Rebel is Han) and subtract that amount from opponent's attrition and total power.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1623",
+      "sourceHash": "1c4e9a3110e6000e2518b294d6a70f931fb0a88f54c909add9eba256b23b1e1d",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 1 to total power for each of your troopers present at same site. When on Endor, subtracts 1 from total for Deactivate The Shield Generator and your troopers are forfeit +1 on Endor. When at Bunker, allows Imperials to deploy there as a 'react'.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1625",
+      "sourceHash": "3da6feea2c21dda8bcfac37f577689e16db77a7f902725a579382476ee4adb5a",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 3 to power of any combat vehicle he pilots. When piloting a combat vehicle with Watts, may add one battle destiny and, if that vehicle has immunity to attrition, adds 2 to immunity.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "2nd sentence: Marquand and Watts must both be piloting the same combat vehicle.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "This card is the same Marquand persona seen on Marquand In Blizzard 6. Both cannot be on table at the same time, and neither card may persona replace the other.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1756",
+      "sourceHash": "ec2c55cc73b35915a81ab01e554d3aefb98cd196c3ccf62ccfd9597bf64f4ea8",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy -1 to a mobile site (except on Cloud City). When defending a battle, power +1 (or +2 if also at an interior site). When in battle against an operative, prevents opponent from drawing more than one battle destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1757",
+      "sourceHash": "3f5c030f6e3ca3e361d5cd9da9b4130376c82b2778bd669a3eaf059b7798bcb0",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Subtracts 3 from Force opponent retrieves for On The Edge and Off The Edge. When at Bunker, adds 2 to deploy cost of each opponent's character (except Ewoks, spies and scouts) to Endor sites (except Rebel Landing Site).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1758",
+      "sourceHash": "7ce6a9b3611710288fc11b57bdb1f257efe4f07362c494cbd53a832fd765af93",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Forfeit +2 while with Hewex. When at Bunker (or aboard a Star Destroyer at Endor), cumulatively adds 1 to deploy cost of each opponent's starship and non-Ewok vehicle deploying to Endor (or to your mobile site orbiting Endor)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1759",
+      "sourceHash": "8511a0b11d131dc983712e309bc7d1771e8f04f251654e7c2a042c8375c07a1c",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If present with a Scomp link when Never Tell Me The Odds just reached the top of your Reserve Deck, may 'shield' (add 3 to destiny number of) one of your characters at each location for remainder of turn.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Vesden may respond to Never Tell Me The Odds only once (not a separate response for each location).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "If Vesden responds, Dark chooses one of their characters at every location to 'shield'. Ignore any locations where Dark has no characters.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1830",
+      "sourceHash": "3f440bfb9b0e1cc87447003aaf5b2f4305a4ac54f44757fac7d144c8c1cae49a",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Use 2 Force to deploy on Endor system if opponent controls no Endor sites. Your Force drains are +2 at up to X other battleground systems, where X = number of Endor sites you occupy. Effect canceled if opponent controls three Endor sites. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1877",
+      "sourceHash": "bba667b9d6f183a1e243bbf99985add21201c5fccee6d5f0dfe64973dd92f719",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "During a battle, if you have weapons at at least 2 sites adjacent to that battle, add 3 to your total power and add one battle destiny. OR For remainder of turn, your biker scout at an exterior site is power +1 and adds 1 to each of that character's weapon destiny draws.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1901",
+      "sourceHash": "2fd576f93a005d8a87ba3af265a09dcf4865a7d5a4f1c6361e2513da8c4df895",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on Bunker. While you control Bunker, each time opponent deploys a vehicle, starship or Rebel to an Endor site (except Rebel Landing Site), that card cannot move or battle for remainder of turn and opponent must lose 1 Force. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1905",
+      "sourceHash": "223f15a38243d82860b95ec4dd2450aa05964c5664907a682ec3a509e418422e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on your side of table. Opponent may not 'react' away from a battle where you have a blaster present. Also, if you have a blaster present when opponent cancels a battle, draw destiny, opponent loses Force equal to destiny draw. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Works with permanent weapon blasters (e.g. Boba Fett With Blaster Rifle).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:1909",
+      "sourceHash": "019edb7b4b32c07b1cabca1172cad906bd8c033f25247c7e53ba58a99787abb8",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "If your scout is battling opponent's scout, spy or operative, add one battle destiny. OR If you have a spy or scout at Bunker or any prison, place out of play one captured spy of ability < 3 or captured operative there. Retrieve Force equal to double that captive's forfeit.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2081",
+      "sourceHash": "e0b93c81571466f0a9a67332c4b4e470df4192bc8da11948d3c7f5eb3f409185",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on opponent's non-droid character at same or adjacent site as your scout. During each of your control phases, if your scout is at this site (and not Undercover), opponent loses 2 Force (or 3 Force if that scout is also a biker scout).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2181",
+      "sourceHash": "d521f1cbec628fed3930dd251f9ce216eca049fcc6dc19c23f23b23c45a5d4e5",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on your biker scout, or use 2 Force to deploy on your other warrior. May deploy as a 'react'. May target a character or creature using 1 Force (for free if fired by your spy or scout). Draw destiny. Target hit if destiny > defense value.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2182",
+      "sourceHash": "12d9842ec5afbc069ebd8e2dc21b15fe67a5ea9fc1af914a5ed89a8c00fc961e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Add 1 to landspeed of your scout at an exterior planet site for remainder of turn. OR If Igar is with Grond or Dyer in battle, draw one destiny and subtract if from opponent's attrition against you.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2193",
+      "sourceHash": "070bcbc47e956bd451010c0f13306df786342e634c6c8b34c4221f50acf55e53",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on table. Biker scouts are forfeit +1. During every draw phase, unless opponent's character of destiny < 4 occupies a battleground site, opponent loses 1 Force. Effect canceled unless your characters of destiny < 4 occupy two battleground sites.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2202",
+      "sourceHash": "bcc40fed509658673291b1d2594c23fc2fc54257edf389fd6c1c79929a3b23d4",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on a location. Your Force generation is +1 here. Also, if you 'probe' opponent's 'Hidden Base' system, opponent loses X Force, where X = 15 - number of systems on table. You take no battle damage where you have a 'probe' card. (Immune to Alter.)",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2224",
+      "sourceHash": "5395cd3efe34859f26c4d6f113ed11818714f2084eb171632b01eb5c017d1402",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 2 to power of anything he pilots (or 3 to any speeder bike). When in a battle with your other biker scout, may draw one destiny and subtract that amount from opponent's attrition and total power.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "Barich's action can only be initiated if attrition exists (opponent successfully completed a battle destiny draw, even if it was a 0).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "Barich's action is initiated in the power segment after battle destinies (and any attrition destinies) are drawn.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:2",
+          "sourceKey": "ruling:2",
+          "text": "Barich's action subtracts from attrition against his owner (Dark).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2229",
+      "sourceHash": "4464d2d35c26962a747283ba4cddde4b708b4ba23d6b9687d3825262d9763210",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Adds 3 to power of any speeder bike he pilots. When in battle with Avarik, adds 2 to your total battle destiny. When forfeited at same site as your other biker scout, also satisfies all remaining attrition and battle damage against you.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:0",
+          "sourceKey": "ruling:0",
+          "text": "When his text is applied, satisfies all remaining attrition even if there is no battle damage, and vice versa.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        },
+        {
+          "key": "ruling:1",
+          "sourceKey": "ruling:1",
+          "text": "If prevented from being used to satisfy attrition (e.g. Crack Shot), his text still satisfies all remaining battle damage, but not attrition.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2231",
+      "sourceHash": "ec82412dc717280bd56f1265e366c4884dfecc87e17ed3bdbb5eff6da90f87e8",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May deploy -1 as a 'react' to any forest, jungle or exterior Endor site. Adds 3 to power of any speeder bike he pilots. When vehicle he drives or pilots is targeted by High-speed Tactics or Get Alongside That One, adds 2 to your destiny draw.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2238",
+      "sourceHash": "47dea26df9725ffbe0baf48907291c934fef03dd9a6d3e738b80ce556a6bfea7",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "While Tarl is the trooper targeted by Spice Mines of Kessel, that Utinni Effect is immune to Alter and Tarl adds 4 to Force retrieved when completed. Subtracts 3 from Force opponent retrieves with Noble Sacrifice.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2240",
+      "sourceHash": "815cf101e4f16adb826f96e77b2a0789dac8eaffa414f882b6269ae6641d397f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May deploy for free to a battle you just initiated at a battleground site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2288",
+      "sourceHash": "c113b4a5a727cc827ae402ad330bae042e549d47b9f5b94d8a55ee1d0e5ae0ec",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "USED: If all of your ability in a battle is provided by scouts and/or spies, they each add 1 to your total battle destiny (limit +6). LOST: For remainder of turn, your unique (•) scouts and unique (•) spies are each power +1 (or +2 while being attacked by a creature).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2327",
+      "sourceHash": "a7810cf78884576d3be9e94b8dcb17e82b5b0831358d99768be81bff58613b3b",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 1 pilot and 1 passenger. May move as a 'react'. When piloted, vehicle and scouts aboard are immune to attrition < 4. Pilot's power = 0. If lost, characters aboard may 'jump off' (disembark).",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2329",
+      "sourceHash": "31297a1a86984338a448faebdf2a8257cc78b4062b6c4aa1bf7ffbbe6f368a3f",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Use 1 Force to deploy on your speeder bike, 2 on your swoop. Vehicle is power +2. May target a character, creature or vehicle for free. Draw destiny. Target hit if destiny + 1 > defense value.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2495",
+      "sourceHash": "d7f3adc5d47bcfd34c9bbddc57c02c861edc818d678995f6525ef9ca77c91df7",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 1 pilot and 8 passengers. Immune to attrition < 4. Landspeed may not be increased. Permanent pilot provides ability of 2. Each of its weapon destiny draws is +1.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2496",
+      "sourceHash": "ff9c5be868fa959ab3c018733438c50735a1f00e607aa35d20c54feb325045c6",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 1 pilot or passenger. May move as a 'react' for 1 additional Force. Permanent pilot provides ability of 1. Your Elite Squadron stormtroopers are deploy -1 to same site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2497",
+      "sourceHash": "8798ea8528bcd8a8f5b418baba09cb8cbf65af1279074a4d01d6b31947fb50e8",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 2 pilots or passengers. May move as a 'react' for free. When Arnet piloting, immune to attrition < 4 and adds 1 to attrition against opponent here.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2498",
+      "sourceHash": "73f4a6c96fd1701cbb45b0c6f7384dcd9339392004ea596012f5e88e4c03f2bf",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy -1 to Endor. May add 2 pilots or passengers. May move as a 'react'. Immune to attrition < 3 when Marquand piloting. Your scouts may move here as a 'react'.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2499",
+      "sourceHash": "06690c83c5e1608d950dae5bcc8d35739c0d0cddb50b18e1c2a4371634e51f42",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May deploy or move as a 'react' to a forest or Endor site. May add 1 pilot or passenger. Permanent pilot provides ability of 2.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2500",
+      "sourceHash": "645f9bd3357e6a3f559a6ac5708d80a37b30623001a04cca3b4efac4f847afe7",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 1 pilot or passenger. Permanent pilot provides ability of 1. AT-ST Dual Cannon deploys free aboard and may target at an adjacent site.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2501",
+      "sourceHash": "da43c2ee58ac26828a9d5fd03359a9bc215373214b124769902385b1cd5a9358",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May add 1 pilot or passenger. May move as a 'react'. Permanent pilot provides ability of 1. Adds 1 to your total power in battle at same site for each of your other piloted combat vehicles present.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2502",
+      "sourceHash": "c340120e4258021051b0bc4ccd1b160d820d56d9c6a52801e9862df90de3a37e",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "May deploy -2 as a 'react'. May move as a 'react' for free. Permanent pilots provide total ability of 2.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2793",
+      "sourceHash": "541b84c9817b2c4c945e9a37212c8a60622c1850e89d2283f598521573487046",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Deploy on your general or commander. When battling, adds 1 to your total battle destiny (or 2 if Igar). Once during each of your control phases, may take one Imperial Propaganda into hand from Reserve Deck; reshuffle. Your Force drains are +1 at holosites.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2830",
+      "sourceHash": "cd14a1b489550f736c7245efdbf96c4af8dfedc377c4704cf2d722019fe05e72",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "Cancel Leia's game text for remainder of turn. OR If your weapon (except a lightsaber) just 'hit' an opponent's character, for remainder of turn that character is power = 0 and may not apply ability toward drawing battle destiny.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    },
+    {
+      "id": "Dark:2885",
+      "sourceHash": "cea277475997afe90032e571d538acc843cf26c8d23032fb79ec94c16ec42698",
+      "status": "pending-audit",
+      "modules": [],
+      "tests": [],
+      "clauses": [
+        {
+          "key": "front",
+          "sourceKey": "front",
+          "text": "For remainder of turn, cancel game text of one Rebel present with two stormtroopers. OR During your control phase, cancel game text of one non-unique Rebel for remainder of turn.",
+          "status": "pending-audit",
+          "modules": [],
+          "tests": []
+        }
+      ]
+    }
+  ]
+}

@@ -257,7 +257,7 @@ function settleHothInterrupt(frame,parent) {
    const stats=craftStats(entry.card,entry.slot);if(ferocity>(stats.maneuver??0)+(stats.landspeed??0)){frame.creature.card.hothFerocityBonus=(frame.creature.card.hothFerocityBonus??0)+2;hothEatCreaturePrey({creature:frame.creature.card},entry.card);}done();
   }));return;
  }
- if(['cancelRescue','cancelParent','protectDroid'].includes(mode)) {if(mode==='protectDroid')(state.droidProtection??=new Map()).set(frame.target,{side,turn:state.game.timing.turn});if(parent)PremiereGame.cancelResponse(state.game,parent);done();return;}
+ if(['cancelRescue','cancelParent','protectDroid'].includes(mode)) {if(mode==='protectDroid')(state.droidProtection??=new Map()).set(frame.target,{side,turn:state.game.timing.turn});if(parent)PremiereGame.cancelResponse(state.game,parent,side);done();return;}
  if(mode==='redirectDroid') {
   if(parent?.shot===frame.shot){const original=frame.shot.target;frame.shot.forfeitReplacement=original.forfeit;frame.shot.target=entry.card;frame.shot.targetSlot=entry.slot;frame.shot.defense=PremiereWeapons.defense(entry.card,cardAbility(entry.card),craftStats(entry.card,entry.slot));}done();return;
  }
@@ -267,7 +267,7 @@ function settleHothInterrupt(frame,parent) {
  if(mode==='failedLeader'){(battleSession.hothFailedLeaders??=[]).push(frame.target);(battleSession.v3FailedLeaderSources??={})[frame.target.instanceId]=V3Battle.ref(frame.card);done();return;}
  if(mode==='fallBack') {
   for(const target of frame.targets)if(relocateCharacter(side,target,frame.to))hothMoved(side,target.card,target.slot,frame.to);
-  if(parent)PremiereGame.cancelResponse(state.game,parent);
+  if(parent)PremiereGame.cancelResponse(state.game,parent,side);
   done();return;
  }
  if(mode==='rugDestiny'){if(!(battleSession.hothRugDestiny??={})[side]){battleSession.hothRugDestiny[side]=true;scheduleBattleDestiny(side,'battle',2);}done();return;}

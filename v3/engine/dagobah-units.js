@@ -1,8 +1,8 @@
 'use strict';
 const dagoDeadline=side=>state.game.timing.turn+(state.activeSide===side?2:1);
-function dagoSearch(side,source,pile,filter,next=()=>{},max=1){
+function dagoSearch(side,source,pile,filter,next=()=>{},max=1,minimum=0){
  const z=dagoOwn(side),list=z[pile];let left=max;
- const show=()=>{const candidates=list.filter(filter),choices=candidates.map((card,index)=>({args:[index],card,label:card.name})).concat({args:['done'],label:'Auswahl beenden'});
+ const show=()=>{const candidates=list.filter(filter),choices=candidates.map((card,index)=>({args:[index],card,label:card.name})).concat(!candidates.length||max-left>=minimum?[{args:['done'],label:'Auswahl beenden'}]:[]);
   dagoPrompt(side,source,'Search',choices,choice=>{if(choice.args[0]==='done'){state.pendingCardView=null;if(['deck','used','force'].includes(pile))list.splice(0,list.length,...(pile==='deck'?PremiereGame.shuffleReserve(list,state.game):PremiereGame.shuffle(list,state.game)));next();return true;}const card=choice.card;list.splice(list.indexOf(card),1);delete card.dagobahFaceUp;z.hand.push(card);if(--left<=0){state.pendingCardView=null;if(['deck','used','force'].includes(pile))list.splice(0,list.length,...(pile==='deck'?PremiereGame.shuffleReserve(list,state.game):PremiereGame.shuffle(list,state.game)));next();}else show();return true;});
  };show();
 }
@@ -53,7 +53,7 @@ function dagoUtilityOptions(side){
 }
 function dagoDeployModifier(card,side,slot){
  let value=0;
- if(card.type==='Character'&&dagoEffects('Dark:185',PremiereGame.otherSide(side)).length&&/luke|leia|han|chewbacca|lando|yoda|obi-wan/.test(dagoTitle(card)))value+=costTerm(2,dagoEffects('Dark:185',PremiereGame.otherSide(side))[0].card,'Gegnerischer Charakter-Aufschlag');
+ if(card.type==='Character'&&dagoEffects('Dark:185',PremiereGame.otherSide(side)).length&&(typeof endorBadFeelingTax==='function'?endorBadFeelingTax(card,side,state.locations[slot],/luke|leia|han|chewbacca|lando|yoda|obi-wan/.test(dagoTitle(card))):/luke|leia|han|chewbacca|lando|yoda|obi-wan/.test(dagoTitle(card))))value+=costTerm(2,dagoEffects('Dark:185',PremiereGame.otherSide(side))[0].card,'Gegnerischer Charakter-Aufschlag');
  if(card.id==='Dark:2597'&&dagoUnits().some(entry=>entry.slot===slot&&entry.side===side&&!entry.unavailable&&PremiereUnits.capital(entry.card)))value+=costTerm(-1,card,'Discount bei eigenem Capital Ship',slot);
  if(DagobahRules.dagobah(state.locations[slot])&&card.type==='Creature'&&state.locations[slot].id==='Light:600'&&side===dagoLocationPlayer(slot,'Light'))value+=costTerm(-2,state.locations[slot],'Standort: Creature-Discount',slot);
  if(side==='Dark'&&PremiereUnits.tie(card)&&state.locations[slot]?.id==='Dark:2343')value+=costTerm(-2,state.locations[slot],'Standort: TIE-Discount',slot);

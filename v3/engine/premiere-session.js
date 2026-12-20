@@ -533,7 +533,7 @@ function startingLocationChoices(deck){
 
 const latestCardRulesVersion=36;
 const hothEnabled=()=>typeof HothRules!=='undefined'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=HothRules.VERSION&&
- (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'].includes(currentGame().playFormat));
+ (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'].includes(currentGame().playFormat));
 const latestBotStrategyVersion=5;
 const usesBotPlanner=version=>[2,3,4,latestBotStrategyVersion].includes(version);
 const playerSide=()=>currentGame()?.playerSide??'Light';
@@ -876,13 +876,13 @@ function baseTravelOptions(card,side,from,to,react=false){
   }
   return options;
  }
- const vehicle=card.type==='Vehicle',character=card.type==='Character'||isDeployableCharacter(card)||!!card.migTarget||activeCardRules(card,'remote').length;
+ const vehicle=card.type==='Vehicle',character=card.type==='Character'||isDeployableCharacter(card)||!!card.migTarget||activeCardRules(card,'remote').length||typeof endorMovesLikeCharacter==='function'&&endorMovesLikeCharacter(card);
  if(card.type==='Creature')return creatureHabitat(card,from)&&creatureHabitat(card,to)&&adjacentSites(from,to)?[{kind:'Landspeed',cost:1}]:[];
  if(!vehicle&&!character)return [];
  const kalSpeed=card.id==='Light:1407'&&((currentGame()?.cardRulesVersion??latestCardRulesVersion)<7||!PremiereUnits.textSuppressed(card));
  const [flight]=activeCardRules(card,'deployPhaseLandspeed');
- const speed=(flight?(!react&&state.phase===2&&state.activeSide===side?flight.range:0):
-  vehicle?craftStats(card,from).landspeed:card.id==='Dark:1709'||kalSpeed?3:typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Dark:287'?3:1)+(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.cloudCityLandspeedTurn===state.game.timing.turn?1:0);
+ const normalSpeed=vehicle?craftStats(card,from).landspeed:card.id==='Dark:1709'||kalSpeed?3:typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Dark:287'?3:1;
+ const speed=(flight?(!react&&state.phase===2&&state.activeSide===side?flight.range:0):typeof endorCharacterLandspeed==='function'?endorCharacterLandspeed(card,normalSpeed):normalSpeed)+(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.cloudCityLandspeedTurn===state.game.timing.turn?1:0);
  if(speed>0&&groundReach(card,from,to,react&&card.id==='Light:2250'?1:speed)){
   const free=!react&&state.phase===4&&character&&card.subType==='Imperial'&&adjacentSites(from,to)&&
    garindanBenefit(side,to,'imperialMove');
@@ -977,7 +977,7 @@ function transportOptions(side){
    for(const [h,card] of (hand??[]).entries()){
     const splitDeploy=expandedDeploy&&jawaCosts.has(card.id);
     const owner=card.owner??card.side;
-    if((owner&&owner!==side)||(!splitDeploy&&!Number.isFinite(card.deploy))||!withinDeploymentLimit(card,side)||!hasDeployPresence(side,here))continue;
+    if((owner&&owner!==side)||(!splitDeploy&&!Number.isFinite(card.deploy))||!withinDeploymentLimit(card,side)||!hasDeployPresence(side,here)&&!(typeof endorDeployWithoutPresence==='function'&&endorDeployWithoutPresence(card,host)))continue;
     if(card.type==='Character'&&(!characterLocationAllowed(card,here)||activeCardRules(card,'deployUndercover').length))continue;
     if(hothEnabled()&&!hothDeploymentAllowed(card,here,side))continue;
     const payment=splitDeploy?jawaDeployPayment(card,here,side):null;
@@ -1002,7 +1002,7 @@ function transportOptions(side){
    });
    if(!move||PremiereUnits.restrainingBolt(card))continue;
    if(landed||(entry.role==='hangar'&&craftStats(card,slot,true).powered))offer('exit',slot,slot,j,i,'',0,card,host,'Aussteigen');
-   if(!landed&&host.type==='Starship'&&['pilot','passenger','cargo','hangar'].includes(entry.role)){
+   if(!landed&&host.type==='Starship'&&(['pilot','passenger','cargo','hangar'].includes(entry.role)||typeof endorMovesLikeCharacter==='function'&&endorMovesLikeCharacter(card))){
     row.forEach((target,k)=>{
      if(!canDock(host,target,slot))return;
      for(const role of PremiereUnits.roles(target,card).filter(role=>role!=='astromech')){
@@ -1010,7 +1010,7 @@ function transportOptions(side){
      }
     });
    }
-   if(!landed&&PremiereUnits.capital(host)&&ready(card)&&['Character','Vehicle'].includes(card.type)&&!PremiereUnits.bantha(card)){
+   if(!landed&&PremiereUnits.capital(host)&&ready(card)&&(['Character','Vehicle'].includes(card.type)||typeof endorMovesLikeCharacter==='function'&&endorMovesLikeCharacter(card))&&!PremiereUnits.bantha(card)){
     state.locations.forEach((loc,to)=>{
      if(isExteriorPlanetSite(loc)&&sitePlanet(loc)===locationGroup(here))offer('shuttleDown',slot,to,j,i,'',1,card,host,'Shuttle zum Site');
     });
@@ -1908,7 +1908,7 @@ function boardDeployCost(card,loc,side,free=false){
   return withinDeploymentLimit(card,side)&&canPayJawaDeploy(side,payment,free)?(free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):payment.own):null;
  }
  const cost=isDeployableCharacter(card)?characterDeployCost(card,loc,side):
-  (hasDeployPresence(side,loc)||activeCardRules(card,'shipDeployWithoutPresence').length)?craftDeployCost(card,loc,side):null;
+  (hasDeployPresence(side,loc)||activeCardRules(card,'shipDeployWithoutPresence').length||typeof endorDeployWithoutPresence==='function'&&endorDeployWithoutPresence(card))?craftDeployCost(card,loc,side):null;
  return cost!==null&&canPayBoardDeploy(card,side,free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):cost)?(free?costSet(0,costFreeSource(card,side),'Kostenfreies Ausspielen'):cost):null;
 }
 
@@ -2793,7 +2793,7 @@ function locationPositionsForCard(side,card){
  if(hothEnabled()&&card?.id==='Light:5586'&&!HothRules.generatorPlan(state.locations,PremiereGame.zones(state,side).deck).allowed)return [];
  const group=locationGroup(card);
  if(card?.id==='Light:681'){const system=state.locations.findIndex(loc=>loc?.id==='Dark:654'&&!loc.blownAway);return system<0?[]:[boardLocationOrder().indexOf(system)];}
- if(state.locations.some(loc=>loc?.blownAway&&locationGroup(loc)===group&&(!hothEnabled()||loc.id!=='Light:5586')))return [];
+ if(state.locations.some(loc=>loc?.blownAway&&locationGroup(loc)===group&&(!hothEnabled()||loc.id!=='Light:5586')&&!(typeof endorEnabled==='function'&&endorEnabled()&&loc.endorDestroyed)))return [];
  if(!group||(card.side&&card.side!==side)||activeCardRules(card,'vehicleSite').length)return [];
  if(state.locations.some(loc=>loc&&(locationTitle(loc)===locationTitle(card)||isHoloSite(card)&&isHoloSite(loc))))return [];
 
@@ -5678,7 +5678,7 @@ function deployPilotOptions(side,handIndex,slot,free=false){
  const {hand}=PremiereGame.zones(state,side),ship=hand?.[handIndex],loc=state.locations[slot];
  const shipSide=deploymentSide(ship);
  if(ship?.type!=='Starship'||(shipSide&&shipSide!==side)||permanentPilotAbility(ship)!==null||
-    !loc||!hasDeployPresence(side,loc)||!withinDeploymentLimit(ship,side))return [];
+    !loc||!hasDeployPresence(side,loc)&&!(typeof endorDeployWithoutPresence==='function'&&endorDeployWithoutPresence(ship))||!withinDeploymentLimit(ship,side))return [];
  return hand.flatMap((pilot,index)=>{
   const pilotSide=deploymentSide(pilot);
   if(index===handIndex||!pilot.pilot||!Number.isFinite(pilot.deploy)||(pilotSide&&pilotSide!==side)||!withinDeploymentLimit(pilot,side))return [];
@@ -6876,7 +6876,8 @@ function drawDestinySeries(side,kind,count,modifier,complete,modifierRows=[]){
   const automatic=()=>{if(typeof cloudCityEnabled==='function'&&cloudCityEnabled())ccAutomaticDestiny(side,draw,startDraw);else startDraw();};
   if(typeof dagobahEnabled==='function'&&dagobahEnabled())dagoResolveTop(side,automatic);else automatic();
   };
-  if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&kind==='battle')ccBeforeBattleCard(side,performDraw,substitute=>{draws.push(substitute);next();});else if(typeof seBeforeDestinyCard==='function')seBeforeDestinyCard(side,kind,performDraw);else performDraw();
+  const normal=()=>{if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&kind==='battle')ccBeforeBattleCard(side,performDraw,substitute=>{draws.push(substitute);next();});else if(typeof seBeforeDestinyCard==='function')seBeforeDestinyCard(side,kind,performDraw);else performDraw();};
+  if(typeof endorBeforeDestinyCard==='function')endorBeforeDestinyCard(side,kind,normal,substitute=>{draws.push(substitute);next();});else normal();
  }
  next();
 }
@@ -8661,7 +8662,7 @@ function bastEvacuationOptions(side,window){
 function finishGarbageChute(frame,parent){
  if(parent?.kind==='battle'){
   for(const unit of frame.units)relocateCharacter(frame.side,unit,frame.destination);
-  PremiereGame.cancelResponse(state.game,parent);
+  PremiereGame.cancelResponse(state.game,parent,frame.side);
   loseHitsFromInterruptedBattle(battleSession);
   V3Battle.complete(battleSession,'Kampf aufgehoben: Rückzug durch Garbage Chute');
   battleSession=null;
@@ -10336,8 +10337,8 @@ function resolveAnhResponse(frame,parent){
  }
  if(mode==='cancelBattle'){
   const battleFrame=state.game.responses?.find(window=>window.kind==='battle');
-  if(parent?.kind==='battle')PremiereGame.cancelResponse(state.game,parent);
-  else if(battleFrame)PremiereGame.cancelResponse(state.game,battleFrame);
+  if(parent?.kind==='battle')PremiereGame.cancelResponse(state.game,parent,side);
+  else if(battleFrame)PremiereGame.cancelResponse(state.game,battleFrame,side);
   if(battleSession){loseHitsFromInterruptedBattle(battleSession);const site=battleSession.site;V3Battle.complete(battleSession,'Kampf vorzeitig beendet');battleSession=null;endBattleTiming(site);}
  }
  if(mode==='prohibitBattle')for(const card of frame.targets)card.noBattleTurn=state.game.timing.turn;
@@ -10667,7 +10668,7 @@ function progressSpiceMines(site,effect){
  const escort=PremiereLocations.findEntry(state,effect.escort),target=PremiereLocations.findEntry(state,effect.target);
  if(!escort||effect.escort.escortedCaptive!==effect.target){cancelLocationEffect(site,effect);return;}
  if(escort.slot!==site)return;
- const amount=effect.target.forfeit??0;
+ const amount=(effect.target.forfeit??0)+(typeof endorSpiceMinesBonus==='function'?endorSpiceMinesBonus(effect):0);
  delete effect.escort.escortedCaptive;clearCaptivity(effect.target);PremiereUnits.remove(effect.target,card=>loseOwnedCard(card,card.side??'Light'),card=>loseOwnedCard(card,card.side??'Light'));
  PremiereGame.retrieveForce(state,'Dark',amount);cancelLocationEffect(site,effect);
 }

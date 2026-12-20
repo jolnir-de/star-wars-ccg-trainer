@@ -6,7 +6,7 @@ ccResponseProviders.push((side,window)=>{
  const add=(card,mode,args,label,cost,resolve,scope='battle')=>{if(cost<=forceBudget(side)&&jpUnused(card,mode,scope))out.push(jpOnce(card,mode,args,label,cost,()=>{resolve();ccAnswer(side,window);return true;},scope));};
  if(window.kind==='battle'&&window.side===side&&jpAll(side).some(e=>e.slot===site&&characterTraits(e.card).includes('information broker')))for(const effect of ccEffects('Dark:1310',side))add(effect.card,'information',[],'Vier gegnerische Reserve-Karten ansehen',0,()=>{
   const shown=PremiereGame.reserveCards(jpOwn(enemy).deck).slice(-4).reverse(),choices=[{args:['done'],label:'Battle fortsetzen'}];if(lifeForceRemaining(side)+jpOwn(side).hand.length>0)choices.push({args:['cancel'],label:'1 Force verlieren und Battle aufheben'});
-  jpChoose(side,effect.card,'InformationExchange',choices,choice=>{if(choice.args[0]==='cancel')dagoLoss(side,1,effect.card.name,()=>PremiereGame.cancelResponse(state.game,window));},{shown,publicView:false});
+  jpChoose(side,effect.card,'InformationExchange',choices,choice=>{if(choice.args[0]==='cancel')dagoLoss(side,1,effect.card.name,()=>PremiereGame.cancelResponse(state.game,window,side));},{shown,publicView:false});
  });
  if(window.kind==='battle')for(const [i,e]of all.entries())if(e.side===side&&!e.unavailable&&e.slot===site&&jpLive(e.card)){
   const card=e.card;

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "sourceRevision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "referenceRevision": "fa00ed8fcb7a9d39d62b8962339770186730264b",
+  "independentImageReview": true,
+  "releaseApproval": false,
+  "corrections": [
+    {
+      "id": "Dark:473",
+      "sourceHash": "13272eafb661050751ca6a62377d66eb0503ebbd9b81741284b3b70b86f5a986",
+      "kind": "public-card-image-clarification",
+      "sourceUrl": "https://res.starwarsccg.org/cards/Endor-Dark/large/coloneldyer.gif",
+      "imageSha256": "71c2ebcdbd96ef6fb6d0d45bcbad7c308b70fee03f3f10f8ffee953911402dff",
+      "rawTextSha256": "0634b4827c87611d8437c9e42d00059235b7c4aab7e7dad208d0cecbaf5b9786",
+      "rawPhrase": "Bunker of an",
+      "confirmedPhrase": "Bunker or an",
+      "activeText": "While at Bunker or an Endor battleground site, prevents Ominous Rumors from being canceled. Your [Endor] troopers may move as a 'react' to same site.",
+      "note": "Das unabhängig angesehene Originalbild belegt die ODER-Bedingung; Rohquelle und Quellhash bleiben unverändert."
+    },
+    {
+      "id": "Dark:2224",
+      "sourceHash": "5395cd3efe34859f26c4d6f113ed11818714f2084eb171632b01eb5c017d1402",
+      "kind": "public-card-image-clarification",
+      "sourceUrl": "https://res.starwarsccg.org/cards/Endor-Dark/large/sergeantbarich.gif",
+      "imageSha256": "254bab1d17b94009d0330f9098d2d044c07ffaacce0de793789bf7ae13c496c8",
+      "rawTextSha256": "a75c5814fd400215665bcaf59df76ae823826d12bcd56d35a5b51cc5148e4d3b",
+      "rawPhrase": "may draw one battle destiny",
+      "confirmedPhrase": "may draw one destiny",
+      "activeText": "Adds 2 to power of anything he pilots (or 3 to any speeder bike). When in a battle with your other biker scout, may draw one destiny and subtract that amount from opponent's attrition and total power.",
+      "note": "Das unabhängig angesehene Originalbild belegt eine allgemeine Destiny-Ziehung; kein zusätzlicher Battle-Destiny-Draw. Rohquelle und Quellhash bleiben unverändert."
+    }
+  ],
+  "openCases": [
+    {
+      "id": "Dark:1043",
+      "sourceHash": "489ceb8f3148479b1c8029e359155a81316ccf6dd2d9cce17c00153d2aa5415f",
+      "status": "unresolved",
+      "question": "Does with double your total power mean exactly twice or at least twice?",
+      "operator": null,
+      "communitySource": "https://forum.starwarsccg.org/viewtopic.php?p=1355087#p1355087",
+      "finding": "Rules Advocate clarifies deployment order only; no power comparison operator evidenced."
+    }
+  ]
+}

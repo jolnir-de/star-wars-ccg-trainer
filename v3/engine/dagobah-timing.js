@@ -8,7 +8,7 @@ function dagoResolveTop(side,next){
  z.deck.pop();const owner=card.insertedIntoReserveBy;delete card.insertedIntoReserveBy;loseOwnedCard(card,owner);
  const resume=()=>dagoResolveTop(side,next);
  if(['Light:1768','Dark:4'].includes(card.id)){
-  const values=Object.fromEntries(PremiereGame.sides.map(actor=>[actor,dagoUnits().filter(entry=>entry.side===actor&&!entry.unavailable&&entry.card.type==='Character').map(entry=>printedBattleDestiny(entry.card)??0).sort((a,b)=>a-b).slice(0,3).reduce((a,b)=>a+b,0)]));
+  const values=Object.fromEntries(PremiereGame.sides.map(actor=>[actor,dagoUnits().filter(entry=>entry.side===actor&&!entry.unavailable&&entry.card.type==='Character').map(entry=>typeof endorDestinyNumber==='function'?endorDestinyNumber(entry.card,printedBattleDestiny(entry.card)??0):printedBattleDestiny(entry.card)??0).sort((a,b)=>a-b).slice(0,3).reduce((a,b)=>a+b,0)]));
   const loser=values.Light<values.Dark?'Light':values.Dark<values.Light?'Dark':null;
   if(loser)dagoLoss(loser,Math.abs(values.Light-values.Dark),card.name,resume);else resume();return;
  }
@@ -49,7 +49,7 @@ cardAbility=function(card){if(dagobahEnabled()&&dagoSuppressedDestiny?.has(card)
 battleDestinyDrawCount=function(side,site,ability,...rest){
  if(!dagobahEnabled())return dagoTimingBase.battleDraws(side,site,ability,...rest);
  const all=dagoUnits().filter(entry=>entry.side===side&&!entry.unavailable&&entry.slot===site),suppressed=new Set();
- for(const entry of all){if(dagoEffects('Light:2184',PremiereGame.otherSide(side)).length&&isSite(state.locations[site])&&entry.card.pilot&&!/darth vader/.test(dagoTitle(entry.card)))suppressed.add(entry.card);if(dagoEffects('Light:2800').some(effect=>effect.target===entry.card))suppressed.add(entry.card);if(entry.carriers.some(ship=>dagoEffects('Light:151').some(effect=>effect.target===ship)))suppressed.add(entry.card);}
+ for(const entry of all){if(dagoEffects('Light:2184',PremiereGame.otherSide(side)).length&&isSite(state.locations[site])&&entry.card.pilot&&!/darth vader/.test(dagoTitle(entry.card))&&!(typeof endorScrambleImmune==='function'&&endorScrambleImmune(entry.card)))suppressed.add(entry.card);if(dagoEffects('Light:2800').some(effect=>effect.target===entry.card))suppressed.add(entry.card);if(entry.carriers.some(ship=>dagoEffects('Light:151').some(effect=>effect.target===ship)))suppressed.add(entry.card);}
  const adjusted=Math.max(0,ability-[...suppressed].reduce((sum,card)=>sum+(dagoTimingBase.cardAbility(card)??0),0));
  const testTwo=dagoCompleted(PremiereGame.otherSide(side),2);
  if(testTwo&&adjusted<6&&!dagoTrainingRevision())return 0;

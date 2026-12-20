@@ -2,7 +2,7 @@
   const scene=document.querySelector('.home-flight-scene'), control=document.querySelector('.flight-control'), canvas=scene?.querySelector('canvas');
   if(!canvas||!control)return;
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'), preferenceKey='swccg.home.flightsPaused';
-  let paused=false,supported=true,renderer,frameId=0,lastFrame=0,flightTime=0;
+  let paused=false,supported=true,renderer,frameId=0,lastFrame=0,flightTime=7;
   try{paused=localStorage.getItem(preferenceKey)==='true';}catch{}
   // Local 3D meshes, perspective projection and directional lighting. No game dependencies.
   const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
@@ -104,7 +104,7 @@
       meshes.forEach((mesh,index)=>{
         const progress=((time+(index?4:9))%34)/28;if(progress>1)return;
         const depth=(index?32:29)-12*Math.sin(progress*Math.PI),margin=index?180:330;
-        const x=-margin+(innerWidth+2*margin)*progress,y=innerHeight*(.68-.51*progress+(index?.055:0)),pixelScale=innerHeight*1.3/depth;
+        const x=-margin+(innerWidth+2*margin)*progress,y=innerHeight*((innerWidth<760?.38:.68)-(innerWidth<760?.23:.51)*progress+(index?.055:0)),pixelScale=innerHeight*1.3/depth;
         gl.uniform3f(uniforms.translation,(x-innerWidth/2)/pixelScale,(innerHeight/2-y)/pixelScale,-depth);
         gl.uniform3f(uniforms.rotation,.13+Math.sin(progress*6)*.16,1.06+Math.sin(progress*7)*.30,-.18+Math.sin(progress*6.28)*.30);
         gl.uniform1f(uniforms.scale,(index?.76:.48)*Math.max(.60,Math.min(1,innerWidth/900)));

@@ -41,7 +41,14 @@ test('public release is self-contained, versioned, small and excludes private ma
     }
     const home = await readFile(join(output, 'index.html'), 'utf8');
     assert.match(home, /<script src="assets\/home-flights\.[a-f0-9]{12}\.js" defer><\/script>/);
-    assert.doesNotMatch(home.replace(/<script src="assets\/home-flights\.[a-f0-9]{12}\.js" defer><\/script>/g, ''), /<script|fetch\(/);
+    assert.match(home, /<script src="assets\/falcon-cockpit\.[a-f0-9]{12}\.js" defer><\/script>/);
+    assert.doesNotMatch(home.replace(/<script src="assets\/(?:home-flights|falcon-cockpit)\.[a-f0-9]{12}\.js" defer><\/script>/g, ''), /<script|fetch\(/);
+    const cockpitArt = release.files.filter(file => /^assets\/falcon-cockpit\.[a-f0-9]{12}\.webp$/.test(file.path));
+    assert.equal(cockpitArt.length, 1);
+    assert.ok(cockpitArt[0].bytes < 600 * 1024, 'Detailed cockpit artwork: 600 KiB');
+    assert.ok(release.files.filter(file => /^assets\/falcon-cockpit\.[a-f0-9]{12}\.(?:js|css)$/.test(file.path)).reduce((n,f)=>n+f.gzipBytes,0)<24*1024,'Cockpit UI code: 24 KiB gzip');
+    assert.doesNotMatch(game, /falcon-cockpit/, 'Cockpit remains outside the V2 game');
+    assert.doesNotMatch(await readFile(join(output, 'v3.html'), 'utf8'), /falcon-cockpit/, 'Cockpit remains outside the V3 game');
     const flightAssets = release.files.filter(file => /^assets\/home-flights\./.test(file.path));
     assert.ok(flightAssets.reduce((bytes, file) => bytes + file.gzipBytes, 0) < 8 * 1024, '3D flyby resources: 8 KiB gzip');
     assert.doesNotMatch(game, /home-flights/, 'V2 does not load the homepage animation');
@@ -64,7 +71,7 @@ test('public release is self-contained, versioned, small and excludes private ma
     assert.ok(initialFiles.reduce((n, f) => n + f.gzipBytes, 0) < 600 * 1024, 'Initial game code and data retain the 600 KiB gzip budget');
     const v2Files=release.files.filter(file=>!file.path.startsWith('v3/')&&file.path!=='v3.html');
     assert.ok(v2Files.filter(file => /(?:engine|data)\/dagobah[.-]/.test(file.path)).reduce((n, f) => n + f.gzipBytes, 0) < 180 * 1024, 'On-demand V2 Dagobah rules and decks: 180 KiB gzip');
-    assert.ok(v2Files.filter(file => !bannerArt.includes(file)&&!coverArt.includes(file)).reduce((n, f) => n + f.gzipBytes, 0) < 1000 * 1024, 'V2 keeps its original complete-package budget: 1000 KiB gzip');
+    assert.ok(v2Files.filter(file => !bannerArt.includes(file)&&!coverArt.includes(file)&&!cockpitArt.includes(file)).reduce((n, f) => n + f.gzipBytes, 0) < 1000 * 1024, 'V2 keeps its original complete-package budget: 1000 KiB gzip');
     assert.equal(release.files.filter(file=>/^engine\/cloud-city-all\./.test(file.path)).length,1,'Cloud City uses one optional script request');
     assert.ok(v2Files.filter(file=>/(?:engine|data)\/cloud-city[.-]/.test(file.path)).reduce((n,f)=>n+f.gzipBytes,0)<180*1024,'Optional V2 Cloud City rules and decks: 180 KiB gzip');
     assert.equal(release.files.filter(file=>/^engine\/jabbas-palace-all\./.test(file.path)).length,1,'Jabba’s Palace uses one optional script request');

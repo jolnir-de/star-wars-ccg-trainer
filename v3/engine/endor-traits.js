@@ -1,0 +1,12 @@
+'use strict';
+const endorPrintedTraits=card=>(card?.characteristics??[]).map(t=>t.toLowerCase());
+const endorBikerScout=card=>card?.type==='Character'&&endorPrintedTraits(card).some(t=>t==='biker scout'||t==='biker scout trooper');
+const endorTraitBase=characterTraits;
+characterTraits=function(card){const traits=endorTraitBase(card);return endorEnabled()&&endorBikerScout(card)?[...new Set([...traits,'biker scout','scout','trooper','stormtrooper'])]:traits;};
+const endorScout=card=>card?.type==='Character'&&characterTraits(card).includes('scout');
+const endorEwok=card=>card?.type==='Character'&&(endorPrintedTraits(card).includes('ewok')||jpSpecies(card,'ewok'));
+const endorYuzzum=card=>card?.type==='Character'&&(endorPrintedTraits(card).includes('yuzzum')||jpSpecies(card,'yuzzum'));
+const endorOnPlanet=(slot,planet='endor')=>sePlanet(state.locations[slot],planet);
+const endorAtst=card=>card?.type==='Vehicle'&&/\bAT-ST\b/i.test(card.subType??'');
+const endorBike=card=>card?.type==='Vehicle'&&/speeder bike/i.test((card.subType??'')+' '+card.name);
+const endorGlider=card=>card?.type==='Vehicle'&&/ewok glider/i.test((card.subType??'')+' '+card.name);

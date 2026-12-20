@@ -353,7 +353,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 
 .ongoing-effect{border-top:1px solid #46566b;padding:8px 0}.ongoing-effect:first-child{border-top:0}.ongoing-effect button{display:flex;align-items:center;gap:8px;text-align:left;width:100%;padding:5px;font-size:12px}.ongoing-effect img{width:42px;aspect-ratio:5/7;object-fit:contain}.ongoing-effect p{font-size:11px;line-height:1.45;margin:6px 0;color:#c0cddd}.ongoing-effects>div{max-height:320px;overflow:auto}
 </style>
-<link rel="stylesheet" href="v3/assets/battle-experience.css">
+<link rel="stylesheet" href="v3/assets/battle-experience.css"><link rel="stylesheet" href="v3/assets/phase-advisor.css">
 <link rel="stylesheet" href="assets/starter-covers.css">
 <main>
 <section class="variant-notice" aria-label="V3 Entwicklungsversion"><div><strong>V3 · Entwicklungsversion</strong><p>Force Drain, Power und Ability mit nachvollziehbaren Quellen. V2 behält ihren eigenen Spielstand.</p></div><nav class="version-shortcuts" aria-label="Spielversion"><a href="v2.html">V2 weiterspielen →</a><a href="v3.html" aria-current="page">V3 · hier spielen</a></nav></section>
@@ -418,7 +418,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
     <div id="launchActions" class="launch-actions" hidden>
       <p id="launchSummary" class="launch-summary" aria-live="polite"></p>
       <div id="launchBotStyle" class="launch-bot-style" hidden>
-        <label for="botStrength">Gegner</label><select id="botStrength"><option value="4" selected>Strategischer Gegner · Deckplan</option><option value="3">Lerngegner · bisherige Strategie</option></select><small class="hint">Der strategische Gegner plant Besatzung und Aufbau. Beide sehen keine verdeckten gegnerischen Karten.</small>
+        <label for="botStrength">Gegner</label><select id="botStrength"><option value="5" selected>Strategischer Gegner · Beraterbewertung</option><option value="4" hidden>Strategischer Gegner · bisheriger Deckplan</option><option value="3">Lerngegner · bisherige Strategie</option></select><small class="hint">Der strategische Gegner plant Besatzung und Aufbau. Beide sehen keine verdeckten gegnerischen Karten.</small>
         <label for="botPlayStyle">Bot-Spielstil</label>
         <select id="botPlayStyle" aria-describedby="botStyleHint"></select>
         <small id="botStyleHint" class="hint" aria-live="polite"></small>
@@ -452,7 +452,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
       <form method="dialog"><button type="submit">Abbrechen</button></form>
     </header>
     <p id="battlePreviewHint" class="hint"></p>
-    <div id="battlePreviewSides" class="battle-arena battle-preview-arena"></div>
+    <section id="battlePreviewAdvice" class="phase-advisor" aria-label="Kampfempfehlung"></section><div id="battlePreviewSides" class="battle-arena battle-preview-arena"></div>
     <p id="battlePreviewStatus" class="hint" role="status" hidden></p>
     <button id="battlePreviewConfirm" type="button">Kampf beginnen</button>
   </dialog>
@@ -470,7 +470,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
     <div id="battleVfx" aria-hidden="true"><div id="battleLaser"></div></div>
     <div id="battleContent">
       <p id="battleLessonHint" class="hint" role="status" hidden></p>
-      <div id="battleDetails"></div>
+      <section id="battleAdvisor" class="phase-advisor" aria-label="Dein Kampfberater" hidden></section><div id="battleDetails"></div>
       <div id="battleResponses" class="panel game-control" style="display:none"></div>
       <div id="battleControls"></div>
     </div>
@@ -516,6 +516,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
         <section id="playerReactControls" class="react-controls" aria-label="Deine React-Aktionen" tabindex="-1" hidden></section>
         <section id="playerCustodyControls" class="react-controls" aria-label="Gefangenenentscheidung" tabindex="-1" hidden></section>
         <section id="jediTrainingControls" class="react-controls" aria-label="Jedi-Ausbildung" hidden></section>
+        <section id="phaseAdvisor" class="phase-advisor" aria-label="Dein Phasenberater"></section>
         <div id="handAdvice" class="hand-advice" aria-label="Spielbarkeit und Hand-Tipp"></div>
         <div id="hand" class="cards"></div>
       </div>
@@ -606,7 +607,7 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
 <dialog id="extraActionDialog" class="game-dialog" aria-labelledby="extraActionTitle">
   <header class="dialog-header"><h2 id="extraActionTitle">Regelentscheidung</h2><button type="button" onclick="closeExtraAction()">Playmat ansehen</button></header>
   <p id="extraActionHint" class="hint"></p>
-  <div id="extraActionBody"></div>
+  <section id="extraActionAdvisor" class="phase-advisor" aria-label="Berater zur Regelentscheidung" hidden></section><div id="extraActionBody"></div>
 </dialog>
 <dialog id="movementDialog" class="game-dialog" aria-labelledby="movementTitle">
   <header class="dialog-header">
@@ -616,9 +617,9 @@ html:has(#cardInspector[open],#battlePreview[open],#battleAnalysis[open],#moveme
   <div id="movementOptions"></div>
   <p id="movementStatus" class="hint movement-status" role="status" hidden></p>
 </dialog>
-<script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script>
+<script src="v3/assets/playfield-views.js"></script><script src="assets/edition-banners.js"></script><script src="v3/engine/premiere-data.js?v=2.15.41"></script><script src="v3/engine/premiere-game.js?v=2.15.41"></script><script src="v3/engine/premiere-battle.js?v=2.15.41"></script><script src="v3/engine/drain-explanation.js"></script><script src="v3/engine/combat-explanation.js"></script><script src="v3/engine/cost-explanation.js"></script><script src="v3/engine/battle-experience.js"></script><script src="v3/engine/premiere-units.js?v=2.15.41"></script><script src="v3/engine/premiere-locations.js?v=2.15.41"></script><script src="v3/engine/premiere-weapons.js?v=2.15.41"></script><script src="v3/engine/premiere-card-rules.js?v=2.15.41"></script><script src="v3/engine/premiere-bot.js?v=2.15.41"></script><script src="v3/engine/premiere-learning.js?v=2.15.29"></script><script src="v3/engine/premiere-session.js?v=2.15.41"></script><script src="v3/engine/phase-advisor.js"></script><script src="v3/assets/drain-explanation.js"></script><script src="v3/assets/combat-explanation.js"></script><script src="v3/assets/cost-explanation.js"></script><script src="v3/assets/battle-experience.js"></script><script src="v3/assets/phase-advisor.js"></script><script>
 const german=['Aktivieren','Kontrolle','Ausspielen','Kampf','Bewegung','Nachziehen'];
-const trainerVersion='3.0.0-preview.8';
+const trainerVersion='3.0.0-preview.9';
 const lessonCompleteMessage='Übung abgeschlossen. Du kannst die Partie weiterspielen oder die Übung neu starten.';
 let supplementalCatalog=[];
 const cardBackUrls={
@@ -1520,6 +1521,8 @@ function openBattlePreview(request){
  const dialog=el('battlePreview'),confirmButton=el('battlePreviewConfirm'),status=el('battlePreviewStatus');
  el('battlePreviewTitle').textContent='Kampfvorschau · '+state.locations[preview.site].name;
  el('battlePreviewHint').textContent='Sichtbarer Stand vor Kampfbeginn. Die Waffenliste berücksichtigt die Startkosten. Reacts und Interrupts können die Werte ändern.';
+ const advice=v3AdviceModel(legalActions(state,playerSide())),judgement=advice.battles.find(b=>b.site===preview.site);
+ el('battlePreviewAdvice').innerHTML=judgement?v3AdviceBattleMarkup(judgement,advice.sites):'';
  el('battlePreviewSides').innerHTML='<button type="button" onclick="openCombatCalculation('+preview.site+',\'both\',\''+offer.side+'\')">Power / Ability erklären</button>'+PremiereGame.sides.map(side=>battlePreviewSide(side,preview)).join('');
  confirmButton.textContent='Kampf beginnen · '+preview.cost+' Force';
  confirmButton.disabled=false;
@@ -2110,7 +2113,7 @@ function handAdviceModel(available,side=playerSide()){
    entry.reason=entry.playable?'Jetzt spielbar. '+entry.offers.length+' legale Aktion'+(entry.offers.length===1?'':'en')+'.':entry.blocked.length?entry.blocked.reduce((best,item)=>(cardActionForceCost(item.option)??Infinity)<(cardActionForceCost(best.option)??Infinity)?item:best).reason:unavailableCardAction(entry.card,true);
   }
   if(plays.length){
-   const position=plannedBotPosition(plays,side,'balanced'),index=PremiereBot.choose(position.view,position.actions);
+   const position=plannedBotPosition(plays,side,'balanced',{advisor:true}),index=PremiereBot.choose(position.view,position.actions);
    if(index!==null&&index!==undefined){const option=plays[index],card=handPlayCards(option,hand)[0];recommendation={card,index:hand.indexOf(card),option,reason:PremiereBot.explain(position.view,position.actions[index])||'Diese legale Aktion unterstützt deinen Aufbau oder beantwortet die aktuelle Spielsituation.'};}
   }
  }
@@ -2632,7 +2635,7 @@ function render(){
   +' · Nächster Abschnitt: '+(state.botTurn.steps[state.botTurn.index]?.kind||'Abschluss');
  const selection=selectedPlaymatCard(side),targets=renderPlaymatSelection(selection,available,side);
  el('board').innerHTML=renderPlaymat(available,view,targets);
- const handAdvice=handAdviceModel(available,side);renderHandAdvice(handAdvice);
+ const handAdvice=handAdviceModel(available,side);renderHandAdvice(handAdvice);renderV3Advisor(available);
  renderJediTraining(available,side);
  el('hand').innerHTML=own.hand.map((card,index)=>handCardMarkup(card,index,handAdvice)).join('');
  el('showBotHand').disabled=!learningMode();
@@ -2830,7 +2833,7 @@ function parseSavedGame(value){
      saved.commands.length>30000||
      !Number.isInteger(saved.seed)||saved.seed<0||saved.seed>4294967295||typeof saved.trainingBattle!=='boolean'||
      (saved.cardRulesVersion!==undefined&&(!Number.isInteger(saved.cardRulesVersion)||saved.cardRulesVersion<0||saved.cardRulesVersion>latestCardRulesVersion))||
-     (saved.botStrategyVersion!==undefined&&![0,1,2,3,latestBotStrategyVersion].includes(saved.botStrategyVersion))||
+     (saved.botStrategyVersion!==undefined&&![0,1,2,3,4,latestBotStrategyVersion].includes(saved.botStrategyVersion))||
      (saved.botStrategyVersion>=3?!PremiereBot.isStyle(saved.botPlayStyle):saved.botPlayStyle!==undefined)||
      (saved.lesson!==undefined&&(!lesson||(saved.playerSide??'Light')!==(lesson.side??'Light')||
       lesson.fixedSeed&&saved.seed!==lesson.seed))||
@@ -2982,7 +2985,7 @@ function syncScenarioControls(saved){
  selectPlayFormat(saved.playFormat??premiereFormat);
  el('gameSeed').value=String(saved.seed);
  el('trainingBattle').checked=saved.trainingBattle;
- el('botPlayStyle').value=saved.botPlayStyle??'balanced';el('botStrength').value=String(saved.botStrategyVersion===3?3:4);
+ el('botPlayStyle').value=saved.botPlayStyle??'balanced';el('botStrength').value=String(saved.botStrategyVersion===3?3:saved.botStrategyVersion===4?4:5);
  for(const side of Object.keys(sideName)){
   const id=deckId(currentGame().starterDecks[side]);
   deckSelector(side).value=deckChoices[side].some(({deck})=>deckId(deck)===id)?id:'starter';

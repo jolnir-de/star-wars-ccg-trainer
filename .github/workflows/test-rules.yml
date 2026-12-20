@@ -15,26 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Refresh source-bound match evidence for this expansion
-        if: github.event_name == 'push' && github.ref == 'refs/heads/codex/v3-death-star-ii-expansion'
-        run: |
-          node scripts/v3-deck-audit.mjs
-          node scripts/v3-deck-matches.mjs --check || node scripts/v3-deck-matches.mjs
-          node scripts/special-edition-matches.mjs --check || node scripts/special-edition-matches.mjs
-          node scripts/endor-matches.mjs --check || node scripts/endor-matches.mjs
-          node scripts/death-star-ii-matches.mjs --check || node scripts/death-star-ii-matches.mjs
-      - name: Retain actual match evidence
-        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/codex/v3-death-star-ii-expansion'
-        uses: actions/upload-artifact@v4
-        with:
-          name: death-star-ii-match-evidence
-          path: |
-            docs/v3-deck-audit.json
-            docs/v3-deck-matches.json
-            docs/special-edition-matches.json
-            docs/endor-matches.json
-            docs/death-star-ii-matches.json
-          retention-days: 7
       - name: Validate cards and starter decks
         run: |
           node scripts/import_premiere.mjs --check

@@ -876,7 +876,7 @@ function baseTravelOptions(card,side,from,to,react=false){
   }
   return options;
  }
- const vehicle=card.type==='Vehicle',character=card.type==='Character'||isDeployableCharacter(card)||!!card.migTarget||activeCardRules(card,'remote').length;
+ const vehicle=card.type==='Vehicle',character=card.type==='Character'||isDeployableCharacter(card)||!!card.migTarget||activeCardRules(card,'remote').length||typeof endorMovesLikeCharacter==='function'&&endorMovesLikeCharacter(card);
  if(card.type==='Creature')return creatureHabitat(card,from)&&creatureHabitat(card,to)&&adjacentSites(from,to)?[{kind:'Landspeed',cost:1}]:[];
  if(!vehicle&&!character)return [];
  const kalSpeed=card.id==='Light:1407'&&((currentGame()?.cardRulesVersion??latestCardRulesVersion)<7||!PremiereUnits.textSuppressed(card));
@@ -1002,7 +1002,7 @@ function transportOptions(side){
    });
    if(!move||PremiereUnits.restrainingBolt(card))continue;
    if(landed||(entry.role==='hangar'&&craftStats(card,slot,true).powered))offer('exit',slot,slot,j,i,'',0,card,host,'Aussteigen');
-   if(!landed&&host.type==='Starship'&&['pilot','passenger','cargo','hangar'].includes(entry.role)){
+   if(!landed&&host.type==='Starship'&&(['pilot','passenger','cargo','hangar'].includes(entry.role)||typeof endorMovesLikeCharacter==='function'&&endorMovesLikeCharacter(card))){
     row.forEach((target,k)=>{
      if(!canDock(host,target,slot))return;
      for(const role of PremiereUnits.roles(target,card).filter(role=>role!=='astromech')){
@@ -1010,7 +1010,7 @@ function transportOptions(side){
      }
     });
    }
-   if(!landed&&PremiereUnits.capital(host)&&ready(card)&&['Character','Vehicle'].includes(card.type)&&!PremiereUnits.bantha(card)){
+   if(!landed&&PremiereUnits.capital(host)&&ready(card)&&(['Character','Vehicle'].includes(card.type)||typeof endorMovesLikeCharacter==='function'&&endorMovesLikeCharacter(card))&&!PremiereUnits.bantha(card)){
     state.locations.forEach((loc,to)=>{
      if(isExteriorPlanetSite(loc)&&sitePlanet(loc)===locationGroup(here))offer('shuttleDown',slot,to,j,i,'',1,card,host,'Shuttle zum Site');
     });
@@ -6876,7 +6876,8 @@ function drawDestinySeries(side,kind,count,modifier,complete,modifierRows=[]){
   const automatic=()=>{if(typeof cloudCityEnabled==='function'&&cloudCityEnabled())ccAutomaticDestiny(side,draw,startDraw);else startDraw();};
   if(typeof dagobahEnabled==='function'&&dagobahEnabled())dagoResolveTop(side,automatic);else automatic();
   };
-  if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&kind==='battle')ccBeforeBattleCard(side,performDraw,substitute=>{draws.push(substitute);next();});else if(typeof seBeforeDestinyCard==='function')seBeforeDestinyCard(side,kind,performDraw);else performDraw();
+  const normal=()=>{if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&kind==='battle')ccBeforeBattleCard(side,performDraw,substitute=>{draws.push(substitute);next();});else if(typeof seBeforeDestinyCard==='function')seBeforeDestinyCard(side,kind,performDraw);else performDraw();};
+  if(typeof endorBeforeDestinyCard==='function')endorBeforeDestinyCard(side,kind,normal,substitute=>{draws.push(substitute);next();});else normal();
  }
  next();
 }
@@ -8661,7 +8662,7 @@ function bastEvacuationOptions(side,window){
 function finishGarbageChute(frame,parent){
  if(parent?.kind==='battle'){
   for(const unit of frame.units)relocateCharacter(frame.side,unit,frame.destination);
-  PremiereGame.cancelResponse(state.game,parent);
+  PremiereGame.cancelResponse(state.game,parent,frame.side);
   loseHitsFromInterruptedBattle(battleSession);
   V3Battle.complete(battleSession,'Kampf aufgehoben: Rückzug durch Garbage Chute');
   battleSession=null;
@@ -10336,8 +10337,8 @@ function resolveAnhResponse(frame,parent){
  }
  if(mode==='cancelBattle'){
   const battleFrame=state.game.responses?.find(window=>window.kind==='battle');
-  if(parent?.kind==='battle')PremiereGame.cancelResponse(state.game,parent);
-  else if(battleFrame)PremiereGame.cancelResponse(state.game,battleFrame);
+  if(parent?.kind==='battle')PremiereGame.cancelResponse(state.game,parent,side);
+  else if(battleFrame)PremiereGame.cancelResponse(state.game,battleFrame,side);
   if(battleSession){loseHitsFromInterruptedBattle(battleSession);const site=battleSession.site;V3Battle.complete(battleSession,'Kampf vorzeitig beendet');battleSession=null;endBattleTiming(site);}
  }
  if(mode==='prohibitBattle')for(const card of frame.targets)card.noBattleTurn=state.game.timing.turn;

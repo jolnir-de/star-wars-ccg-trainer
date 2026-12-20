@@ -96,7 +96,7 @@ function dagoSettleInterrupt(frame,parent){
   const filters={any:()=>true,droidDevice:card=>card.subType==='Droid'||card.type==='Device'||card.id==='Light:2352',effect:card=>card.type==='Effect',imperialVisage:card=>card.subType==='Imperial'||card.id==='Dark:2721',interrupt:card=>card.type==='Interrupt',pilotError:card=>['collision!','egregious pilot error'].includes(dagoTitle(card)),darkForces:card=>dagoTitle(card)==='dark forces',yoda:card=>card.id==='Light:2865'};
   dagoSearch(side,frame.card,frame.pileName,filters[frame.filter],()=>{if(frame.retrieval)queueRuleResponse({kind:'dagobahRetrieved',side,amount:1});done();});return;
  }
- if(kind==='cancel'){if(parent)PremiereGame.cancelResponse(state.game,parent);done();return;}
+ if(kind==='cancel'){if(parent)PremiereGame.cancelResponse(state.game,parent,side);done();return;}
  if(kind==='forceLoss'){dagoLoss(enemy,frame.amount,frame.card.name,done);return;}
  if(kind==='redraw'){if(parent){parent.draw.cancelled=true;parent.redraw=true;}done();return;}
  if(kind==='extraDestiny'){scheduleBattleDestiny(frame.targetSide??side,'battle',frame.amount);done();return;}

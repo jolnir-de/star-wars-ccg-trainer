@@ -14,7 +14,7 @@ function sePermanentPilotAdjust(card,value){
 function seStartTimedEffect(side,source,kind){state.seTimedEffects=(state.seTimedEffects??[]).filter(e=>e.side!==side||e.kind!==kind);state.seTimedEffects.push({side,kind,until:state.game.timing.turn+2,source:V3Battle.ref(source)});}
 const seEffectModifierBase={stats:craftStats,cost:crewDeployCost,craftCost:craftDeployCost,weaponCost:weaponDeployCost,weapon:hothWeaponDestiny,forfeit:cardForfeitValueAt,immunity:battleImmunity,alter:alterTarget,draw:drawDestinySeries,drain:forceDrainEffects,power:cardPowerModifier};
 craftStats=function(card,slot,...args){
- const stats=seEffectModifierBase.stats(card,slot,...args);if(!seEnabled()||!stats.powered)return stats;const side=seOwner(card),sfoils=seTimed(side,'sfoils'),flaps=seTimed(side,'flaps');
+ const stats=seEffectModifierBase.stats(card,slot,...args);if(!seEnabled()||!stats.powered)return stats;const side=seOwner(card),suspended=typeof endorCrossfireSuspends==='function'&&endorCrossfireSuspends(side,slot),sfoils=suspended?null:seTimed(side,'sfoils'),flaps=suspended?null:seTimed(side,'flaps');
  const incom=seActiveEffects('Light:1296',side)[0];if(incom&&seIncomCraft(card)&&!/^Squadron/.test(card.subType??'')&&/Permanent pilot(?: aboard)? provides ability of 1/i.test(card.gametext??'')){stats.power+=combatTerm(1,incom.card,'Incom Corporation: Ersatzpilot mit Power +1','craftPower');V3CombatTrace.term('craftAbility',0,incom.card,'Incom Corporation: permanenter Ability-2-Pilot');}
  if(sfoils&&card.type==='Starship'&&/\b[XB]-wing/i.test(card.subType??'')){stats.power+=combatTerm(2,sfoils.source,'S-foils aktiviert','craftPower');stats.hyperspeed=0;}
  if(flaps&&card.type==='Vehicle'&&/^(Combat|Shuttle)/i.test(card.subType??'')){stats.power+=combatTerm(2,flaps.source,'Maneuvering Flaps aktiviert','craftPower');if(Number.isFinite(stats.maneuver))stats.maneuver+=V3CombatTrace.term('maneuver',1,flaps.source,'Maneuvering Flaps: Maneuver +1');stats.landspeed=0;}
@@ -25,7 +25,7 @@ craftStats=function(card,slot,...args){
 };
 cardForfeitValueAt=function(card,side,slot,...args){
  let value=seEffectModifierBase.forfeit(card,side,slot,...args);if(!seEnabled()||value===null)return value;
- const flaps=seTimed(side,'flaps');if(flaps&&card.type==='Vehicle'&&/^(Combat|Shuttle)/i.test(card.subType??''))value+=V3Forfeit.add(2,flaps.source,'Maneuvering Flaps: Forfeit +2');
+ const flaps=typeof endorCrossfireSuspends==='function'&&endorCrossfireSuspends(side,slot)?null:seTimed(side,'flaps');if(flaps&&card.type==='Vehicle'&&/^(Combat|Shuttle)/i.test(card.subType??''))value+=V3Forfeit.add(2,flaps.source,'Maneuvering Flaps: Forfeit +2');
  const failure=seActiveEffects('Light:1661').find(e=>e.target===card);if(failure)return V3Forfeit.set(0,failure.card,'Mechanical Failure: Forfeit 0',card);
  const uh=seActiveEffects(side==='Light'?'Light:2663':'Dark:1783',side)[0],blocked=uh&&seAll().some(e=>sePalace(e.slot)&&e.card.subType===(side==='Light'?'Rebel':'Imperial'));
  if(uh&&!blocked&&card.subType==='Alien'&&card.uniquenessLimit!==1&&(side==='Dark'||sePalace(slot)))value+=V3Forfeit.add(1,uh.card,'Palast ohne eigene Militärfraktion: nicht einzigartiger Alien Forfeit +1');
@@ -54,7 +54,7 @@ weaponDeployCost=function(weapon,host,...args){
 };
 hothWeaponDestiny=function(side,shot,...args){
  let value=seEffectModifierBase.weapon(side,shot,...args);if(!seEnabled())return value;
- const sfoils=seTimed(side,'sfoils');if(sfoils&&shot.host.type==='Starship'&&/\b[XB]-wing/i.test(shot.host.subType??''))value+=v3WeaponTerm(1,sfoils.source,'S-foils: jeder Waffen-Destiny-Draw +1');
+ const sfoils=typeof endorCrossfireSuspends==='function'&&endorCrossfireSuspends(side,seEntry(shot.host)?.slot??shot.from)?null:seTimed(side,'sfoils');if(sfoils&&shot.host.type==='Starship'&&/\b[XB]-wing/i.test(shot.host.subType??''))value+=v3WeaponTerm(1,sfoils.source,'S-foils: jeder Waffen-Destiny-Draw +1');
  const cec=seActiveEffects('Light:531',side)[0];if(cec&&seName(shot.weapon,'Quad Laser Cannon'))value+=v3WeaponTerm(2,cec.card,'Corellian Engineering Corporation: jeder Quad-Laser-Draw +2');
  const rendili=seActiveEffects('Dark:2086',side)[0];if(rendili&&seName(shot.weapon,'Turbolaser Battery'))value+=v3WeaponTerm(1,rendili.card,'Rendili StarDrive: jeder Turbolaser-Draw +1');
  const subjugation=seActiveEffects('Dark:1912',side)[0];if(subjugation&&seName(shot.weapon,'Proton Bombs'))value+=v3WeaponTerm(1,subjugation.card,'Planetary Subjugation: Proton-Bomb-Draw +1');

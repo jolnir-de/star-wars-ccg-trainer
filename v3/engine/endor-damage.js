@@ -2,6 +2,7 @@
 const endorDamageBase={preview:battleDamagePreview,draw:drawDestinySeries,loss:loseOwnedCard};
 function endorDamageDifference(result){
  for(const side of PremiereGame.sides){const enemy=PremiereGame.otherSide(side),field=side.toLowerCase()+'Damage';let value=Math.max(0,result[enemy.toLowerCase()+'Total']-result[side.toLowerCase()+'Total']);for(const m of battleSession.damageMultipliers??[])if(!m.loser||m.loser===side)value*=m.multiplier;const before=result[field];result[field]=value;if(value!==before)v3ResultChange(result,side,'damage',before,value,'Aktualisierte Power-Differenz mit Battle-Damage-Multiplikatoren',[]);}
+ if(typeof endorApplyDamagePolicies==='function')endorApplyDamagePolicies(result);
 }
 function endorApplyBarich(result,side,row){
  if(!result)return;const enemy=PremiereGame.otherSide(side),power=enemy.toLowerCase()+'Total',attrition=side.toLowerCase()+'Attrition',terms=[V3Battle.row(-row.amount,row.source,'Barich')];

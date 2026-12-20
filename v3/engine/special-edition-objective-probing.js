@@ -18,7 +18,7 @@ seProviders.push(side=>{
     if(locationTitle(system)!==o.secretPlanet)return;
     seObjectiveOut(owner,'geheime Basis bei '+system.name+' sondiert');
     let retrieval=0;for(const probe of o.probes){seOwn(probe.card.owner??probe.side).used.push(probe.card);if(/probe droid/i.test(probe.card.name))retrieval++;}
-    o.probes=[];if(retrieval)seChoose(side,o.card,'ProbeDroidRetrieval',Array.from({length:retrieval+1},(_,n)=>({args:[n],label:n?n+' Force durch Probe Droids bergen':'Keine Force bergen'})),choice=>{if(choice.args[0])PremiereGame.retrieveForce(state,side,choice.args[0]);});
+    o.probes=[];if(typeof endorHiddenBaseProbed==='function')endorHiddenBaseProbed(side,owner,slot);if(retrieval)seChoose(side,o.card,'ProbeDroidRetrieval',Array.from({length:retrieval+1},(_,n)=>({args:[n],label:n?n+' Force durch Probe Droids bergen':'Keine Force bergen'})),choice=>{if(choice.args[0])PremiereGame.retrieveForce(state,side,choice.args[0]);});
     seRecord(o.card,'Geheime Basis aufgedeckt. Alle Probe-Karten gehen in die Used Pile; '+retrieval+' optionale Force-Retrievals durch Probe Droids verfügbar.');
    },{publicView:false});return true;
   },{site:slot,seValue:1.5}));

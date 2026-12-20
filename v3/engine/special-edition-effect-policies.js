@@ -10,13 +10,14 @@ drainSuppressionSources=function(side){
  for(const effect of state.tableEffects??[])if(effect.seCompletedTest&&seOwner(effect.card)===side&&effect.card.dagobahJediTest===1&&seAll(side).some(e=>ccPersona(e.card,typeof endorEnabled==='function'&&endorEnabled()?effect.apprenticePersona??'Luke':'Luke'))&&seLive(effect.card))out.push(effect.card);
  return [...new Set(out)];
 };
-forceDrainEffects=function(side,slot,...args){
- let plan=seEffectPolicyBase.drain(side,slot,...args);if(!plan||!seEnabled())return plan;
+function seApplyDrainPolicies(side,slot,plan){
+ if(!plan||!seEnabled())return plan;
  const enemy=PremiereGame.otherSide(side),sources=drainSuppressionSources(enemy);
  if(sources.length)plan=seSuppressDrain(plan,row=>row.amount>0&&seOwnModifier(row,side),sources);
  for(const effect of seActiveEffects(null,enemy).filter(e=>['Light:2536','Dark:14'].includes(e.card.id)&&e.targetSystem!==slot&&Number.isInteger(e.targetSystem)&&sePlanet(state.locations[slot],locationTitle(state.locations[e.targetSystem]))))plan=seSuppressDrain(plan,row=>seOwnModifier(row,side),[effect.card]);
  return plan;
-};
+}
+forceDrainEffects=function(side,slot,...args){return seApplyDrainPolicies(side,slot,seEffectPolicyBase.drain(side,slot,...args));};
 resolveForceDrain=function(side,site,...args){
  const coward=seEnabled()&&!(typeof endorProtectedDrain==='function'&&endorProtectedDrain(side,site))&&!seBattleground(site)&&seRetrievalBlocked(side)&&seActiveEffects('Dark:6178',PremiereGame.otherSide(side))[0];
  if(coward){const item=currentDrainExplanation(side,site);if(item){item.status='canceled';item.canceledBy=V3DrainTrace.ref(coward.card);}seRecord(coward.card,'Come Here You Big Coward hebt den Drain am Nicht-Battleground auf.');return true;}

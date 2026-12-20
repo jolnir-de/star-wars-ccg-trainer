@@ -1,6 +1,6 @@
 'use strict';
 const endorUnitInterruptBase={live:PremiereUnits.textSuppressed,responses:interruptResponses};
-PremiereUnits.textSuppressed=function(card){return endorEnabled()&&card.endorTextOffUntil>=state.game.timing.turn||endorUnitInterruptBase.live(card);};
+PremiereUnits.textSuppressed=function(card){return endorEnabled()&&card?.endorTextOffUntil>=state.game.timing.turn||endorUnitInterruptBase.live(card);};
 interruptResponses=function(side,window){const out=endorUnitInterruptBase.responses(side,window);return endorEnabled()&&(window?.immuneSense||window?.seSenseImmune)?out.filter(o=>o.kind!=='sense'&&o.interrupt!=='sense'):out;};
 function endorIrolDestiny(side,vehicle){return seCrew(vehicle).some(o=>['pilot','driver'].includes(o.role)&&o.card.id==='Dark:2231'&&seOwner(o.card)===side&&seLive(o.card))?2:0;}
 function endorVehicleDuel(side,source,ours,theirs,done){

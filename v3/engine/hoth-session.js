@@ -619,7 +619,7 @@ function hothRespond(side,option,window) {
   window.passes=0;window.priority=PremiereGame.otherSide(side);return true;
  }
  if(option.ability==='tauntaunSacrifice') {option.rider.exposureProtectionTurn=state.game.timing.turn;loseTableCard(side,option.entry.slot,option.card);window.passes=0;window.priority=PremiereGame.otherSide(side);return true;}
- if(option.ability==='cancelWindow') {spendForce(side,1);PremiereGame.cancelResponse(state.game,window);settleCancelledResponse(state.game);log(option.label+'.');return true;}
+ if(option.ability==='cancelWindow') {spendForce(side,1);PremiereGame.cancelResponse(state.game,window,side);settleCancelledResponse(state.game);log(option.label+'.');return true;}
  const own=PremiereGame.zones(state,side),target=option.target,at=own.lost.indexOf(target);
  if(at<0)return false;
  window.passes=0;window.priority=PremiereGame.otherSide(side);
@@ -639,10 +639,10 @@ function hothRespond(side,option,window) {
  if(option.lossCost)hothForceLoss(side,option.lossCost,'hothRescueCost',attempt);else attempt();
  return true;
 }
-function hothMoved(side,card,from,to) {
+function hothMoved(side,card,from,to,movement) {
  const moved=[card];
  for(const unit of moved)delete unit.hothDoublePower;
- for(const unit of moved)if(['Character','Vehicle','Starship'].includes(unit.type))queueRuleResponse({kind:'hothMoved',side,card:unit,from,site:to});
+ for(const unit of moved)if(['Character','Vehicle','Starship'].includes(unit.type))queueRuleResponse({kind:'hothMoved',side,card:unit,from,site:to,...(typeof endorEnabled==='function'&&endorEnabled()&&movement?{movement}:{})});
 }
 function hothWeaponInRange(weapon,from,to,place=from) {
  if(place!==from||sitePlanet(state.locations[from])!==sitePlanet(state.locations[to]))return false;

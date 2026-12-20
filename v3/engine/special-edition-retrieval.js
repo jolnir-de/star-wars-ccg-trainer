@@ -6,8 +6,9 @@ function seRetrievalBlocked(side){return seActiveEffects('Dark:6178',PremiereGam
 function seRetrieve(side,amount,perform,complete,empty){
  if(seRetrievalRestrictions.includes(side)){seRecord(seObjective(side).card,'Mind What You Have Learned: Karte bei Dagobah trägt nicht zum Retrieval bei.');complete?.(empty);return empty;}
  if(!amount||!seOwn(side).lost.length){complete?.(empty);return empty;}
+ if(typeof endorEnabled==='function'&&endorEnabled())amount=Math.min(amount,seOwn(side).lost.length);
  if(seRetrievalBlocked(side)){seRecord(seActiveEffects('Dark:6178',PremiereGame.otherSide(side))[0].card,'Come Here You Big Coward: Force-Retrieval aufgehoben; '+side+' besetzt weniger als zwei Battlegrounds.');complete?.(empty);return empty;}
- const plans=seActiveEffects('Dark:2196',PremiereGame.otherSide(side))[0];
+ const plans=seActiveEffects('Dark:2196',PremiereGame.otherSide(side))[0]??(typeof endorRetrievalTax==='function'?endorRetrievalTax(side):null);
  if(!plans){const result=perform();complete?.(result);return result;}
  // Keep the initiating action suspended. The choice is opened after its current
  // response/choice has closed, so it cannot overwrite another unresolved prompt.
@@ -15,8 +16,8 @@ function seRetrieve(side,amount,perform,complete,empty){
   const choices=[{args:['cancel'],label:'Retrieval abbrechen; keine Force verwenden'}];
   if(forceBudget(side)>=amount)choices.unshift({args:['pay'],label:amount+' Force verwenden und Retrieval ausführen'});
   seChoose(side,plans.card,'SecretPlans',choices,choice=>{
-   if(choice.args[0]==='pay'&&forceBudget(side)>=amount){spendForce(side,amount);seRecord(plans.card,'Secret Plans: '+side+' verwendet '+amount+' Force vor dem Retrieval.');complete?.(perform());}
-   else{seRecord(plans.card,'Secret Plans: '+side+' bricht das Retrieval ab.');complete?.(empty);}
+   if(choice.args[0]==='pay'&&forceBudget(side)>=amount){spendForce(side,amount);seRecord(plans.card,plans.card.name+': '+side+' verwendet '+amount+' Force vor dem Retrieval.');complete?.(perform());}
+   else{seRecord(plans.card,plans.card.name+': '+side+' bricht das Retrieval ab.');complete?.(empty);}
   },{botChoice:offers=>offers.find(o=>o.args[0]==='pay')??offers[0]});
  });
  return empty;

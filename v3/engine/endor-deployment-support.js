@@ -24,7 +24,7 @@ function endorShieldDestination(loc,owner){
  if(sePlanet(loc,'endor'))return true;
  const slot=state.locations.indexOf(loc);if(!isSite(loc)||!loc.locationTags.includes('Mobile')||seLocationOwner(slot)!==owner)return false;
  if(loc.hostInstanceId){const host=seUnits().find(e=>e.card.instanceId===loc.hostInstanceId);return !!host&&isSystem(state.locations[host.slot])&&locationTitle(state.locations[host.slot])==='endor';}
- return sitePlanet(loc)==='death star'&&locationTitle(state.locations[seDeathStarOrbit()])==='endor';
+ const orbit=seDeathStarOrbit();return sitePlanet(loc)==='death star'&&Number.isInteger(orbit)&&!!state.locations[orbit]&&locationTitle(state.locations[orbit])==='endor';
 }
 craftDeployCost=function(card,loc,side,...args){
  let value=endorDeploymentBase.craft(card,loc,side,...args);if(value===null||!endorEnabled())return value;const slot=state.locations.indexOf(loc);

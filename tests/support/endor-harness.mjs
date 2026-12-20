@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {harness as baseHarness} from './special-edition-harness.mjs';
-export const modules=['rules','session','traits','layout','locations','objectives','epic-event','characters','character-actions','vehicles','character-battle','weapons','special-weapons','deployment-support','reacts','battle-actions','unit-loss','weapon-combinations','forfeit-protection','damage','unit-timing','unit-policies','scout-movement','mission-support','unit-abilities','vesden','character-responses','leia-training','rabin','unit-interrupts','unit-values'];
+export const modules=['rules','session','traits','layout','locations','objectives','epic-event','characters','character-actions','vehicles','character-battle','weapons','special-weapons','deployment-support','reacts','battle-actions','unit-loss','weapon-combinations','damage','unit-timing','unit-policies','scout-movement','mission-support','unit-abilities','vesden','character-responses','leia-training','rabin','unit-interrupts','unit-values','effects','effects-costs','effects-modifiers','effects-policies','count-me-in','effects-drains','security-precautions','effects-locks','aratech','effects-events','reserve-context','wokling','forfeit-protection'];
 export function harness(){
  const h=baseHarness();
  h.set('endorPayload',JSON.parse(readFileSync(new URL('../../v3/data/endor.json',import.meta.url),'utf8')));

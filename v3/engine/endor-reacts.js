@@ -1,6 +1,6 @@
 'use strict';
 const endorReactBase={native:ccNativeReact,deploy:reactDeployOptions,moves:reactOptions,crew:crewDeployCost,craft:craftDeployCost};
-function endorReactBlocked(side,from,to){const enemy=PremiereGame.otherSide(side);return endorActive(enemy,'Light:536').some(e=>e.slot===to)||endorActive(enemy,'Dark:1518').some(e=>e.slot===from||e.slot===to);}
+function endorReactBlocked(side,from,to){const enemy=PremiereGame.otherSide(side);return isSite(state.locations[to])&&endorActive(enemy,'Light:536').some(e=>e.slot===to)||endorActive(enemy,'Dark:1518').some(e=>isSite(state.locations[e.slot])&&(e.slot===from||e.slot===to));}
 ccNativeReact=function(card,side,site){
  if(endorEnabled()&&seLive(card)){
   if(['Light:902','Dark:2502','Dark:2181'].includes(card.id))return true;

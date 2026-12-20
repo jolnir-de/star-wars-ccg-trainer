@@ -79,10 +79,10 @@ function ccSettleInterrupt(frame,parent){
  if(frame.cancelled){finishPileInterrupt(frame);return;}
  const {side,entry,target,card}=frame,own=ccOwn(side),enemy=PremiereGame.otherSide(side),mode=frame.mode.slice(3),done=()=>finishPileInterrupt(frame);
  if(mode==='search'){dagoSearch(side,card,frame.pileName,frame.filter,done);return;}
- if(mode==='cancel'){if(parent)PremiereGame.cancelResponse(state.game,parent);done();return;}
- if(mode==='payOrCancel'){const choices=[{args:['cancel'],label:'Aktion abbrechen'}];if(forceBudget(enemy)>=2)choices.unshift({args:['pay'],label:'2 Force verwenden'});ccChoose(enemy,card,'PayOrCancel',choices,choice=>{if(choice.args[0]==='pay')spendForce(enemy,2);else PremiereGame.cancelResponse(state.game,parent);done();});return;}
+ if(mode==='cancel'){if(parent)PremiereGame.cancelResponse(state.game,parent,side);done();return;}
+ if(mode==='payOrCancel'){const choices=[{args:['cancel'],label:'Aktion abbrechen'}];if(forceBudget(enemy)>=2)choices.unshift({args:['pay'],label:'2 Force verwenden'});ccChoose(enemy,card,'PayOrCancel',choices,choice=>{if(choice.args[0]==='pay')spendForce(enemy,2);else PremiereGame.cancelResponse(state.game,parent,side);done();});return;}
  if(mode==='freezeBonus'){parent.bonus=(parent.bonus??0)+2;done();return;}
- if(mode==='impressive'){drawDestinySeries(side,'impressive',1,cardAbility(target),draws=>{if(draws.length&&PremiereBattle.total(draws)>7){PremiereGame.cancelResponse(state.game,parent);const entry=ccEntry(target);if(target.captured&&entry&&detachTableCard(entry.side,entry.slot,target))rallyCaptive(target,entry.slot);target.cloudCityHiddenTurn=state.game.timing.turn;}done();});return;}
+ if(mode==='impressive'){drawDestinySeries(side,'impressive',1,cardAbility(target),draws=>{if(draws.length&&PremiereBattle.total(draws)>7){PremiereGame.cancelResponse(state.game,parent,side);const entry=ccEntry(target);if(target.captured&&entry&&detachTableCard(entry.side,entry.slot,target))rallyCaptive(target,entry.slot);target.cloudCityHiddenTurn=state.game.timing.turn;}done();});return;}
  if(mode==='dodge'){parent.shot.cloudCityEachPenalty=(parent.shot.cloudCityEachPenalty??0)-3;parent.shot.v3EachPenaltySource=V3Battle.ref(card);done();return;}
  if(mode==='weaponPlus'){V3Battle.change(parent.shot,'bonus',parent.shot.bonus+3,card,'Interrupt: Waffen-Gesamtbonus');done();return;}
  if(mode==='swingMiss'){drawDestinySeries(side,'swingAndMiss',1,0,draws=>{if(draws.length)V3Battle.change(parent.shot,'bonus',parent.shot.bonus-PremiereBattle.total(draws),card,'Interrupt: Abzug anhand gezogener Destiny');done();});return;}

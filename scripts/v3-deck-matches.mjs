@@ -1,9 +1,10 @@
-import {writeFileSync,readFileSync} from 'node:fs';
+import {writeFileSync,readFileSync,mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {deckPool,formats} from './support/v3-deck-pool.mjs';
 import {deckFingerprint} from './v3-deck-audit.mjs';
 import {matchHarness,playBotMatch} from '../tests/support/v3-bot-match.mjs';
+if(isMainThread&&!process.argv.includes('--check'))mkdirSync(new URL('../dist/',import.meta.url),{recursive:true});
 const file=new URL('../docs/v3-deck-matches.json',import.meta.url);
 if(!isMainThread){const h=matchHarness();parentPort.on('message',job=>{try{parentPort.postMessage({index:job.index,match:playBotMatch(h,job.pair,{...job.options,onProgress:progress=>parentPort.postMessage({progress})})});}catch(e){parentPort.postMessage({index:job.index,error:e.stack});}});}
 else if(process.argv.includes('--check')){const report=JSON.parse(readFileSync(file,'utf8'));assert.equal(report.sourceFingerprint,deckFingerprint());assert.equal(report.matches.length,48);assert.ok(report.matches.every(m=>m.winner&&m.cards===120&&m.steps<2200));console.log('48 vollständige Partien, 96 Decks, aktuelle Quell-Prüfsumme bestätigt.');}

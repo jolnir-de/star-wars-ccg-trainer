@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {writeFileSync,readFileSync,readdirSync} from 'node:fs';
+import {writeFileSync,readFileSync,mkdirSync,readdirSync} from 'node:fs';
 import {Worker,isMainThread,parentPort} from 'node:worker_threads';
 import {harness} from '../tests/support/endor-harness.mjs';
 import {playBotMatch} from '../tests/support/v3-bot-match.mjs';
+if(isMainThread&&!process.argv.includes('--check'))mkdirSync(new URL('../dist/',import.meta.url),{recursive:true});
 const payload=JSON.parse(readFileSync(new URL('../v3/data/endor-decks.json',import.meta.url),'utf8'));
 const reportPath=new URL('../docs/endor-matches.json',import.meta.url);
 const sourceFiles=['v3/engine/','v3/data/'].flatMap(dir=>readdirSync(new URL('../'+dir,import.meta.url)).filter(n=>/\.(?:js|json)$/.test(n)).map(n=>dir+n)).concat(['tests/support/v3-bot-match.mjs','tests/support/endor-harness.mjs','scripts/endor-matches.mjs']).sort();

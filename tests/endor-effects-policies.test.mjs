@@ -24,3 +24,12 @@ test('Well-earned Command and I Wonder searches are limited to the named card an
 test('Crossfire suspends activated Maneuvering Flaps only where its owner has a weapon or maneuver above three present',()=>{
  const h=harness();h.run("endorSites(['Light:852','Dark:861']);state.light[0]=[card('Light:404')];state.light[0][0].occupants=[{role:'pilot',card:card('Light:396')}];state.dark[0]=[card('Dark:2355')];globalThis.vehicle=state.light[0][0];globalThis.base=craftStats(vehicle,0);seStartTimedEffect('Light',card('Light:1641'),'flaps');globalThis.boosted=craftStats(vehicle,0);state.tableEffects=[{card:card('Dark:588'),target:'Dark'}];");assert.equal(h.run('craftStats(vehicle,0).power'),h.run('boosted.power'));h.run("state.dark[0][0].weapons=[card('Dark:2181')];");assert.equal(h.run('craftStats(vehicle,0).power'),h.run('base.power'));assert.equal(h.run('craftStats(vehicle,0).landspeed'),h.run('base.landspeed'));
 });
+
+test('Named Interrupt pile changes are global and That’s One checks Han at the location regardless of controller',()=>{
+ const h=harness();h.run("endorSites(['Light:852']);state.light[0]=[card('Light:396'),card('Light:644')];state.dark[0]=[card('Light:1025')];state.tableEffects=[{card:card('Light:2512'),host:state.light[0][0],target:'Light'},{card:card('Light:573'),host:state.light[0][1],target:'Light'}];battleSession={site:0};");assert.equal(h.run("endorEffectInterruptUsed(card('Light:1217'),'Dark')"),true);assert.equal(h.run("endorEffectInterruptUsed(card('Light:1546'),'Dark')"),true);assert.equal(h.run("hothWeaponDestiny('Light',{host:state.light[0][0],weapon:card('Light:399')})"),1);
+});
+test('I Wonder and Well-earned Command renew their searches at a new matching phase, rather than only next turn',()=>{
+ for(const [side,id,target,phase]of [['Light','Light:1224','Light:573',2],['Dark','Dark:2793','Dark:1280',1]]){
+  const h=harness();h.set('f',{side,id,target,phase});h.run("endorSites(['Light:852']);state.tableEffects=[{card:card(f.id),target:f.side}];seOwn(f.side).deck.splice(0,Infinity,card(f.target));state.activeSide=f.side;state.phase=f.phase;globalThis.findSearch=()=>endorProviders.flatMap(p=>p(f.side)).find(o=>o.mode==='cc:se:endorEffectSearch');findSearch().resolve(f.side);state.pendingCardView=null;");assert.equal(h.run('!!findSearch()'),false,id);h.run('PremiereGame.setPhase(state,4);PremiereGame.setPhase(state,f.phase);');assert.equal(h.run('!!findSearch()'),true,id);
+ }
+});

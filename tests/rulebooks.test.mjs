@@ -5,6 +5,7 @@ import {join,resolve,sep,posix} from 'node:path';
 import {tmpdir} from 'node:os';
 import {buildWeb} from '../scripts/build-web.mjs';
 import {rulebooks,rulebookPages,renderRulebookPage} from '../scripts/rulebooks.mjs';
+import {rulebookLessons,lessonText} from '../scripts/rulebook-lessons.mjs';
 
 test('Rulebook archive has distinct German reading pages and original source links at the bottom',()=>{
  assert.equal(rulebooks.length,21);assert.equal(new Set(rulebooks.map(book=>book.id)).size,21);
@@ -14,13 +15,17 @@ test('Rulebook archive has distinct German reading pages and original source lin
   assert.match(book.id,/^[a-z0-9-]+$/);assert.match(book.source,/^https:\/\/res\.starwarsccg\.org\/rules\/[a-zA-Z0-9_-]+\.pdf$/);
   const path='regelbuecher/'+book.id+'.html',html=renderRulebookPage(path);
   assert.ok(rulebookPages.includes(path));assert.ok(index.includes('href="'+book.id+'.html"'));
-  assert.match(html,/<html lang="de">/);assert.match(html,/Deutsche Regelübersicht · eigene Zusammenfassung/);
-  assert.ok(html.indexOf('id="quelle"')>html.lastIndexOf('id="abschnitt-'));
+  assert.match(html,/<html lang="de">/);assert.match(html,/Ausführliche Regelerklärung · eigene Darstellung/);
+  assert.ok(html.indexOf('id="quelle"')>html.lastIndexOf('class="rulebook-chapter"'));
+  assert.ok(rulebookLessons[book.id].length>=5,'Detailed chapters for '+book.id);
+  assert.ok(lessonText(book.id).split(/\s+/).length>=400,'Substantial explanation rather than a short abstract: '+book.id);
+  assert.ok(html.includes('Praxisbeispiel'),'A worked example for '+book.id);
   assert.ok(html.includes('href="'+book.source+'" target="_blank" rel="noopener noreferrer"'));
   assert.equal((html.match(/<h1>/g)??[]).length,1);assert.doesNotMatch(html,/<script|<iframe|<embed|fetch\(/);
   const words=[book.lead,...book.sections.flat()].join(' ').split(/\s+/).length;
   assert.ok(words<200,'Concise own overview, not a substitute for '+book.id);
  }
+ assert.ok(lessonText('regelbuch-1998').split(/\s+/).length>=2000,'Core handbook explains a full turn with worked examples');
  assert.throws(()=>renderRulebookPage('regelbuecher/../v3.html'),/Unknown/);
 });
 
@@ -47,7 +52,8 @@ test('Public artifact has one current game, a retired-entry redirect, complete s
   }
   for(const page of rulebookPages)assert.ok(paths.has(page));
   assert.equal([...paths].some(path=>path.endsWith('.pdf')),false,'Originals remain linked at their source');
-  const home=await readFile(join(output,'index.html'),'utf8');assert.match(home,/class="cockpit-console"/);assert.match(home,/class="galaxy-map"/);assert.match(home,/href="regelbuecher\/"/);assert.doesNotMatch(home,/versionen|Spielversion|V2 spielen|V3 testen/);
+  const home=await readFile(join(output,'index.html'),'utf8');assert.match(home,/class="cockpit-console"/);assert.match(home,/class="galaxy-map"/);assert.match(home,/href="regelbuecher\/"/);assert.doesNotMatch(home,/versionen|Spielversion|V2 spielen|V3 testen|Millennium Falcon · Hauptkonsole|Beim Spielstart springst du in den Hyperraum\./);
+  assert.match(home,/class="brand-logo" src="assets\/swccg-logo\.[a-f0-9]{12}\.svg"/);
   const game=await readFile(join(output,'v3.html'),'utf8');assert.doesNotMatch(game,/rulebooks\..*\.css|regelbuecher\/.+\.html/);assert.match(game,/href="regelbuecher\/" target="_blank"/);
  }finally{const path=resolve(output);assert.ok(path.startsWith(resolve(tmpdir())+sep)&&path.includes('swccg-rulebooks-'));await rm(path,{recursive:true});}
 });

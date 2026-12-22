@@ -24,6 +24,8 @@ test('Falcon cockpit keeps controls usable and only game links trigger an access
     await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
     const home=async()=>{await page.goto(origin+'/');await page.waitForFunction(()=>document.querySelector('.cockpit-frame').complete&&document.querySelector('.cockpit-frame').naturalWidth===1672);};
     await home();await page.clock.pauseAt(new Date('2026-01-01T00:10:00Z'));
+    assert.equal(await page.locator('.brand-logo').evaluate(image=>image.complete&&image.naturalWidth===274),true,'Header displays the original CCG logo');
+    assert.equal(await page.locator('.hero .jump-hint').count(),0);assert.equal(await page.locator('.cockpit-terminal>.eyebrow').count(),0);
     assert.deepEqual(await page.locator('.cockpit-frame').evaluate(image=>{
       const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
       return [.22,.60].map(y=>ctx.getImageData(Math.round(canvas.width*.5),Math.round(canvas.height*y),1,1).data[3]);

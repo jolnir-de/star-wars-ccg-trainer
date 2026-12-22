@@ -4,9 +4,13 @@ Die Startseite verwendet eine gemeinsame Konsole mit symbolischer Galaxiekarte h
 
 ## Regelbücher
 
-`scripts/rulebooks.mjs` enthält eigene, kurze deutsche Lesehilfen für die 21 Dokumente, die das [Regelarchiv des Players Committee](https://www.starwarsccg.org/rules/) unter Grundbüchern, Erweiterungsbeilagen und aktuellen Lernhilfen verlinkt. Historische Grundbücher, Erweiterungen und PC-Lernhilfen sind getrennt. Es handelt sich ausdrücklich nicht um vollständige Übersetzungen. Jede Übersicht bleibt unter 200 Wörtern und verlinkt unten die Original-PDF beim PC. Keine Original-PDF wird kopiert oder beim Spielstart geladen.
+`scripts/rulebooks.mjs` enthält die bibliografischen Angaben zu den 21 Dokumenten aus dem [Regelarchiv des Players Committee](https://www.starwarsccg.org/rules/). `scripts/rulebook-lessons.mjs` ergänzt eigenständig verfasste deutsche Lernkapitel und frei gewählte Praxisbeispiele; `scripts/rulebook-pages.mjs` rendert die Leseseiten. Historische Grundbücher, Erweiterungen und PC-Lernhilfen bleiben getrennt. Es handelt sich ausdrücklich nicht um vollständige Übersetzungen fremder Originalbücher.
+
+Die 21 Leseseiten enthalten zusammen 157 Kapitel und über 15.000 Wörter, einschließlich mehrfach verwendeter Grundlagenkapitel. Die Grundregeln umfassen über 2.000 Wörter, ein Begriffsverzeichnis erklärt 28 englische Begriffe auf Deutsch, und ein frei erfundener Beispielzug führt durch die einzelnen Entscheidungen. Alle Dokumente haben mindestens fünf Kapitel und 400 Wörter. Quellen zu den Originaldokumenten sowie passende Projektregelstände stehen unten auf der jeweiligen Seite. Zahlenbeispiele sind als Lernbeispiele gekennzeichnet. Die vollständigen Original-PDFs werden weder kopiert noch beim Spielstart geladen.
 
 Der Builder erzeugt aus der festen Liste `regelbuecher/index.html` und 21 einzelne HTML-Leseseiten. Die Seiten funktionieren ohne JavaScript. Alle Originalverweise wurden beim Aufbau einzeln recherchiert und auf PDF-Inhalt geprüft. Für die spätere Pflege ist das PC-Verzeichnis maßgeblich; ein Archivdokument ist keine Freigabe zusätzlicher Trainerregeln.
+
+Die Kapitelübersicht lässt sich ohne JavaScript ein- und ausklappen. Kapitelanker, Querverweise und ein Drucklayout unterstützen längere Lesesitzungen. Das ausschließlich bei Bedarf geöffnete Lese-Archiv hat ein getrenntes Budget von 128 KiB gzip. Das in [LOGO_SOURCE.md](LOGO_SOURCE.md) dokumentierte Original-Logo ist eine lokale SVG mit unverändert eingebettetem JPEG und einem eigenen Medienbudget von 24 KiB gzip; die öffentliche Spielseite lädt weder Logo noch Leseressourcen zusätzlich.
 
 ## V2 öffentlich entfernen
 

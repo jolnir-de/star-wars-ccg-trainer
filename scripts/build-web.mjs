@@ -22,7 +22,7 @@ export const v2SourceAssets = ['assets/favicon.svg', 'assets/site.css', 'assets/
   ...cloudCityModules,...jabbasPalaceModules,
   ...['premiere', 'a-new-hope', 'hoth','dagobah','cloud-city','jabbas-palace', 'premiere-starter-decks', 'premiere-themed-decks',
     'premiere-supplemental-cards', 'premiere-card-notes', 'play-format-decks','hoth-decks','dagobah-decks','cloud-city-decks','jabbas-palace-decks','deck-overview'].map(name => `data/${name}.json`)];
-const homepageAssets = ['assets/home-flights.css', 'assets/home-flights.js', 'assets/falcon-cockpit.css', 'assets/falcon-cockpit.js', 'assets/falcon-cockpit.webp'];
+const homepageAssets = ['assets/swccg-logo.svg', 'assets/brand.css', 'assets/home-flights.css', 'assets/home-flights.js', 'assets/falcon-cockpit.css', 'assets/falcon-cockpit.js', 'assets/falcon-cockpit.webp'];
 const digest = body => createHash('sha256').update(body).digest('hex');
 const deathStarIIModules=["v3/engine/death-star-ii-rules.js","v3/engine/death-star-ii-session.js","v3/engine/death-star-ii-characters.js","v3/engine/death-star-ii-fleet.js","v3/engine/death-star-ii-locations.js","v3/engine/death-star-ii-orders.js","v3/engine/death-star-ii-objectives.js","v3/engine/death-star-ii-epic.js","v3/engine/death-star-ii-training.js","v3/engine/death-star-ii-effects.js"];
 const enhancedModules=['rules','session','units','cloud-objectives','palace-objectives'].map(name=>'v3/engine/enhanced-'+name+'.js');

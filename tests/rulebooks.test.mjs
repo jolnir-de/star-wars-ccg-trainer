@@ -30,6 +30,10 @@ test('Public artifact has one current game, a retired-entry redirect, complete s
   const release=await buildWeb(output),paths=new Set(release.files.map(file=>file.path));
   assert.deepEqual(Object.keys(release.variants),['v3']);assert.equal(release.version,release.variants.v3.version);
   assert.equal(release.variants.v3.status,'current');assert.ok(![...paths].some(path=>path.startsWith('engine/')));
+  const config=await readFile(join(output,'.htaccess'),'utf8');
+  const retiredRedirect=config.split('\n').find(line=>line.trim().startsWith('RewriteRule ^v2\\.html$'));
+  assert.ok(retiredRedirect,'Retired bookmarks have an HTTP redirect');
+  assert.equal(retiredRedirect.trim().split(/\s+/)[2],'/v3.html','Apache must use a web-root path, not infer a URL from the filesystem directory');
   assert.ok(![...paths].some(path=>/^data\/(premiere|a-new-hope|hoth|dagobah|cloud-city|jabbas-palace|play-format-decks)[.-]/.test(path)));
   const redirect=await readFile(join(output,'v2.html'),'utf8');assert.match(redirect,/http-equiv="refresh" content="0;url=v3.html"/);assert.doesNotMatch(redirect,/<script|engine\/|data\//);
   for(const file of release.files.filter(file=>file.kind==='page'&&file.path!=='v2.html')){

@@ -71,7 +71,9 @@ test('private legacy regression fixture is self-contained, versioned, small and 
     assert.ok(initialFiles.reduce((n, f) => n + f.gzipBytes, 0) < 600 * 1024, 'Initial game code and data retain the 600 KiB gzip budget');
     const v2Files=release.files.filter(file=>!file.path.startsWith('v3/')&&file.path!=='v3.html');
     assert.ok(v2Files.filter(file => /(?:engine|data)\/dagobah[.-]/.test(file.path)).reduce((n, f) => n + f.gzipBytes, 0) < 180 * 1024, 'On-demand V2 Dagobah rules and decks: 180 KiB gzip');
-    assert.ok(v2Files.filter(file => !bannerArt.includes(file)&&!coverArt.includes(file)&&!cockpitArt.includes(file)).reduce((n, f) => n + f.gzipBytes, 0) < 1000 * 1024, 'V2 keeps its original complete-package budget: 1000 KiB gzip');
+    const readingArchive=v2Files.filter(file=>file.path.startsWith('regelbuecher/')||/^assets\/rulebooks\./.test(file.path));
+    assert.ok(readingArchive.reduce((n,f)=>n+f.gzipBytes,0)<48*1024,'Static rulebook archive has its own 48 KiB gzip budget, loaded only when opened');
+    assert.ok(v2Files.filter(file => !bannerArt.includes(file)&&!coverArt.includes(file)&&!cockpitArt.includes(file)&&!readingArchive.includes(file)).reduce((n, f) => n + f.gzipBytes, 0) < 1000 * 1024, 'V2 keeps its original complete-package budget: 1000 KiB gzip');
     assert.equal(release.files.filter(file=>/^engine\/cloud-city-all\./.test(file.path)).length,1,'Cloud City uses one optional script request');
     assert.ok(v2Files.filter(file=>/(?:engine|data)\/cloud-city[.-]/.test(file.path)).reduce((n,f)=>n+f.gzipBytes,0)<180*1024,'Optional V2 Cloud City rules and decks: 180 KiB gzip');
     assert.equal(release.files.filter(file=>/^engine\/jabbas-palace-all\./.test(file.path)).length,1,'Jabba’s Palace uses one optional script request');

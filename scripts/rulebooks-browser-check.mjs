@@ -28,10 +28,12 @@ test('Rulebook tab and all German readers work without scripts, preserve source 
   for(const book of rulebooks){
    await page.locator('.rulebook-card[href="'+book.id+'.html"]').click();
    assert.equal(await page.getByRole('heading',{level:1}).textContent(),book.title);
-   assert.equal(await page.locator('#quelle a').getAttribute('href'),book.source);
-   assert.equal(await page.locator('#quelle a').getAttribute('target'),'_blank');
+   assert.equal(await page.locator('#quelle a.button').getAttribute('href'),book.source);
+   assert.equal(await page.locator('#quelle a.button').getAttribute('target'),'_blank');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'reader fits '+book.id);
-   assert.equal(await page.locator('.rulebook-label').innerText(),'Deutsche Regelübersicht · eigene Zusammenfassung');
+   assert.equal(await page.locator('.rulebook-label').innerText(),'Ausführliche Regelerklärung · eigene Darstellung');
+   assert.ok(await page.locator('.rulebook-chapter').count()>=5);
+   const firstChapter=page.locator('.reader-index a').first();await firstChapter.click();assert.equal(new URL(page.url()).hash,'#kapitel-1');
    await page.locator('main>.back-link').first().click();await page.waitForURL(origin+'/regelbuecher/');
   }
   assert.equal(requests.some(url=>/\/(?:v3\/)?(?:engine|data)\/|\.pdf(?:\?|$)/.test(url)),false,'reading loads no game catalogs, rules engines or original PDFs');

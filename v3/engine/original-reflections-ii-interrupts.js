@@ -6,7 +6,7 @@ const r2Definitions=new Map();for(const [id,component,predicate]of r2Inherited){
 const r2IntBase={counter:counterResponses,table:tableCancellationOptions,location:locationCancellationOptions,weaponCancel:namedWeaponCancellationOptions,maneuver:applyManeuverInterrupt,target:maneuverTarget,damage:prepareDamageSegment,choose:ccChoose,settle:ccSettleBattleInterrupt,draw:drawDestinySeries,triggers:hothDestinyTriggers};
 const r2PlainEffect=c=>c?.type==='Effect'&&!['Immediate','Mobile','Political','Starting','Utinni'].includes(c.subType)&&alterTarget(c);
 const r2AlterCombo=c=>r2Id(c,'Light:97','Dark:96');
-counterResponses=function(side,w){const input=origEnabled()&&r2ComboIds.has(w?.card?.id)&&w.seSenseImmune!==true&&w.interrupt!=='damageRelief'?{...w,card:{...w.card,gametext:w.card.gametext.replace(/\(?Immune to Sense\.?\)?/gi,'')}}:w,out=r2IntBase.counter(side,input);if(!origEnabled()||!out)return out;if(w.kind==='interrupt'&&w.interrupt==='alter'&&!w.seSenseImmune&&!/immune to sense/i.test(input.card.gametext??''))for(const [index,c]of origOwn(side).hand.entries())if(r2Id(c,'Light:2218','Dark:2219'))for(const [i,t]of highestInterruptCharacters(side).entries())out.push({kind:'sense',card:c,index,cost:0,ability:cardAbility(t),counterCharacter:t,counterMode:'destiny',args:i?[index,'destiny',i]:[index],label:c.name+' · '+t.name+' hebt Interrupt bei Destiny < Ability auf'});return out.filter(o=>!r2AlterCombo(o.card)||r2PlainEffect(w.card)).filter(o=>!r2Id(o.card,'Light:2218','Dark:2219')||w.kind==='interrupt');};
+counterResponses=function(side,w){const input=origEnabled()&&r2ComboIds.has(w?.card?.id)&&w.seSenseImmune!==true&&w.interrupt!=='damageRelief'?{...w,card:{...w.card,gametext:w.card.gametext.replace(/\(?Immune to Sense\.?\)?/gi,'')}}:w,out=r2IntBase.counter(side,input);if(!origEnabled()||!out)return out;if(w.kind==='interrupt'&&!w.cancelled&&w.interrupt==='alter'&&!w.seSenseImmune&&!/immune to sense/i.test(input.card.gametext??''))for(const [index,c]of origOwn(side).hand.entries())if(r2Id(c,'Light:2218','Dark:2219'))for(const [i,t]of highestInterruptCharacters(side).entries())out.push({kind:'sense',card:c,index,cost:0,ability:cardAbility(t),counterCharacter:t,counterMode:'destiny',args:i?[index,'destiny',i]:[index],label:c.name+' · '+t.name+' hebt Interrupt bei Destiny < Ability auf'});return out.filter(o=>!w.cancelled||!r2ComboIds.has(o.card?.id)).filter(o=>!r2AlterCombo(o.card)||r2PlainEffect(w.card)).filter(o=>!r2Id(o.card,'Light:2218','Dark:2219')||w.kind==='interrupt');};
 tableCancellationOptions=function(side){return r2IntBase.table(side).filter(o=>!origEnabled()||!r2AlterCombo(o.card)||r2PlainEffect(o.effect.card));};
 namedWeaponCancellationOptions=function(side){return r2IntBase.weaponCancel(side).filter(o=>!origEnabled()||!r2AlterCombo(o.card)||r2PlainEffect(o.entry.card));};
 locationCancellationOptions=function(side){return r2IntBase.location(side).filter(o=>!origEnabled()||!r2AlterCombo(o.card)||r2PlainEffect(o.kind==='alterLostPileEffect'?state.lostPileEffects[o.args[1]]?.card:PremiereLocations.effectsAt(state,o.args[1])[o.args[2]]?.card));};
@@ -25,9 +25,9 @@ ccInterruptProviders.push(({card,index,side,enemy,own,all,window:w,add})=>{if(!o
  const offer=(key,args,label,resolve,extra={})=>add(card,index,'jp:orig:r2:'+key,args,label,{pile:'Lost',seSenseImmune:false,jpResolve:resolve,...extra});
  const control=state.activeSide===side&&state.phase===1&&!x,move=state.activeSide===side&&state.phase===4&&!x;
  if(r2Id(card,'Light:523','Dark:522')){
-  if(w?.kind==='interrupt'&&(isSense(w.card)||isAlter(w.card)))offer('cancelCounter',[],'Sense oder Alter aufheben',r2Cancel,{seSenseImmune:true});
+  if(w?.kind==='interrupt'&&!w.cancelled&&(isSense(w.card)||isAlter(w.card)))offer('cancelCounter',[],'Sense oder Alter aufheben',r2Cancel,{seSenseImmune:true});
   const effect=c=>c?.type==='Effect'&&['Immediate','Mobile'].includes(c.subType)&&!seImmuneToControl(c);
-  if(w&&(w.kind==='drain'||effect(w.card)))offer('control',[],'Drain oder Immediate/Mobile Effect aufheben',r2Cancel);
+  if(w&&!w.cancelled&&(w.kind==='drain'||effect(w.card)))offer('control',[],'Drain oder Immediate/Mobile Effect aufheben',r2Cancel);
   if(!w)for(const e of origEffects().filter(e=>effect(e.card)))offer('controlTable',[e.card.instanceId],e.card.name+' aufheben',(_p,done)=>{hothCancelEffect(e);done();});
   if(!w&&card.id==='Light:523'&&own.force.length)offer('tunnel',[],'Eine Karte aus Force auf die Hand',(_p,done)=>origSearch(side,card,'force',()=>true,done));
   if(!w&&card.id==='Dark:522')for(const e of origUnits().filter(e=>e.side===enemy&&!e.unavailable&&e.card.type==='Character'))offer('stun',[e.card.instanceId],e.card.name+' mit Destiny > Ability auf Hand',(_p,done)=>drawDestinySeries(side,'r2Stun',1,0,ds=>{const n=PremiereBattle.total(ds);if(n!==null&&n>cardAbility(e.card))returnStunnedCharacter(e);done();}),{cost:3});
@@ -40,7 +40,7 @@ ccInterruptProviders.push(({card,index,side,enemy,own,all,window:w,add})=>{if(!o
  if(card.id==='Light:1754'&&w?.kind==='battle'&&w.side===enemy){const total=battleTotals(site);if(total[enemy.toLowerCase()+'Power']>2*total[side.toLowerCase()+'Power'])offer('somewhereReact',[],'Charakter aus Reserve als React deployen',(_p,done)=>{const eligible=own.deck.filter(c=>c.type==='Character'&&enReserveReactQuotes(side,card,c,w).length);origChoose(side,card,'R2React',eligible.map(c=>({args:[c.instanceId],card:c,label:c.name})).concat({args:['done'],label:'Keine Karte gefunden'}),o=>{if(o.args[0]==='done'){seShuffle(side);done();return;}done();enInitiateReserveReact(side,card,o.card,w);},{shown:own.deck.slice()});},{pile:'Used'});}
  if(card.id==='Light:1873'){
   if(!w&&origOwn(enemy).lost.length)offer('commission',[],'Zufällige gegnerische Lost-Karte aus dem Spiel',(_p,done)=>{const z=origOwn(enemy).lost,i=Math.floor(PremiereGame.random(state.game)*z.length);(state.outOfPlay??=[]).push(z.splice(i,1)[0]);done();},{cost:1,pile:'Used'});
-  if(w&&r2Hologram(w.card))offer('hologram',[],'Hologramm aufheben',r2Cancel);
+  if(w&&!w.cancelled&&r2Hologram(w.card))offer('hologram',[],'Hologramm aufheben',r2Cancel);
   if(!w){for(const e of origUnits().filter(e=>r2Hologram(e.card)))offer('hologramTable',[e.card.instanceId],e.card.name+' aufheben',(_p,done)=>{loseTableCard(e.side,e.slot,e.card);done();});const slot=state.locations.findIndex(c=>origTitle(c)==='imperial holotable'&&!c.blownAway);if(slot>=0)offer('transmission',[],'Imperial Holotable mit Destiny + Asteroidsektoren > 3 zerstören',(_p,done)=>drawDestinySeries(side,'r2Transmission',1,0,ds=>{if(ds.length&&PremiereBattle.total(ds)+state.locations.filter(c=>c&&DagobahRules.sector(c)).length>3)r2BlowHolotable(side,card,slot,done);else done();}),{cost:4});}
  }
  if(r2Id(card,'Light:1898','Dark:689')){
@@ -61,7 +61,7 @@ ccInterruptProviders.push(({card,index,side,enemy,own,all,window:w,add})=>{if(!o
  }
  if(r2Id(card,'Light:2515','Dark:1832')&&!w)for(const target of PremiereGame.sides)for(const pile of card.id==='Light:2515'?['deck','used']:['deck','lost'])if(origOwn(target)[pile].length)offer('shuffle',[target,pile],target+' '+pile+' mischen',(_p,done)=>{const z=origOwn(target),a=pile==='deck'?PremiereGame.shuffleReserve(z[pile],state.game):PremiereGame.shuffle(z[pile],state.game);z[pile].splice(0,z[pile].length,...a);done();},{pile:'Used'});
  if(card.id==='Light:2515'){
-  if(w?.kind==='interrupt'&&['imperial barrier','the shield doors must be closed'].includes(origTitle(w.card)))offer('cancelBarrier',[],'Barrier oder Shield Doors aufheben',r2Cancel,{pile:'Used'});
+  if(w?.kind==='interrupt'&&!w.cancelled&&['imperial barrier','the shield doors must be closed'].includes(origTitle(w.card)))offer('cancelBarrier',[],'Barrier oder Shield Doors aufheben',r2Cancel,{pile:'Used'});
   if(!w&&move)for(const vane of ccVanes())for(const t of vane.support??[])if(origOwner(t)===side&&!ccIsDisarmed(t))for(const [to,loc]of state.locations.entries())if(loc&&CloudCityRules.city(loc)&&isSite(loc))offer('desperateReach',[t.instanceId,to],t.name+' → '+loc.name,(_p,done)=>{vane.support.splice(vane.support.indexOf(t),1);own.board[to].push(t);t.dagobahNoMoveUntil=state.game.timing.turn;done();},{pile:'Used'});
  }
  if(card.id==='Light:2868'){
@@ -70,7 +70,7 @@ ccInterruptProviders.push(({card,index,side,enemy,own,all,window:w,add})=>{if(!o
  }
  if(card.id==='Dark:51'){
   const ds=(x?.originalR2BattleDraws?.[enemy]??[]).slice();if(w?.kind==='destiny'&&w.purpose==='battle'&&w.side===enemy&&!ds.includes(w.draw))ds.push(w.draw);
-  if(x&&((w?.kind==='destiny'&&w.purpose==='battle'&&w.side===enemy)||w?.kind==='battleDestinyResults'||!w)&&ds.length>2)offer('woundedDestiny',[],'Nur zwei gegnerische Battle-Destinies behalten',(_p,done)=>r2CancelBattleDraws(side,card,ds,()=>{if(w?.kind==='destiny')w.originalR2DestinyClosed=true;done();}));
+  if(x&&((w?.kind==='destiny'&&w.purpose==='battle'&&w.side===enemy)||w?.kind==='battleDestinyResults'||!w)&&ds.filter(d=>!d.cancelled).length>2)offer('woundedDestiny',[],'Nur zwei gegnerische Battle-Destinies behalten',(_p,done)=>r2CancelBattleDraws(side,card,ds,()=>{if(w?.kind==='destiny')w.originalR2DestinyClosed=true;done();}));
   if(!w&&x&&ours.some(c=>r2Nonunique(c)&&PremiereUnits.hasSubtype(c,'Alien')))for(const t of rival.filter(c=>PremiereUnits.hasSubtype(c,'Rebel')))offer('woundedRebel',[t.instanceId],t.name+' Spieltext bis Zugende aufheben',(_p,done)=>{seTargetTurn(t,card,'textOff',state.game.timing.turn);done();});
  }
  if(card.id==='Dark:623'){
@@ -79,8 +79,8 @@ ccInterruptProviders.push(({card,index,side,enemy,own,all,window:w,add})=>{if(!o
  }
  if(card.id==='Dark:892'&&!w&&origEffects().some(e=>origTitle(e.card)==='revolution'))offer('evader',[],'Alle Revolutions aufheben',(_p,done)=>{for(const e of [...origEffects()].filter(e=>origTitle(e.card)==='revolution'))hothCancelEffect(e);done();},{pile:'Used'});
  if(card.id==='Dark:1036'){
-  if(w&&(w.kind==='react'||['hyper escape','closer?!'].includes(origTitle(w.card))))offer('cancelEscape',[],'React, Hyper Escape oder Closer?! aufheben',r2Cancel);
-  if(w?.kind==='interrupt'&&origTitle(w.card)==='nabrun leids')offer('cancelNabrun',[],'Nabrun Leids aufheben',r2Cancel,{pile:'Used',seSenseImmune:false});
+  if(w&&!w.cancelled&&(w.kind==='react'||['hyper escape','closer?!'].includes(origTitle(w.card))))offer('cancelEscape',[],'React, Hyper Escape oder Closer?! aufheben',r2Cancel);
+  if(w?.kind==='interrupt'&&!w.cancelled&&origTitle(w.card)==='nabrun leids')offer('cancelNabrun',[],'Nabrun Leids aufheben',r2Cancel,{pile:'Used',seSenseImmune:false});
   if(!w&&move)for(const e of origUnits().filter(e=>origTitle(e.card)==='landing claw'))offer('landingClaw',[e.card.instanceId],'Landing Claw aufheben',(_p,done)=>{const host=origUnits().find(t=>t.card.attachments?.includes(e.card));if(host){dagoReleaseClaw(host.card);host.card.attachments.splice(host.card.attachments.indexOf(e.card),1);loseOwnedCard(e.card,origOwner(e.card));}done();});
  }
 });

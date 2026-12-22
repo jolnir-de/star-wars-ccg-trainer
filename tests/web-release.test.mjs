@@ -8,10 +8,10 @@ import {gzipSync} from 'node:zlib';
 import vm from 'node:vm';
 import {buildWeb, webPages} from '../scripts/build-web.mjs';
 
-test('public release is self-contained, versioned, small and excludes private material', async () => {
+test('private legacy regression fixture is self-contained, versioned, small and excludes private material', async () => {
   const output = await mkdtemp(join(tmpdir(), 'swccg-web-release-'));
   try {
-    const release = await buildWeb(output);
+    const release = await buildWeb(output,{legacyV2:true});
     const paths = new Set(release.files.map(file => file.path));
     for (const file of release.files) {
       assert.ok(!/local-print|drucktexte|\.env|\.git|tests\/|node_modules|README|package-lock/i.test(file.path));
@@ -85,7 +85,7 @@ test('public release is self-contained, versioned, small and excludes private ma
     assert.match(config, /DEFLATE/);
     assert.match(config, /Require all denied/);
     assert.equal((await readdir(output)).includes('.git'), false);
-    await assert.rejects(buildWeb(output), /muss leer sein/);
+    await assert.rejects(buildWeb(output,{legacyV2:true}), /muss leer sein/);
   } finally {
     const target = resolve(output);
     if (!target.startsWith(resolve(tmpdir()) + sep) || !target.includes('swccg-web-release-')) throw new Error('Unexpected cleanup path');

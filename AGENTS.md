@@ -1,6 +1,6 @@
 # Projektregeln
 
-- V2.19.3 bleibt als stabile Variante unter `v2.html` erhalten. Die in `v3/v2-baseline.json` festgehaltenen V2-Dateien nicht für V3-Funktionen verändern; die Prüfsummenprüfung muss bestehen. Neue Spielregeln, Deckänderungen und Bedienfunktionen für V3 gehören nach `v3/` beziehungsweise in `v3.html`.
+- V3 ist auf ausdrücklichen Nutzerwunsch der einzige öffentliche Trainer. Alte `v2.html`-Links leiten auf V3 weiter; der öffentliche Builder enthält keine V2-Spielengine. Die in `v3/v2-baseline.json` festgehaltenen V2-Quellen bleiben unveränderte private Regressionstest-Fixtures; nur `buildWeb(output, {legacyV2:true})` nimmt sie in Testartefakte auf. V3-Speicherschlüssel und Spielstände erhalten.
 - Die V3-Prioritäten stehen in `V3_TODO.md`: Nachvollziehbarkeit, vorhandene Decks/Bot, Berater, Spielfluss und Lernen zuerst; der Deckeditor kommt zuletzt. Speicherformate und Browser-Schlüssel beider Varianten getrennt halten.
 
 - Vor jeder Entwicklung sowie vor Fetch oder Branchwechsel `git status --short --branch --untracked-files=all` prüfen. Ungesicherte Änderungen erhalten.

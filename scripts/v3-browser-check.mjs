@@ -11,7 +11,7 @@ import {startLocalV2Server} from './serve-v2-local.mjs';
 test('Parallel V2/V3 games retain isolated saves, preferences, data, imports and all six formats',{timeout:240000},async()=>{
  const output=await mkdtemp(join(tmpdir(),'swccg-v3-browser-'));let server,browser;
  try{
-  await buildWeb(output);server=startLocalV2Server({port:0,siteRoot:output,reportPath:null});await once(server,'listening');
+  await buildWeb(output,{legacyV2:true});server=startLocalV2Server({port:0,siteRoot:output,reportPath:null});await once(server,'listening');
   const origin='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({channel:process.env.SWCCG_CHROMIUM_CHANNEL||'chrome'});
   const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],requests=[];
@@ -36,9 +36,9 @@ test('Parallel V2/V3 games retain isolated saves, preferences, data, imports and
   const activate=async target=>target.evaluate(()=>{const offers=legalActions(state,playerSide()),action=offers.filter(a=>a.kind==='activate').at(-1)??offers.find(a=>a.kind==='advance');if(!action||!dispatchUI(action))throw Error('first action missing '+JSON.stringify({phase:state.phase,active:state.activeSide,offers:offers.map(a=>({kind:a.kind,args:a.args}))}));});
   const resume=async()=>{await page.getByRole('button',{name:'Partie fortsetzen',exact:true}).click();await page.waitForFunction(()=>!!state&&!launchOpen);};
 
-  await page.goto(origin+'/');assert.ok(await page.getByRole('link',{name:'V2 spielen oder fortsetzen →',exact:true}).isVisible());
-  assert.ok(await page.getByRole('link',{name:'V3 ausprobieren →',exact:true}).isVisible());
-  await page.locator('section[aria-labelledby="versionen"]').screenshot({path:'.hosting-qa-v3-version-choice.png'});
+  await page.goto(origin+'/');assert.equal(await page.locator('a[href="v2.html"]').count(),0);
+  assert.ok(await page.getByRole('link',{name:'Jetzt spielen →',exact:true}).isVisible());
+  await page.locator('.cockpit-console').screenshot({path:'.hosting-qa-v3-version-choice.png'});
   assert.equal(requests.some(url=>/\/(v3\/)?(?:engine|data)\//.test(new URL(url).pathname)),false,'home loads neither game');
   requests.length=0;await start('/v2.html');await activate(page);let v2=await stateOf(page);
   assert.equal(requests.some(url=>new URL(url).pathname.startsWith('/v3/')),false,'V2 does not download V3');

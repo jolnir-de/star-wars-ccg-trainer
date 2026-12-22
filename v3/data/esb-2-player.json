@@ -1,0 +1,193 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "104",
+  "cards": [
+    {
+      "id": "Light:5416",
+      "sourceId": 5416,
+      "side": "Light",
+      "set": "104",
+      "gempId": "104_1",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "5",
+        "destiny": "1",
+        "forfeit": "3",
+        "gametext": "Must deploy on Hoth, but may move elsewhere. May not be deployed if three or more of opponent's unique (•) characters on table.",
+        "icons": [
+          "Pilot",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EmpireStrikesBackIntroductoryTwoPlayerGame-Light/large/chewie.gif",
+        "lore": "Loyal Wookiee companion of Captain Han Solo. Co-pilot of the Millennium Falcon. Leia referred to him as a 'walking carpet.'",
+        "power": "4",
+        "subType": "Rebel",
+        "title": "•Chewie",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Chewie"
+      ],
+      "explanationDe": "Chewie darf nur auf Hoth ausspielen, danach aber normal weiterziehen. Drei oder mehr gegnerische einzigartige Charaktere auf dem Tisch verhindern sein Ausspielen."
+    },
+    {
+      "id": "Light:5695",
+      "sourceId": 5695,
+      "side": "Light",
+      "set": "104",
+      "gempId": "104_2",
+      "rawFront": {
+        "destiny": "4",
+        "errataSymbol": "E1",
+        "gametext": "If one of your pilots is at an exterior Hoth site, use 2 Force to search your Reserve Deck and take one T-47 into hand. OR If your piloted T-47 is defending a battle alone at a site, add one battle destiny.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EmpireStrikesBackIntroductoryTwoPlayerGame-Light/large/lonerogue.gif",
+        "lore": "The pilots at the Rebel Base on Hoth are trained to respond quickly to the Empire's forces. Many Rebels feel that they could take on the whole Empire themselves.",
+        "subType": "Lost",
+        "title": "Lone Rogue",
+        "type": "Interrupt",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Lone Rogue (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Mit eigenem Piloten an äußerer Hoth-Site für2 Force einen T-47 aus Reserve suchen. Alternativ einem allein verteidigenden pilotierten T-47 an einer Site eine Battle-Destiny addieren."
+    },
+    {
+      "id": "Light:5837",
+      "sourceId": 5837,
+      "side": "Light",
+      "set": "104",
+      "gempId": "104_3",
+      "rawFront": {
+        "deploy": "1",
+        "destiny": "3",
+        "forfeit": "2",
+        "gametext": "May add 1 pilot or passenger. Permanent pilot aboard provides ability of 1.",
+        "icons": [
+          "Pilot",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EmpireStrikesBackIntroductoryTwoPlayerGame-Light/large/rebelsnowspeeder.gif",
+        "landspeed": "4",
+        "lore": "Technicians at the Rebel Base on Hoth modified T-47 airspeeders to fly in the frigid atmosphere of the ice planet. Enclosed.",
+        "maneuver": "3",
+        "power": "2",
+        "subType": "Combat: T-47 Snowspeeder",
+        "title": "Rebel Snowspeeder",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Ein zusätzlicher Pilot oder Passagier kann einsteigen. Der permanente Pilot liefert Ability 1."
+    },
+    {
+      "id": "Dark:6357",
+      "sourceId": 6357,
+      "side": "Dark",
+      "set": "104",
+      "gempId": "104_4",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Dark: Your Imperials and combat vehicles deploy -1 here. Light: If you control, Force drain +1 here.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EmpireStrikesBackIntroductoryTwoPlayerGame-Dark/large/hothmountains.gif",
+        "lightSideIcons": 0,
+        "subType": "Site",
+        "title": "•Hoth: Mountains (6th Marker)",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Dark Sides Imperials und Kampffahrzeuge spielen hier für 1 Force weniger aus. Kontrolliert Light Side die Mountains, erhält ihr Force Drain hier +1."
+    },
+    {
+      "id": "Dark:6408",
+      "sourceId": 6408,
+      "side": "Dark",
+      "set": "104",
+      "gempId": "104_5",
+      "rawFront": {
+        "armor": "6",
+        "deploy": "4",
+        "destiny": "2",
+        "forfeit": "4",
+        "gametext": "May add 1 pilot and 8 passengers. Permanent pilot aboard provides ability of 1.",
+        "icons": [
+          "Pilot",
+          "Scomp Link",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EmpireStrikesBackIntroductoryTwoPlayerGame-Dark/large/imperialwalker.gif",
+        "landspeed": "1",
+        "lore": "Four-legged, enclosed combat vehicle. The monstrous, plodding AT-AT (All Terrain Armored Transport) can carry an entire squadron of armed troops.",
+        "power": "4",
+        "subType": "Combat: AT-AT",
+        "title": "Imperial Walker",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Der Walker kann einen zusätzlichen Piloten und acht Passagiere tragen. Sein permanenter Pilot liefert Ability 1."
+    },
+    {
+      "id": "Dark:6734",
+      "sourceId": 6734,
+      "side": "Dark",
+      "set": "104",
+      "gempId": "104_6",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "ISB agent",
+          "general"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "3",
+        "gametext": "Must deploy on Hoth, but may move elsewhere. May not be deployed if three or more of opponent's unique (•) characters on table. Snowtroopers at same site are forfeit +1.",
+        "icons": [
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EmpireStrikesBackIntroductoryTwoPlayerGame-Dark/large/veers.gif",
+        "lore": "General of the AT-AT assault armor division sent by Darth Vader to crush the Rebellion on Hoth. Cold and ruthless.",
+        "power": "2",
+        "subType": "Imperial",
+        "title": "•Veers",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Veers"
+      ],
+      "explanationDe": "Veers darf nur auf Hoth ausspielen, danach aber normal weiterziehen. Drei oder mehr gegnerische einzigartige Charaktere verhindern sein Ausspielen. Deine Snowtrooper am selben Ort erhalten Forfeit +1."
+    },
+    {
+      "id": "Dark:6742",
+      "sourceId": 6742,
+      "side": "Dark",
+      "set": "104",
+      "gempId": "104_7",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "If Veers is at an exterior Hoth site, use 2 Force to search your Reserve Deck and take one AT-AT into your hand. OR If you have 3 AT-ATs at three different Hoth sites, your Force drains are +2 at Hoth locations this turn.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/EmpireStrikesBackIntroductoryTwoPlayerGame-Dark/large/walkergarrison.gif",
+        "lore": "When efficiently deployed, a squadron of AT-ATs can quickly take control of a wide area, making it easy for imperial forces to dominate a planet.",
+        "subType": "Lost",
+        "title": "Walker Garrison",
+        "type": "Interrupt"
+      },
+      "explanationDe": "Mit Veers an äußerer Hoth-Site für2 Force einen AT-AT suchen. Alternativ mit drei AT-AT an drei Hoth-Sites eigene Hoth-Drains bis Zugende um2 erhöhen."
+    }
+  ]
+}

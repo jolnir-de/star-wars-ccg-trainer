@@ -1,0 +1,49 @@
+# Originale Decipher-Karten in V3
+
+V3.0.0-preview.18 ergänzt 613 eindeutige spielbare Karten aus zwölf Veröffentlichungen. Zusammen mit den bisherigen Editionen und Enhanced umfasst das optionale Format **Alle Originalkarten bis Theed Palace** 2.517 Karten. V2.19.3 und alle bisherigen V3-Formate bleiben erhalten.
+
+| Veröffentlichung | Neue Karten |
+| --- | ---: |
+| Premiere 2-Player | 6 |
+| Jedi Pack | 10 |
+| Rebel Leader | 2 |
+| The Empire Strikes Back 2-Player | 7 |
+| Official Tournament Sealed Deck | 18 |
+| Third Anthology | 6 |
+| Jabba’s Palace Sealed Deck | 20 |
+| Reflections II | 54 |
+| Tatooine | 90 |
+| Coruscant | 180 |
+| Reflections III | 100 |
+| Theed Palace | 120 |
+| **Zusammen** | **613** |
+
+Alternative Bilder, Foil-Wiederholungen, doppelt veröffentlichte Vorschaukarten und die Game-Aid-Karte sind keine zusätzlichen spielbaren Karten. Der Sammlerkatalog zählt physische Varianten anders; seine Aufnahme allein erteilt keine Regelfreigabe.
+
+## Spielen und Decks
+
+Die Deckauswahl zeigt acht neue Themen pro Seite mit Cover, Strategie und Bot-Plan. Light: Naboo-Befreiung, Gungan-Armee, Senat, Watch Your Step, Jedi-Combat, Anakins Podrennen, Rebel Leader und OTSD-Patrouille. Dark: Invasion, Senat, Watto, Black Sun, Sith-Combat, Sebulbas Podrennen, imperiale Premium-Streitkräfte und Carbon Chamber Testing. Die genauen Namen und Karten stehen in [original-decks.json](../v3/data/original-decks.json).
+
+Alle 2.517 Karten sind im lokalen Deckeditor über Seite, Edition, Kartentyp und Suche erreichbar. Die sechzehn Vorlagen sind Beispiele; sie enthalten nicht jede der 613 neuen Karten. Defensive Shields können im regelgerechten Zusatzstapel oder im 60-Karten-Deck verwendet werden. Bis zu zehn Zusatzkarten benötigen den eigenen Starting Effect in den 60 Karten; Jabba’s Prize ist ausschließlich die zusätzliche Aufbaukarte für Carbon Chamber Testing und gehört nicht ins Reserve Deck. Import/Export und Autosave enthalten IDs und Anzahlen, keine privaten Drucktexte.
+
+Der Starting Effect wird vor Objectives und Starting Interrupts vorbereitet. Der eigene Zusatzstapel ist im Spielerbereich anklickbar; die gegnerischen Karten bleiben verdeckt. Zusatzaktionen öffnen ein Popup. Podrennen und gestapelte Karten haben eigene Ansichten. Combat Cards dürfen vom Besitzer angesehen werden, bleiben für den Gegner bis zur Freigabe verdeckt. Verdeckte Kredite bleiben beiden Seiten verborgen; Watto-Angebote folgen dem eigenen Sichtbarkeitsfenster.
+
+## Regeln und Quellen
+
+Alle 613 IDs sind einzeln über OriginalRules registriert und mit ihrer GEMP-ID an Regelstand 40 gebunden. Ein bloßer Import setzt keine Karte auf vollständig. Die öffentlichen Kataloge sind aus der fixierten [SWCCG-PC-Quelldatenrevision](https://github.com/swccgpc/swccg-card-json/tree/65cd150d20634447a5499d763ac324436158c7a8) abgeleitet; der unabhängige Quelldaten-Digest wird in [check-original.mjs](../scripts/check-original.mjs) geprüft. Jede Karte hat eine deutsche Erklärung; zweiseitige Karten erklären beide Seiten getrennt.
+
+Wesentliche neue Abläufe sind Podracer und physische Race-Destiny-Stapel, Politics und Senatsmehrheiten, Political Effects, Representatives, Starting Effects und Defensive Shields, Lightsaber Combat, Unterhalt, Handelsföderations-Droiden mit Presence, halbe Ability bei Kreaturenfahrzeugen, Naboo-Unterwasserbewegung sowie Schiffslocations und das Zerstören des Blockade Flagship. Neue Kosten, Power, Immunität, Forfeit, Destiny und Force-Drain-Modifikatoren ergänzen die bestehenden Quellenaufschlüsselungen.
+
+Verwendete Regelquellen: [Tatooine-Regelblatt](https://res.starwarsccg.org/rules/tatooinerules.pdf), [Reflections-III-Regelblatt](https://res.starwarsccg.org/rules/reflectionsiiirules.pdf), [Theed-Palace-Regelblatt](https://res.starwarsccg.org/rules/theedpalacerules.pdf), [Decipher Glossary Supplement](https://res.starwarsccg.org/rules/swccgglossarysupplement.pdf) und [Advanced Rulebook](https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf). Die originale Flagship-Zerstörung nimmt Flagship und zugehörige Sites aus dem Spiel; übrige Karten dort gehen verloren. Das ist ausdrücklich die ursprüngliche Regelentscheidung dieses Formats.
+
+Detailmatrizen: [Tatooine](original-tatooine-implementation.md), [Coruscant](original-coruscant-status.md), [Reflections II](original-reflections-ii-implementation.md), [Reflections III](original-reflections-iii-status.md), [weitere Premiumkarten](original-premium-implementation.md).
+
+## Prüfungen und technische Grenzen
+
+Die Prüfung umfasst fixierte öffentliche Daten, 613 ausdrückliche Implementierungen, 613 deutsche Erklärungen, 16 Decks mit jeweils 60 Karten, Zusatzkarten und Aufbauanforderungen, 3.678 Handkarten-/Phasen-Kombinationen mit lückenhaften Location-Slots, gezielte Regel- und Interaktionstests sowie echte Browserstarts und deterministische Wiederaufnahme beider Spielerrollen. Vollständige Testpartien prüfen vor jeder Aktion die physischen Karten einschließlich Zusatz-, Race-, Combat-, Political-, Gefangenen- und temporären Kartenstapeln. Diese Inventarliste wird niemals Teil der öffentlichen Spielersicht.
+
+Kataloge und Regeln laden erst nach Auswahl des vollen Originalformats. Das zusätzliche komprimierte Paket bleibt unter 400 KiB; das Startbudget bleibt unter 600 KiB. Es wird weiterhin keine Datenbank benötigt. Alte Hash-Dateien bleiben bei Veröffentlichungen für offene Partien erhalten.
+
+Die abschließenden Testergebnisse und die Veröffentlichung werden nach Abschluss der laufenden Gesamtprüfungen dokumentiert. Automatische Tests decken nicht jede mögliche Kombination von 2.517 Karten ab; Fehler werden als reproduzierbare Regression ergänzt.
+
+Genau 16 Premiere-Drucktexte sind öffentlich. Die übrigen 308 bleiben unverändert privat außerhalb des Repositorys auf dem Laptop und wurden für diese Integration nicht gelesen, kopiert oder veröffentlicht.

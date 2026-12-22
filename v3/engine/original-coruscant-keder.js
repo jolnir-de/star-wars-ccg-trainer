@@ -1,0 +1,7 @@
+'use strict';
+const corKederBase={allowed:characterLocationAllowed,cost:crewDeployCost,deploy:openDeploymentReaction};
+characterLocationAllowed=function(c,loc,...args){if(origEnabled()&&c.id==='Dark:1421'&&!isSite(loc))return false;return corKederBase.allowed(c,loc,...args);};
+crewDeployCost=function(c,side,loc,...args){let n=corKederBase.cost(c,side,loc,...args);if(origEnabled()&&n!==null&&c.id==='Dark:1421'&&sePlanet(loc,'coruscant'))n=Math.max(0,n+costTerm(-2,c,'Keder: Coruscant deploy -2'));return n;};
+openDeploymentReaction=function(side,cards,...args){if(origEnabled())for(const c of cards)if(c.id==='Dark:1421'){c.undercover=true;c.tableSide=PremiereGame.otherSide(side);}return corKederBase.deploy(side,cards,...args);};
+origProviders.push(side=>{const out=[];if(state.activeSide!==side||state.phase!==1)return out;for(const e of origAll(side,'Dark:1421'))if(e.card.undercover)for(const t of corPhysicalPresent(PremiereGame.otherSide(side),e.slot).filter(t=>t.card.type==='Character'&&corPolitics(t.card)>0))out.push(origOption(e.card,'kederPolitics',[t.card.instanceId],'Keder enttarnen und '+t.card.name+' anvisieren',()=>{if(!breakSpyCover(e.card))return false;drawDestinySeries(side,'origCorKeder',1,0,draws=>{const n=PremiereBattle.total(draws),target=origEntry(t.card);if(target&&n!==null&&n+1>corPolitics(t.card)){loseTableCard(target.side,target.slot,t.card);const source=origEntry(e.card);if(source)loseTableCard(source.side,source.slot,e.card);}});return true;}));return out;});
+OriginalRules.addImplementation('coruscant-keder',['Dark:1421']);

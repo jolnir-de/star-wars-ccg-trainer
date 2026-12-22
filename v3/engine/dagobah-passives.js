@@ -56,7 +56,7 @@ hothForfeit=function(card,side,slot){let value=dagoPassiveBase.forfeit(card,side
  if(PremiereUnits.hasSubtype(card,"Imperial")&&dagoEffects('Light:2089').some(effect=>effect.host===card||effect.target===card))value+=V3Forfeit.add(-4,dagoEffects('Light:2089').find(effect=>effect.host===card||effect.target===card)?.card,'Restraining Order: Imperial-Forfeit -4');
  return value;
 };
-cardForfeitValueAt=((before)=>function(card,side,slot){return dagobahEnabled()&&dagoSetZeroForfeit(card,side,slot)?V3Forfeit.set(0,v3DagoForfeitSource(card,side,slot),'Gegnerischer Pilot am Ort: Forfeit 0',card):before(card,side,slot);})(cardForfeitValueAt);
+cardForfeitValueAt=((before)=>function(card,side,slot){return dagobahEnabled()&&dagoSetZeroForfeit(card,side,slot)&&v3ForfeitReductionAllowed(card,side,slot)?V3Forfeit.set(0,v3DagoForfeitSource(card,side,slot),'Gegnerischer Pilot am Ort: Forfeit 0',card):before(card,side,slot);})(cardForfeitValueAt);
 battleDamageOptions=function(side){const options=dagoPassiveBase.damageOptions(side);if(!dagobahEnabled())return options;const needa=activeBattleUnits(side).find(card=>card.id==='Dark:366'&&dagoText(card));return needa?options.filter(option=>option.kind!=='battleForfeit'||option.card===needa||option.card.type!=='Character'||option.hit):options;};
 battleDamageAction=function(side,kind,args){
  const x=battleSession,card=kind==='battleForfeit'&&x?.participants[side]?.[args[0]],debt=x?.damage?.debt[side],retain=dagobahEnabled()&&card&&debt?.hits.includes(card)&&dagoEffects('Dark:1934').length?debt.attrition:null;
@@ -195,6 +195,7 @@ dagoImmunity=function(side,card,slot){
 
 const dagoDrainBefore=resolveForceDrain;
 resolveForceDrain=function(side,site,bonus){
+ if(typeof discreteDrainEnabled==='function'&&discreteDrainEnabled())return dagoDrainBefore(side,site,bonus);
  if(!dagobahEnabled())return dagoDrainBefore(side,site,bonus);
  const plan=forceDrainEffects(side,site);if(!plan){const item=currentDrainExplanation(side,site);if(item){item.status='canceled';item.reason='Drain nach Antworten nicht mehr zulässig (Presence oder Standortregel).';log(item.reason);}return;}
  const amount=drainAmount(plan,bonus),weapons=plan.weapons.slice(0,bonus);

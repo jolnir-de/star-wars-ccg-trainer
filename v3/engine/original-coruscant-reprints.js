@@ -1,0 +1,14 @@
+'use strict';
+const corCounterIds={'Light:99':'alter','Dark:98':'alter','Light:2221':'sense','Dark:2220':'sense','Light:525':'control','Dark:524':'control'};
+const corAlterEffect=c=>c?.type==='Effect'&&!(typeof opRepAlterImmune==='function'&&opRepAlterImmune(c))&&!['Starting','Immediate','Mobile'].includes(c.subType)&&!/immune to alter\b/i.test(c.gametext??'');
+const corControlEffect=c=>c?.type==='Effect'&&['Immediate','Mobile'].includes(c.subType)&&!(typeof seImmuneToControl==='function'&&seImmuneToControl(c));
+ccInterruptProviders.push(({card,index,side,enemy,window,add})=>{if(!origEnabled()||!corCounterIds[card.id])return;const kind=corCounterIds[card.id],offer=(key,args,label,resolve,extra={})=>add(card,index,'jp:orig:corCounter:'+key,args,label,{jpResolve:resolve,pile:'Lost',...extra}),characters=origUnits().filter(e=>e.side===side&&!e.unavailable&&e.card.type==='Character');
+ const cancel=(p,done)=>{PremiereGame.cancelResponse(state.game,p);done();};
+ if(window?.card&&window.kind==='interrupt'&&(kind==='sense'&&origTitle(window.card)==='alter'||kind==='alter'&&origTitle(window.card)==='sense'||kind==='control'&&['sense','alter'].includes(origTitle(window.card))))offer('direct',[],'Sense oder Alter direkt aufheben',cancel,{seSenseImmune:kind==='control'});
+ const effectWindow=window&&['tableEffect','locationEffect','lostPileEffect'].includes(window.kind)&&corAlterEffect(window.card),senseWindow=window&&window.side===enemy&&['interrupt','react'].includes(window.kind)&&!window.seSenseImmune&&!/immune to sense\b/i.test(window.card?.gametext??'')&&!(typeof jpWrappedFree==='function'&&jpWrappedFree(window.card));
+ if(kind==='alter'&&effectWindow||kind==='sense'&&senseWindow)for(const e of characters)offer('destiny',[e.card.instanceId],e.card.name+': Destiny unter Ability zum Aufheben',(p,done)=>drawDestinySeries(side,'origCorCounter',1,0,draws=>{const n=PremiereBattle.total(draws);if(n!==null&&n<cardAbility(e.card))PremiereGame.cancelResponse(state.game,p);done();}));
+ if(kind==='control'&&window&&(window.kind==='drain'||corControlEffect(window.card)))offer('control',[],'Force Drain oder Immediate/Mobile Effect aufheben',cancel);
+ if(!window&&kind==='alter')for(const effect of origEffects().filter(e=>corAlterEffect(e.card)))for(const e of characters)offer('alterTable',[effect.card.instanceId,e.card.instanceId],effect.card.name+' mit '+e.card.name+' aufheben',(_p,done)=>drawDestinySeries(side,'origCorAlter',1,0,draws=>{const n=PremiereBattle.total(draws);if(n!==null&&n<cardAbility(e.card))hothCancelEffect(effect);done();}));
+ if(!window&&kind==='control')for(const effect of origEffects().filter(e=>corControlEffect(e.card)))offer('controlTable',[effect.card.instanceId],effect.card.name+' aufheben',(_p,done)=>{hothCancelEffect(effect);done();});
+});
+OriginalRules.addImplementation('coruscant-reprints',Object.keys(corCounterIds));

@@ -26,7 +26,7 @@ craftStats=function(card,slot,...args){
 cardForfeitValueAt=function(card,side,slot,...args){
  let value=seEffectModifierBase.forfeit(card,side,slot,...args);if(!seEnabled()||value===null)return value;
  const flaps=seTimed(side,'flaps');if(flaps&&card.type==='Vehicle'&&/^(Combat|Shuttle)/i.test(card.subType??''))value+=V3Forfeit.add(2,flaps.source,'Maneuvering Flaps: Forfeit +2');
- const failure=seActiveEffects('Light:1661').find(e=>e.target===card);if(failure)return V3Forfeit.set(0,failure.card,'Mechanical Failure: Forfeit 0',card);
+ const failure=seActiveEffects('Light:1661').find(e=>e.target===card);if(failure&&v3ForfeitReductionAllowed(card,side,slot))return V3Forfeit.set(0,failure.card,'Mechanical Failure: Forfeit 0',card);
  const uh=seActiveEffects(side==='Light'?'Light:2663':'Dark:1783',side)[0],blocked=uh&&seAll().some(e=>sePalace(e.slot)&&e.card.subType===(side==='Light'?'Rebel':'Imperial'));
  if(uh&&!blocked&&PremiereUnits.hasSubtype(card,"Alien")&&card.uniquenessLimit!==1&&(side==='Dark'||sePalace(slot)))value+=V3Forfeit.add(1,uh.card,'Palast ohne eigene Militärfraktion: nicht einzigartiger Alien Forfeit +1');
  return value;

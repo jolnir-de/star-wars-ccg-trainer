@@ -1,0 +1,2270 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "11",
+  "cards": [
+    {
+      "id": "Light:26",
+      "sourceId": 26,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_26",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: If a battle was just initiated where you have a character armed with a lightsaber, characters may not be targeted by lightsabers for remainder of battle. LOST: If opponent just initiated a duel, opponent must choose to lose 4 Force or cancel the duel.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/ajedisconcentration.gif",
+        "lore": "Luke's experience on Dagobah gave him great skill in using the Force. Vader had to keep his focus on Luke at all times, or face the consequences.",
+        "subType": "Used Or Lost",
+        "title": "•A Jedi's Concentration",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used schützt Charaktere im gerade begonnenen Kampf vor Lichtschwertern. Lost zwingt den gegnerischen Duellinitiator, vier Force zu verlieren oder das Duell aufzuheben."
+    },
+    {
+      "id": "Light:27",
+      "sourceId": 27,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_27",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: If you have a character with a lightsaber in battle, all opponent's aliens at same site are power -1 for remainder of turn ( -2 if alien is non-unique). LOST: If a duel was just initiated, add the destiny number of the top card of your Lost Pile to your total.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/ajedisfocus.gif",
+        "lore": "Vader was surprised at how far the 'young apprentice' had come in his training.",
+        "subType": "Used Or Lost",
+        "title": "•A Jedi's Focus",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used senkt gegnerische Alien-Power bis Zugende, wenn du im Kampf ein Lichtschwert hast. Lost addiert die Destiny deiner obersten Lost-Karte zum begonnenen Duell."
+    },
+    {
+      "id": "Light:28",
+      "sourceId": 28,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_28",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: If your character armed with a lightsaber is defending a battle, adds 2 to your total power in that battle. LOST: During a duel, cancel one of your duel destiny draws to cause a re-draw.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/ajedispatience.gif",
+        "lore": "Early on in his duel with Vader, Luke took his time in trying to sense his opponent's weaknesses.",
+        "subType": "Used Or Lost",
+        "title": "•A Jedi's Patience",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used erhöht deine gesamte Power als Verteidiger mit Lichtschwert um zwei. Lost lässt eine eigene Duell-Destiny neu ziehen."
+    },
+    {
+      "id": "Light:29",
+      "sourceId": 29,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_29",
+      "rawFront": {
+        "destiny": "6",
+        "errataSymbol": "E1",
+        "gametext": "If you just lost a duel opponent initiated (before duel has any result) lose 1 Force to cancel the duel and return Interrupt (if any) used to initiate duel to owner's hand. OR If you just lost a character armed with a lightsaber, take that character into hand.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/ajedisresilience.gif",
+        "lore": "Luke wasn't going to let Vader dispose of him too quickly.",
+        "subType": "Lost",
+        "title": "•A Jedi's Resilience",
+        "type": "Interrupt",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/A Jedis Resilience (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Nach einem verlorenen gegnerisch begonnenen Duell vor allen Ergebnissen eine Force verlieren, Duell aufheben und initiierenden Interrupt zurückgeben. Alternativ einen gerade mit Lichtschwert verlorenen Charakter zurücknehmen."
+    },
+    {
+      "id": "Light:35",
+      "sourceId": 35,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_30",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Place the top race destiny of all Podracers in owner's Used Pile. OR Place 3 cards from hand (random choice) into your Lost Pile to take any one character from your Lost Pile into hand.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/astepbackward.gif",
+        "lore": "The clashing of Podracers slowed the pace of the race as Anakin and Sebulba approached the finish line.",
+        "subType": "Lost",
+        "title": "•A Step Backward",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "May be played as long as at least one Podracer card has a race destiny.",
+        "May not remove a race destiny stacked on the Arena."
+      ],
+      "explanationDe": "Entfernt die oberste Race-Destiny aller echten Podracer. Alternativ drei zufällige Handkarten verlieren und einen Charakter aus dem Lost Pile nehmen."
+    },
+    {
+      "id": "Light:110",
+      "sourceId": 110,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_47",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on Podrace Arena. Draws 2 race destiny instead of 1. During your draw phase, if opponent has a higher race total than Anakin's Podracer, draw 3 race destiny next turn and choose 2. Once per game may take I Did It! into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/anakinspodracer.gif",
+        "lore": "Built from Radon-Ulzer racing engines that Watto regarded as too burned-out to be of any use. New fuel injection subsystem created by Anakin radically increases thrust.",
+        "title": "•Anakin's Podracer",
+        "type": "Podracer",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "When drawing 2 race destiny, Light decides to stack after each draw, and may stack both.",
+        "When drawing 3 race destiny and choosing 2, draw all 3 first, then choose exactly 2 to stack."
+      ],
+      "explanationDe": "Anakins Podracer zieht normalerweise zwei Race-Destinies. Liegt er in deiner Draw-Phase zurück, werden beim nächsten Mal drei gezogen und genau zwei gewählt. Sucht I Did It! einmal pro Spiel."
+    },
+    {
+      "id": "Light:302",
+      "sourceId": 302,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_24",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Deploy on Podrace Arena. Once per game, either player may initiate a Podrace: During opponent's control phase, each player may draw one race destiny. Each player may place any drawn race destiny on their Podracer (or on Podrace Arena if they have none) or in their Used Pile. During any move phase, winner is any player with a race total > 24 and greater than opponent's highest race total. Winner retrieves 6 Force and loser loses 6 Force. Place all race destiny cards in owner's Used Piles and all Podracers are lost.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/boontaevepodrace.gif",
+        "title": "Boonta Eve Podrace",
+        "type": "Epic Event"
+      },
+      "rulings": [
+        "Winner of podrace is determined automatically during any move phase.",
+        "Cards that are 'destiny +X when drawn for destiny' (e.g. due to Biker Scout Gear) do not apply that destiny bonus while stacked as a race destiny."
+      ],
+      "explanationDe": "Startet einmal pro Spiel ein Podrennen. Beide Spieler können in Dark-Control Race-Destiny stapeln. In einer Move-Phase gewinnt die höchste Summe über 24; Gewinner erhält sechs Force zurück, Verlierer verliert sechs."
+    },
+    {
+      "id": "Light:335",
+      "sourceId": 335,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_16",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on table. Once per game, may deploy Jar Jar from Reserve Deck; reshuffle. If you just lost Jar Jar from a site, may place him here. At any time, may use 3 Force to take Jar Jar from here into hand. Episode I",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/briskymorningmunchen.gif",
+        "lore": "'Den boom! Getten berry scared, and grabben dat Jedi, and pow! Mesa here. Huh! Mesa getten berry, berry scared. Mm.'",
+        "title": "•Brisky Morning Munchen",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Brisky deployt einmal Jar Jar aus Reserve. Gerade von einer Site verlorener Jar Jar kann hier gestapelt und für drei Force auf die Hand genommen werden."
+    },
+    {
+      "id": "Light:346",
+      "sourceId": 346,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_1",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "3",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Unless Great Warrior on table, opponent must have total ability < 8 to initiate a battle at same site. Also, whenever a battle is initiated at same site both players may draw up to 2 cards from top of their Reserve Deck.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/calderarighim.gif",
+        "lore": "Male Talz. Somewhat of a pacifist, Caldera has always been an opponent to violence in the cantina. Personal friend of Wuher.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Caldera Righim",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Ohne Great Warrior darf der Gegner hier nur mit weniger als acht Gesamt-Ability einen Kampf beginnen. Beginnt hier ein Kampf, dürfen beide bis zu zwei Reservekarten ziehen."
+    },
+    {
+      "id": "Light:390",
+      "sourceId": 390,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_31",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If opponent just drew battle destiny (or destiny for Watto's Chance Cube), subtract one from that destiny. OR If you just verified opponent's Reserve Deck, search that Reserve Deck and place one Interrupt found there out of play.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/changingtheodds.gif",
+        "lore": "Qui-Gon used his Jedi abilities to insure that there was no 'chance' involved with the use of Watto's chance cube.",
+        "subType": "Used",
+        "title": "•Changing The Odds",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Senkt gerade gezogene gegnerische Battle- oder Chance-Cube-Destiny um eins. Nach Prüfung der gegnerischen Reserve kann ein Interrupt daraus aus dem Spiel genommen werden."
+    },
+    {
+      "id": "Light:699",
+      "sourceId": 699,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_2",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "female"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "forfeit": "5",
+        "gametext": "When deployed, draw up to 2 cards from top of Reserve Deck. Unless Graak on table, while at a battleground and opponent is losing Force from Force drains at same or adjacent site, lost Force must come from Force Pile, if possible.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/denebboth.gif",
+        "lore": "Shy Ithorian forester. She seeks to leave Tatooine for a better life. Firm adherent to Ithorian philosophy of planting two trees for every one harvested.",
+        "power": "1",
+        "subType": "Alien",
+        "title": "•Deneb Both",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deneb zieht beim Deploy bis zu zwei Reservekarten. Ohne Graak erzwingt sie am Battleground Force-Drain-Verlust aus dem gegnerischen Force Pile an derselben oder benachbarten Site, solange dort Karten verfügbar sind."
+    },
+    {
+      "id": "Light:754",
+      "sourceId": 754,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_17",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Once per game may take any Immediate Effect into hand from Reserve Deck; reshuffle. While opponent occupies no battleground systems, Mobilization Points is suspended. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/dontdothatagain.gif",
+        "lore": "The Jedi won't tolerate silly behavior for very long.",
+        "title": "•Don't Do That Again",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "This will suspend the entire You Cannot Hide Forever & Mobilization Points combo card."
+      ],
+      "explanationDe": "Sucht einmal einen Immediate Effect aus Reserve. Solange der Gegner kein Battleground-System besetzt, ist Mobilization Points suspendiert. Immun gegen Alter."
+    },
+    {
+      "id": "Light:818",
+      "sourceId": 818,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_32",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Opponent chooses: opponent may activate up to 2 Force and you may activate up to 4 Force, or opponent retrieves 1 Force and you retrieve 3 Force.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/eitherwayyouwin.gif",
+        "lore": "'Deal!'",
+        "subType": "Lost",
+        "title": "•Either Way, You Win",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "To initiate this Interrupt, each player needs at least 1 card in Reserve Deck.",
+        "Empty Lost Piles do not prevent playing this Interrupt.",
+        "If the activation option is chosen, each player may still decline to activate anything."
+      ],
+      "explanationDe": "Der Gegner wählt zwischen freiwilliger Aktivierung (zwei gegen vier) und Rückgewinnung (eins gegen drei)."
+    },
+    {
+      "id": "Light:840",
+      "sourceId": 840,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_33",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: Cancel Overseeing It Personally. OR Use 4 Force to cancel Vader's game text for remainder of turn. LOST: If Emperor just lost from table, draw destiny. Opponent must lose Force equal to the destiny draw.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/endofareign.gif",
+        "lore": "The turning of Vader and the loss of Palpatine was the beginning of a new era for the entire galaxy.",
+        "subType": "Used Or Lost",
+        "title": "•End Of A Reign",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used hebt Overseeing It Personally oder für vier Force Vaders Spieltext bis Zugende auf. Nach Verlust des Imperators bestimmt eine Destiny gegnerischen Force-Verlust."
+    },
+    {
+      "id": "Light:874",
+      "sourceId": 874,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_34",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "USED: Once per game may take Podracer Bay into hand from Reserve Deck; reshuffle. LOST: During a battle at Podracer Bay, add one battle destiny.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/enteringthearena.gif",
+        "lore": "'What'd he mean by that?' 'I'll tell you later.'",
+        "subType": "Used Or Lost",
+        "title": "•Entering The Arena",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used sucht einmal pro Spiel Podracer Bay. Lost fügt in einem Kampf dort eine Battle-Destiny hinzu."
+    },
+    {
+      "id": "Light:877",
+      "sourceId": 877,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_48",
+      "rawFront": {
+        "deploy": "1",
+        "destiny": "5",
+        "forfeit": "3",
+        "gametext": "May add 2 'riders' (passengers). Ability = ¼. Moves for free. While 'ridden' by Amidala in battle, adds one battle destiny.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/eopie.gif",
+        "landspeed": "2",
+        "lore": "Herd animal native to Tatooine. Adults are used as beasts of burden, while the young and elderly eopies are useful for consuming desert weeds.",
+        "maneuver": "2",
+        "power": "1",
+        "subType": "Creature",
+        "title": "Eopie",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Eopie trägt zwei Reiter, besitzt Ability ein Viertel und bewegt sich kostenlos. Reitet Amidala im Kampf, gibt es eine zusätzliche Battle-Destiny."
+    },
+    {
+      "id": "Light:893",
+      "sourceId": 893,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_35",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: If a battle was just initiated, place the top card of your Used Pile on top of your Reserve Deck. LOST: Use 3 Force to cause opponent to reveal hand. All cards opponent has 3 or more of in hand are lost.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/eventuallyyoulllose.gif",
+        "lore": "In the end, Watto finally came to understand the agony of defeat.",
+        "subType": "Used Or Lost",
+        "title": "•Eventually You'll Lose",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used legt nach Kampfbeginn die oberste Used-Karte auf Reserve. Lost deckt für drei Force die gegnerische Hand auf und verliert alle mindestens dreifach vorhandenen Titel."
+    },
+    {
+      "id": "Light:1070",
+      "sourceId": 1070,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_18",
+      "rawFront": {
+        "destiny": "5",
+        "errataSymbol": "E1",
+        "gametext": "Deploy on table. If Death Star 'blown away': Whenever you deploy a unique (*) starship to a system location, retrieve 3 Force; Once per during each of your turns you may deploy (for free) a starship from hand or Reserve Deck and reshuffle. (Immune to Alter.)",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/greatshotkid.gif",
+        "lore": "With the destruction of the Death Star, the Rebel Alliance received new-found support throughout the galaxy.",
+        "title": "•Great Shot, Kid!",
+        "type": "Effect",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Great Shot, Kid! (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Nach Zerstörung des ersten Death Star erhältst du beim Deploy eines einzigartigen Raumschiffs zu einem System drei Force zurück. Einmal pro eigenem Zug darf ein Raumschiff kostenlos aus Hand oder Reserve deployen; Reserve danach mischen."
+    },
+    {
+      "id": "Light:1085",
+      "sourceId": 1085,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_3",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Ugnaught"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "While on Cloud City, once during each of your deploy phases may use or lose X Force to relocate any one of your characters at same site to a related site, where X equals ability of your character being relocated.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/grugnak.gif",
+        "lore": "Elderly Ugnaught who despised the Empire for occupying his home on Cloud City. Helped the Rebellion secretly move personnel to aid the resistance movement.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Grugnak",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "The phrase 'on Cloud City' means at a Cloud City site, not the Bespin: Cloud City sector."
+      ],
+      "explanationDe": "Auf Cloud City kann Grugnak einmal pro eigener Deploy-Phase einen eigenen Charakter am selben Ort zu einem verwandten Ort versetzen. Die Kosten entsprechen dessen Ability und dürfen verwendet oder verloren werden."
+    },
+    {
+      "id": "Light:1203",
+      "sourceId": 1203,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_19",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If Obi-Wan was just placed out of play, use 1 Force to deploy Immediate Effect on table. If a battle was just initiated at a site, may use 1 Force to increase your total power by 5. (Immune to Control.)",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/icantbelievehesgone.gif",
+        "lore": "Even though Luke felt the pain of losing his mentor, Obi-Wan continued to give him strength and guidance through the Force.",
+        "subType": "Immediate",
+        "title": "•I Can't Believe He's Gone",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "Obi needs to be placed OOP from table (e.g. Noble Sacrifice or The Circle Is Now Complete), or while 'just lost' (e.g. Darth Sidious or Dannik Jerriko).",
+        "These cards do <u>not</u> work: Nick Of Time, Skull."
+      ],
+      "explanationDe": "Wird Obi-Wan aus dem Spiel genommen, darf dieser Immediate Effect für eine Force deployen. Bei Beginn eines Kampfes an einer Site darfst du für eine Force deine gesamte Power um fünf erhöhen. Immun gegen Control."
+    },
+    {
+      "id": "Light:1205",
+      "sourceId": 1205,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_25",
+      "rawFront": {
+        "destiny": "0",
+        "errataSymbol": "E1",
+        "gametext": "Deploy on table if you've won a Podrace. Once per game, may place Boonta Eve Podrace out of play to retrieve 4 Force. If you occupy a battleground site and a battleground system, once during each of your control phases may reveal the bottom card of your Lost Pile and place it on top of your Force Pile. At the end of opponent's turn opponent must lose 2 Force or place their Force Pile onto their Used Pile.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/ididit.gif",
+        "title": "•I Did It!",
+        "type": "Epic Event",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/I Did It! (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "A Force Pile can be placed onto a Used Pile even if one or both piles are empty.",
+        "Light can only place their own copy of Boonta Eve Podrace out of play, not the opponent's copy."
+      ],
+      "explanationDe": "Nach gewonnenem Rennen deployen. Einmal Boonta Eve Podrace aus dem Spiel nehmen, um vier Force zurückzuerhalten; mit besetzter Battleground-Site und -System einmal pro eigener Control die unterste Lost-Karte auf Force legen. Am gegnerischen Zugende muss der Gegner zwei verlieren oder Force auf Used legen."
+    },
+    {
+      "id": "Light:1370",
+      "sourceId": 1370,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_4",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "Gungan"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "May deploy to any site, even without presence or Force icons. During battle may use 1 Force to target one opponent's character present. Both players draw destiny. If your destiny + 2 > opponent's destiny + target's ability, Jar Jar and target are lost.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/jarjarbinks.gif",
+        "lore": "Young Otolla Gungan. Clumsy. Outcast from Otoh Gunga for continually making mistakes that placed other members of Gungan society at risk.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•Jar Jar Binks",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Jar Jar"
+      ],
+      "explanationDe": "Jar Jar kann im Kampf für eine Force einen gegnerischen Charakter anvisieren. Beide ziehen Destiny; übertrifft eigene Destiny plus zwei die gegnerische Destiny plus Ziel-Ability, gehen beide Charaktere verloren."
+    },
+    {
+      "id": "Light:1382",
+      "sourceId": 1382,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_36",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If opponent just initiated a duel against one of your non-captive Jedi at a site, use 1 Force to cancel the duel and you may relocate any number of your characters there to an adjacent site.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/jediescape.gif",
+        "lore": "Qui-Gon escaped with his friends from Tatooine, barely getting away from the clutches of Darth Maul.",
+        "subType": "Lost",
+        "title": "•Jedi Escape",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Nach gegnerischem Duellbeginn gegen deinen nicht gefangenen Jedi an einer Site eine Force verwenden, das Duell aufheben und beliebig viele eigene Charaktere von dort an eine benachbarte Site versetzen."
+    },
+    {
+      "id": "Light:1424",
+      "sourceId": 1424,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_20",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. If you control two Cloud City sites and occupy Bespin system, flip Quiet Mining Colony. While Independent Operation on table, it may not flip and once per turn may search your Force Pile and take one card there into hand; reshuffle. (Immune to Alter.)",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/keepingtheempireoutforever.gif",
+        "lore": "'Our operation is small enough not to be noticed...'",
+        "title": "•Keeping The Empire Out Forever",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Bei zwei kontrollierten Cloud-City-Sites und besetztem Bespin flippt Quiet Mining Colony. Independent Operation kann mit diesem Effect nicht zurückflippen und erlaubt einmal pro Zug eine Karte aus Force auf die Hand; anschließend mischen."
+    },
+    {
+      "id": "Light:1571",
+      "sourceId": 1571,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_5",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "Mon Calamari"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "forfeit": "2",
+        "gametext": "Power +X in a battle at a site, where X equals the number of cards in opponent's hand. During your deploy phase, opponent may place any number of cards in their hand in their Used Pile.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/locirosen.gif",
+        "lore": "Good-willed Mon Calamari merchant. Looking for work. Unfortunately, everywhere he goes he comes up empty handed.",
+        "power": "0",
+        "subType": "Alien",
+        "title": "•Loci Rosen",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Locis Power im Kampf an einer Site steigt um die gegnerische Handkartenzahl. Während deiner Deploy-Phase darf der Gegner Handkarten in seinen Used Pile legen."
+    },
+    {
+      "id": "Light:1582",
+      "sourceId": 1582,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_37",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "USED: During battle, place top card of opponent's Lost Pile on top of their Reserve Deck. LOST: Use 1 Force to 'repair' your Podracer. OR Target a Podracer. Draw destiny. If destiny > Podracer's destiny number, target is 'damaged.'",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/losingtrack.gif",
+        "lore": "'Wha-? Chuba da noya!'",
+        "subType": "Used Or Lost",
+        "title": "•Losing Track",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used legt im Kampf die oberste gegnerische Lost-Karte auf Reserve. Lost repariert für eine Force den eigenen Podracer oder beschädigt einen Podracer, wenn gezogene Destiny dessen Destiny übertrifft."
+    },
+    {
+      "id": "Light:1764",
+      "sourceId": 1764,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_38",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "If difference between opponent's and your highest race totals < 4, lose 1 Force. Opponent draws no race destiny next control phase. OR If both players have < 10 Life Force remaining, both players retrieve 4 Force.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/neckandneck.gif",
+        "lore": "When Anakin had finally caught up with Sebulba, he knew he needed to make some kind of a move to break away from the Dug and win the race.",
+        "subType": "Lost",
+        "title": "•Neck And Neck",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Bei weniger als vier Punkten Abstand der höchsten Rennsummen eine Force verlieren, damit der Gegner in der nächsten Control-Phase keine Race-Destiny zieht. Alternativ erhalten beide Spieler mit weniger als zehn Life Force vier zurück."
+    },
+    {
+      "id": "Light:1806",
+      "sourceId": 1806,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_6",
+      "rawFront": {
+        "ability": "5",
+        "characteristics": [
+          "padawan"
+        ],
+        "deploy": "6",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "8",
+        "gametext": "Deploys -2 to Tatooine. If opponent just initiated a battle at a related Tatooine site, may use 2 Force to relocate Obi-Wan to that site. Immune to attrition < 4.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/obiwankenobipadawanlearner.gif",
+        "lore": "Qui-Gon Jinn's Padawan. Stayed behind to protect Queen Amidala when Qui-Gon left to explore Mos Espa, but was in constant communication should he be needed.",
+        "power": "6",
+        "subType": "Republic",
+        "title": "•Obi-Wan Kenobi, Padawan Learner",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Obi-Wan"
+      ],
+      "explanationDe": "Obi-Wan kostet auf Tatooine zwei weniger, kann für zwei Force auf einen gegnerisch begonnenen Kampf an einer verwandten Tatooine-Site reagieren und ist gegen Attrition unter vier immun."
+    },
+    {
+      "id": "Light:1888",
+      "sourceId": 1888,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_8",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "female"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "5",
+        "gametext": "Twice per game may deploy Qui-Gon or Obi-Wan here from Reserve Deck; reshuffle. While present with your Jedi at a site, opponent may not target Amidala with weapons.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/padmenaberrie.gif",
+        "lore": "Queen Amidala posed as one of her own handmaidens for added safety as well as to keep an eye on her Jedi protectors. Was to be protected by the Jedi at all times.",
+        "power": "3",
+        "subType": "Republic",
+        "title": "•Padme Naberrie",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Amidala"
+      ],
+      "explanationDe": "Padme darf zweimal pro Spiel Qui-Gon oder Obi-Wan aus Reserve hierher deployen. Mit einem eigenen Jedi an einer Site schützt sie Amidala vor Waffen."
+    },
+    {
+      "id": "Light:1917",
+      "sourceId": 1917,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_39",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "LOST: Instead of drawing race destiny, use a card from hand. STARTING: Deploy Podrace Arena (with a Podracer, opponent may also deploy a Podracer there), Boonta Eve Podrace and any Effect that deploys for free. Place Interrupt in Reserve Deck.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/podraceprep.gif",
+        "lore": "Advanced preparation in Podracing is usually the key to winning. A little extra work at the start can mean a lot in the long run.",
+        "subType": "Lost Or Starting",
+        "title": "•Podrace Prep",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "If player is to draw multiple race destiny, this replaces any one draw.",
+        "The destiny from hand is not a substituted destiny.",
+        "The destiny from hand is not 'just drawn'.",
+        "If not stacked, the destiny from hand still goes to Used Pile."
+      ],
+      "explanationDe": "Lost ersetzt eine Race-Destiny durch eine Handkarte. Als Starting Interrupt werden Arena, eigener Podracer, optional gegnerischer Podracer, Boonta Eve Podrace und ein legal kostenlos deployender Effect ausgelegt; der Interrupt kommt in Reserve."
+    },
+    {
+      "id": "Light:1981",
+      "sourceId": 1981,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_10",
+      "rawFront": {
+        "ability": "7",
+        "deploy": "8",
+        "destiny": "1",
+        "extraText": [
+          "Jedi Master"
+        ],
+        "forfeit": "9",
+        "gametext": "Deploys -2 to Tatooine. Power +1 at same site as Maul. Once during a duel Qui-Gon is in, may cancel a duel destiny just drawn and cause a redraw. Opponent's aliens are power -1 at same site. Immune to attrition.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/quigonjinn.gif",
+        "lore": "Accepted Obi-Wan Kenobi as his Padawan learner. Was given orders to protect Queen Amidala at all costs.",
+        "power": "6",
+        "subType": "Jedi Master",
+        "title": "•Qui-Gon Jinn",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Qui-Gon"
+      ],
+      "explanationDe": "Qui-Gon kostet auf Tatooine zwei weniger, erhält bei Maul am selben Ort Power plus eins, schwächt dort gegnerische Aliens und ist gegen Attrition immun. Einmal pro Duell kann er eine Duell-Destiny neu ziehen lassen."
+    },
+    {
+      "id": "Light:1984",
+      "sourceId": 1984,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_49",
+      "rawFront": {
+        "characteristics": [
+          "lightsaber"
+        ],
+        "destiny": "1",
+        "gametext": "Deploy on Qui-Gon. May add 1 to Force drain where present. May target a character or creature. Draw two destiny. Target hit, and its forfeit = 0, if total destiny > defense value.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/quigonjinnslightsaber.gif",
+        "lore": "Qui-Gon was forced to defend himself when Darth Maul tracked them down on Tatooine. He was barely able to escape, in order to fight another day.",
+        "subType": "Character",
+        "title": "•Qui-Gon Jinn's Lightsaber",
+        "type": "Weapon",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Qui-Gon Jinn's Lightsaber"
+      ],
+      "explanationDe": "Qui-Gons Lichtschwert kostet beim Einsatz keine Force, zieht zwei Destiny und trifft Charakter oder Kreatur bei Überschreiten des Verteidigungswertes; Forfeit wird null. Optionaler Force-Drain-Bonus eins."
+    },
+    {
+      "id": "Light:2251",
+      "sourceId": 2251,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_12",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "female"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "5",
+        "gametext": "Deploys for free to Slave Quarters. Once per game may take [Tatooine] Threepio into hand from Reserve Deck; reshuffle. While in a battle at a site, subtracts one from each of opponent's battle destiny draws.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/shmiskywalker.gif",
+        "lore": "Mother of Anakin Skywalker. As Anakin grew, Shmi realized her son was special. Did her best to hide his abilities from Watto.",
+        "power": "1",
+        "subType": "Alien",
+        "title": "•Shmi Skywalker",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Shmi deployt kostenlos zu Slave Quarters, sucht einmal den Tatooine-Threepio und senkt im Kampf an einer Site jede gegnerische Battle-Destiny um eins."
+    },
+    {
+      "id": "Light:2441",
+      "sourceId": 2441,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_42",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: Once per game, may deploy a Jedi here from Reserve Deck; reshuffle. Dark: Maul moves to here for free when using his landspeed.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/tatooinecityoutskirts.gif",
+        "lightSideIcons": 2,
+        "subType": "Site",
+        "title": "•Tatooine: City Outskirts",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "City Outskirts erlaubt einmal einen Jedi aus Reserve hierher zu deployen. Maul bewegt sich mit Landspeed kostenlos hierher."
+    },
+    {
+      "id": "Light:2468",
+      "sourceId": 2468,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_43",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: During your control phase, may move your characters from Slave Quarters to here. Dark: -",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/tatooinemosespa.gif",
+        "lightSideIcons": 2,
+        "subType": "Site",
+        "title": "•Tatooine: Mos Espa",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Während Light-Control können eigene Charaktere von Slave Quarters nach Mos Espa versetzt werden."
+    },
+    {
+      "id": "Light:2473",
+      "sourceId": 2473,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_44",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: While either player's race total > 0, no battles or Force drains here. Dark: While either player's race total > 0, no battles or Force drains here.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/tatooinepodracearena.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Tatooine: Podrace Arena",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "While any race total is greater than 0, this site is not a battleground.",
+        "If the Podrace Arena text is expanded by Expand The Empire and any race total is greater than 0, those sites are also not battlegrounds.",
+        "When the Podrace completes, this site remains a non-battleground while the Force retrieval and Force loss occur. Thus this site won't count as a battleground for Honor Of The Jedi, Come Here You Big Coward, etc. while performing those Force retrieval/loss."
+      ],
+      "explanationDe": "Sobald eine Rennsumme positiv ist, sind an der Arena Kämpfe und Force Drains verboten. Während dieser Zeit gilt sie nicht als Battleground."
+    },
+    {
+      "id": "Light:2474",
+      "sourceId": 2474,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_45",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: If you control, once per turn may exchange your top race destiny with top card of Lost Pile. Dark: If you control, once per turn may exchange your top race destiny with top card of Lost Pile.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/tatooinepodracerbay.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Tatooine: Podracer Bay",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Der kontrollierende Spieler darf einmal pro Zug seine oberste Race-Destiny mit der obersten Lost-Karte tauschen."
+    },
+    {
+      "id": "Light:2475",
+      "sourceId": 2475,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_46",
+      "rawFront": {
+        "darkSideIcons": 0,
+        "destiny": "0",
+        "gametext": "Light: Once per game may deploy Shmi here from Reserve Deck; reshuffle. Dark: If Watto present, Force Drain +1 here.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/tatooineslavequarters.gif",
+        "lightSideIcons": 2,
+        "subType": "Site",
+        "title": "•Tatooine: Slave Quarters",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Light darf einmal Shmi aus Reserve hierher deployen. Ist Watto hier anwesend, erhält Dark Force Drain plus eins."
+    },
+    {
+      "id": "Light:2516",
+      "sourceId": 2516,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_21",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. Each non-battleground docking bay generates no more than one Force for either player. Opponent's aliens deploy +1 on Tatooine (or +2 if non-unique or to same Tatooine site as your Jedi, or +4 if both). (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/thecamp.gif",
+        "lore": "An isolated camp protected by Obi-Wan and Captain Panaka was established at the Queen's starship while Qui-Gon searched for a way to repair the leaking hyperdrive.",
+        "title": "•The Camp",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Nicht-Battleground-Docking-Bays erzeugen für jeden Spieler höchstens eine Force. Gegnerische Aliens kosten auf Tatooine eins mehr, zwei bei Nicht-Einzigartigkeit oder eigenem Jedi dort, vier bei beidem. Immun gegen Alter."
+    },
+    {
+      "id": "Light:2542",
+      "sourceId": 2542,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_22",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. If Rebel Strike Team on table, your Force generation is +1 at Endor sites and you may deploy Back Door from Reserve Deck; reshuffle. When Bunker 'blown away,' retrieve 8 Force and opponent must place their hand in Used Pile. (Immune to Alter.)",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/theshieldisdown.gif",
+        "lore": "Lando's confidence in the Rebel strike team on the forest moon was rewarded, and proved to be a decisive factor at the Battle of Endor.",
+        "title": "•The Shield Is Down!",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Mit Rebel Strike Team erzeugst du an Endor-Sites eine zusätzliche Force und darfst Back Door aus Reserve deployen. Wird der Bunker zerstört, erhältst du acht Force zurück und die gegnerische Hand geht auf Used. Immun gegen Alter."
+    },
+    {
+      "id": "Light:2583",
+      "sourceId": 2583,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_13",
+      "rawFront": {
+        "deploy": "2",
+        "destiny": "3",
+        "extraText": [
+          "Protocol Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "If in a battle with Shmi at a site, once per battle may place top card of your Used Pile on top of your Reserve Deck. Once per turn may place a card from hand on Used Pile to draw top card from Reserve Deck.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/threepiowithhispartsshowing.gif",
+        "lore": "Protocol droid designed by Anakin in order to help his mother. C-3PO was not to be sold when Anakin left with Qui-Gon Jinn for Coruscant.",
+        "power": "1",
+        "subType": "Droid",
+        "title": "•Threepio With His Parts Showing",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "C-3PO"
+      ],
+      "explanationDe": "Threepio legt einmal pro Zug eine Handkarte auf Used, um eine Reservekarte zu ziehen. Im Kampf mit Shmi kann er einmal die oberste Used-Karte auf Reserve legen."
+    },
+    {
+      "id": "Light:2614",
+      "sourceId": 2614,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_40",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: If your character was just targeted by a weapon, opponent must use 2 Force or the targeting is canceled. LOST: Cancel Hit Racer or Podracer Collision.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/toocloseforcomfort.gif",
+        "lore": "Anakin needed all the help he could get to evade Sebulba's tactics.",
+        "subType": "Used Or Lost",
+        "title": "•Too Close For Comfort",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used verlangt bei Waffen-Zielauswahl gegen deinen Charakter zwei Force vom Gegner oder hebt die Auswahl auf. Lost hebt Hit Racer oder Podracer Collision auf."
+    },
+    {
+      "id": "Light:2801",
+      "sourceId": 2801,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_23",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "If opponent just initiated a duel against one of your non-captive Jedi, deploy on that Jedi. Cancel the duel and relocate this Jedi to an adjacent site. Your duel destiny draws are each +1. (Immune to Control.)",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/whatwasit.gif",
+        "lore": "When Qui-Gon got away, Maul knew it would only be a matter of time until the two of them would meet again.",
+        "subType": "Immediate",
+        "title": "•What Was It?",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "To play this card, the adjacent site must be targeted during initiation."
+      ],
+      "explanationDe": "Nach gegnerischem Duellbeginn gegen einen eigenen nicht gefangenen Jedi auf diesen deployen, das Duell aufheben und ihn an eine benachbarte Site versetzen. Eigene Duell-Destiny erhält jeweils plus eins. Immun gegen Control."
+    },
+    {
+      "id": "Light:2874",
+      "sourceId": 2874,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_15",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "smuggler"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Adds 2 to power of anything he pilots. Opponent's combat vehicles are each power -2 at same site. Once per game, may take Mechanical Failure and/or Free Ride into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/yottsorren.gif",
+        "lore": "Kadas'sa'Nikto. Smuggler who stole from shipments going in and out of Jabba's Palace. Part of Jabba's sail barge crew. Not trusted by anyone.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Yotts Orren",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Yotts gibt seinem Fluggerät Power plus zwei und schwächt gegnerische Kampffahrzeuge am selben Ort um zwei. Einmal sucht er Mechanical Failure und/oder Free Ride."
+    },
+    {
+      "id": "Light:2891",
+      "sourceId": 2891,
+      "side": "Light",
+      "set": "11",
+      "gempId": "11_41",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "If Luke and Vader present at same site, use 1 Force to initiate a duel between them. Either is power +2 if armed with a lightsaber. Draw destiny. Opponent draws two destiny. Both players add power. Loser is placed out of play.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Light/large/youllfindimfullofsurprises.gif",
+        "lore": "Even though he wasn't fully prepared to face the Dark Lord of the Sith, Luke rushed to save his friends.",
+        "subType": "Lost",
+        "title": "•You'll Find I'm Full Of Surprises",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Für eine Force duellieren sich anwesende Luke und Vader. Light zieht eine, Dark zwei Destiny und addiert Power mit Lichtschwertbonus zwei. Der Verlierer wird aus dem Spiel genommen."
+    },
+    {
+      "id": "Dark:31",
+      "sourceId": 31,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_68",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. Twice per game may take Commence Primary Ignition into hand from Lost Pile or Reserve Deck; reshuffle. If Alderaan 'blown away,' retrieve 3 Force whenever you deploy a unique (•) Star Destroyer. (Immune to Alter.)",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/amillionvoicescryingout.gif",
+        "lore": "Tarkin silenced the voices of Alderaan with the power of the Death Star.",
+        "title": "•A Million Voices Crying Out",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "The retrieval is an automatic response, occurring before optional responses such as It Can Wait or Rebel Barrier."
+      ],
+      "explanationDe": "Zweimal pro Spiel Commence Primary Ignition aus Reserve oder Lost auf die Hand nehmen. Nach Alderaans Zerstörung erhältst du beim Deploy eines einzigartigen Star Destroyers drei Force zurück. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:172",
+      "sourceId": 172,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_51",
+      "rawFront": {
+        "ability": "4",
+        "characteristics": [
+          "Black Sun agent",
+          "bounty hunter",
+          "female"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "3",
+        "gametext": "May use any 'stolen' lightsaber. Once per turn, may steal a lightsaber from an opponent's character just lost where present. Immune to attrition < 3 (< 5 while armed with a lightsaber).",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/aurrasing.gif",
+        "lore": "Bounty hunter. Former student of the Force. After failing her Jedi training, Aurra became known for hunting down and killing Jedi Knights.",
+        "power": "4",
+        "subType": "Alien",
+        "title": "•Aurra Sing",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Aurra"
+      ],
+      "rulings": [
+        "Stolen lightsabers cannot be transferred to Aurra (unless they are actually capable of deploying on her)."
+      ],
+      "explanationDe": "Aurra darf gestohlene Lichtschwerter benutzen und einmal pro Zug eines von einem gerade am selben Ort verlorenen gegnerischen Charakter nehmen. Immunität unter drei, mit Lichtschwert unter fünf."
+    },
+    {
+      "id": "Dark:220",
+      "sourceId": 220,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_95",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "Deploy on Podrace Arena. Adds 1 to each of your race destinies here. Once during each of your control phases may lose 2 Force to exchange the topmost race destiny here with topmost race destiny of another Podracer.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/benquadinarospodracer.gif",
+        "lore": "Balta-Trabaat BT310 Podracer that utilizes four engines instead of two. Has the potential to be the fastest Podracer on the track, despite its inconsistent performance.",
+        "title": "•Ben Quadinaros' Podracer",
+        "type": "Podracer",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Ben Quadinaros gibt jeder gestapelten Race-Destiny plus eins. In eigener Control-Phase kann er für zwei verlorene Force seine oberste Race-Destiny mit der eines anderen Podracers tauschen."
+    },
+    {
+      "id": "Dark:301",
+      "sourceId": 301,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_79",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Deploy on Podrace Arena. Once per game, either player may initiate a Podrace: During your control phase, each player may draw one race destiny. Each player may place any drawn race destiny on their Podracer (or on Podrace Arena if they have none) or in their Used Pile. During any move phase, winner is any player with a race total > 24 and greater than opponent's highest race total. Winner retrieves 6 Force and loser loses 6 Force. Place all race destiny cards in owner's Used Piles and all Podracers are lost.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/boontaevepodrace.gif",
+        "title": "Boonta Eve Podrace",
+        "type": "Epic Event"
+      },
+      "rulings": [
+        "Winner of podrace is determined automatically during any move phase.",
+        "Cards that are 'destiny +X when drawn for destiny' (e.g. due to Biker Scout Gear) do not apply that destiny bonus while stacked as a race destiny."
+      ],
+      "explanationDe": "Boonta Eve Podrace startet einmal pro Spiel ein Rennen mit Race-Destiny während Dark-Control. Die höchste Rennsumme über 24 gewinnt in der Move-Phase; danach werden Rennkarten aufgeräumt."
+    },
+    {
+      "id": "Dark:628",
+      "sourceId": 628,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_53",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "ISB agent",
+          "Jawa"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "3",
+        "gametext": "Adds 2 to power of anything he pilots. If opponent initiates a battle at same system, may reveal the top card of your Reserve Deck. If it is a Star Destroyer, may deploy it here for free. Otherwise, card is lost.",
+        "icons": [
+          "Pilot",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/daroe.gif",
+        "lore": "Jawa who has inside connections with the Empire. Frequently speaks with his Imperial contact, whom he reports to regarding Rebel activity in the Outer Rim.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Daroe",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Daroe gibt als Pilot Power plus zwei. Beginnt der Gegner hier am System einen Kampf, darf die oberste Reservekarte aufgedeckt werden: Ein Star Destroyer deployt kostenlos, eine andere Karte geht verloren."
+    },
+    {
+      "id": "Dark:629",
+      "sourceId": 629,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_54",
+      "rawFront": {
+        "ability": "6",
+        "deploy": "8",
+        "destiny": "1",
+        "extraText": [
+          "Dark Jedi"
+        ],
+        "forfeit": "8",
+        "gametext": "Deploys -2 to Tatooine. During your control phase may lose 1 Force to duel opponent's Jedi present. Both players draw 2 destiny. Loser is lost. Unless opponent's character of ability > 3 here, opponent's total ability here = 0. Immune to attrition < 5.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/darthmaul.gif",
+        "lore": "Apprentice to Darth Sidious. Sent to capture Queen Amidala on Tatooine. Full of anger and fury as a child. Sidious used Maul's pent-up rage to train him in the ways of the Sith.",
+        "power": "7",
+        "subType": "Sith",
+        "title": "•Darth Maul",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Maul"
+      ],
+      "rulings": [
+        "The loser of the duel is the character with the lower total.",
+        "If the duel totals are tied, there is no winner and no loser.",
+        "If a character of ability > 3 is excluded and this causes Maul's text to make Dark control the location, the excluded character is still active for the purposes of Objective flip conditions (e.g. Quiet Mining Colony) and for the purposes of preventing cards like Haven from leaving table."
+      ],
+      "explanationDe": "Maul deployt auf Tatooine zwei günstiger, ist gegen Attrition unter fünf immun und kann in eigener Control für eine verlorene Force einen anwesenden Jedi duellieren. Beide ziehen zwei Destiny. Fehlt gegnerisch ein Charakter mit Ability über drei, ist gegnerische Gesamt-Ability null; Einzelwerte bleiben erhalten."
+    },
+    {
+      "id": "Dark:795",
+      "sourceId": 795,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_96",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on Podrace Arena. Adds 1 to each of your race destinies here. If Sebulba's Podracer on table, may lose this Podracer to cancel Losing Track or Neck And Neck; place all race destinies here in owner's Used Pile.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/dudboltspodracer.gif",
+        "lore": "RS 557 Podracer. Secretly hired by Sebulba to protect him during Podraces.",
+        "title": "•Dud Bolt's Podracer",
+        "type": "Podracer",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Dud Bolt gibt jeder eigenen Race-Destiny plus eins. Wenn Sebulbas Podracer ausliegt, kann Dud Bolt verloren gehen, um Losing Track oder Neck And Neck aufzuheben."
+    },
+    {
+      "id": "Dark:926",
+      "sourceId": 926,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_69",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Cancels Order To Engage and Scramble. Once per game you may take any Immediate Effect into hand from Reserve Deck; reshuffle. While opponent occupies no battleground systems, Staging Areas is suspended. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/fanfare.gif",
+        "lore": "The Boonta Eve crowds are always looking for new and exciting developments at every Podrace.",
+        "title": "•Fanfare",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Fanfare hebt Order To Engage und Scramble auf, sucht einmal einen Immediate Effect und suspendiert Staging Areas, solange der Gegner kein Battleground-System besetzt."
+    },
+    {
+      "id": "Dark:1005",
+      "sourceId": 1005,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_56",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Adds 1 to power of anything he pilots. While Gamall is in battle, your other characters present with him may not be targeted by opponent's weapons. Place Gamall in Used Pile if he was just 'hit.' Power -2 while on Tatooine.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/gamallwironicc.gif",
+        "lore": "Strange wanderer. Rumored to have sacrificed himself in battle so that his comrades could live on. Survived and now stranded on Tatooine. He misses everything he'll never be.",
+        "power": "4",
+        "subType": "Alien",
+        "title": "•Gamall Wironicc",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Gamall gibt als Pilot Power plus eins, schützt andere bei ihm anwesende eigene Charaktere im Kampf vor gegnerischen Waffen, geht nach einem Treffer auf Used und hat auf Tatooine Power minus zwei."
+    },
+    {
+      "id": "Dark:1034",
+      "sourceId": 1034,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_57",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Gamorrean"
+        ],
+        "deploy": "4",
+        "destiny": "3",
+        "forfeit": "3",
+        "gametext": "Your Force generation at same site is +X, where X equals the number of opponent's aliens at same and adjacent sites. May lose 1 Force to cancel a Force drain at an adjacent site.",
+        "icons": [
+          "Warrior",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/ghanagleemort.gif",
+        "lore": "Part of Jabba's Gamorrean security force. Negotiating with the B'omarr monks regarding his possible defection.",
+        "power": "5",
+        "subType": "Alien",
+        "title": "•Ghana Gleemort",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Ghana erhöht die eigene Force-Erzeugung um die gegnerischen Aliens an derselben und benachbarten Sites. Für eine verlorene Force hebt er einen benachbarten Force Drain auf."
+    },
+    {
+      "id": "Dark:1058",
+      "sourceId": 1058,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_58",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "female"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "forfeit": "2",
+        "gametext": "Once per turn, may use 1 Force to target opponent's card with ability just deployed to same site. Opponent must use 2 Force or return target to hand. Power +2 at Mos Espa.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/gragra.gif",
+        "lore": "Female Swokes Swokes. Lives in the city of Mos Espa and runs a street-corner market there. Seller of chuba.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Gragra",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Gragra hat bei Mos Espa Power plus zwei. Einmal pro Zug kann sie nach gegnerischem Deploy am selben Ort eine Force verwenden: Der Gegner zahlt zwei oder nimmt die Karte zurück."
+    },
+    {
+      "id": "Dark:1146",
+      "sourceId": 1146,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_70",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Each non-battleground docking bay generates no more than one Force for either player. Opponent's aliens deploy +1 on Tatooine (or +2 if non-unique or to same Tatooine site as your Dark Jedi, or +4 if both). (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/hisnameisanakin.gif",
+        "lore": "Anakin dreamt that one day he would return to Tatooine to free the slaves. His aggression will one day be felt by the entire Republic.",
+        "title": "•His Name Is Anakin",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Nicht-Battleground-Docking-Bays erzeugen höchstens eine Force je Spieler. Gegnerische Aliens auf Tatooine kosten eins zusätzlich, zwei bei Nicht-Einzigartigkeit oder eigenem Dark Jedi dort, vier bei beidem. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:1148",
+      "sourceId": 1148,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_81",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "During your control phase, use 2 Force to target opponent's Podracer with a race total within 4 of one of your race totals. Draw destiny. If destiny > target Podracer's destiny number, opponent may not draw race destiny this turn and target Podracer is 'damaged.'",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/hitracer.gif",
+        "lore": "Sebulba is willing to utilize a variety of 'tactics' to maintain his lead position. Mars Guo learned this lesson the hard way.",
+        "subType": "Lost",
+        "title": "•Hit Racer",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "In eigener Control für zwei Force einen gegnerischen Podracer innerhalb von vier Rennpunkten angreifen. Übertrifft Destiny dessen Destiny, wird er beschädigt und der Gegner zieht diesen Zug keine Race-Destiny."
+    },
+    {
+      "id": "Dark:1222",
+      "sourceId": 1222,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_71",
+      "rawFront": {
+        "destiny": "4",
+        "errataSymbol": "E1",
+        "gametext": "Deploy on table. Opponent may deploy Amidala from Reserve Deck; reshuffle. If Maul present with Amidala and opponent has no Jedi there, she is captured. Once per game may take If The Trace Was Correct into hand from Reserve Deck; reshuffle. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/iwillfindthemquicklymaster.gif",
+        "lore": "Utilizing his 'dark eye' probe droids and sensory equipment, Maul knew he would eventually find his target.",
+        "title": "•I Will Find Them Quickly, Master",
+        "type": "Effect",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/I Will Find Them Quickly Master (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Beim Deploy darf der Gegner Amidala aus Reserve deployen. Steht Maul mit ihr anwesend und ohne gegnerischen Jedi zusammen, wird sie gefangen. Einmal If The Trace Was Correct aus Reserve suchen. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:1243",
+      "sourceId": 1243,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_80",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Deploy on I Will Find Them Quickly, Master. Once during each of your deploy phases may deploy a Sith Probe Droid from Reserve Deck; reshuffle. If Amidala forfeited at same site as Maul, she is captured instead of lost. While Maul escorting Amidala, opponent's battle destiny draws are -1 and during your turn you may use up to 3 Force in opponent's Force Pile. While Maul escorting Amidala at a non-Tatooine battleground site, opponent's Force drains at Tatooine sites are -1 and at the end of every turn, may reshuffle opponent's Reserve Deck.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/ifthetracewascorrect.gif",
+        "title": "•If The Trace Was Correct",
+        "type": "Epic Event",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Auf I Will Find Them Quickly deployen. Einmal pro eigener Deploy-Phase einen Sith Probe Droid aus Reserve deployen. Bei Forfeit mit Maul wird Amidala stattdessen gefangen. Eskortiert Maul sie, sinken gegnerische Battle-Destiny um eins und du darfst im eigenen Zug bis drei gegnerische Force verwenden. An einem nicht zu Tatooine gehörenden Battleground sinken außerdem gegnerische Tatooine-Drains um eins und du darfst am Zugende gegnerische Reserve mischen."
+    },
+    {
+      "id": "Dark:1232",
+      "sourceId": 1232,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_72",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. If This Deal Is Getting Worse All The Time on table, once per game may take up to 2 interior Cloud City battlegrounds into hand from Reserve Deck; reshuffle. You may not play Scanning Crew or Imperial Barrier. (Immune to Alter.)",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/imsorry.gif",
+        "lore": "'I'm sorry, too.'",
+        "title": "•I'm Sorry",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Mit This Deal Is Getting Worse All The Time einmal bis zwei innere Cloud-City-Battlegrounds aus Reserve nehmen. Eigene Scanning Crew und Imperial Barrier sind verboten. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:1397",
+      "sourceId": 1397,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_82",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Use 3 Force if Luke was just 'hit' by a lightsaber swung by Vader. Opponent must choose: Place Luke in owner's Used Pile OR Luke may not be forfeited this battle and crosses to the Dark Side at the end of the turn if still on table (is no longer 'hit').",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/joinme.gif",
+        "lore": "'...And together, we can rule the galaxy as father and son!'",
+        "subType": "Lost",
+        "title": "•Join Me!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Wenn Vaders Lichtschwert Luke gerade getroffen hat, drei Force verwenden. Light legt Luke auf Used oder entfernt den Treffer, darf ihn diesen Kampf nicht forfeiten und verliert ihn am Zugende an Dark, falls er noch ausliegt."
+    },
+    {
+      "id": "Dark:1481",
+      "sourceId": 1481,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_59",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Black Sun agent",
+          "information broker"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Adds 2 to power of anything he pilots. If opponent has 2 or more aliens of the same title at this site, may place Lathe in Lost Pile to cause all of them to be lost. Once per turn, may use 1 Force to shuffle opponent's Reserve Deck.",
+        "icons": [
+          "Pilot",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/lathe.gif",
+        "lore": "Was one of Jabba's vile Nikto henchmen. Leaving Tatooine to see what the galaxy has to offer. Deep down, he loathes the slave trade. Information broker.",
+        "power": "4",
+        "subType": "Alien",
+        "title": "•Lathe",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Lathe gibt als Pilot Power plus zwei, mischt für eine Force einmal pro Zug die gegnerische Reserve und kann geopfert werden, um gleichnamige gegnerische Aliens am selben Ort zu verlieren."
+    },
+    {
+      "id": "Dark:1553",
+      "sourceId": 1553,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_83",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: If a battle was just initiated where you have a character armed with a lightsaber, characters may not be targeted by lightsabers for remainder of battle. LOST: If opponent just initiated a duel, opponent must choose to lose 4 Force or cancel the duel.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/lightsaberparry.gif",
+        "lore": "Vader had to show Luke that giving in to the dark side of the Force was his only destiny.",
+        "subType": "Used Or Lost",
+        "title": "•Lightsaber Parry",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used verbietet Lichtschwertziele im gerade begonnenen Kampf. Lost verlangt nach gegnerischem Duellbeginn vier Force Verlust oder Aufhebung des Duells."
+    },
+    {
+      "id": "Dark:1657",
+      "sourceId": 1657,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_67",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Use 2 Force to deploy on Maul. At any time you may use 1 Force to peek at the top card of your Force Pile. You may move that card to the top of your Reserve Deck.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/maulselectrobinoculars.gif",
+        "lore": "Advanced optics used by Darth Maul to help track Queen Amidala. Image enhancement features allow for better sensor readings.",
+        "title": "•Maul's Electrobinoculars",
+        "type": "Device",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Mauls Elektrofernglas kostet zwei Force beim Deploy. Für eine Force oberste eigene Force-Karte ansehen und wahlweise auf Reserve legen."
+    },
+    {
+      "id": "Dark:1658",
+      "sourceId": 1658,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_99",
+      "rawFront": {
+        "characteristics": [
+          "lightsaber"
+        ],
+        "destiny": "1",
+        "gametext": "Deploy on Maul. While on Maul, may not be stolen. May add 1 to Force drain where present. May target a character or creature. Draw two destiny. Target hit, and its forfeit = 0, if total destiny > defense value.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/maulslightsaber.gif",
+        "lore": "Trained in the Sith arts, Maul's ferocity in combat is matched by no other. When armed with a lightsaber, his opponent's only option is usually that of escape.",
+        "subType": "Character",
+        "title": "•Maul's Lightsaber",
+        "type": "Weapon",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Maul's Double-Bladed Lightsaber"
+      ],
+      "explanationDe": "Mauls Lichtschwert zieht zwei kostenlose Waffen-Destiny und trifft bei Überschreiten des Verteidigungswerts mit Forfeit null. Optionaler Drain-Bonus eins; auf Maul kann es nicht gestohlen werden."
+    },
+    {
+      "id": "Dark:1771",
+      "sourceId": 1771,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_73",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Once per turn may use 1 Force to look through opponent's Lost Pile and place all docking bays you find there out of play. Once per game may deploy Sebulba from Reserve Deck; reshuffle. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/nichubana.gif",
+        "lore": "'Your buddy here was about to be turned into orange goo. He picked a fight with a Dug. An especially dangerous Dug called Sebulba.'",
+        "title": "•Ni Chuba Na??",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Einmal pro Zug für eine Force alle Docking Bays aus dem gegnerischen Lost Pile aus dem Spiel nehmen. Einmal Sebulba aus Reserve deployen. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:1907",
+      "sourceId": 1907,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_84",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Use 3 Force to reveal opponent's hand. All cards opponent has 3 or more of in hand are lost. OR Use 1 Force to 'repair' your Podracer. OR Target a Podracer. Draw destiny. If destiny > Podracer's destiny number, target Podracer is 'damaged.'",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/pitcrews.gif",
+        "lore": "Pit droids are used by Podracer pilots to assist in the maintenance of their racer. While a high standard is usually maintained, sometimes things can get out of hand.",
+        "subType": "Lost",
+        "title": "•Pit Crews",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Für drei Force die gegnerische Hand aufdecken und mindestens dreifach vorhandene Titel verlieren; alternativ eigenen Podracer für eine Force reparieren oder Podracer durch höhere Destiny beschädigen."
+    },
+    {
+      "id": "Dark:1908",
+      "sourceId": 1908,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_60",
+      "rawFront": {
+        "deploy": "1",
+        "destiny": "3",
+        "extraText": [
+          "Repair Droid"
+        ],
+        "forfeit": "2",
+        "gametext": "While at Podracer Bay, once during each of your control phases may lose 1 Force to target your Podracer. Place target's top race destiny in Lost Pile, and draw one race destiny. During any control phase may use 1 Force to 'repair' your Podracer.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/pitdroid.gif",
+        "lore": "Manufactured by Serv-O-Droid on Cyrillia. Collapses into a compact form when hit on the nose.",
+        "power": "1",
+        "subType": "Droid",
+        "title": "Pit Droid",
+        "type": "Character"
+      },
+      "explanationDe": "Pit Droid repariert während einer Control-Phase einen eigenen Podracer für eine Force. Bei Podracer Bay kann er einmal in eigener Control eine Force verlieren, oberste Race-Destiny verlieren und eine neue ziehen."
+    },
+    {
+      "id": "Dark:1918",
+      "sourceId": 1918,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_85",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: If you just verified opponent's Reserve Deck, search that Reserve Deck and place one Interrupt found there out of play. LOST: Lose 1 Force to remove a race destiny (random selection) from any Podracer and place it in owner's hand.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/podracercollision.gif",
+        "lore": "Podracing demands constant attention to many variables as well as all opponents. Failure to do so can often result in reduced performance.",
+        "subType": "Used Or Lost",
+        "title": "•Podracer Collision",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used nimmt nach Reserve-Prüfung einen gegnerischen Interrupt daraus aus dem Spiel. Lost kostet eine verlorene Force und gibt eine zufällige Race-Destiny eines Podracers auf Besitzerhand."
+    },
+    {
+      "id": "Dark:1980",
+      "sourceId": 1980,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_74",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on Aurra Sing. While Aurra is alone at a site, your total ability here = 0. During your move phase, may lose Effect to target an opponent's lightsaber present. Draw destiny. If destiny > 3, Aurra may 'steal' that lightsaber.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/quietlyobserving.gif",
+        "lore": "On her assignment to kill Sharad Hett, Aurra used her patience and cunning to help track down the Jedi Master.",
+        "title": "•Quietly Observing",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "If the player has at least one unique alien in hand, then searching Reserve Deck is optional.",
+        "Player may search Reserve Deck, then decide to use only cards from hand (even if Reserve Deck had valid options). As long as at least one unique alien is revealed from hand or Reserve Deck, no verification occurs.",
+        "If player searched Reserve Deck and can't complete the action, only Reserve Deck is verified. A judge may be called to check the hand for any unique aliens."
+      ],
+      "explanationDe": "Quietly Observing deployt auf Aurra. Solange sie allein ist, ist deine Gesamt-Ability hier null. In eigener Move-Phase kann der Effect verloren werden: Bei Destiny über drei darf Aurra ein gegnerisches anwesendes Lichtschwert stehlen."
+    },
+    {
+      "id": "Dark:2008",
+      "sourceId": 2008,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_61",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "female"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "3",
+        "gametext": "Adds 2 to power of anything she pilots. During a battle involving Rachalt, whenever opponent draws an Interrupt for destiny may use 2 Force to cause that Interrupt to be lost. While armed with a weapon at a site, Force drain +1 here.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/rachalthyst.gif",
+        "lore": "Strange female Snivvian who frequents the cantina daily. Betrayed her loved ones, who then left her on Tatooine to die. Everything she's ever cared about is now gone or dead.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Rachalt Hyst",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Rachalt gibt als Pilot Power plus zwei und bewaffnet an einer Site Force Drain plus eins. Im Kampf kann sie für zwei Force einen als gegnerische Destiny gezogenen Interrupt verlieren lassen."
+    },
+    {
+      "id": "Dark:2194",
+      "sourceId": 2194,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_62",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "3",
+        "destiny": "2",
+        "forfeit": "5",
+        "gametext": "Once per battle may use 1 Force to target opponent's character of ability < 3 at same site; target is power -3 for remainder of turn. If present with Jar Jar, during your control phase may use 3 Force to place Jar Jar out of play.",
+        "icons": [
+          "Pilot",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/sebulba.gif",
+        "lore": "Bad tempered Dug from Pixelito. He was about to turn Jar Jar into orange goo, until Anakin intervened.",
+        "power": "4",
+        "subType": "Alien",
+        "title": "•Sebulba",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Sebulba schwächt einmal pro Kampf einen gegnerischen Charakter mit Ability unter drei um drei Power bis Zugende. In eigener Control-Phase kann er einen anwesenden Jar Jar für drei Force aus dem Spiel nehmen."
+    },
+    {
+      "id": "Dark:2195",
+      "sourceId": 2195,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_97",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on Podrace Arena. Adds 3 to each of your race destinies here. If you and your opponent have the same race total, may use 2 Force. Opponent draws no race destiny for remainder of turn (may only be used once for any race total).",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/sebulbaspodracer.gif",
+        "lore": "Some hidden modifications mean Sebulba's Podracer doesn't conform to race specifications. The duplicitous Dug has equipped it with a flame emitter that can fry other Podracers.",
+        "title": "•Sebulba's Podracer",
+        "type": "Podracer",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Sebulbas Podracer gibt jeder Race-Destiny plus drei. Bei gleichen Rennsummen kann er für zwei Force gegnerische Race-Destiny für den Rest des Zuges verhindern; jede gleiche Summe nur einmal."
+    },
+    {
+      "id": "Dark:2270",
+      "sourceId": 2270,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_86",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: During a battle, lose one of your lightsabers in that battle to cause all non-unique aliens present to be lost. LOST: If a duel was just initiated, draw 2 destiny. Opponent draws 3 destiny. If the player with the lower total loses the duel, that player loses 6 Force.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/sithfury.gif",
+        "lore": "At his peak, no one could stand up to the Dark Lord of the Sith. His superior tactics devastated those who opposed him.",
+        "subType": "Used Or Lost",
+        "title": "•Sith Fury",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "(Lost function) If Dark's draws and Light's draws add up to the same total, neither player has a lower total, and so neither player will be at risk of losing 6 Force to Sith Fury.",
+        "(Lost function) If Dark only has 1 card in Reserve Deck (or Light only has 2 cards in Reserve Deck), they still draw destiny and may still have the higher total. But if a player has 0 cards in Reserve Deck, they have no Sith Fury total and lose automatically (unless both players have 0 cards in Reserve Deck, in which case it is a tie and neither player will be at risk of losing 6 Force to Sith Fury)."
+      ],
+      "explanationDe": "Used verliert ein eigenes Lichtschwert im Kampf, damit alle anwesenden nicht-einzigartigen Aliens verloren gehen. Lost zieht nach Duellbeginn zwei gegen drei Destiny; verliert der Spieler mit niedrigerer Summe das Duell, verliert er sechs Force."
+    },
+    {
+      "id": "Dark:2271",
+      "sourceId": 2271,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_64",
+      "rawFront": {
+        "characteristics": [
+          "probe droid"
+        ],
+        "deploy": "1",
+        "destiny": "3",
+        "extraText": [
+          "Recon Droid"
+        ],
+        "forfeit": "2",
+        "gametext": "When deployed, immediately retrieve 1 Force. Limit 1 Sith Probe Droid per location. If present with Amidala during your control phase may use 3 Force to relocate this Sith Probe Droid to Maul's site, and relocate Maul to same site as Amidala.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/sithprobedroid.gif",
+        "lore": "Patrol droids utilized by the Sith. Each droid has several multispectral imaging devices and a communications package. Used by Maul to track down Amidala.",
+        "maneuver": "3",
+        "power": "1",
+        "subType": "Droid",
+        "title": "Sith Probe Droid",
+        "type": "Character"
+      },
+      "rulings": [
+        "This card is a probe droid (e.g. for Captain Piett)."
+      ],
+      "explanationDe": "Sith Probe Droid erhält beim Deploy eine Force zurück; maximal einer pro Standort. Bei Amidala kann er in eigener Control-Phase für drei Force mit Mauls Standort tauschen."
+    },
+    {
+      "id": "Dark:2346",
+      "sourceId": 2346,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_87",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "LOST: Peek at top 3 cards of your Reserve Deck; place all but one in Lost Pile. STARTING: Deploy Podrace Arena (with a Podracer, opponent may also deploy a Podracer there), Boonta Eve Podrace, and any Effect that deploys for free. Place Interrupt in Reserve Deck.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/startyourengines.gif",
+        "lore": "Podracing is based on ancient contests that utilized animal-drawn carts. Today, Podracing's reputation is known to be incredibly fast and dangerous.",
+        "subType": "Lost Or Starting",
+        "title": "•Start Your Engines!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Lost betrachtet die obersten drei Reservekarten und verliert alle bis auf eine gewählte. Starting deployt Arena, eigenen und optional gegnerischen Podracer, Boonta Eve Podrace und einen legal kostenlosen Effect; der Interrupt geht in Reserve."
+    },
+    {
+      "id": "Dark:2445",
+      "sourceId": 2445,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_92",
+      "rawFront": {
+        "darkSideIcons": 2,
+        "destiny": "0",
+        "gametext": "Dark: Maul deploys free here. If Maul here and If The Trace Was Correct on table, Force drain +2 here. Light: If Amidala at a battleground site (or captive), opponent may not Force drain here.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/tatooinedesertlandingsite.gif",
+        "lightSideIcons": 0,
+        "subType": "Site",
+        "title": "•Tatooine: Desert Landing Site",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Maul deployt hier kostenlos; mit If The Trace Was Correct ist sein Force Drain um zwei erhöht. Befindet sich Amidala an einer Battleground-Site oder ist gefangen, darf Dark hier nicht drainen."
+    },
+    {
+      "id": "Dark:2467",
+      "sourceId": 2467,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_93",
+      "rawFront": {
+        "darkSideIcons": 2,
+        "destiny": "0",
+        "gametext": "Dark: Your smugglers and thieves are power and forfeit +1 here. Light: Unless your smuggler or thief here, Force drain -1 here.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/tatooinemosespa.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Tatooine: Mos Espa",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Darks Schmuggler und Diebe erhalten hier Power und Forfeit plus eins. Light hat Force Drain minus eins, solange hier kein eigener Schmuggler oder Dieb ist."
+    },
+    {
+      "id": "Dark:2472",
+      "sourceId": 2472,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_94",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Dark: While either player's race total > 0, no battles or Force drains here. Light: While either player's race total > 0, no battles or Force drains here.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/tatooinepodracearena.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Tatooine: Podrace Arena",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "While any race total is greater than 0, this site is not a battleground.",
+        "If the Podrace Arena text is expanded by Expand The Empire and any race total is greater than 0, those sites are also not battlegrounds.",
+        "When the Podrace completes, this site remains a non-battleground while the Force retrieval and Force loss occur. Thus this site won't count as a battleground for Honor Of The Jedi, Come Here You Big Coward, etc. while performing those Force retrieval/loss."
+      ],
+      "explanationDe": "Während eine Rennsumme positiv ist, sind Kämpfe und Force Drains an der Arena verboten; sie ist dann kein Battleground."
+    },
+    {
+      "id": "Dark:2493",
+      "sourceId": 2493,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_98",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on Podrace Arena. Adds 2 to each of your race destinies here. Once during each of your turns, may use 1 Force to place a race destiny here (random selection) in owner's Used Pile, draw one race destiny and place it here.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/teemtopagaliespodracer.gif",
+        "lore": "IPG-X1131 Longtail Podracer. Unusual circular shape is designed around an internal metal cycling ring which stabilizes the non-aerodynamic vehicle.",
+        "title": "•Teemto Pagalies' Podracer",
+        "type": "Podracer",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Teemto gibt jeder Race-Destiny plus zwei. Einmal im eigenen Zug kann für eine Force eine zufällige Race-Destiny durch eine neue ersetzt werden."
+    },
+    {
+      "id": "Dark:2550",
+      "sourceId": 2550,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_88",
+      "rawFront": {
+        "destiny": "4",
+        "errataSymbol": "E1",
+        "gametext": "USED: If your Imperial of ability > 2 just won a battle, randomly take into hand one card stacked on I Feel The Conflict. (Immune to Sense.) LOST: If Vader in battle, subtract 2 from each of opponent's battle destiny draws.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/thereisnoconflict.gif",
+        "lore": "'That name no longer has any meaning.'",
+        "subType": "Used Or Lost",
+        "title": "•There Is No Conflict",
+        "type": "Interrupt",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/There Is No Conflict (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Used nimmt nach Kampfsieg eines eigenen Imperials mit Ability über zwei zufällig eine Karte von I Feel The Conflict auf die Hand und ist gegen Sense immun. Lost senkt mit Vader im Kampf jede gegnerische Battle-Destiny um zwei."
+    },
+    {
+      "id": "Dark:2695",
+      "sourceId": 2695,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_89",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: Add 1 to your just-drawn lightsaber weapon destiny draw. LOST: If a duel was just initiated, place the top card of your Used Pile on top of your Reserve Deck.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/vadersanger.gif",
+        "lore": "Anger and aggression fuel the dark side of the Force.",
+        "subType": "Used Or Lost",
+        "title": "•Vader's Anger",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used erhöht eine gerade gezogene eigene Lichtschwert-Waffen-Destiny um eins. Lost legt nach Duellbeginn die oberste eigene Used-Karte auf Reserve."
+    },
+    {
+      "id": "Dark:2746",
+      "sourceId": 2746,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_65",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "gambler"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "4",
+        "gametext": "May 'fly' (landspeed = 2). Once during each of your turns, may take Watto's Chance Cube into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/watto.gif",
+        "lore": "Toydarian junk dealer. Skilled gambler. Won Shmi and Anakin in a Podrace bet with Gardulla the Hutt. Jedi mind tricks don't work on him, only money.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•Watto",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Watto fliegt mit Landspeed zwei und darf in jedem eigenen Zug einmal Watto's Chance Cube aus Reserve auf die Hand nehmen."
+    },
+    {
+      "id": "Dark:2747",
+      "sourceId": 2747,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_75",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table if all of your race totals = 0. When a player wins a Podrace, adds 5 to the amount retrieved. When a player loses a Podrace, adds 5 to the amount lost. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/wattosbox.gif",
+        "lore": "Fortunes are won and lost every day on the Outer Rim. Watto is a master at getting his cut.",
+        "title": "•Watto's Box",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Watto's Box darf nur bei eigenen Rennsummen null deployen und erhöht Rückgewinnung sowie Verlust des Rennens jeweils um fünf."
+    },
+    {
+      "id": "Dark:2748",
+      "sourceId": 2748,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_90",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If Watto is in a battle at a site, draw destiny. If destiny is odd, your total battle destiny = 0 this battle. If destiny is even, add two battle destiny.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/wattoschancecube.gif",
+        "lore": "'We'll let fate decide, huh?'",
+        "subType": "Used",
+        "title": "•Watto's Chance Cube",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "Zero is an even number.",
+        "If the destiny is not a whole number (e.g. a card with destiny 0.5), it is neither even nor odd, so no result."
+      ],
+      "explanationDe": "Wenn Watto an einer Site kämpft, Destiny ziehen: Ungerade setzt eigene gesamte Battle-Destiny auf null, gerade fügt zwei Battle-Destiny hinzu. Null ist gerade, Brüche lösen nichts aus."
+    },
+    {
+      "id": "Dark:2756",
+      "sourceId": 2756,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_76",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. Adds 1 to X on That Thing's Operational. At Death Star II sectors, opponent's starfighters are maneuver -5. When opponent is attempting to 'blow away' Death Star II, subtract 2 from opponent's total. (Immune to Alter.)",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/weshalldoubleourefforts.gif",
+        "lore": "'I hope so, Commander, for your sake...'",
+        "title": "•We Shall Double Our Efforts!",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Erhöht X von That Thing's Operational um eins, senkt gegnerisches Starfighter-Manöver an Death-Star-II-Sektoren um fünf und gegnerische Gesamt-Destiny beim Angriff auf Death Star II um zwei. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:2882",
+      "sourceId": 2882,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_77",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table if 5th Marker also on table. During your control phase opponent loses 1 Force for each marker site you occupy with an AT-AT. Once per game, may take both Walker Garrison and 3rd Marker into hand from Reserve Deck; reshuffle. (Immune to Alter.)",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/youmaystartyourlanding.gif",
+        "lore": "Echo Base was no match for the Imperial war machine.",
+        "title": "•You May Start Your Landing",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Benötigt 5th Marker. In eigener Control verliert der Gegner eine Force pro Marker-Site, die du mit AT-AT besetzt. Einmal Walker Garrison und 3rd Marker aus Reserve nehmen."
+    },
+    {
+      "id": "Dark:2886",
+      "sourceId": 2886,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_91",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Opponent chooses: opponent may activate up to 2 Force and you may activate up to 4 Force, or opponent retrieves 1 Force and you retrieve 3 Force.",
+        "icons": [
+          "Episode I",
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/youswindledme.gif",
+        "lore": "Needless to say, Watto was not happy about his loss.",
+        "subType": "Lost",
+        "title": "•You Swindled Me!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "To initiate this Interrupt, each player needs at least 1 card in Reserve Deck.",
+        "Empty Lost Piles do not prevent playing this Interrupt.",
+        "If the activation option is chosen, each player may still decline to activate anything."
+      ],
+      "explanationDe": "Der Gegner wählt zwischen freiwilliger Aktivierung (zwei gegen vier) und Rückgewinnung (eins gegen drei)."
+    },
+    {
+      "id": "Dark:2887",
+      "sourceId": 2887,
+      "side": "Dark",
+      "set": "11",
+      "gempId": "11_78",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on table. Once per turn may place a card from hand here (lost if Effect canceled). If Luke's Lightsaber on table, its gametext is canceled and opponent's battle destiny draws are -X, where X = number of cards here. Opponent may lose 2 Force to cancel Effect.",
+        "icons": [
+          "Tatooine"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/youwantthisdontyou.gif",
+        "lore": "'I can feel the hate swelling in you now...'",
+        "title": "•You Want This, Don't You?",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Einmal pro Zug eine eigene Handkarte hier stapeln. Mit Luke's Lightsaber auf dem Tisch ist dessen Text aufgehoben und gegnerische Battle-Destiny sinkt um die Zahl gestapelter Karten. Der Gegner darf zwei Force verlieren, um den Effect aufzuheben; dann gehen gestapelte Karten verloren."
+    }
+  ]
+}

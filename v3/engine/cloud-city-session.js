@@ -1,5 +1,5 @@
 'use strict';
-const cloudCityEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=33&&[CloudCityRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT].includes(currentGame()?.playFormat);
+const cloudCityEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=33&&[CloudCityRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT,PremiereData.ORIGINAL_FORMAT].includes(currentGame()?.playFormat);
 const ccProviders=[],ccTiming=[],ccContinuousProviders=[],ccResponseProviders=[];
 const ccUnits=()=>hothAllUnits();
 const ccOwn=side=>PremiereGame.zones(state,side);

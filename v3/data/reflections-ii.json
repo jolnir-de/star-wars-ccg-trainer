@@ -1,0 +1,1576 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "10",
+  "cards": [
+    {
+      "id": "Light:97",
+      "sourceId": 97,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_1",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: Target your highest-ability character and one Effect. Draw destiny. If destiny < ability of target character, cancel target Effect. LOST: If a battle was just initiated at a site where opponent has at least two characters and one weapon, draw destiny. If destiny is < number of opponent's characters at that site, opponent chooses one to be lost.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/alter&friendlyfire.gif",
+        "subType": "Used Or Lost",
+        "title": "Alter & Friendly Fire",
+        "type": "Interrupt"
+      },
+      "rulings": [
+        "Cannot cancel an Immediate Effect, Mobile Effect, Political Effect, Starting Effect, or Utinni Effect.",
+        "Can be played as a top-level action.",
+        "Can be played as a response to the attempted deployment of an Effect. If successful, the target has no result.",
+        "A successful draw on either function causes Force loss to Do, Or Do Not or There Is No Try."
+      ],
+      "explanationDe": "Used: Eigenen Charakter mit höchster Ability und einen gewöhnlichen Effect wählen; Destiny unter Ability hebt ihn auf. Keine Utinni-, Immediate-, Mobile-, Political- oder Starting-Effects. Lost: Nach Battle-Beginn an einer Site mit mindestens zwei gegnerischen Charakteren und einer Waffe Destiny ziehen; unter deren Anzahl wählt der Gegner einen zum Verlieren. Erfolgreiche Ziehungen beachten Do, Or Do Not und There Is No Try."
+    },
+    {
+      "id": "Light:137",
+      "sourceId": 137,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_2",
+      "rawFront": {
+        "characteristics": [
+          "r-unit"
+        ],
+        "deploy": "3",
+        "destiny": "3",
+        "extraText": [
+          "Astromech & Protocol"
+        ],
+        "forfeit": "6",
+        "gametext": "May pilot only Falcon. All droids may be battled. Any player that has no ability in a battle takes no battle damage. Once per turn, may take on card with 'Bad Feeling' in title into hand from Reserve Deck; reshuffle. Bad Feeling Have I is suspended.",
+        "icons": [
+          "Pilot",
+          "Nav Computer",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/artoo&threepio.gif",
+        "lore": "Threepio's extensive experience 'talking' to the Falcon's computer allowed him to pilot the freighter while on Coruscant. Artoo, an R-unit droid, provided moral support.",
+        "power": "2",
+        "subType": "Droid",
+        "title": "•Artoo & •Threepio",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "R2-D2",
+        "C-3PO"
+      ],
+      "rulings": [
+        "With this game text active, a droid piloting a starship may be battled.",
+        "Canceling Artoo & Threepio's game text or excluding them from battle could result in a battle ending immediately (in cases where their game text is required for the battle to occur)."
+      ],
+      "explanationDe": "Artoo und Threepio sind zusammen ein Charakter und belegen einen Platz. Sie dürfen nur den Falcon pilotieren, können kämpfen und erlauben auch anderen Droiden die Kampfteilnahme. Gegen eine Seite mit gesamter Ability null entsteht kein Battle Damage; Attrition bleibt bestehen. Einmal pro Zug eine Bad-Feeling-Karte aus Reserve nehmen und mischen."
+    },
+    {
+      "id": "Light:397",
+      "sourceId": 397,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_3",
+      "rawFront": {
+        "ability": "2",
+        "armor": "4",
+        "characteristics": [
+          "smuggler",
+          "Wookiee"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "forfeit": "6",
+        "gametext": "Deploys -3 to same site as Leia. Adds 2 to power of anything he pilots (3 if Falcon). Once per turn, may target opponent's character at same site who has power < 4 and cancel target's game text for remainder of turn.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/chewbaccaprotector.gif",
+        "lore": "Chewie honored his life debt to Han by protecting Leia. Posed as the mercenary Snoova while on Coruscant. Smuggler. Wookiee.",
+        "power": "6",
+        "subType": "Rebel",
+        "title": "•Chewbacca, Protector",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Chewie"
+      ],
+      "rulings": [
+        "If Leia is inactive (such as being an imprisoned or an escorted captive) then Chewie won't deploy -3."
+      ],
+      "explanationDe": "Deploy minus drei zu Leia. Als Pilot plus zwei Power, im Falcon plus drei. Einmal pro Zug den Spieltext eines gegnerischen Charakters mit Power unter vier am selben Ort bis Zugende aufheben."
+    },
+    {
+      "id": "Light:523",
+      "sourceId": 523,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_4",
+      "rawFront": {
+        "destiny": "1",
+        "gametext": "Cancel one Sense or Alter card. (Immune to Sense.) OR Cancel one Immediate Effect, Mobile Effect, or Force drain. OR Take one card into hand from Force Pile; reshuffle.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/control&tunnelvision.gif",
+        "subType": "Lost",
+        "title": "Control & Tunnel Vision",
+        "type": "Interrupt"
+      },
+      "rulings": [
+        "Can be played as a top-level action.",
+        "Can be played as a response to the attempted deployment of an Immediate or Mobile Effect, preventing any result."
+      ],
+      "explanationDe": "Lost: Sense oder Alter aufheben, dabei immun gegen Sense. Alternativ einen Immediate Effect, Mobile Effect oder Force Drain aufheben. Oder eine Karte aus der eigenen Force Pile auf die Hand nehmen und diese mischen."
+    },
+    {
+      "id": "Light:553",
+      "sourceId": 553,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_5",
+      "rawFront": {
+        "ability": "4",
+        "characteristics": [
+          "spy",
+          "Corellian",
+          "Rogue Squadron pilot"
+        ],
+        "deploy": "4",
+        "destiny": "3",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "5",
+        "gametext": "Adds 2 to power and 2 to maneuver of anything he pilots. During your move phase, may use 1 Force to 'break cover' of opponent's Undercover spy at same site. Power +3 in battle against opponent's spy or bounty hunter. Immune to attrition < 3.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/corranhorn.gif",
+        "lore": "Corellian. Former counter-intelligence agent and spy for CorSec (Corellian Security). Gifted tactician. One of Wedge Antilles' best pilots. Member of Rogue Squadron.",
+        "power": "2",
+        "subType": "Rebel",
+        "title": "•Corran Horn",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Corran Horn"
+      ],
+      "explanationDe": "Corran gibt als Pilot plus zwei Power und Maneuver. Im Battle gegen einen gegnerischen Spion oder Kopfgeldjäger ist er Power plus drei. In der eigenen Move-Phase für eine Force gegnerische Spiontarnung am selben Ort brechen. Immun gegen Attrition unter drei."
+    },
+    {
+      "id": "Light:641",
+      "sourceId": 641,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_6",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "gambler",
+          "smuggler",
+          "Corellian"
+        ],
+        "deploy": "3",
+        "destiny": "3",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "5",
+        "gametext": "Adds 3 to power of anything he pilots. When piloting Outrider, draws one battle destiny if not able to otherwise, and once per battle, may reduce power of one opponent's starship in same battle by power of Outrider for remainder of battle.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/dashrendar.gif",
+        "lore": "Emperor banished Rendar family from Coruscant. Became gambler and smuggler. Brought down AT-AT at the Battle of Hoth. Works for Rebel Alliance from time to time.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•Dash Rendar",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Dash"
+      ],
+      "explanationDe": "Dash gibt allem, was er pilotiert, plus drei Power. Im Outrider eine Battle Destiny, wenn sonst keine möglich wäre; einmal pro Battle gegnerische Schiffs-Power um die Power des Outrider senken."
+    },
+    {
+      "id": "Light:747",
+      "sourceId": 747,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_7",
+      "rawFront": {
+        "destiny": "1",
+        "gametext": "Deploy on table. Sense and Alter are now Lost Interrupts. When any player makes a destiny draw for Sense or Alter, and that destiny draw is successful, that player loses 2 Force. Your Immediate Effects may deploy for free. Whenever opponent cancels your card with Sense or Alter, place that canceled card in Used Pile. (Immune to Alter.)",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/doordonot&wiseadvice.gif",
+        "title": "•Do, Or Do Not & •Wise Advice",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Sense und Alter werden Lost Interrupts; erfolgreiche Sense-/Alter-Destiny kostet den Spieler zwei Force. Eigene Immediate Effects deployen kostenlos. Durch gegnerisches Sense oder Alter aufgehobene eigene Karten gehen auf Used statt Lost. Immun gegen Alter; enthält keinen Training-Destiny-Bonus von Wise Advice."
+    },
+    {
+      "id": "Light:1184",
+      "sourceId": 1184,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_8",
+      "rawFront": {
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "gametext": "USED: If opponent just initiated a battle at a system or sector where you have a starship with maneuver > 3, use 1 Force to add one battle destiny. LOST: If you just forfeited all your cards that participated in a battle you lost, cancel all remaining battle damage. (Immune to Sense.)",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/houjix&outofnowhere.gif",
+        "subType": "Used Or Lost",
+        "title": "Houjix & Out Of Nowhere",
+        "type": "Interrupt",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Houjix & Out Of Nowhere (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "Cards that cannot be forfeited (such as a character not participating in battle, or a Vaporator) do not prevent a player from canceling all remaining battle damage.",
+        "The USED function is not immune to Sense."
+      ],
+      "explanationDe": "Used: Nach gegnerischem Battle-Beginn an System oder Sektor mit eigenem Schiff mit Maneuver über drei eine Force verwenden und eine Battle Destiny hinzufügen. Lost: Nach Forfeit aller eigenen Teilnehmer eines verlorenen Battles verbleibenden Battle Damage aufheben; nur diese Funktion ist immun gegen Sense."
+    },
+    {
+      "id": "Light:5668",
+      "sourceId": 5668,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_9",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "information broker",
+          "smuggler"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "extraText": [
+          "Maintenance Droid"
+        ],
+        "forfeit": "4",
+        "gametext": "May be battled. While aboard any freighter adds 2 to hyperspeed and may draw one battle destiny if not able to otherwise. If you have completed Rycar's Run or Kessel Run, opponent loses 1 Force (2 if both) during each of your control phases.",
+        "icons": [
+          "Pilot",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/lebo2d9leebo.gif",
+        "lore": "Smuggler. Heavily modified Cybot Galactica LE-series repair droid. Information broker. Provides information gained through underworld channels to the Alliance.",
+        "power": "2",
+        "subType": "Droid",
+        "title": "•LE-BO2D9 (Leebo)",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "Canceling Leebo's game text or excluding him from battle could result in a battle ending immediately (in cases where his game text is required for the battle to occur)."
+      ],
+      "explanationDe": "Leebo kann als Droide kämpfen. An Bord eines Frachters erhöht er dessen Hyperspeed um zwei und erlaubt eine Battle Destiny, wenn sonst keine möglich wäre. Nach eigenem abgeschlossenen Kessel Run oder Rycar's Run verliert der Gegner in der eigenen Control-Phase eine Force, nach beiden zwei."
+    },
+    {
+      "id": "Light:1596",
+      "sourceId": 1596,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_10",
+      "rawFront": {
+        "ability": "6",
+        "characteristics": [
+          "scout"
+        ],
+        "deploy": "7",
+        "destiny": "1",
+        "extraText": [
+          "Jedi Knight"
+        ],
+        "forfeit": "8",
+        "gametext": "May cancel immunity to attrition of any vehicle here. If escorted by Vader and Take Your Father's Place on table, during your move phase may relocate Vader (with Luke) to Death Star II: Throne Room. Immune to Always Thinking With Your Stomach and Attrition < 5.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Death Star II",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/lukeskywalkerrebelscout.gif",
+        "lore": "Resourceful scout and member of the Rebel infiltration team assembled to destroy the shield generator. Surrendered to his father so that he would not endanger the mission.",
+        "power": "6",
+        "subType": "Rebel",
+        "title": "•Luke Skywalker, Rebel Scout",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Luke"
+      ],
+      "rulings": [
+        "Luke is counted as a character when determining the Dark Side destiny draw required for Always Thinking With Your Stomach. If the draw is successful, Luke cannot be chosen to be missing.",
+        "If Luke cancels the immunity to attrition of a vehicle outside of battle, it lasts until the vehicle leaves play.",
+        "If Luke cancels the immunity to attrition of a vehicle during battle, it lasts until the end of the battle or until vehicle leaves play, whichever happens first."
+      ],
+      "explanationDe": "Luke ist immun gegen Attrition unter fünf und Vermisstwerden. Er darf die Immunität eines gegnerischen Fahrzeugs an seinem Ort aufheben. Eskortiert Vader den ungefrozenen gefangenen Luke und liegt Take Your Father's Place aus, darf Luke in seiner Move-Phase Vader samt sich zum Throne Room versetzen."
+    },
+    {
+      "id": "Light:1670",
+      "sourceId": 1670,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_11",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Use 2 Force (free on Leia) to deploy on a Rebel without armor. Character gains {spy} skill, power +3, armor = 4, and immunity to attrition < 3. Imperial Barrier is canceled. Blasters deploy for free and fire for free on this character.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/mercenaryarmor.gif",
+        "lore": "Worn by hired guns throughout the galaxy. Often used by Rebels when infiltrating underworld organizations. Leia wore Boushh's armor when she infiltrated Black Sun.",
+        "title": "••Mercenary Armor",
+        "type": "Device",
+        "uniqueness": "**"
+      },
+      "rulings": [
+        "If firing a repeating blaster (e.g. BlasTech E-11B Blaster Rifle), only the first shot is free."
+      ],
+      "explanationDe": "Für zwei Force auf einen nicht bereits gepanzerten Rebel deployen, kostenlos auf Leia. Träger erhält plus drei Power, mindestens Defense vier, Spion-Eigenschaft und Immunität gegen Attrition unter drei. Seine Blaster deployen und feuern kostenlos. Imperial Barrier wird aufgehoben."
+    },
+    {
+      "id": "Light:1681",
+      "sourceId": 1681,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_12",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "information broker",
+          "smuggler",
+          "Corellian",
+          "female"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "errataSymbol": "E1",
+        "forfeit": "5",
+        "gametext": "Adds 2 to power of anything she pilots. When piloting Pulsar Skate, draws one battle destiny if not able to otherwise. Once per turn, may use 1 Force to place a card from hand on bottom of Used Pile and draw top card of Reserve Deck.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/miraxterrik.gif",
+        "lore": "Called 'Myra' by childhood friend Wedge Antilles. Corellian smuggler. Captain of the Pulsar Skate. Responsible for starship repairs and upgrades. Information Broker.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Mirax Terrik",
+        "type": "Character",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Mirax Terrik (Foil) (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Mirax gibt als Pilot plus zwei Power und im Pulsar Skate eine Battle Destiny, wenn sonst keine möglich wäre. Einmal pro Zug eine Force verwenden, eine Handkarte unter Used legen und die oberste Reservekarte auf die Hand nehmen."
+    },
+    {
+      "id": "Light:1754",
+      "sourceId": 1754,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_13",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Once per game, target one non-unique character on table. Draw destiny. If destiny < X, retrieve X Force, where X equals the number of copies of that card you have on table (Immune to Sense). OR Take one non-unique alien into hand from Reserve Deck; reshuffle. OR If opponent just initiated a battle with more than double your total power, search your Reserve Deck. Any one character you find there may immediately deploy as a 'react;' reshuffle.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/narshaddaawindchimes&outofsomewhere.gif",
+        "subType": "Used",
+        "title": "•Nar Shaddaa Wind Chimes & •Out Of Somewhere",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used: Einmal pro Spiel auf einen nicht-einzigartigen Charakter auf dem Tisch zielen; bei Destiny unter der Anzahl eigener Kopien so viel Force bergen, immun gegen Sense. Oder einen nicht-einzigartigen Alien aus Reserve nehmen und mischen. Oder nach gegnerischem Battle-Beginn mit mehr als doppelter Power einen Charakter aus Reserve zu normalen Kosten als React deployen und mischen."
+    },
+    {
+      "id": "Light:1792",
+      "sourceId": 1792,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_14",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Force generation at sectors a player occupies is +1 for that player. Any independent starship with an alien pilot character aboard is immune to attrition < 4 (or adds 2 to immunity). During your control phase, one of your smugglers at a site related to a system occupied by your freighter or independent starship may either fire a blaster or make a regular move using personal landspeed.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/noquestionsasked.gif",
+        "title": "•No Questions Asked",
+        "type": "Admiral's Order",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Admiral's Order: Jeder Spieler erzeugt plus eine Force an besetzten Sektoren. Independent-Schiffe mit Alien-Pilot sind immun gegen Attrition unter vier; vorhandene Immunität steigt stattdessen um zwei. In deiner Control-Phase darf ein Schmuggler an einer Site, die mit einem von eigenem Frachter oder Independent besetzten System verwandt ist, einen Blaster feuern oder eine reguläre persönliche Landspeed-Bewegung machen."
+    },
+    {
+      "id": "Light:1812",
+      "sourceId": 1812,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_15",
+      "rawFront": {
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "gametext": "Deploy on Luke or Obi-Wan. Your characters present armed with a unique (•) lightsaber Weapon card may not be Disarmed, once per battle may cancel a weapon destiny just drawn, and that lightsaber's Force drain modifiers may not be canceled. Lost if about to be stolen.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/obiwansjournal.gif",
+        "lore": "Written by Obi-Wan Kenobi. Used by Luke to construct his lightsaber. Contained instructions on building required tools as well. Keyed to self-destruct if not opened by Luke.",
+        "title": "•Obi-Wan's Journal",
+        "type": "Device",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Obi-Wans Journal (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "The 'lost if about to be stolen' text on this device will trigger any time the device is about to be stolen, even if the Journal is not in an active state."
+      ],
+      "explanationDe": "Kostenlos auf Luke oder Obi-Wan. Eigene Charaktere am selben physischen Ort mit verwendbarem einzigartigem Lichtschwert sind vor Disarmed und Mostly Armless geschützt; deren Lichtschwert-Drain-Boni dürfen nicht aufgehoben werden. Jeder darf einmal pro Battle eine Waffen-Destiny aufheben. Bei Diebstahl wird das Journal verloren."
+    },
+    {
+      "id": "Light:1873",
+      "sourceId": 1873,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_16",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: Use 1 Force to randomly place one card in opponent's Lost Pile out of play. LOST: Cancel one hologram. OR Use 4 Force. Draw destiny. Add 1 to destiny for each asteroid sector on table. If total destiny> 3, Imperial Holotable site is 'blown away' (opponent loses 4 Force).",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/outofcommission&transmissionterminated.gif",
+        "subType": "Used Or Lost",
+        "title": "Out Of Commission & Transmission Terminated",
+        "type": "Interrupt"
+      },
+      "rulings": [
+        "This card is <u>not</u> a hologram."
+      ],
+      "explanationDe": "Used: Eine Force verwenden, zufällige Karte aus gegnerischem Lost aus dem Spiel nehmen. Lost: Ein Hologramm aufheben. Oder vier Force verwenden und Destiny plus Anzahl Asteroidsektoren ziehen; über drei wird Imperial Holotable zerstört und der Gegner verliert vier Force. Kein Hologramm und keine Funktionen für Blaster Rack oder Schiffsfreigabe."
+    },
+    {
+      "id": "Light:1879",
+      "sourceId": 1879,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_17",
+      "rawFront": {
+        "characteristics": [
+          "Independent (starship)"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "5",
+        "gametext": "May add 2 pilots and 1 passenger. Utinni Effects which retrieve Force are immune to Alter, but are placed out of play when completed. While Dash or Leebo piloting, immune to attrition< 4.",
+        "hyperspeed": "5",
+        "icons": [
+          "Nav Computer",
+          "Independent",
+          "Scomp Link",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/outrider.gif",
+        "lore": "Highly modified Corellian Engineering Corporation YT-2400. KonGar KGDefender military grade ion engines. Griffyn/Y2TG hyperdrive. Never boarded by Imperial customs.",
+        "maneuver": "4",
+        "power": "3",
+        "subType": "Starfighter: Modified Light Freighter",
+        "title": "•Outrider",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Outrider fasst zwei Piloten und einen Passagier. Mit Dash oder Leebo als Pilot immun gegen Attrition unter vier. Während sein Spieltext nutzbar ist, sind Retrieval-Utinni-Effects beider Spieler immun gegen Alter; nach abgeschlossener Bergung kommen diese Effects aus dem Spiel."
+    },
+    {
+      "id": "Light:1884",
+      "sourceId": 1884,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_18",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "female"
+        ],
+        "deploy": "3",
+        "destiny": "3",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "5",
+        "gametext": "Deploy free to Lars' Moisture Farm. Draws one battle destiny if not able to otherwise. If opponent has a Stormtrooper at a Tatooine site, you may not play Harvest. If lost during opponent's turn, Luke is power +6 until end of your next turn.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/owenlars&berulars.gif",
+        "lore": "Watchful guardians of Luke Skywalker. When the Lars' moisture farm was attacked by stormtroopers, Luke's life changed forever.",
+        "power": "4",
+        "subType": "Rebel",
+        "title": "•Owen Lars & •Beru Lars",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "This card is both male and female."
+      ],
+      "explanationDe": "Owen und Beru sind ein Charakter; kostenlos an Lars' Moisture Farm. Eine Battle Destiny, wenn sonst keine möglich wäre. Werden sie im gegnerischen Zug vom Tisch verloren, Luke plus sechs Power bis zum Ende deines nächsten Zuges. Harvest ist bei gegnerischem Stormtrooper auf Tatooine nicht spielbar."
+    },
+    {
+      "id": "Light:1898",
+      "sourceId": 1898,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_19",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Place one opponent's Undercover spy in opponent's Used Pile. OR If opponent has no presence or Force icons, return spy to hand. Any Force used to deploy spy remains used and that card may not deploy this turn. OR Relocate one of your characters at an interior mobile site to a related interior mobile site.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/pathofleastresistance&revealed.gif",
+        "subType": "Lost",
+        "title": "•Path Of Least Resistance & •Revealed",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Lost: Einen gegnerischen Undercover-Spion auf dessen Used Pile legen. Oder einen gerade ohne eigene Presence und Force-Symbole deployten gegnerischen Spion auf die Hand zurückgeben; bezahlte Force bleibt verwendet, erneutes Deploy ist diesen Zug verboten. Oder eigenen Charakter zwischen verwandten Interior-Mobile-Sites versetzen."
+    },
+    {
+      "id": "Light:1965",
+      "sourceId": 1965,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_20",
+      "rawFront": {
+        "characteristics": [
+          "Independent (starship)"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "5",
+        "gametext": "May add 2 pilots and 6 passengers. May add ability of your (•) unique smuggler aboard to X on Kessel Run targeting that smuggler. When Booster, Mirax or Wedge piloting, Immune to attrition < 5.",
+        "hyperspeed": "5",
+        "icons": [
+          "Nav Computer",
+          "Independent",
+          "Scomp Link",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/pulsarskate.gif",
+        "lore": "Owned by legendary Terrik family of smugglers. Used to chase down the pirates who killed Wedge's parents. On Corellian Security's most wanted list. 37.5 meters long.",
+        "maneuver": "4",
+        "power": "2",
+        "subType": "Starfighter: Baudo-Class Star Yacht",
+        "title": "•Pulsar Skate",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Pulsar Skate"
+      ],
+      "explanationDe": "Pulsar Skate fasst zwei Piloten und sechs Passagiere. Mit Booster, Mirax oder Wedge als Pilot immun gegen Attrition unter fünf. Beim Kessel Run eines einzigartigen Schmugglers an Bord darf dessen Ability zu X addiert werden."
+    },
+    {
+      "id": "Light:2218",
+      "sourceId": 2218,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_21",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "USED: Target your highest-ability character and one just-played Interrupt. Draw destiny. If destiny < ability of target character, cancel target Interrupt. LOST: Use 3 Force. Each player places hand onto Reserve Deck (if possible), then places Used Pile onto Reserve Deck; reshuffle. Each player then draws cards from Reserve Deck equal to the number of cards just placed from hand onto Reserve Deck (if any).",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/sense&recoilinfear.gif",
+        "subType": "Used Or Lost",
+        "title": "Sense & Recoil In Fear",
+        "type": "Interrupt",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Sense & Recoil In Fear (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Used: Höchste eigene Charakter-Ability gegen Destiny prüfen, um einen gerade gespielten Interrupt aufzuheben. Keine direkte Alter-Aufhebung und keine React-Funktion. Lost: Drei Force verwenden; beide Hände und anschließend Used in Reserve mischen und je so viele Karten ziehen wie vorher auf der Hand waren."
+    },
+    {
+      "id": "Light:2253",
+      "sourceId": 2253,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_22",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "USED: Target a location. Scomp links there cannot be used for remainder of turn. OR If opponent is about to scan or otherwise look through your hand (unless using Monnok), opponent continues but must lose 4 Force plus card allowing scan. OR If opponent has 13 or more cards in hand, place all but 8 (random selection) in Used Pile. LOST: Use 4 Force to reveal opponent's hand. All cards opponent has two or more of in hand are lost.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/shockinginformation&grimtaash.gif",
+        "subType": "Used Or Lost",
+        "title": "•Shocking Information & •Grimtaash",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "The third Used function still has its result even if the opponent plays any response(s) that reduces their hand size below 13 cards."
+      ],
+      "explanationDe": "Used: Scomp Links eines Ortes bis Zugende ausschalten; oder vor gegnerischem Handscan außer Monnok den Scan fortsetzen lassen, aber Scanner und vier Force verlieren lassen; oder gegnerische Hand ab dreizehn zufällig auf acht Karten reduzieren, Rest verdeckt auf Used. Lost: Für vier Force gegnerische Hand aufdecken und alle mehrfach vorhandenen Titel verlieren lassen."
+    },
+    {
+      "id": "Light:2309",
+      "sourceId": 2309,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_23",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "USED: If you just targeted with a blaster, add 3 to your total weapon destiny. LOST: During your control phase, fire one of your weapons. Any 'hit' targets are immediately lost. OR Lose 1 Force to place opponent's just 'hit' character in Lost Pile.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/sorryaboutthemess&blasterproficiency.gif",
+        "subType": "Used Or Lost",
+        "title": "•Sorry About The Mess & •Blaster Proficiency",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "(First Lost function) During initiation of this Interrupt, a player chooses a weapon to fire, not a target to fire at. Opponent's response (such as Sense) is played before the target to fire at is chosen. A response to the weapon targeting (e.g. Force Field) is played slightly later, after that target is chosen.",
+        "(First Lost function) Surprise may retarget to a different weapon that can fire, but cannot choose a new target to fire at (because no target to fire at has been selected yet)."
+      ],
+      "explanationDe": "Used: Nach eigenem Blaster-Zielen gesamte Waffen-Destiny plus drei. Lost: In eigener Control-Phase eine Waffe wählen, nach Interrupt-Antworten ein legales Ziel wählen und feuern; getroffene Ziele sofort verlieren. Oder eine Force verlieren und einen gerade getroffenen gegnerischen Charakter sofort verlieren lassen."
+    },
+    {
+      "id": "Light:2411",
+      "sourceId": 2411,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_24",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "information broker",
+          "smuggler"
+        ],
+        "deploy": "3",
+        "destiny": "3",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "4",
+        "gametext": "Adds 2 to power of anything he pilots. Once during each of your control phases, may peek at one card from opponent's hand or top card of opponent's Reserve Deck. At same location, your smugglers are each forfeit +2 and defense value +2.",
+        "icons": [
+          "Pilot",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/talonkarrde.gif",
+        "lore": "Smuggler and information broker. Operates intelligence network. Pragmatic businessman. Strong sense of personal honor. Bounty placed on his head by Grand Admiral Thrawn.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Talon Karrde",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "Increases his own forfeit and defense value."
+      ],
+      "explanationDe": "Talon gibt als Pilot plus zwei Power. Eigene Schmuggler am selben Ort erhalten Forfeit und Defense jeweils plus zwei. Einmal pro eigener Control-Phase eine gegnerische Handkarte oder die oberste Reservekarte ansehen."
+    },
+    {
+      "id": "Light:2515",
+      "sourceId": 2515,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_25",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Shuffle any player's Reserve Deck or Used Pile. OR During your move phase, relocate one of your characters (unless Disarmed) from Weather Vane to any Cloud City site. Character may not move for remainder of turn. OR Cancel Imperial Barrier or The Shield Doors Must Be Closed.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/thebithshuffle&desperatereach.gif",
+        "subType": "Used",
+        "title": "The Bith Shuffle & Desperate Reach",
+        "type": "Interrupt"
+      },
+      "explanationDe": "Used: Beliebige Reserve oder Used Pile mischen, nicht Lost. Oder in eigener Move-Phase einen nicht Disarmed Charakter von Weather Vane an eine Cloud-City-Site versetzen und weitere Bewegung diesen Zug sperren. Oder Imperial Barrier beziehungsweise The Shield Doors Must Be Closed aufheben."
+    },
+    {
+      "id": "Light:6004",
+      "sourceId": 6004,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_26",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Watch Your Step: Deploy Cantina, Docking Bay 94 and Tatooine System. {For} remainder of game, opponent activates no Force at your Cantina. Your cards with ability are deploy +6 except Luke, smugglers, freighters, and [Independent] starships. Opponent's game text on Kessel is canceled. {While} this side up, once during each of your deploy phases, may take Corellia or Kessel into hand from Reserve Deck; reshuffle. {Flip} this card if you occupy two battlegrounds with smugglers or have completed two Kessel Runs. This Place Can Be A Little Rough: {While} this side up, your Force generation is +1 at each system you control with a smuggler. Opponent's Force generation at non-battleground locations is limited to 1. When you have two or more smugglers in a battle, add one battle destiny. Each of your smugglers is forfeit +2. Once during each turn, may play one interrupt from Lost Pile as if from hand (then place that card out of play). Sense, Alter, and Keep Your Eyes Open may not be played. {Flip} this card if you do not occupy two battlegrounds (unless you have completed two Kessel Runs).",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/watchyourstep.gif",
+        "title": "Watch Your Step / This Place Can Be A Little Rough",
+        "type": "Objective"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "errataSymbol": "E1",
+        "gametext": "Watch Your Step: Deploy Cantina, Docking Bay 94 and Tatooine System. {For} remainder of game, opponent activates no Force at your Cantina. Your cards with ability are deploy +6 except Luke, smugglers, freighters, and [Independent] starships. Opponent's game text on Kessel is canceled. {While} this side up, once during each of your deploy phases, may take Corellia or Kessel into hand from Reserve Deck; reshuffle. {Flip} this card if you occupy two battlegrounds with smugglers or have completed two Kessel Runs. This Place Can Be A Little Rough: {While} this side up, your Force generation is +1 at each system you control with a smuggler. Opponent's Force generation at non-battleground locations is limited to 1. When you have two or more smugglers in a battle, add one battle destiny. Each of your smugglers is forfeit +2. Once during each turn, may play one interrupt from Lost Pile as if from hand (then place that card out of play). Sense, Alter, and Keep Your Eyes Open may not be played. {Flip} this card if you do not occupy two battlegrounds (unless you have completed two Kessel Runs).",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/thisplacecanbealittlerough.gif",
+        "title": "Watch Your Step / This Place Can Be A Little Rough",
+        "type": "Objective",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/This Place Can Be A Little Rough (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Aufbau: Cantina, Docking Bay 94 und Tatooine auslegen. Dauerhaft aktiviert der Gegner an deiner Cantina keine Force; eigene Ability-Karten kosten sechs mehr außer Luke, Schmugglern, Frachtern und Independent-Schiffen; gegnerischer Kessel-Text ist aufgehoben. Vorne einmal pro eigener Deploy-Phase Corellia oder Kessel aus Reserve nehmen. Flip bei zwei mit Schmugglern besetzten Battlegrounds oder zwei abgeschlossenen Kessel Runs. Hinten plus eine Force an kontrollierten Systemen mit Schmuggler, gegnerische Nicht-Battleground-Erzeugung höchstens eins, bei zwei Schmugglern im Battle plus eine Battle Destiny, Schmuggler Forfeit plus zwei; einmal je Zug einen Interrupt aus Lost wie von Hand spielen und danach aus dem Spiel nehmen. Sense, Alter und Keep Your Eyes Open sind verboten. Zurückflippen unter zwei besetzten Battlegrounds, sofern keine zwei Kessel Runs abgeschlossen sind.",
+      "faceExplanationsDe": {
+        "front": "Watch Your Step — Aufbau: Cantina, Docking Bay 94 und das Tatooine-System auslegen. Für den Rest des Spiels aktiviert der Gegner an deiner Cantina keine Force. Eigene Karten mit Ability kosten beim Deploy sechs Force mehr, ausgenommen Luke, Schmuggler, Frachter und Independent-Schiffe. Der gegnerische Spieltext auf Kessel ist aufgehoben. Solange diese Seite oben liegt, darfst du einmal pro eigener Deploy-Phase Corellia oder Kessel aus Reserve auf die Hand nehmen und anschließend mischen. Flippen, sobald du zwei Battlegrounds mit Schmugglern besetzt oder zwei Kessel Runs abgeschlossen hast.",
+        "back": "This Place Can Be A Little Rough — Die dauerhaften Anweisungen der Vorderseite gelten weiter. An jedem kontrollierten System mit eigenem Schmuggler erzeugst du eine zusätzliche Force. Gegnerische Nicht-Battleground-Orte erzeugen höchstens eine Force. Mit mindestens zwei eigenen Schmugglern im Battle eine zusätzliche Battle Destiny ziehen; eigene Schmuggler sind Forfeit plus zwei. Einmal je Zug darfst du einen Interrupt aus Lost wie von Hand spielen; nach seiner Auflösung kommt genau diese Karte aus dem Spiel, auch bei Aufhebung, sofern sie nicht auf einem Grabber bleibt. Sense, Alter und Keep Your Eyes Open dürfen nicht gespielt werden. Zurückflippen, wenn du weniger als zwei Battlegrounds besetzt, außer du hast zwei Kessel Runs abgeschlossen."
+      }
+    },
+    {
+      "id": "Light:2868",
+      "sourceId": 2868,
+      "side": "Light",
+      "set": "10",
+      "gempId": "10_27",
+      "rawFront": {
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "gametext": "USED: During opponent's turn, take up to 4 cards from your hand and place them on top of your Force Pile. LOST: At the start of the damage segment during a battle, before any cards have been forfeited, cause all attrition for both sides to be reduced to 0.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/yodastew&youdohaveyourmoments.gif",
+        "subType": "Used Or Lost",
+        "title": "•Yoda Stew & •You Do Have Your Moments",
+        "type": "Interrupt",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Yoda Stew & You Do Have Your Moments (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Used: Im gegnerischen Zug bis zu vier Handkarten nacheinander oben auf die eigene Force Pile legen. Lost: Zu Beginn des Damage-Segments vor dem ersten Forfeit Attrition beider Seiten auf null setzen."
+    },
+    {
+      "id": "Dark:51",
+      "sourceId": 51,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_28",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "USED: Take one non-unique alien into hand from Reserve Deck; reshuffle. LOST: During a battle, if opponent drew more than two battle destiny, cancel all but two of those destiny draws (your choice). OR If your non-unique alien is in a battle, cancel game text of one Rebel for remainder of turn.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/abyssinornament&woundedwookiee.gif",
+        "subType": "Used Or Lost",
+        "title": "•Abyssin Ornament & •Wounded Wookiee",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "May be played in response to any opponent's battle destiny draw except the first two draws (if played 'early' it does not affect the subsequent draws).",
+        "When counting how many battle destinies the opponent has drawn so far, count all battle destiny draws, even canceled ones. Then choose 2 non-canceled draws to remain non-canceled, and cancel the rest.",
+        "After playing this Interrupt, it is too late to then play a response to an individual destiny draw (e.g. you cannot cancel all but 2 draws, then use Grand Moff Tarkin to cancel another).",
+        "If opponent had a 'Draw X and Choose Y destinies' scenario, only the chosen destinies are counted and targeted; the others are ignored entirely."
+      ],
+      "explanationDe": "Used: Nicht-einzigartigen Alien aus Reserve auf die Hand nehmen und mischen. Lost: Hat der Gegner mehr als zwei Battle-Destinies gezogen, zwei nicht aufgehobene wählen und alle anderen bereits gezogenen aufheben; spätere Ziehungen bleiben möglich. Oder mit eigenem nicht-einzigartigem Alien im Battle den Spieltext eines gegnerischen Rebels dort bis Zugende aufheben. Keine Clash-Of-Sabers-Aufhebung."
+    },
+    {
+      "id": "Dark:6079",
+      "sourceId": 6079,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_29",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Agents Of Black Sun: Deploy Imperial City (With Xizor there) and Coruscant system. {For} remainder of game, your aliens with 'Black Sun' in lore, bounty hunters, and information brokers are Black Sun Agents. You may not deploy cards with ability except Black Sun Agents, Emperor, or Independent starships. During your control phase, each of your bounty hunters may make a regular move to an adjacent site where there is a bounty. Scanning Crew may not be played. {Flip} this card if Xizor is at a battleground site and Luke is not at a battleground site. Vengeance Of The Dark Prince: {While} this side up, once per turn, may place a card from hand in Used Pile to peek at cards in your Force Pile. Once during each of your battle phases, may peek at top X cards of any Reserve Deck, where X = number of locations you occupy. For each Black Sun Agent in battle, attrition against opponent is +1. During your control phase, opponent loses 1 Force for each battleground location occupied by Xizor or Emperor. {Flip} this card if Luke is at a battleground site or if Xizor not on table.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/agentsofblacksun.gif",
+        "title": "Agents Of Black Sun / Vengeance Of The Dark Prince",
+        "type": "Objective"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "Agents Of Black Sun: Deploy Imperial City (With Xizor there) and Coruscant system. {For} remainder of game, your aliens with 'Black Sun' in lore, bounty hunters, and information brokers are Black Sun Agents. You may not deploy cards with ability except Black Sun Agents, Emperor, or Independent starships. During your control phase, each of your bounty hunters may make a regular move to an adjacent site where there is a bounty. Scanning Crew may not be played. {Flip} this card if Xizor is at a battleground site and Luke is not at a battleground site. Vengeance Of The Dark Prince: {While} this side up, once per turn, may place a card from hand in Used Pile to peek at cards in your Force Pile. Once during each of your battle phases, may peek at top X cards of any Reserve Deck, where X = number of locations you occupy. For each Black Sun Agent in battle, attrition against opponent is +1. During your control phase, opponent loses 1 Force for each battleground location occupied by Xizor or Emperor. {Flip} this card if Luke is at a battleground site or if Xizor not on table.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/vengeanceofthedarkprince.gif",
+        "title": "Agents Of Black Sun / Vengeance Of The Dark Prince",
+        "type": "Objective"
+      },
+      "rulings": [
+        "All of Dark's bounty hunters and information brokers become Black Sun agents, even if they are not aliens.",
+        "Characters with the 3-word phrase 'Black Sun agent' in lore are always Black Sun agents, even without this objective."
+      ],
+      "explanationDe": "Aufbau: Imperial City mit Xizor und Coruscant auslegen. Eigene Aliens mit Black Sun in Lore, Kopfgeldjäger und Information Brokers sind Black Sun Agents; Ability-Karten dürfen nur als Agent, Emperor oder Independent-Schiff deployen. Kopfgeldjäger dürfen in eigener Control-Phase regulär an eine benachbarte Site mit Bounty ziehen. Scanning Crew ist verboten. Flip mit Xizor an Battleground-Site und ohne Luke an solcher Site. Hinten einmal pro Zug Handkarte auf Used für Force-Pile-Einsicht; einmal pro eigener Battle-Phase oberste X Karten beliebiger Reserve ansehen, X gleich besetzten Orten; je Agent im Battle gegnerische Attrition plus eins; eigene Control-Phase je von Xizor oder Emperor besetztem Battleground eine gegnerische Force verlieren. Zurückflippen mit Luke an Battleground-Site oder ohne Xizor auf Tisch.",
+      "faceExplanationsDe": {
+        "front": "Agents Of Black Sun — Aufbau: Imperial City mit Xizor dort sowie das Coruscant-System auslegen. Für den Rest des Spiels sind eigene Aliens mit Black Sun in Lore, eigene Kopfgeldjäger und eigene Information Brokers Black Sun Agents. Karten mit Ability dürfen nur als Black Sun Agent, Emperor oder Independent-Schiff deployen. In deiner Control-Phase darf jeder eigene Kopfgeldjäger eine reguläre Landspeed-Bewegung an eine angrenzende Site mit Bounty machen. Scanning Crew darf nicht gespielt werden. Flippen, wenn Xizor an einer Battleground-Site und Luke an keiner Battleground-Site ist.",
+        "back": "Vengeance Of The Dark Prince — Die dauerhaften Definitionen und Beschränkungen der Vorderseite gelten weiter. Einmal pro Zug darfst du eine Handkarte auf Used legen, um die eigene Force Pile anzusehen. Einmal pro eigener Battle-Phase darfst du die obersten X Karten einer beliebigen Reserve ansehen; X ist die Anzahl der von dir besetzten Orte. Für jeden eigenen Black Sun Agent im Battle steigt die Attrition gegen den Gegner um eins. In deiner Control-Phase verliert der Gegner je eine Force für jeden Battleground, den Xizor oder Emperor besetzt; denselben Ort nur einmal zählen. Zurückflippen, wenn Luke an einer Battleground-Site ist oder Xizor nicht mehr auf dem Tisch liegt."
+      }
+    },
+    {
+      "id": "Dark:96",
+      "sourceId": 96,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_30",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: Target your highest-ability character and one Effect. Draw Destiny. If destiny < ability of target character, cancel target Effect. LOST: If a battle was just initiated at a site where opponent has at least two characters and one weapon, draw destiny. If destiny < number of opponent's characters at that site, opponent chooses one to be lost.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/alter&collateraldamage.gif",
+        "subType": "Used Or Lost",
+        "title": "Alter & Collateral Damage",
+        "type": "Interrupt"
+      },
+      "rulings": [
+        "Cannot cancel an Immediate Effect, Mobile Effect, Political Effect, Starting Effect, or Utinni Effect.",
+        "Can be played as a top-level action.",
+        "Can be played as a response to the attempted deployment of an Effect. If successful, the target has no result.",
+        "A successful draw on either function causes Force loss to Do, Or Do Not or There Is No Try."
+      ],
+      "explanationDe": "Used: Eigenen Charakter mit höchster Ability und einen gewöhnlichen Effect wählen; Destiny unter Ability hebt ihn auf. Keine Utinni-, Immediate-, Mobile-, Political- oder Starting-Effects. Lost: Nach Battle-Beginn an einer Site mit mindestens zwei gegnerischen Charakteren und einer Waffe Destiny ziehen; unter deren Anzahl wählt der Gegner einen zum Verlieren. Erfolgreiche Ziehungen beachten Do, Or Do Not und There Is No Try."
+    },
+    {
+      "id": "Dark:130",
+      "sourceId": 130,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_31",
+      "rawFront": {
+        "ability": "5",
+        "characteristics": [
+          "musician",
+          "spy",
+          "female"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "errataSymbol": "E1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "7",
+        "gametext": "Deploys only to a site as an Undercover spy. While present, reduces Luke's forfeit and immunity to attrition by 2 here. During opponent's control phase, Arica may 'break cover' to fire one weapon (for free). Immune to attrition < 4.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/arica.gif",
+        "lore": "Mara Jade posed as a dancer at Jabba's Palace in an attempt to complete her master's task and kill Luke. Musician. Spy. Unable to convince Jabba to take her on his skiff.",
+        "power": "4",
+        "subType": "Alien/Imperial",
+        "title": "•Arica",
+        "type": "Character",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Arica (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "personas": [
+        "Mara Jade"
+      ],
+      "rulings": [
+        "If Arica breaks cover at Luke's site and There Is Good In Him on table, Luke is captured before Arica fires her weapon.",
+        "May persona replace DS Mara only at a site (Arica still goes Undercover).",
+        "May be persona replaced (will no longer be Undercover).",
+        "If breaking cover to fire a repeating weapon (e.g. Light Repeating Blaster Rifle), it may fire repeatedly but only the first shot is free."
+      ],
+      "explanationDe": "Arica deployt an jede Site undercover, auch ohne Presence oder Symbole, und ist immun gegen Attrition unter vier. Ihr Text bleibt undercover nutzbar; Luke am selben Ort verliert zwei Forfeit und zwei Immunität. In gegnerischer Control-Phase darf sie Tarnung brechen und eine Waffe kostenlos feuern; zwingende Gefangennahmen nach Enttarnung kommen zuerst."
+    },
+    {
+      "id": "Dark:252",
+      "sourceId": 252,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_32",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Any [Independent] starship with an alien pilot character aboard is immune to attrition < 4. At any site related to a system you occupy, your Black Sun agents are also information brokers. Information Exchange is immune to Alter. You may not retrieve Force for initiating a battle. During your control Phase, one of your [Independent] starships may make a regular move.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/blacksunfleet.gif",
+        "title": "•Black Sun Fleet",
+        "type": "Admiral's Order",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Admiral's Order: Independent-Schiffe mit Alien-Pilot sind für beide Spieler immun gegen Attrition unter vier, ohne vorhandene Immunität zusätzlich zu erhöhen. Eigene Black Sun Agents an Sites, die mit einem selbst besetzten System verwandt sind, sind auch Information Brokers. Eigener Information Exchange ist immun gegen Alter. Keine Force-Bergung für Battle-Initiierung. In eigener Control-Phase ein Independent-Schiff regulär bewegen."
+    },
+    {
+      "id": "Dark:358",
+      "sourceId": 358,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_33",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "leader",
+          "Corellian"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "5",
+        "gametext": "Deploys for free to Thrawn's location. Each other Imperial aboard same capital starship is forfeit +2. Adds 2 to power of any capital starship he pilots (3 if Chimaera). While aboard Chimaera with Thrawn, also adds 2 to that starship's armor and hyperspeed.",
+        "icons": [
+          "Pilot",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/captaingileadpellaeon.gif",
+        "lore": "Corellian leader. Lied about his age to enter the Academy. Took command of Chimaera when its captain was killed at the Battle of Endor. Admires Grand Admiral Thrawn.",
+        "power": "3",
+        "subType": "Imperial",
+        "title": "•Captain Gilad Pellaeon",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Pellaeon deployt kostenlos zu Thrawn. Als Pilot eines Großkampfschiffs plus zwei Power, auf Chimaera plus drei; mit Thrawn an Bord dort zusätzlich Armor und Hyperspeed plus zwei. Andere Imperials an Bord desselben Großkampfschiffs sind Forfeit plus zwei."
+    },
+    {
+      "id": "Dark:522",
+      "sourceId": 522,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_34",
+      "rawFront": {
+        "destiny": "1",
+        "gametext": "Cancel one Sense or Alter card. (Immune to Sense.) OR Cancel one Immediate Effect, Mobile Effect, or Force drain. OR Use 3 Force to target one opponent's character. Draw destiny. If destiny > character's ability, character immediately returns to opponent's hand. (Cards deployed on character return to owners' hands.)",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/control&setforstun.gif",
+        "subType": "Lost",
+        "title": "Control & Set For Stun",
+        "type": "Interrupt"
+      },
+      "rulings": [
+        "Can be played as a top-level action.",
+        "Can be played as a response to the attempted deployment of an Immediate or Mobile Effect, preventing any result."
+      ],
+      "explanationDe": "Lost: Sense oder Alter aufheben, dabei immun gegen Sense. Oder Immediate Effect, Mobile Effect oder Force Drain aufheben. Oder drei Force verwenden, auf gegnerischen Charakter zielen und Destiny ziehen; über dessen Ability kehren Charakter und auf ihm deployte Karten auf die Hände ihrer Eigentümer zurück."
+    },
+    {
+      "id": "Dark:623",
+      "sourceId": 623,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_35",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Add 2 to maneuver and 1 to power of any TIE for the remainder of this turn. (Interrupt may even affect the result immediately after a destiny draw targeting the TIE's maneuver.) OR Target two starfighters (your TIE/ln and any Rebel starfighter) present at same system or sector. Each player draws destiny. Opponent totals destiny and starship's power. You total destiny, TIE's power, and TIE's maneuver. Lowest total loses starfighter (if tied, neither starfighter is lost).",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/darkmaneuvers&tallonroll.gif",
+        "subType": "Used",
+        "title": "Dark Maneuvers & Tallon Roll",
+        "type": "Interrupt"
+      },
+      "explanationDe": "Used: Beliebigen TIE bis Zugende Maneuver plus zwei und Power plus eins geben, auch als zulässige unmittelbare Antwort auf gegen Maneuver gezogene Destiny. Kein Hyperspeed-Bonus. Oder eigenen TIE/ln und gegnerischen Rebel-Starfighter am selben System oder Sektor wählen: Beide ziehen Destiny plus eigene Schiffs-Power, Dark zusätzlich TIE-Maneuver. Niedrigerer Gesamtwert verliert sein Schiff, bei Gleichstand keines."
+    },
+    {
+      "id": "Dark:689",
+      "sourceId": 689,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_36",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "USED: Randomly select one card from opponent's hand and place it, unseen, in Used Pile. LOST: Capture one opponent's undercover spy ('cover is broken'). OR If opponent just deployed a spy to a site where opponent has no presence or Force icons, return spy to hand. Any Force used to deploy spy remains used and that card may not deploy this turn.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/defensivefire&huttsmooch.gif",
+        "subType": "Used Or Lost",
+        "title": "•Defensive Fire & •Hutt Smooch",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used: Eine zufällige gegnerische Handkarte ungesehen auf Used legen. Lost: Einen gegnerischen Undercover-Spion enttarnen und gefangen nehmen. Oder gerade ohne Presence und Force-Symbole deployten gegnerischen Spion auf Hand zurückgeben und erneutes Deploy diesen Zug sperren; verwendete Force bleibt verwendet."
+    },
+    {
+      "id": "Dark:769",
+      "sourceId": 769,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_37",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "smuggler"
+        ],
+        "deploy": "4",
+        "destiny": "3",
+        "forfeit": "6",
+        "gametext": "Adds 3 to power of anything they pilot. Power -3 if opponent has a lightsaber present. Draws one battle destiny if not able to otherwise. May target any other character present that was just 'hit.' Target character is lost.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/drevazan&pondababa.gif",
+        "lore": "Smugglers who met each other in the Corellian system. Gained the rights to Han Solo's old smuggling routes from Jabba the Hutt. They don't like you either.",
+        "power": "6",
+        "subType": "Alien",
+        "title": "•Dr. Evazan & •Ponda Baba",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Evazan und Ponda sind ein Charakter. Als Pilot plus drei Power. Eine Battle Destiny, wenn sonst keine möglich wäre; Power minus drei bei gegnerischem Lichtschwert am Ort. Einen gerade getroffenen anderen anwesenden Charakter operieren und sofort verlieren lassen, auch einen eigenen."
+    },
+    {
+      "id": "Dark:892",
+      "sourceId": 892,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_38",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "USED: Cancel all Revolutions in play. OR If opponent has 13 or more cards in hand, place all but 8 (random selection) in Used Pile. LOST: Use 4 Force to reveal opponent's hand. All cards opponent has two or more of in hand are lost.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/evader&monnok.gif",
+        "subType": "Used Or Lost",
+        "title": "Evader & Monnok",
+        "type": "Interrupt"
+      },
+      "rulings": [
+        "The second Used function still has its result even if the opponent plays any response(s) that reduces their hand size below 13 cards."
+      ],
+      "explanationDe": "Used: Alle ausliegenden Revolutions aufheben, ohne zusätzlichen Force-Verlust der alten Evader-Funktion. Oder gegnerische Hand ab dreizehn zufällig auf acht reduzieren, Rest ungesehen auf Used. Lost: Für vier Force gegnerische Hand aufdecken und alle mehrfach vorhandenen Titel verlieren lassen."
+    },
+    {
+      "id": "Dark:1036",
+      "sourceId": 1036,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_39",
+      "rawFront": {
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "gametext": "USED: Cancel Nabrun Leids. LOST: If you just forfeited all your cards that participated in a battle you lost, cancel all remaining battle damage (Immune to Sense). OR Cancel Hyper Escape, Closer!?, or one 'react.' OR During your move phase, cancel Landing Claw.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/ghhhk&thoserebelswontescapeus.gif",
+        "subType": "Used Or Lost",
+        "title": "Ghhhk & Those Rebels Won't Escape Us",
+        "type": "Interrupt",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Ghhhk & Those Rebels Wont Escape Us (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "Cards that cannot be forfeited (such as a character not participating in battle, or a Floating Refinery) do not prevent a player from canceling all remaining battle damage.",
+        "The USED function is not immune to Sense."
+      ],
+      "explanationDe": "Used: Nabrun Leids aufheben. Lost: Nach Forfeit aller eigenen Teilnehmer eines verlorenen Battles verbleibenden Battle Damage aufheben, nur dabei immun gegen Sense. Oder Hyper Escape, Closer?! oder einen React aufheben. Oder in eigener Move-Phase Landing Claw aufheben."
+    },
+    {
+      "id": "Dark:1060",
+      "sourceId": 1060,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_40",
+      "rawFront": {
+        "ability": "4",
+        "characteristics": [
+          "admiral",
+          "leader"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "7",
+        "gametext": "Adds 3 to power of any starship he pilots. When piloting a star destroyer in battle, adds one battle destiny. While no other admiral and no star cruiser on table, your Admiral's Order just placed in Used Pile from table, may be taken into hand instead.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/grandadmiralthrawn.gif",
+        "lore": "The last remaining Grand Admiral. Found legendary Katana fleet of missing dreadnaughts. Military genius. Master of unorthodox tactics. Passionate collector of art. Leader.",
+        "power": "2",
+        "subType": "Imperial",
+        "title": "•Grand Admiral Thrawn",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Thrawn"
+      ],
+      "explanationDe": "Thrawn gibt als Pilot plus drei Power und als Pilot eines Star Destroyers eine zusätzliche Battle Destiny. Sind kein anderer Admiral und kein Star Cruiser auf dem Tisch, darf der eigene ersetzte Admiral's Order auf die Hand statt Used gehen."
+    },
+    {
+      "id": "Dark:1090",
+      "sourceId": 1090,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_41",
+      "rawFront": {
+        "armor": "5",
+        "characteristics": [
+          "Black Sun agent",
+          "assassin",
+          "female"
+        ],
+        "deploy": "6",
+        "destiny": "2",
+        "extraText": [
+          "Assassin Droid"
+        ],
+        "forfeit": "7",
+        "gametext": "Adds 2 to power of anything she pilots. When present with Xizor, he may not be targeted by weapons. While Vader not here, opponent may draw no more than one battle destiny here. Immune to purchase, Restraining Bolt, and attrition < 5.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/guri.gif",
+        "lore": "Human-replica droid. Programmed to function as Xizor's personal bodyguard and assassin. Black Sun agent. Cost 9 million credits. Worth every decicred.",
+        "power": "6",
+        "subType": "Droid",
+        "title": "•Guri",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Guri darf Stinger kostenlos betreten, ist immun gegen Attrition unter fünf und schützt Xizor am selben Ort vor Waffenzielen. Ohne Vader am selben Ort kann der Gegner höchstens eine Battle Destiny ziehen. Guri kann nicht gekauft oder mit Restraining Bolt versehen werden."
+    },
+    {
+      "id": "Dark:6435",
+      "sourceId": 6435,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_42",
+      "rawFront": {
+        "ability": "0",
+        "deploy": "0",
+        "destiny": "0",
+        "extraText": [
+          "Carbon-Frozen"
+        ],
+        "forfeit": "0",
+        "gametext": "{Deploys only at start of game if Carbon Chamber Testing is on table to Security Tower, frozen and imprisoned, (instead of a Rebel from opponent's Reserve Deck). If You Can Either Profit By This... is on table, opponent does not deploy Han at start of game (relocate Jabba's Prize to Audience Chamber, flip Carbon Chamber Testing, and you may not move or transfer Jabba's Prize)}. May not be placed in Reserve Deck. Jabba's Prize is a persona of Han only while on table. If Jabba's Prize leaves table, place it out of play. May not be targeted by We're The Bait or Someone Who Loves You. While Jabba's Prize is at Audience Chamber, Jabba is power +3, defense value +3, and adds 3 to his immunity to attrition. If Jabba's Prize was just released, opponent may replace it with any Han from hand, Used Pile, or Reserve Deck; reshuffle (if not replaced, place Jabba's Prize out of play).",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/jabbasprizefront.gif",
+        "lore": "Han Solo was frozen in carbonite to test the process Vader planned to use on Luke. When Boba Fett delivered Han to Jabba, the vile gangster called him his 'favorite decoration.'",
+        "power": "0",
+        "subType": "Rebel",
+        "title": "•Jabba's Prize / Jabba's Prize",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rawBack": {
+        "ability": "0",
+        "deploy": "0",
+        "destiny": "0",
+        "forfeit": "0",
+        "gametext": "{Deploys only at start of game if Carbon Chamber Testing is on table to Security Tower, frozen and imprisoned, (instead of a Rebel from opponent's Reserve Deck). If You Can Either Profit By This... is on table, opponent does not deploy Han at start of game (relocate Jabba's Prize to Audience Chamber, flip Carbon Chamber Testing, and you may not move or transfer Jabba's Prize)}. May not be placed in Reserve Deck. Jabba's Prize is a persona of Han only while on table. If Jabba's Prize leaves table, place it out of play. May not be targeted by We're The Bait or Someone Who Loves You. While Jabba's Prize is at Audience Chamber, Jabba is power +3, defense value +3, and adds 3 to his immunity to attrition. If Jabba's Prize was just released, opponent may replace it with any Han from hand, Used Pile, or Reserve Deck; reshuffle (if not replaced, place Jabba's Prize out of play).",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/jabbasprizeback.gif",
+        "lore": "Han Solo was frozen in carbonite to test the process Vader planned to use on Luke. When Boba Fett delivered Han to Jabba, the vile gangster called him his 'favorite decoration.'",
+        "power": "0",
+        "subType": "Rebel",
+        "title": "•Jabba's Prize / Jabba's Prize",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Han"
+      ],
+      "rulings": [
+        "Must be used with Carbon Chamber Testing and the instructions must be followed at the start of game.",
+        "Despite being a captive, all of this card's text is applicable whenever appropriate.",
+        "If freed while You Can Either Profit By This... on table, Light flips that objective first, then retrieves 10 Force for the 0 power Han, and then finally may replace Jabba's Prize with a Han card."
+      ],
+      "explanationDe": "Nur außerhalb des normalen Decks mit Carbon Chamber Testing starten: statt gegnerischem Rebel gefroren und inhaftiert in Security Tower auslegen. Gegen Profit startet kein Light-Han; Prize in Audience Chamber versetzen, Testing flippen und Prize unbeweglich machen. Han-Persona nur auf Tisch; beim Verlassen stets aus dem Spiel. Nicht Ziel von We're The Bait oder Someone Who Loves You. In Audience Chamber erhöht Prize Jabbas Power, Defense und Immunität um drei. Nach Befreiung darf Light durch echten Han aus Hand, Used oder Reserve ersetzen und mischt Reserve; sonst Prize aus dem Spiel. Mit Profit zuerst flippen und zehn Force bergen, danach ersetzen.",
+      "faceExplanationsDe": {
+        "front": "Jabba's Prize — Eingefrorener Status derselben physischen Karte: Nur außerhalb des 60-Karten-Decks mit Carbon Chamber Testing starten und statt eines gegnerischen Rebels gefroren und inhaftiert im Security Tower auslegen. Gegen You Can Either Profit By This startet kein Light-Han; Prize in die Audience Chamber versetzen, Carbon Chamber Testing flippen und Prize nicht mehr bewegen oder übertragen. Prize ist nur auf dem Tisch eine Han-Persona, darf nicht in Reserve und kommt beim Verlassen des Tisches aus dem Spiel. We're The Bait und Someone Who Loves You dürfen Prize nicht wählen. In der Audience Chamber erhält Jabba jeweils plus drei Power, Defense und Immunität gegen Attrition.",
+        "back": "Jabba's Prize — Befreiter Status derselben physischen Karte; dies ist kein Objective-Flip und erzeugt keine zweite Karte. Nach Befreiung darf Light Prize durch einen echten Han aus Hand, Used oder Reserve ersetzen und mischt Reserve. Ohne Ersatz kommt Prize aus dem Spiel. Mit Profit zuerst das Light-Objective flippen und für den Han mit Power null zehn Force bergen, erst danach den Ersatz wählen. Bis Prize den Tisch verlässt, gelten die übrigen passenden Anweisungen einschließlich Han-Persona und Jabbas Bonus; beim Verlassen kommt Prize stets aus dem Spiel."
+      }
+    },
+    {
+      "id": "Dark:1441",
+      "sourceId": 1441,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_43",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "Royal Guard"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "3",
+        "gametext": "When armed with a Force pike, adds one battle destiny. Once during each of your deploy phases, lose 1 Force or place Kanos and cards deployed on him in owner's Used Pile (if Emperor on table, may use 1 Force instead).",
+        "icons": [
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/kirkanos.gif",
+        "lore": "Fiercely devoted Royal Guard. Feels deeply indebted to those who risk their life for him. Unaware of the extent of Palpatine's atrocities and cruelty.",
+        "power": "5",
+        "subType": "Imperial",
+        "title": "•Kir Kanos",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Kir Kanos erhält mit Force Pike eine zusätzliche Battle Destiny. Zu Beginn der eigenen Deploy-Phase ihn und auf ihm deployte Karten auf Used legen, eine Force verlieren oder bei Emperor auf dem Tisch eine Force verwenden."
+    },
+    {
+      "id": "Dark:1832",
+      "sourceId": 1832,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_44",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: Shuffle any player's Reserve Deck or Lost Pile. LOST: If It Could Be Worse was just played, it is canceled and you may use X Force to raise damage against opponent by X amount. OR If opponent just lost Force from a battle, play to increase loss by 1 Force.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/ommnibox&itsworse.gif",
+        "subType": "Used Or Lost",
+        "title": "Ommni Box & It's Worse",
+        "type": "Interrupt"
+      },
+      "rulings": [
+        "See It's Worse and It Could Be Worse for various rulings."
+      ],
+      "explanationDe": "Used: Beliebige Reserve oder Lost Pile mischen, nicht Used. Lost: It Could Be Worse aufheben und optional X Force verwenden, um den ursprünglichen gegnerischen Schaden um X zu erhöhen. Oder nach gegnerischem Force-Verlust aus einem Battle eine weitere Force verlieren lassen."
+    },
+    {
+      "id": "Dark:1941",
+      "sourceId": 1941,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_45",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "Black Sun agent",
+          "gangster",
+          "leader"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "6",
+        "gametext": "Adds 2 to power of anything he pilots. When in battle at a site, draws one battle destiny if not able to otherwise and total ability of 6 or more required for opponent to draw battle destiny here. Immune to attrition < 5 when Vader not here.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/princexizor.gif",
+        "lore": "Falleen gangster and leader. Black Sun agent. Dark Prince of the Black Sun crime syndicate. Fortifies his personal defenses with information gathered by his agents.",
+        "power": "5",
+        "subType": "Alien",
+        "title": "•Prince Xizor",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "Passengers aboard starships or enclosed vehicles do not count toward the 6 ability requirement. If the requirement is not met, Light does not get any battle destiny draws (even if they have multiple battle destiny adders such as Captain Han Solo, Life Debt, etc). However, 'draws if unable to otherwise' still works without 6 ability."
+      ],
+      "explanationDe": "Xizor kostet drei weniger beim Betreten der Virago und ist ohne Vader am selben Ort immun gegen Attrition unter fünf. An einer Site mindestens sechs gegnerische Gesamt-Ability für Battle Destiny erforderlich; er selbst zieht eine, wenn sonst keine möglich wäre."
+    },
+    {
+      "id": "Dark:2219",
+      "sourceId": 2219,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_46",
+      "rawFront": {
+        "destiny": "3",
+        "errataSymbol": "E1",
+        "gametext": "USED: Target your highest-ability character and one just-played Interrupt. Draw destiny. If destiny < ability of target character, cancel target Interrupt. LOST: Use 3 Force. Each player places hand onto Reserve Deck (if possible), then places Used Pile onto Reserve Deck; reshuffle. Each player then draws cards from Reserve Deck equal to the number of cards just placed from hand onto Reserve Deck (if any).",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/sense&uncertainisthefuture.gif",
+        "subType": "Used Or Lost",
+        "title": "Sense & Uncertain Is The Future",
+        "type": "Interrupt",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Sense & Uncertain Is The Future (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Used: Höchste eigene Charakter-Ability gegen Destiny prüfen, um einen gerade gespielten Interrupt aufzuheben. Keine direkte Alter-Aufhebung und keine React-Funktion. Lost: Drei Force verwenden; beide Hände und anschließend Used in Reserve mischen und je so viele Karten ziehen wie vorher auf der Hand waren."
+    },
+    {
+      "id": "Dark:2291",
+      "sourceId": 2291,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_47",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "If you just targeted with a lightsaber, add 3 to your total weapon destiny. OR During your control phase, fire one of your weapons. Any 'hit' targets are immediately lost. OR Lose 1 Force to place opponent's just 'hit' character in Lost Pile",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/sniper&darkstrike.gif",
+        "subType": "Lost",
+        "title": "•Sniper & •Dark Strike",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "(First Lost function) During initiation of this Interrupt, a player chooses a weapon to fire, not a target to fire at. Opponent's response (such as Sense) is played before the target to fire at is chosen. A response to the weapon targeting (e.g. Blaster Deflection) is played slightly later, after that target is chosen.",
+        "(First Lost function) I Have A Bad Feeling About This may retarget to a different weapon that can fire, but cannot choose a new target to fire at (because no target to fire at has been selected yet)."
+      ],
+      "explanationDe": "Lost: Nach eigenem Lichtschwert-Zielen gesamte Waffen-Destiny plus drei. Oder in eigener Control-Phase eine Waffe wählen, nach Interrupt-Antworten ein legales Ziel wählen und feuern; getroffene Ziele sofort verlieren. Oder eine Force verlieren und einen gerade getroffenen gegnerischen Charakter sofort verlieren lassen. Keine zusätzliche Swing-And-A-Miss-Aufhebung."
+    },
+    {
+      "id": "Dark:2293",
+      "sourceId": 2293,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_48",
+      "rawFront": {
+        "ability": "2",
+        "armor": "4",
+        "characteristics": [
+          "Black Sun agent",
+          "bounty hunter",
+          "Wookiee"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "errataSymbol": "E1",
+        "forfeit": "4",
+        "gametext": "Deploys -3 to same site as any smuggler or bounty. During your deploy phase, a Vibro-Ax may deploy for free on Snoova from Reserve Deck; reshuffle. When Snoova excludes a target with a Vibro-Ax, he may capture target instead.",
+        "icons": [
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/snoova.gif",
+        "lore": "Perhaps the only true Wookiee bounty hunter in the galaxy. Even high ranking members of the Alliance fear him. Favors a vibro-ax for his personal weapon.",
+        "power": "6",
+        "subType": "Alien",
+        "title": "•Snoova",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Snoova deployt drei günstiger an Ort mit Schmuggler oder Bounty. Er darf Vibro-Ax kostenlos aus Reserve auf sich deployen und danach mischen. Seine erfolgreiche Vibro-Ax-Ausgrenzung darf stattdessen zur Gefangennahme des Ziels werden."
+    },
+    {
+      "id": "Dark:2351",
+      "sourceId": 2351,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_49",
+      "rawFront": {
+        "characteristics": [
+          "Independent (starship)"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "4",
+        "gametext": "Permanent pilot provides 1 ability. May add Guri as pilot (suspends permanent pilot). Guri deploys aboard for free. When Guri piloting, adds one battle destiny and immune to attrition < 5.",
+        "hyperspeed": "5",
+        "icons": [
+          "Pilot",
+          "Nav Computer",
+          "Independent",
+          "Scomp Link",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/stinger.gif",
+        "lore": "Constructed by a secretive Surronian hive craftguild. Equipped with H2-1 hyperdrive system and emergency braking jets. Guri's personal starship. Gift from Prince Xizor.",
+        "maneuver": "4",
+        "power": "3",
+        "subType": "Starfighter: Surronian Conqueror",
+        "title": "•Stinger",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Stinger hat einen permanenten Piloten mit Ability eins und Platz nur für Guri als ersetzenden Piloten. Mit Guri als Pilot zusätzliche Battle Destiny und immun gegen Attrition unter fünf. Der permanente Pilot bleibt bei aufgehobenem Spieltext erhalten und wird nur während Guri pilotiert ersetzt."
+    },
+    {
+      "id": "Dark:2374",
+      "sourceId": 2374,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_50",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "Deploy on any planet system. At related sites: nighttime conditions are in effect; non-creature vehicles are power = 0, maneuver = 0, and landspeed = 0; spies deploy -1; and in battles there both sides add one destiny to power only.",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/sunsdown&toocoldforspeeders.gif",
+        "title": "Sunsdown & Too Cold For Speeders",
+        "type": "Effect"
+      },
+      "explanationDe": "Auf ein Planetensystem deployen. Verwandte Sites haben Nachtbedingungen; Spione deployen dort eins günstiger. Nicht-Creature-Fahrzeuge dort haben unveränderliche Power, Maneuver und Landspeed null. In Battles dort erhält jede Seite eine zusätzliche Destiny ausschließlich zur Power."
+    },
+    {
+      "id": "Dark:2522",
+      "sourceId": 2522,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_51",
+      "rawFront": {
+        "ability": "7",
+        "characteristics": [
+          "leader"
+        ],
+        "deploy": "6",
+        "destiny": "1",
+        "extraText": [
+          "Dark Jedi Master"
+        ],
+        "forfeit": "9",
+        "gametext": "Deploys only to Coruscant or Death Star II. Never moves to a site occupied by opponent (even if carried). If Vader or Xizor here, and Luke is not on table, adds 2 to attrition against opponent at other locations. Immune to attrition.",
+        "icons": [
+          "Death Star II",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/theemperor.gif",
+        "lore": "Leader. Secretive manipulator of the galaxy. Played Darth Vader and Prince Xizor off against one another in his relentless pursuit of 'young Skywalker.'",
+        "power": "4",
+        "subType": "Dark Jedi Master/Imperial",
+        "title": "•The Emperor",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Sidious"
+      ],
+      "explanationDe": "Emperor deployt nur auf Coruscant oder Death Star II, darf nicht zu gegnerisch besetzten Sites ziehen oder dorthin mitgeführt werden und ist gegen alle Attrition immun. Ohne Luke auf dem Tisch erhöht er mit Vader oder Xizor am selben Ort die Attrition gegen den Gegner an anderen Orten um zwei."
+    },
+    {
+      "id": "Dark:2553",
+      "sourceId": 2553,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_52",
+      "rawFront": {
+        "destiny": "1",
+        "gametext": "Deploy on table. Sense and Alter are now Lost Interrupts. When any player makes a destiny draw for Sense or Alter, and that destiny draw is successful, that player loses 2 Force. Your Immediate Effects may deploy for free. Whenever opponent cancels your card with Sense or Alter, place that canceled card in Used Pile. (Immune to Alter.)",
+        "icons": [
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/thereisnotry&oppressiveenforcement.gif",
+        "title": "•There Is No Try & •Oppressive Enforcement",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Sense und Alter werden Lost Interrupts; erfolgreiche Sense-/Alter-Destiny kostet den Spieler zwei Force. Eigene Immediate Effects deployen kostenlos. Durch gegnerisches Sense oder Alter aufgehobene eigene Karten gehen auf Used statt Lost. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:2716",
+      "sourceId": 2716,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_53",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Black Sun agent",
+          "gangster"
+        ],
+        "deploy": "3",
+        "destiny": "3",
+        "forfeit": "4",
+        "gametext": "Deploys for free on Coruscant. Adds 2 to power of anything he pilots. While at a non-Coruscant battleground site and Vengeance Of The Dark Prince is on table, Force drain +1 here. Forfeit +2 when present with Xizor or another Vigo.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/vigo.gif",
+        "lore": "One of Xizor's hand-picked lieutenants. Ascended as Black Sun agent from gangster to manager. Earned title of Vigo from old Tionese for 'nephew'.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•••Vigo",
+        "type": "Character",
+        "uniqueness": "***"
+      },
+      "explanationDe": "Vigo deployt kostenlos auf Coruscant. Mit Xizor oder anderem Vigo ist er Forfeit plus zwei. Bei geflippter Vengeance Of The Dark Prince erhöht er deinen Drain an einer nicht zu Coruscant gehörenden Battleground-Site um eins."
+    },
+    {
+      "id": "Dark:2719",
+      "sourceId": 2719,
+      "side": "Dark",
+      "set": "10",
+      "gempId": "10_54",
+      "rawFront": {
+        "characteristics": [
+          "Independent (starship)"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "forfeit": "5",
+        "gametext": "Permanent Pilot provides 1 ability. May add Xizor as pilot (suspends permanent pilot). Xizor deploys -3 aboard. When Xizor piloting, adds one battle destiny and immune to attrition < 5.",
+        "hyperspeed": "4",
+        "icons": [
+          "Pilot",
+          "Nav Computer",
+          "Independent",
+          "Scomp Link",
+          "Reflections 2"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/virago.gif",
+        "lore": "Prototype designed by MandalMotors to Prince Xizor's exacting specifications. Contains four separate power generators to power advanced flight controls and engines.",
+        "maneuver": "5",
+        "power": "4",
+        "subType": "Starfighter: Starviper-Class Assault Fighter",
+        "title": "•Virago",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Virago hat permanenten Piloten mit Ability eins und Platz nur für Xizor als ersetzenden Piloten. Mit Xizor als Pilot zusätzliche Battle Destiny und immun gegen Attrition unter fünf. Der permanente Pilot bleibt bei aufgehobenem Spieltext erhalten und wird nur während Xizor pilotiert ersetzt."
+    }
+  ]
+}

@@ -1,0 +1,3405 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "14",
+  "cards": [
+    {
+      "id": "Light:105",
+      "sourceId": 105,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_62",
+      "rawFront": {
+        "characteristics": [
+          "blaster"
+        ],
+        "destiny": "6",
+        "gametext": "Deploy on Amidala. May target a character or creature for free. Draw destiny. Character is power and forfeit = 0 if destiny > defense value. Creature lost if destiny +2 > defense value.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/amidalasblaster.gif",
+        "lore": "Amidala's ability as a warrior is underestimated by those who encounter her. With her weapon of choice, she often uses this fact to her advantage.",
+        "subType": "Character",
+        "title": "•Amidala's Blaster",
+        "type": "Weapon",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "Whether fired during battle or at another time, the target character is power and forfeit = 0 until it leaves play (or until something makes it 'restored to normal')."
+      ],
+      "explanationDe": "Auf Amidala ausspielen. Kostenlos auf Charakter oder Kreatur feuern: eine Destiny; Charakter bei Destiny über Verteidigung bis Zugende Power und Forfeit 0, Kreatur bei Destiny +2 über Verteidigung verloren."
+    },
+    {
+      "id": "Light:138",
+      "sourceId": 138,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_3",
+      "rawFront": {
+        "characteristics": [
+          "r-unit"
+        ],
+        "deploy": "4",
+        "destiny": "6",
+        "extraText": [
+          "Astromech Droid"
+        ],
+        "forfeit": "4",
+        "gametext": "While aboard any starfighter, adds 2 to its power and hyperspeed. While in battle at a system, may place Artoo in Used Pile to cancel a just-drawn battle destiny. Cancels Lateral Damage targeting a starship at same system.",
+        "icons": [
+          "Nav Computer",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/artoobravelittledroid.gif",
+        "lore": "Starship maintenance droid within the Naboo droid pool. Personally responsible for saving Amidala's starship and getting her to Tatooine.",
+        "power": "1",
+        "subType": "Droid",
+        "title": "•Artoo, Brave Little Droid",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "R2-D2"
+      ],
+      "rulings": [
+        "This card is <u>not</u> a maintenance droid (e.g. for Echo Base Garrison)."
+      ],
+      "explanationDe": "An Bord eines Starfighters gibt Artoo Power und Hyperspeed +2. Im Systemkampf darf er für das Aufheben einer gerade gezogenen Battle-Destiny in Used gelegt werden. Hebt Lateral Damage gegen ein Schiff am selben System auf."
+    },
+    {
+      "id": "Light:143",
+      "sourceId": 143,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_40",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "During your move phase, target any number of your characters at Theed Palace Hallway. Draw destiny. If destiny +2 > number of characters targeted, relocate those characters to one other interior Naboo site. Otherwise targets are lost.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/ascensionguns.gif",
+        "lore": "Modified S-5 security blasters can be used for a wide array of purposes",
+        "subType": "Lost",
+        "title": "•Ascension Guns",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "In deiner Bewegungsphase beliebig viele eigene Charaktere im Theed Palace Hallway auswählen. Bei Destiny +2 über ihrer Anzahl an einen anderen Interior-Naboo-Ort versetzen; sonst gehen die gewählten Charaktere verloren."
+    },
+    {
+      "id": "Light:234",
+      "sourceId": 234,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_41",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "If there is more than 1 card in opponent's Force Pile, opponent must use 1 Force. OR Take a Fambaa or Booma into hand from Reserve Deck; reshuffle. OR If you just drew weapon destiny for your Booma, cancel that destiny to cause a re-draw.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/bigboomers.gif",
+        "lore": "Gungan weaponry can be quite sophisticated. Sometimes its users are not.",
+        "subType": "Used",
+        "title": "•Big Boomers!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Hat der Gegner mehr als eine Karte in Force, muss er 1 Force verwenden. Alternativ Fambaa oder Booma aus Reserve auf die Hand suchen und mischen oder eine gerade gezogene eigene Booma-Waffen-Destiny aufheben und neu ziehen."
+    },
+    {
+      "id": "Light:278",
+      "sourceId": 278,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_48",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: This site may not be converted. Dark: Your Docking Bay transit from here requires 1 Force. If just 'blown away', lose 4 Force.",
+        "icons": [
+          "Interior",
+          "Exterior",
+          "Starship",
+          "Mobile",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/blockadeflagshipdockingbay.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Blockade Flagship: Docking Bay",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Blockade Flagship"
+      ],
+      "rulings": [
+        "A starfighter (belonging to <u>either player</u>!) at same system or sector as Blockade Flagship may land here.",
+        "A starfighter (belonging to <u>either player</u>!) here may take off to same system or sector as Blockade Flagship.",
+        "If Blockade Flagship is lost from table, this site remains on table.",
+        "If Blockade Flagship is 'blown away' (see Bravo Fighter), this site and all cards here are lost, and Blockade Flagship sites cannot be deployed for remainder of game."
+      ],
+      "explanationDe": "Light: nicht konvertierbar. Dark: eigener Docking-Bay-Transit von hier kostet 1 Force; wird dieser Ort gesprengt, verliert diese Seite 4 Force."
+    },
+    {
+      "id": "Light:300",
+      "sourceId": 300,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_63",
+      "rawFront": {
+        "destiny": "4",
+        "errataSymbol": "E1",
+        "gametext": "Deploy on your Fambaa. Twice per battle may draw destiny. If destiny < total number of opponent's characters and vehicles present, one of them is lost (opponent's choice).",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/booma.gif",
+        "lore": "Launched from fambaa-mounted catapults. Gungan 'energy balls' are used to disable a variety of mechanized threats. Effectiveness is enhanced by the skill of the user.",
+        "subType": "Vehicle",
+        "title": "Booma",
+        "type": "Weapon",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Booma (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Auf deinem Fambaa. Zweimal pro Kampf eine Destiny ziehen. Liegt sie unter der Zahl gegnerischer anwesender Charaktere und Fahrzeuge, wählt der Gegner eines davon zum Verlieren."
+    },
+    {
+      "id": "Light:307",
+      "sourceId": 307,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_5",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "leader",
+          "Gungan"
+        ],
+        "deploy": "3",
+        "destiny": "1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "6",
+        "gametext": "While at an underwater site and all of your characters on Naboo are Gungans: add one battle destiny in battles at Naboo sites and once during your deploy phase may deploy a Gungan or Steady, Steady from Reserve Deck; reshuffle.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/bossnass.gif",
+        "lore": "Ankura Gungan who is the leader of his people. Prone to nervous tics. Personally responsible for uniting the Ankura and Otolla races together.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•Boss Nass",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "An einem Underwater-Ort und mit ausschließlich eigenen Gungan-Charakteren auf Naboo: eine zusätzliche Battle-Destiny an Naboo-Sites; einmal in deiner Deploy-Phase Gungan oder Steady, Steady aus Reserve deployen und mischen."
+    },
+    {
+      "id": "Light:321",
+      "sourceId": 321,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_53",
+      "rawFront": {
+        "characteristics": [
+          "Republic (starship)"
+        ],
+        "deploy": "1",
+        "destiny": "3",
+        "forfeit": "3",
+        "gametext": "Deploys -1 to Naboo. May add 1 pilot. While Ric piloting, immune to attrition < 4 and draws one battle destiny if unable to otherwise.",
+        "hyperspeed": "3",
+        "icons": [
+          "Republic",
+          "Nav Computer",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/bravo1.gif",
+        "lore": "Ric Olie's starfighter at the battle of Naboo. Control configuration modified by Ric himself.",
+        "maneuver": "4",
+        "power": "2",
+        "subType": "Starfighter: N-1 Starfighter",
+        "title": "•Bravo 1",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy auf Naboo −1; Platz für einen Piloten. Mit Ric am Steuer Immunität gegen Attrition <4 und eine Battle-Destiny, falls sonst keine möglich wäre."
+    },
+    {
+      "id": "Light:322",
+      "sourceId": 322,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_54",
+      "rawFront": {
+        "characteristics": [
+          "Republic (starship)"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Deploys -1 to Naboo. May add 1 pilot. While Dolphe piloting, immune to attrition < 4. While at Naboo system, your Bravo Squadron pilots at same system are forfeit +2.",
+        "hyperspeed": "3",
+        "icons": [
+          "Republic",
+          "Nav Computer",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/bravo2.gif",
+        "lore": "Starfighter assigned to Officer Dolphe at the battle of Naboo. Damaged when the Trade Federation first invaded his planet, but Dolphe was able to make the necessary repairs.",
+        "maneuver": "4",
+        "power": "2",
+        "subType": "Starfighter: N-1 Starfighter",
+        "title": "•Bravo 2",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy auf Naboo −1; Platz für einen Piloten. Mit Dolphe am Steuer Immunität <4. Am Naboo-System haben deine dortigen Bravo-Squadron-Piloten Forfeit +2."
+    },
+    {
+      "id": "Light:323",
+      "sourceId": 323,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_55",
+      "rawFront": {
+        "characteristics": [
+          "Republic (starship)"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Deploys - 1 to Naboo. May add one pilot. While Arven piloting, immune to attrition < 4. While at Naboo system, opponent's battle destiny draws are - 1 here.",
+        "hyperspeed": "3",
+        "icons": [
+          "Republic",
+          "Nav Computer",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/bravo3.gif",
+        "lore": "Arven Wendik's starfighter at the Battle of Naboo. Oldest starfighter in the Naboo corps.",
+        "maneuver": "4",
+        "power": "2",
+        "subType": "Starfighter: N-1 Starfighter",
+        "title": "•Bravo 3",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy auf Naboo −1; Platz für einen Piloten. Mit Arven am Steuer Immunität <4. Am Naboo-System zieht der Gegner jede Battle-Destiny dort mit −1."
+    },
+    {
+      "id": "Light:324",
+      "sourceId": 324,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_56",
+      "rawFront": {
+        "characteristics": [
+          "Republic (starship)"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Deploys -1 to Naboo. May add 1 pilot. While Rya piloting, immune to attrition < 4. While at Naboo system, adds 1 to each of your Force drains there.",
+        "hyperspeed": "3",
+        "icons": [
+          "Republic",
+          "Nav Computer",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/bravo4.gif",
+        "lore": "Flown by Rya Kirsch at the Battle of Naboo. Bravo 4 was primarily used as a recon vessel before it began its assault on the Trade Federation's Droid Control Ship.",
+        "maneuver": "4",
+        "power": "2",
+        "subType": "Starfighter: N-1 Starfighter",
+        "title": "•Bravo 4",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy auf Naboo −1; Platz für einen Piloten. Mit Rya am Steuer Immunität <4. Am Naboo-System erhöht Bravo 4 jeden eigenen Force Drain dort um 1."
+    },
+    {
+      "id": "Light:325",
+      "sourceId": 325,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_57",
+      "rawFront": {
+        "characteristics": [
+          "Republic (starship)"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Deploys -1 to Naboo. May add 1 pilot. While Ellberger piloting, immune to attrition < 3. While at Naboo, opponent's battleships present are power -1.",
+        "hyperspeed": "3",
+        "icons": [
+          "Republic",
+          "Nav Computer",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/bravo5.gif",
+        "lore": "Ellberger's starfighter at the battle of Naboo has excellent evasion capabilities, and can remain a threat to its target for as long as possible.",
+        "maneuver": "5",
+        "power": "2",
+        "subType": "Starfighter: N-1 Starfighter",
+        "title": "•Bravo 5",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy auf Naboo −1; Platz für einen Piloten. Mit Ellberger am Steuer Immunität <3. Auf Naboo haben gegnerische anwesende Battleships Power −1."
+    },
+    {
+      "id": "Light:326",
+      "sourceId": 326,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_58",
+      "rawFront": {
+        "characteristics": [
+          "Republic (starship)"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "3",
+        "gametext": "Permanent pilot provides ability of 3. During your control phase, if landed aboard Blockade Flagship, may draw one destiny. If destiny > 6, place Bravo Fighter in your Used Pile; Flagship 'blown away.'",
+        "hyperspeed": "3",
+        "icons": [
+          "Republic",
+          "Anakin Pilot",
+          "Nav Computer",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/bravofighter.gif",
+        "lore": "Flown by an unknown pilot who likes to spin a lot. Played the deciding role in the attack against the Droid Control Ship.",
+        "maneuver": "4",
+        "power": "2",
+        "subType": "Starfighter: N-1 Starfighter",
+        "title": "•Bravo Fighter",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "May not attempt to blow away Blockade Flagship unless its starship card is on table."
+      ],
+      "explanationDe": "Permanenter Pilot mit Ability 3. In deiner Kontrollphase an Bord der tatsächlichen Blockade Flagship gelandet: eine Starship-Destiny ziehen. Über 6 kommt Bravo Fighter in Used und die Flagship wird gesprengt."
+    },
+    {
+      "id": "Light:371",
+      "sourceId": 371,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_7",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "leader",
+          "Gungan"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "6",
+        "gametext": "Adds 1 to power of your other Gungans at same site. Opponent's characters may not move to underwater sites. Once per turn, if you just drew a Gungan for battle destiny, may deploy that Gungan for free to cancel that destiny and re-draw.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/captaintarpals.gif",
+        "lore": "Gungan leader of the forces that patrol and protect the city of Otoh Gunga. Consistantly placed in the top ten of the Big Nasty Free-For-All.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•Captain Tarpals",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Andere eigene Gungans an derselben Site Power +1. Gegnerische Charaktere dürfen nicht zu Underwater-Sites ziehen. Einmal pro Zug einen gerade als Battle-Destiny gezogenen Gungan kostenlos deployen, diese Destiny aufheben und neu ziehen."
+    },
+    {
+      "id": "Light:372",
+      "sourceId": 372,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_64",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Deploys on Captain Tarpals. May 'throw' (place in Used Pile) to target a character, creature or vehicle for free. Draw destiny. If destiny +3 > defense value, target is landspeed = 0 and power - 3 for remainder of turn.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/captaintarpalselectropole.gif",
+        "lore": "Tarpals' electropole is nearly as old as he is. Used to enforce the laws of Otoh Gunga.",
+        "subType": "Character",
+        "title": "•Captain Tarpals' Electropole",
+        "type": "Weapon",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Auf Tarpals. Zum kostenlosen Wurf in Used legen und auf Charakter, Kreatur oder Fahrzeug zielen. Destiny +3 über Verteidigung: Ziel bis Zugende Landspeed 0 und Power −3."
+    },
+    {
+      "id": "Light:550",
+      "sourceId": 550,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_8",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Royal Naboo Security"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "5",
+        "gametext": "Deploys -1 to Naboo. While firing a blaster, adds one to total weapon destiny. Once per battle, if a battle droid was just hit by a blaster here, battle droid is lost and opponent loses 1 Force.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/corporalrushing.gif",
+        "lore": "Royal Naboo security officer in charge of protecting Amidala's Throne Room. His wife and children were captured when the Trade Federation invaded the planet.",
+        "power": "3",
+        "subType": "Republic",
+        "title": "•Corporal Rushing",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy auf Naboo −1; beim Blasterfeuer gesamte Waffen-Destiny +1. Einmal pro Kampf darf ein gerade hier von einem Blaster getroffener Battle Droid sofort verloren gehen; Gegner verliert 1 Force."
+    },
+    {
+      "id": "Light:604",
+      "sourceId": 604,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_9",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "1",
+        "destiny": "3",
+        "forfeit": "4",
+        "gametext": "Once during your deploy phase, you may deploy a Kaadu, Fambaa or Eopie to same site from Reserve Deck; reshuffle. If you just lost a creature vehicle from same site, you may place that creature in your Used Pile.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/damsdenna.gif",
+        "lore": "Knowledgable animal trainer and herd-master. Collector of Linn'con memorabilia.",
+        "maneuver": "4",
+        "power": "1",
+        "subType": "Alien",
+        "title": "•Dams Denna",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Einmal in deiner Deploy-Phase Kaadu, Fambaa oder Eopie aus Reserve an dieselbe Site deployen und mischen. Ein gerade von dieser Site verlorenes Kreaturenfahrzeug darf stattdessen in Used gelegt werden."
+    },
+    {
+      "id": "Light:822",
+      "sourceId": 822,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_65",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on your Gungan. May target a character for free. Draw destiny. If destiny > defense value, character is power -4 for remainder of turn. At the end of battle here, may place this electropole on top of Reserve Deck.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/electropole.gif",
+        "lore": "Gungan weapon that is very similar to the Force pike. Used to control crowds, wild animals, and the occasional battle droid.",
+        "subType": "Character",
+        "title": "Electropole",
+        "type": "Weapon"
+      },
+      "explanationDe": "Auf deinem Gungan; kostenlos auf Charakter feuern. Destiny über Verteidigung: Power des Ziels bis Zugende −4. Am Ende des Kampfes hier darf die Electropole oben auf Reserve gelegt werden."
+    },
+    {
+      "id": "Light:925",
+      "sourceId": 925,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_59",
+      "rawFront": {
+        "armor": "4",
+        "deploy": "4",
+        "destiny": "5",
+        "forfeit": "5",
+        "gametext": "May add 2 'riders' (passengers). Ability = ½. Requires +1 Force to use landspeed. May not be attacked by creatures.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/fambaa.gif",
+        "landspeed": "1",
+        "lore": "Pack animal domesticated by Gungan warriors. Able to bear heavy loads, even during the heat of combat.",
+        "power": "5",
+        "subType": "Creature",
+        "title": "•••Fambaa",
+        "type": "Vehicle",
+        "uniqueness": "***"
+      },
+      "explanationDe": "Zwei Passagiere; Ability ½. Landspeed kostet zusätzlich 1 Force. Darf nicht von Kreaturen angegriffen werden."
+    },
+    {
+      "id": "Light:1023",
+      "sourceId": 1023,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_10",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "general",
+          "Gungan"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "4",
+        "gametext": "Once per game may take Brisky Morning Munchen into hand from Reserve Deck; reshuffle. Once per battle, may use 1 Force to target an opponent's droid present. Both players draw destiny. If your destiny + 1 > opponent's destiny, target lost.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/generaljarjar.gif",
+        "lore": "After uniting the Gungans and the Naboo, Boss Nass promoted Jar Jar Binks to General. He's still a bit clumsy.",
+        "power": "4",
+        "subType": "Alien",
+        "title": "•General Jar Jar",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Jar Jar"
+      ],
+      "explanationDe": "Einmal pro Spiel Brisky Morning Munchen aus Reserve auf die Hand suchen und mischen. Einmal pro Kampf für 1 Force anwesenden gegnerischen Droiden anvisieren; beide ziehen Destiny. Eigene Destiny +1 über gegnerischer: Ziel verloren."
+    },
+    {
+      "id": "Light:1033",
+      "sourceId": 1033,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_31",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. Once during your deploy phase, may reveal an unpiloted starfighter from hand to take its matching pilot character from Reserve Deck (or vice versa) and deploy both simultaneously; reshuffle. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/gettoyourships.gif",
+        "lore": "The Queen's plan called for the remnants of Bravo Flight to eliminate the Droid Control Ship. Not an easy task.",
+        "title": "•Get To Your Ships!",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Tischeffekt, immun gegen Alter. Einmal in deiner Deploy-Phase einen unbemannten Starfighter oder passenden Piloten aus der Hand aufdecken, das Gegenstück aus Reserve nehmen und beide gleichzeitig regelgerecht deployen; mischen."
+    },
+    {
+      "id": "Light:1038",
+      "sourceId": 1038,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_60",
+      "rawFront": {
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "May add 1 driver and 3 passengers. May move as a 'react' to Naboo sites. Your battle destiny draws are +1 for each of your Royal Naboo Security present. (Limit +3.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/gianspeeder.gif",
+        "landspeed": "3",
+        "lore": "Military repulsorlift armed with three light repeating blasters. With a top speed of 160 kilometers per hour, they have the ability to out-flank an opponent in battle.",
+        "maneuver": "4",
+        "power": "2",
+        "subType": "Transport",
+        "title": "Gian Speeder",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Ein Fahrer und drei Passagiere. Darf zu Naboo-Sites als React ziehen. Jede eigene Battle-Destiny erhält +1 pro anwesender Royal Naboo Security, höchstens +3."
+    },
+    {
+      "id": "Light:1040",
+      "sourceId": 1040,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_42",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Relocate Jar Jar to a battle just initiated at an adjacent site. OR Increase Jar Jar's landspeed by 1 for remainder of turn. OR If Jar Jar on Brisky Morning Munchen, take him into hand.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/gimmealift.gif",
+        "lore": "Jar Jar Binks's courage on the battlefield put quite a thorn in the Trade Federation's side. Many believed it wasn't actually courage.",
+        "subType": "Used",
+        "title": "•Gimme A Lift!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Jar Jar zu einem gerade begonnenen Kampf an einer Nachbar-Site versetzen, seine Landspeed bis Zugende um 1 erhöhen oder ihn von Brisky Morning Munchen auf deine Hand nehmen."
+    },
+    {
+      "id": "Light:1086",
+      "sourceId": 1086,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_32",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on an exterior site. While your Fambaa here: your characters here may not be targeted by weapons, opponent's battle destiny draws here are -1, and characters must use +1 Force when moving to or from here using their landspeed.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/gunganenergyshield.gif",
+        "lore": "Gungan energy shields can only be passed through by slow-moving objects. This allowed the Gungans to neutralize the threat posed by longrange tank weapons.",
+        "title": "•••Gungan Energy Shield",
+        "type": "Effect",
+        "uniqueness": "***"
+      },
+      "explanationDe": "Auf Exterior-Site. Mit deinem Fambaa hier sind deine Charaktere hier keine Waffenziele; gegnerische Battle-Destiny −1. Charaktere zahlen für Landspeed zu oder von hier zusätzlich 1 Force."
+    },
+    {
+      "id": "Light:1087",
+      "sourceId": 1087,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_12",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "general",
+          "leader",
+          "Gungan"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "4",
+        "gametext": "Deploys -1 to Naboo. Your Gungans at same site are forfeit +2. While in a battle, if you just drew a Gungan for battle destiny you may take that card into hand.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/gungangeneral.gif",
+        "lore": "Many Gungans spend years studying the art of war in the depths of Otoh Gunga. Only at the Battle of Naboo were these Gungans able to exercise that knowledge. Leader.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•••Gungan General",
+        "type": "Character",
+        "uniqueness": "***"
+      },
+      "explanationDe": "Deploy auf Naboo −1; deine Gungans an derselben Site Forfeit +2. Im Kampf darfst du einen gerade als Battle-Destiny gezogenen Gungan nach der Wertung auf die Hand nehmen."
+    },
+    {
+      "id": "Light:1088",
+      "sourceId": 1088,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_13",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "Gungan"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "2",
+        "gametext": "Your Gungan leaders present may not be targeted by weapons. While defending a battle on Naboo, Power +4 and, whenever you draw a Gungan for battle destiny, add 3 to that destiny. Requires +2 Force to use landspeed.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/gunganguard.gif",
+        "lore": "Equipped with portable Gungan shields, these front line troops provide a secondary defense against blaster fire.",
+        "power": "0",
+        "subType": "Alien",
+        "title": "Gungan Guard",
+        "type": "Character"
+      },
+      "explanationDe": "Deine anwesenden Gungan-Leader sind keine Waffenziele. Beim Verteidigen auf Naboo Power +4; als Battle-Destiny gezogene Gungans erhalten dann +3. Eigene Landspeed kostet zusätzlich 2 Force."
+    },
+    {
+      "id": "Light:1228",
+      "sourceId": 1228,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_1",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Landed starfighters and vehicles aboard starships are forfeit = 0. Once during your control phase may target your N-1 starfighter and opponent's starfighter present at same system. Both players draw destiny. You add your starfighter's power and maneuver. Opponent adds starfighter's power. Starship with lowest total is lost.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/illtryspinning.gif",
+        "title": "•I'll Try Spinning",
+        "type": "Admiral's Order",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Admiral’s Order: gelandete Starfighter und Fahrzeuge an Bord von Schiffen Forfeit 0. Einmal pro Kontrollphase eigenen N-1 und gegnerischen anwesenden Starfighter vergleichen: Destiny + eigene Power und Maneuver gegen gegnerische Destiny + Power. Niedrigeres Schiff verloren; Gleichstand ohne Verlust."
+    },
+    {
+      "id": "Light:1337",
+      "sourceId": 1337,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_33",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on table. Your N-1 starfighters are forfeit +2. During every draw phase, opponent loses 1 Force unless they occupy a battleground system. Effect lost if you do not occupy two battleground systems with [Republic] starships.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/itsonautomaticpilot.gif",
+        "lore": "Once he was airborne, Ric Olie transmitted rendezvous coordinates to every N-1 starfighter. It was all the direction Anakin Skywalker needed.",
+        "title": "•It's On Automatic Pilot!",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deine N-1 haben Forfeit +2. In jeder Draw-Phase verliert der Gegner 1 Force, sofern er kein Battleground-System besetzt. Effekt geht verloren, wenn du nicht zwei Battleground-Systeme mit Republic-Schiffen besetzt."
+    },
+    {
+      "id": "Light:1392",
+      "sourceId": 1392,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_14",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Royal Naboo Security"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Deploys - 2 to same site as Amidala. While in a battle with Amidala or Leia, your leaders present may not be targeted by weapons, and Jerus may be forfeited to satisfy all battle damage and attrition against you.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/jerusjannick.gif",
+        "lore": "Part of Amidala's Royal Naboo Security Forces, Jerus has been trained as a protector of royalty, and is determined that his responsibility be carried out professionally.",
+        "power": "4",
+        "subType": "Republic",
+        "title": "•Jerus Jannick",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Jerus"
+      ],
+      "explanationDe": "Deploy an Amidala-Site −2. Im Kampf mit Amidala oder Leia sind deine anwesenden Leader keine Waffenziele. Jerus darf für die gesamte eigene Battle Damage und zulässige Attrition forfeitet werden."
+    },
+    {
+      "id": "Light:1405",
+      "sourceId": 1405,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_61",
+      "rawFront": {
+        "deploy": "1",
+        "destiny": "4",
+        "forfeit": "3",
+        "gametext": "May add 1 'rider' (passenger). Ability = ½. Moves for free. While 'ridden' by a Gungan, may move as a 'react.' While at a swamp, adds 1 to your Force drains there.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/kaadu.gif",
+        "landspeed": "4",
+        "lore": "Used by many Gungan warriors due to their fearless nature. Kaadu lay large numbers of eggs to compensate for those eaten by predators.",
+        "maneuver": "2",
+        "power": "1",
+        "subType": "Creature",
+        "title": "Kaadu",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Ein Passagier; Ability ½. Jede Bewegung kostenlos. Mit Gungan-Reiter als React bewegbar. An einem Sumpf eigener Force Drain +1."
+    },
+    {
+      "id": "Light:1509",
+      "sourceId": 1509,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_2",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Non-pilot characters aboard starships are forfeit -4. Whenever a player's starship is 'hit', that player loses 1 Force (2 if starship was hit by Proton Torpedoes). At systems where you have only [Republic] starships, all of those starships are immune to attrition < 4. At sites related to a system you occupy, your battle destinies may not be canceled by opponent.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/letsgoleft.gif",
+        "title": "•Let's Go Left",
+        "type": "Admiral's Order",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Admiral’s Order: Nicht-Piloten an Bord Forfeit −4. Bei getroffenem Schiff verliert dessen Spieler 1 Force, bei Proton Torpedoes 2. Nur Republic-Schiffe an einem System: Immunität <4. An zu besetzten Systemen gehörenden Sites darf der Gegner deine Battle-Destiny nicht aufheben."
+    },
+    {
+      "id": "Light:1519",
+      "sourceId": 1519,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_15",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "4",
+        "gametext": "Adds 2 to power of anything he pilots. While piloting Bravo 3 at same system as a battleship, adds one destiny to attrition only.",
+        "icons": [
+          "Pilot",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/lieutenantarvenwendik.gif",
+        "lore": "Bravo Squadron pilot who assisted in the attack at the battle of Naboo. Tactical expert of capital starship shield capabilities.",
+        "power": "2",
+        "subType": "Republic",
+        "title": "•Lieutenant Arven Wendik",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Als Pilot Power +2. Am Steuer von Bravo 3 am selben System wie ein Battleship eine zusätzliche Destiny ausschließlich zur Attrition; nur nach erfolgreicher Battle-Destiny."
+    },
+    {
+      "id": "Light:1523",
+      "sourceId": 1523,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_16",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "leader",
+          "Royal Naboo Security"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "forfeit": "5",
+        "gametext": "Deploys -1 to Naboo. Once per game may deploy a blaster on Chamberlyn from Reserve Deck; reshuffle. Once during your control phase, may target a battle droid present and draw destiny. If destiny > 3, target lost.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/lieutenantchamberlyn.gif",
+        "lore": "Royal Naboo security officer who became a leader of the underground movement against the Trade Federation. Known for discovering and analyzing battle droid weaknesses.",
+        "power": "4",
+        "subType": "Republic",
+        "title": "•Lieutenant Chamberlyn",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy auf Naboo −1. Einmal pro Spiel Blaster aus Reserve auf Chamberlyn deployen und mischen. Einmal in deiner Kontrollphase anwesenden Battle Droid anvisieren; bei Destiny >3 verloren."
+    },
+    {
+      "id": "Light:1535",
+      "sourceId": 1535,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_17",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "4",
+        "gametext": "Adds 2 to power of anything he pilots. While aboard Bravo 4, draws one battle destiny if not able to otherwise, and opponent's droid starfighters are deploy +2 at same system.",
+        "icons": [
+          "Pilot",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/lieutenantryakirsch.gif",
+        "lore": "Became a member of Bravo Flight after embarrassing himself in front of Amidala as a guard. Has redeemed himself by becoming an expert in defense aviation tactics.",
+        "power": "2",
+        "subType": "Republic",
+        "title": "•Lieutenant Rya Kirsch",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Als Pilot Power +2. An Bord von Bravo 4 eine Battle-Destiny, falls sonst keine möglich; gegnerische Droid Starfighter deployen am selben System +2."
+    },
+    {
+      "id": "Light:1616",
+      "sourceId": 1616,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_18",
+      "rawFront": {
+        "ability": "7",
+        "characteristics": [
+          "Jedi Council member"
+        ],
+        "deploy": "8",
+        "destiny": "1",
+        "extraText": [
+          "Jedi Master"
+        ],
+        "forfeit": "8",
+        "gametext": "Deploys -2 on Naboo. While on Naboo, once during your control phase may use 1 Force to cancel Maul's immunity to attrition for remainder of turn. Immune to attrition < 3 (< 5 while on Naboo).",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/macewindujedimaster.gif",
+        "lore": "Jedi Council member who is known to be one of the strongest members of the Council. Has come to Naboo to investigate the death of the mysterious 'dark warrior.'",
+        "power": "6",
+        "subType": "Jedi Master",
+        "title": "•Mace Windu, Jedi Master",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Mace"
+      ],
+      "explanationDe": "Deploy auf Naboo −2. Dort einmal pro eigener Kontrollphase für 1 Force Mauls Immunität bis Zugende aufheben. Eigene Immunität <3, auf Naboo <5."
+    },
+    {
+      "id": "Light:1726",
+      "sourceId": 1726,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_34",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. If Amidala at a Theed Palace site (or Boss Nass at an exterior Naboo site), opponent's cards with ability deploy +2 there. Once during battle at a Naboo site, if you just drew a Gungan or Royal Naboo Security for battle destiny, opponent loses 1 Force.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/naboocelebration.gif",
+        "lore": "The heroic actions of Amidala's forces and Boss Nass' army saved Naboo from the Trade Federation. Definitely a cause for celebration!",
+        "title": "•Naboo Celebration",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Mit Amidala an einer Theed-Palace-Site oder Boss Nass an Exterior-Naboo-Site deployen gegnerische Karten mit Ability dort +2. Einmal pro Naboo-Site-Kampf nach eigener Gungan- oder Royal-Naboo-Security-Battle-Destiny Gegner 1 Force verlieren lassen."
+    },
+    {
+      "id": "Light:1733",
+      "sourceId": 1733,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_49",
+      "rawFront": {
+        "darkSideIcons": 0,
+        "destiny": "0",
+        "gametext": "Light: Once per game may take Boss Nass into hand from Reserve Deck; reshuffle. Dark: Opponent may not Force drain here. Immune to Revolution.",
+        "icons": [
+          "Underwater",
+          "Interior",
+          "Planet",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/naboobossnassschambers.gif",
+        "lightSideIcons": 2,
+        "subType": "Site",
+        "title": "•Naboo: Boss Nass' Chambers",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Light: einmal pro Spiel Boss Nass aus Reserve auf die Hand suchen und mischen. Dark: Gegner darf hier nicht Force drainen; immun gegen Revolution."
+    },
+    {
+      "id": "Light:1734",
+      "sourceId": 1734,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_50",
+      "rawFront": {
+        "darkSideIcons": 0,
+        "destiny": "0",
+        "gametext": "Light: Your Gungans deploy -1 here and move from here for free. You may not Force drain here. Dark: Cards with ability (except Gungans) deploy +4 to underwater sites. Immune to Revolution.",
+        "icons": [
+          "Underwater",
+          "Interior",
+          "Planet",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/naboootohgungaentrance.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Naboo: Otoh Gunga Entrance",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Light: eigene Gungans deployen hier −1 und bewegen sich von hier kostenlos; kein eigener Force Drain hier. Dark: Nicht-Gungans mit Ability deployen an allen Underwater-Sites +4; immun gegen Revolution."
+    },
+    {
+      "id": "Light:1745",
+      "sourceId": 1745,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_51",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: Once per game may take Ascension Guns into hand from Reserve Deck; reshuffle. Dark: If your battle droid present, Force drain +1 here.",
+        "icons": [
+          "Interior",
+          "Planet",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/nabootheedpalacehallway.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Naboo: Theed Palace Hallway",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Light: einmal pro Spiel Ascension Guns aus Reserve auf die Hand suchen und mischen. Dark: mit eigenem anwesendem Battle Droid Force Drain hier +1."
+    },
+    {
+      "id": "Light:1789",
+      "sourceId": 1789,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_43",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If you just lost a Gungan from table, place him in your hand. OR If Jar Jar and Tarpals are in a battle together, add two battle destiny.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/nogibenupgeneraljarjar.gif",
+        "lore": "'Mesa think of sumting!'",
+        "subType": "Lost",
+        "title": "•No Giben Up, General Jar Jar!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Gerade vom Tisch verlorenen eigenen Gungan auf die Hand nehmen oder im Kampf mit Jar Jar und Tarpals zwei zusätzliche Battle-Destiny erhalten."
+    },
+    {
+      "id": "Light:1822",
+      "sourceId": 1822,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_20",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "4",
+        "gametext": "Adds 2 to power of anything he pilots. While aboard Bravo 2, draws one battle destiny if not able to otherwise, and opponent's battle destiny draws are -2 at same system.",
+        "icons": [
+          "Pilot",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/officerdolphe.gif",
+        "lore": "Growing up in a small town outside of Theed, Porro became adept at speeder control and thrust. His decision to volunteer for Bravo Flight made Ric Olie a very happy man.",
+        "power": "2",
+        "subType": "Republic",
+        "title": "•Officer Dolphe",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Als Pilot Power +2. An Bord von Bravo 2 eine Battle-Destiny, falls sonst keine möglich; jede gegnerische Battle-Destiny am selben System −2."
+    },
+    {
+      "id": "Light:1823",
+      "sourceId": 1823,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_21",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "female"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "4",
+        "gametext": "Adds 2 to power of anythings she pilots. While piloting Bravo 5 and at same system as a droid starfighter, adds one destiny to attrition only.",
+        "icons": [
+          "Pilot",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/officerellberger.gif",
+        "lore": "Computer systems troubleshooter whose sour past is not discussed by her squad mates. Years of experience enabled her to predict and adjust to droid starfighter tactics.",
+        "power": "2",
+        "subType": "Republic",
+        "title": "•Officer Ellberger",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Als Pilot Power +2. Am Steuer von Bravo 5 mit Droid Starfighter am selben System eine zusätzliche Destiny nur zur Attrition; erst nach erfolgreicher Battle-Destiny."
+    },
+    {
+      "id": "Light:1825",
+      "sourceId": 1825,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_22",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Royal Naboo Security"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Once during your deploy phase, may use 1 Force to relocate Perosei to an adjacent Naboo site. While with a Republic character during battle, may place Perosei out of play to add 5 to your total power this battle.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/officerperosei.gif",
+        "lore": "Royal Naboo security guard who can disassemble and reassemble a Naboo blaster in less than sixty seconds. During the occupation, was a prisoner at Camp Four.",
+        "power": "1",
+        "subType": "Republic",
+        "title": "•Officer Perosei",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Perosei"
+      ],
+      "rulings": [
+        "Perosei's deploy phase relocation is an unlimited move. Perosei may make a regular move during the same turn."
+      ],
+      "explanationDe": "Einmal in deiner Deploy-Phase für 1 Force zu einer angrenzenden Naboo-Site versetzen. Im Kampf mit Republic-Charakter aus dem Spiel nehmen, um eigene Gesamt-Power um 5 zu erhöhen."
+    },
+    {
+      "id": "Light:1891",
+      "sourceId": 1891,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_23",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "leader",
+          "Royal Naboo Security"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "6",
+        "gametext": "Deploys for free to a Naboo site. While with Amidala at a Naboo site, opponent may not target Amidala with weapons. While on Naboo, immune to attrition < 5.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/panakaprotectorofthequeen.gif",
+        "lore": "Leader of the Royal Naboo security Forces. Fought alongside Amidala in order to capture Viceroy Nute Gunray.",
+        "power": "4",
+        "subType": "Republic",
+        "title": "•Panaka, Protector Of The Queen",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Panaka"
+      ],
+      "explanationDe": "An Naboo-Site kostenlos deployen. Mit Amidala an Naboo-Site ist sie kein gegnerisches Waffenziel. Auf Naboo Immunität <5."
+    },
+    {
+      "id": "Light:1963",
+      "sourceId": 1963,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_66",
+      "rawFront": {
+        "characteristics": [
+          "proton torpedoes"
+        ],
+        "destiny": "4",
+        "errataSymbol": "E1",
+        "gametext": "Use 1 Force to deploy on your N-1 starfighter. May target a starship using 1 Force. Draw Destiny. Target hit if destiny > defense value. While on Bravo Fighter and you are attempting to 'blow away' Blockade Flagship, adds 2 to your total.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/protontorpedoes.gif",
+        "lore": "Mainstay weapon of Naboo Defense Fighters. Anakin Skywalker used them to surprising effect, as soon as he found the trigger.",
+        "subType": "Starship",
+        "title": "Proton Torpedoes",
+        "type": "Weapon"
+      },
+      "explanationDe": "Für 1 Force auf eigenem N-1 deployen. Für 1 Force auf Schiff feuern; eine Destiny über Verteidigung trifft. Auf Bravo Fighter gibt sie +2 zum Versuch, die Blockade Flagship zu sprengen."
+    },
+    {
+      "id": "Light:1973",
+      "sourceId": 1973,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_25",
+      "rawFront": {
+        "ability": "4",
+        "characteristics": [
+          "leader",
+          "female"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "7",
+        "gametext": "Deploys -1 to Naboo. Amidala and your other Republic characters present are defense value +2, and immune to You Are Beaten, Sniper, and attrition < 3.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/queenamidala.gif",
+        "lore": "Leader. Amidala was only twelve when she was elected Princess of Theed. Now at age fourteen, she is Naboo's Queen, and the savior of her planet.",
+        "power": "3",
+        "subType": "Republic",
+        "title": "•Queen Amidala",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Amidala"
+      ],
+      "rulings": [
+        "'Immune to Sniper' prevents the control phase sniping function and prevents the place in Lost Pile function of the combo card. It does not prevent the 3 being added to weapon destiny function of the combo card."
+      ],
+      "explanationDe": "Deploy auf Naboo −1. Amidala und eigene andere anwesende Republic-Charaktere Verteidigung +2 sowie immun gegen You Are Beaten, Sniper und Attrition <3."
+    },
+    {
+      "id": "Light:1982",
+      "sourceId": 1982,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_27",
+      "rawFront": {
+        "ability": "7",
+        "characteristics": [
+          "lightsaber"
+        ],
+        "deploy": "7",
+        "destiny": "1",
+        "extraText": [
+          "Jedi Master"
+        ],
+        "forfeit": "8",
+        "gametext": "Adds one battle destiny if with Maul. Permanent weapon is •Qui-Gon Jinn's Lightsaber (may target a character or creature for free; draw two destiny; target 'hit,' and its forfeit = 0, if total destiny > defense value).",
+        "icons": [
+          "Warrior",
+          "Permanent Weapon",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/quigonjinnwithlightsaber.gif",
+        "lore": "Jedi Master assigned to reveal the mysteries of the Sith. His quest has led him to the planet Naboo",
+        "power": "6",
+        "subType": "Jedi Master",
+        "title": "•Qui-Gon Jinn With Lightsaber",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Qui-Gon",
+        "Qui-Gon Jinn's Lightsaber"
+      ],
+      "explanationDe": "Mit Maul eine zusätzliche Battle-Destiny. Permanentes Lichtschwert: kostenlos auf Charakter oder Kreatur; zwei Destiny, Summe über Verteidigung trifft und setzt Forfeit auf 0."
+    },
+    {
+      "id": "Light:2088",
+      "sourceId": 2088,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_28",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Gungan"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Deploys -1 to an underwater site. While at Boss Nass' Chamber: your Force generation here is +1 for each Gungan present, and once per game, may take an underwater site into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/repbeen.gif",
+        "lore": "Member of Boss Nass' Rep Council. His responsibilities include maintaining a record of Gungan history as well as preserving ancient records of Gungan civilization.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Rep Been",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy an Underwater-Site −1. In Boss Nass’ Chambers Force-Generierung hier +1 je anwesendem Gungan; einmal pro Spiel Underwater-Site aus Reserve auf die Hand suchen und mischen."
+    },
+    {
+      "id": "Light:2112",
+      "sourceId": 2112,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_29",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "leader"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "6",
+        "gametext": "Adds 3 to power of anything he pilots. While piloting during a battle at a system where you have two piloted Bravo Squadron starfighters, adds two battle destiny.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/ricoliebravoleader.gif",
+        "lore": "Leader of Bravo Squadron's attack on the Trade Federation Droid Control Ship at the Battle of Naboo. With the assistance of Anakin Skywalker, his squadron succeeded.",
+        "power": "3",
+        "subType": "Republic",
+        "title": "•Ric Olie, Bravo Leader",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Ric"
+      ],
+      "explanationDe": "Als Pilot Power +3. Steuert Ric in einem Systemkampf und hast du dort zwei bemannte Bravo-Squadron-Starfighter, erhältst du zwei weitere Battle-Destiny."
+    },
+    {
+      "id": "Light:2135",
+      "sourceId": 2135,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_30",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "Royal Naboo Security"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "3",
+        "gametext": "Power -1 while not on Naboo. While you have at least three other non-unique Royal Naboo Security Officers at related Naboo sites, draws one battle destiny if unable to otherwise.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/royalnaboosecurityofficer.gif",
+        "lore": "The Royal Naboo Security Forces are used to protect Naboo's planetary rulers at all times. Commanded by Panaka, these volunteers have dedicated their lives to their homeland.",
+        "power": "2",
+        "subType": "Republic",
+        "title": "Royal Naboo Security Officer",
+        "type": "Character"
+      },
+      "rulings": [
+        "This card is not a commander ('commanded' doesn't count)."
+      ],
+      "explanationDe": "Außerhalb Naboo Power −1. Mit mindestens drei anderen eigenen nicht einzigartigen Royal Naboo Security Officers an zugehörigen Naboo-Sites eine Battle-Destiny, falls sonst keine möglich."
+    },
+    {
+      "id": "Light:2212",
+      "sourceId": 2212,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_35",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on Galactic Senate. Amidala is politics +1 here. While you have a senate majority, your Force generation here is +3. Place Effect in Lost Pile if opponent controls this location.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/senatehovercam.gif",
+        "lore": "Senate hovercams report back to Chancellor Valorum at the conclusion of a Senate session. Mysteriously, the droid monitoring Amidala in the Senate never reported back.",
+        "title": "Senate Hovercam",
+        "type": "Effect"
+      },
+      "explanationDe": "Auf dem Galaktischen Senat. Amidala hier Politics +1; mit Senatsmehrheit eigene Force-Generierung hier +3. Effekt verloren, sobald der Gegner die Location kontrolliert."
+    },
+    {
+      "id": "Light:2350",
+      "sourceId": 2350,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_36",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. If you have two Gungans with different card titles at Battle Plains, your Force drains are +2 there. While two underwater sites on table, your Gungans and creature vehicles are immune to attrition < 4 where your Fambaa is present. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/steadysteady.gif",
+        "lore": "The Gungan army hoped that by initiating a conflict at the battle plains, they could draw the Trade Federation's forces away from Amidala's real plan.",
+        "title": "•Steady, Steady",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Zwei eigene Gungans mit unterschiedlichen Kartentiteln an Battle Plains erhöhen den Drain dort um 2. Mit zwei Underwater-Sites auf dem Tisch haben eigene Gungans und Kreaturenfahrzeuge dort Immunität <4, wo dein Fambaa anwesend ist. Immun gegen Alter."
+    },
+    {
+      "id": "Light:2405",
+      "sourceId": 2405,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_44",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If you are about to draw weapon destiny for Proton Torpedoes, instead draw 3 and choose 1. OR For rest of turn, add 2 to any attempt to 'blow away' Blockade Flagship. OR Take Proton Torpedoes or Bravo Fighter into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/takethis.gif",
+        "lore": "'And this!'",
+        "subType": "Used",
+        "title": "•Take This!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Vor einer Proton-Torpedoes-Waffen-Destiny stattdessen drei ziehen und eine wählen; alternativ Flagship-Sprengversuche bis Zugende +2 oder Proton Torpedoes/Bravo Fighter aus Reserve auf die Hand suchen und mischen."
+    },
+    {
+      "id": "Light:2560",
+      "sourceId": 2560,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_37",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If opponent just Force drained you at a location, deploy on that location. Opponent's Force drains here are +1. Your battle destiny draws here are +1 If you control this location, may place Immediate Effect in Used Pile to retrieve 4 Force. (Immune to Control.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/theywinthisround.gif",
+        "lore": "The Queen realized that you must give up one battle in order to have an advantage in the next.",
+        "subType": "Immediate",
+        "title": "•They Win This Round",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Nach gegnerischem Force Drain an diese Location deployen. Seine Drains hier +1; deine Battle-Destiny hier +1. Kontrollierst du hier, Effekt in Used legen und 4 Force zurückholen. Immun gegen Control."
+    },
+    {
+      "id": "Light:2750",
+      "sourceId": 2750,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_38",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. Your Force generation is +1 at systems you control. Opponent's non-unique starfighters are deploy +1 (or +2 to a system you occupy). (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/wedidnthitit.gif",
+        "lore": "When severely outnumbered by opponents, any help is good help.",
+        "title": "•We Didn't Hit It",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Eigene Force-Generierung +1 je kontrolliertem System. Gegnerische nicht einzigartige Starfighter deployen +1, an von dir besetztem System +2. Immun gegen Alter."
+    },
+    {
+      "id": "Light:2751",
+      "sourceId": 2751,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_45",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If Amidala and Panaka are in a battle together, add two battle destiny. OR Target an interior Naboo site where opponent has a battle droid. Draw destiny. If destiny > number of battle droids at that site, one of them is lost (opponent's choice).",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/wedonthavetimeforthis.gif",
+        "lore": "Amidala and Panaka have the weapons training to pin down and remove the greatest combat threat.",
+        "subType": "Lost",
+        "title": "•We Don't Have Time For This",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Im Kampf mit Amidala und Panaka zwei zusätzliche Battle-Destiny. Alternativ Interior-Naboo-Site mit gegnerischen Battle Droids anvisieren; Destiny über deren Anzahl lässt einen nach gegnerischer Wahl verloren gehen."
+    },
+    {
+      "id": "Light:6006",
+      "sourceId": 6006,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_52",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "We Have A Plan: Deploy Theed Palace Throne Room, Theed Palace Hallway, and Theed Palace Courtyard. {For} remainder of game, you may not deploy cards with ability except [Episode I] Jedi, aliens, [Episode I] vehicles, Republic characters and [Republic] starships. Your Destiny is suspended. You lose no Force to Vengeance Of The Dark Prince. {While} this side up, you may not deploy characters to interior Naboo sites. Once per turn, may activate 1 Force. {Flip} this card if you control Theed Palace Throne Room (with Amidala there). They Will Be Lost And Confused: {While} this side up, you lose no more than 2 Force to any Force drain. Your [Republic] starships are power +2 and immunity to attrition of [Trade Federation] starships is canceled. If opponent just drew a battle destiny greater than three, you may use 1 Force to cancel that battle destiny. During your control phase, opponent loses 2 Force for each battleground site you control with Amidala or Panaka. {Flip} this card if opponent controls Theed Palace Throne Room.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/wehaveaplan.gif",
+        "title": "We Have A Plan / They Will Be Lost And Confused",
+        "type": "Objective"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "We Have A Plan: Deploy Theed Palace Throne Room, Theed Palace Hallway, and Theed Palace Courtyard. {For} remainder of game, you may not deploy cards with ability except [Episode I] Jedi, aliens, [Episode I] vehicles, Republic characters and [Republic] starships. Your Destiny is suspended. You lose no Force to Vengeance Of The Dark Prince. {While} this side up, you may not deploy characters to interior Naboo sites. Once per turn, may activate 1 Force. {Flip} this card if you control Theed Palace Throne Room (with Amidala there). They Will Be Lost And Confused: {While} this side up, you lose no more than 2 Force to any Force drain. Your [Republic] starships are power +2 and immunity to attrition of [Trade Federation] starships is canceled. If opponent just drew a battle destiny greater than three, you may use 1 Force to cancel that battle destiny. During your control phase, opponent loses 2 Force for each battleground site you control with Amidala or Panaka. {Flip} this card if opponent controls Theed Palace Throne Room.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/theywillbelostandconfused.gif",
+        "title": "We Have A Plan / They Will Be Lost And Confused",
+        "type": "Objective"
+      },
+      "explanationDe": "Start: Throne Room, Hallway und Courtyard auslegen. Dauerhafte Deploy-Beschränkung auf Episode-I-Jedi, Aliens, Episode-I-Fahrzeuge, Republic-Charaktere und Republic-Schiffe mit Ability; Your Destiny ausgesetzt und kein Verlust durch Vengeance Of The Dark Prince. Vorderseite: keine Charaktere an Interior-Naboo-Sites; einmal je Zug 1 Force aktivieren. Mit Amidala kontrollierter Throne Room flippt. Rückseite: höchstens 2 Force je Drain verlieren, Republic-Schiffe Power +2, Trade-Federation-Schiffe ohne Immunität; gegnerische Battle-Destiny >3 für 1 Force aufhebbar. In eigener Kontrollphase Gegner verliert 2 Force je mit Amidala oder Panaka kontrollierter Battleground-Site. Bei gegnerischer Throne-Room-Kontrolle zurückflippen.",
+      "faceExplanationsDe": {
+        "front": "Aufbau: Theed Palace Throne Room, Hallway und Courtyard aus dem Reserve Deck auslegen. Für den Rest der Partie sind Karten mit Ability auf Episode-I-Jedi, Aliens, Episode-I-Fahrzeuge, Republik-Charaktere und Republik-Raumschiffe beschränkt. Your Destiny ist ausgesetzt; du verlierst keine Force durch Vengeance Of The Dark Prince. Solange die 0-Seite oben liegt, darfst du keine Charaktere an innere Naboo-Sites deployen und einmal pro Zug 1 Force aktivieren. Auf die 7-Seite drehen, sobald du den Throne Room mit Amidala dort kontrollierst.",
+        "back": "Solange die 7-Seite oben liegt, verlierst du höchstens 2 Force durch einen einzelnen Force Drain. Deine Republik-Raumschiffe haben Power +2; die Immunität gegen Attrition gegnerischer Trade-Federation-Raumschiffe ist aufgehoben. Unmittelbar nachdem der Gegner eine Battle Destiny über 3 gezogen hat, darfst du 1 Force verwenden, um diese Destiny aufzuheben. In deiner Kontrollphase verliert der Gegner 2 Force je Battleground-Site, die du mit Amidala oder Panaka kontrollierst. Zurückdrehen, wenn der Gegner den Theed Palace Throne Room kontrolliert. Die dauerhaften Regeln der 0-Seite gelten weiter."
+      }
+    },
+    {
+      "id": "Light:2797",
+      "sourceId": 2797,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_46",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: Take a Fambaa, Battle Plains, or Boss Nass' Chambers into hand from Reserve Deck; reshuffle. OR Subtract one from any just drawn weapon destiny. LOST: Target an opponent's undercover spy with your Gungan. Target is lost.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/wesagottagrandarmy.gif",
+        "lore": "'Gungans no die'n without a fight.'",
+        "subType": "Used Or Lost",
+        "title": "•Wesa Gotta Grand Army",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used: Fambaa, Battle Plains oder Boss Nass’ Chambers aus Reserve suchen und mischen oder gerade gezogene Waffen-Destiny um 1 senken. Lost: gegnerischen Undercover-Spion mit deinem Gungan anvisieren und verlieren lassen."
+    },
+    {
+      "id": "Light:2798",
+      "sourceId": 2798,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_39",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. If your Gungan was just lost from a site, may place him here. Once per battle, may place one of your Gungans here out of play to add 4 to your total power during that battle.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/wesareadytodooursapart.gif",
+        "lore": "Every Gungan that died on the battle plains gave Amidala and her troops that much more time to capture the Viceroy.",
+        "title": "•Wesa Ready To Do Our-sa Part",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Gerade von einer Site verlorenen eigenen Gungan hier ablegen. Einmal pro Kampf einen so abgelegten Gungan aus dem Spiel nehmen, um deine gesamte Power um 4 zu erhöhen."
+    },
+    {
+      "id": "Light:2806",
+      "sourceId": 2806,
+      "side": "Light",
+      "set": "14",
+      "gempId": "14_47",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Take a unique (•) N-1 starfighter into hand from Reserve Deck; reshuffle. OR If a battle was just initiated at a system where opponent has a droid starfighter, all droid starfighters at that system are power -1 for remainder of turn.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/whoooo.gif",
+        "lore": "'Look! One of ours, out of the main hold!'",
+        "subType": "Used",
+        "title": "•Whoooo!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Einzigartigen N-1 aus Reserve auf die Hand suchen und mischen. Alternativ nach Kampfbeginn an einem System mit gegnerischem Droid Starfighter alle Droid Starfighter dort bis Zugende Power −1."
+    },
+    {
+      "id": "Dark:5",
+      "sourceId": 5,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_69",
+      "rawFront": {
+        "armor": "3",
+        "characteristics": [
+          "Infantry battle droid"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "While at Theed Palace Hallway, opponent's characters may not move from here. Once per game may take Halt! Into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/3b310.gif",
+        "lore": "Infantry battle droid who assumed command after his regiment's commander fell to Amidala's blaster. Re-routed Droid Control Ship order to himself in the heat of battle.",
+        "power": "3",
+        "subType": "Droid",
+        "title": "•3B3-10",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Im Theed Palace Hallway dürfen gegnerische Charaktere nicht von hier wegziehen. Einmal pro Spiel Halt! aus Reserve auf die Hand suchen und mischen."
+    },
+    {
+      "id": "Dark:6",
+      "sourceId": 6,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_70",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "Infantry battle droid"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "While with two other battle droids, may use 1 Force to target an opponent's Jedi present. Target's immunity to attrition is canceled for remainder of turn.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/3b31204.gif",
+        "lore": "Infantry battle droid programmed with anti-Jedi combat tactics by the blockade flagship. Was to begin uploading his program to the rest of the unit when the Jedi escaped.",
+        "power": "2",
+        "subType": "Droid",
+        "title": "•3B3-1204",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Mit zwei anderen Battle Droids für 1 Force einen anwesenden gegnerischen Jedi anvisieren und dessen Immunität bis Zugende aufheben."
+    },
+    {
+      "id": "Dark:7",
+      "sourceId": 7,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_71",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "Infantry battle droid"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "If opponent just initiated a battle at same site, may use X Force to reveal the top X cards of your Reserve Deck. (maximum 4). Any battle droids revealed this way may deploy for free; all other cards are lost.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/3b321.gif",
+        "lore": "Infantry battle droid equipped with command programs to call reinforcements into his patrol zone when needed. Assigned to escort Amidala soon after her capture.",
+        "power": "3",
+        "subType": "Droid",
+        "title": "•3B3-21",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "The revealed cards may be deployed in any order."
+      ],
+      "explanationDe": "Nach gegnerischem Kampfbeginn an derselben Site bis zu 4 Force verwenden und entsprechend viele oberste Reservekarten aufdecken. Battle Droids dürfen kostenlos deployen; übrige nicht deployte Karten gehen verloren."
+    },
+    {
+      "id": "Dark:8",
+      "sourceId": 8,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_72",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "Infantry battle droid"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "Once per turn may use 1 Force to target an opponent's character present; target is defense value -3 for remainder of turn. While with another battle droid at a site, draws one battle destiny if unable to otherwise.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/3b3888.gif",
+        "lore": "Infantry battle droid belonging to the squad that captured Jar Jar Binks and Captain Tarpals at the Naboo battle plains.",
+        "power": "2",
+        "subType": "Droid",
+        "title": "•3B3-888",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Einmal pro Zug für 1 Force anwesenden gegnerischen Charakter anvisieren: Verteidigung bis Zugende −3. Mit anderem Battle Droid an einer Site eine Battle-Destiny, falls sonst keine möglich."
+    },
+    {
+      "id": "Dark:44",
+      "sourceId": 44,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_120",
+      "rawFront": {
+        "armor": "5",
+        "characteristics": [
+          "enclosed"
+        ],
+        "deploy": "4",
+        "destiny": "3",
+        "forfeit": "7",
+        "gametext": "May add 1 pilot and 3 passengers. While piloted at same site as another AAT, adds two battle destiny. May deploy Energy Shell Launchers aboard from Reserve Deck; reshuffle. Immune to attrition < 5.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/aatassaultleader.gif",
+        "landspeed": "1",
+        "lore": "The AAT commanded by OOM-9 was outfitted with enhanced armor and additional weaponry in order to subdue the Gungan insurrection on the Naboo battle plains. Enclosed.",
+        "power": "6",
+        "subType": "Combat: AAT",
+        "title": "•AAT Assault Leader",
+        "type": "Vehicle",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Ein Pilot und drei Passagiere. Bemannt mit anderem AAT an derselben Site zwei zusätzliche Battle-Destiny. Energy Shell Launchers aus Reserve an Bord deployen und mischen. Immunität <5."
+    },
+    {
+      "id": "Dark:45",
+      "sourceId": 45,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_126",
+      "rawFront": {
+        "characteristics": [
+          "cannon",
+          "laser cannon"
+        ],
+        "destiny": "4",
+        "gametext": "Deploy on your AAT. May target a character (use 1 Force) or vehicle (for free) at same or adjacent site. Draw destiny. Character lost if destiny +1 > defense value. Vehicle lost if destiny +3 > defense value. May target a creature for free. Creature is lost.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/aatlasercannon.gif",
+        "lore": "High caliber primary tank weapon. Just as effective against massed ground troops as vehicles. Cannot penetrate energy shields.",
+        "subType": "Vehicle",
+        "title": "AAT Laser Cannon",
+        "type": "Weapon"
+      },
+      "explanationDe": "Auf deinem AAT. Charakter für 1 Force oder Fahrzeug kostenlos an derselben oder angrenzenden Site anvisieren; Destiny +1 beziehungsweise +3 über Verteidigung lässt Ziel verloren gehen. Kreaturen an derselben Site werden kostenlos ohne Destiny verloren."
+    },
+    {
+      "id": "Dark:57",
+      "sourceId": 57,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_93",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on your Blockade Flagship (may not deploy on a site). Whenever you initiate a battle at a related planet site where youhave a battle droid, you may activate 2 Force or retrieve 1 Force.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/activatethedroids.gif",
+        "lore": "The activation of droids requires a transmission from a Droid Control Ship on a top-secret frequency. Only a Trade Federation captain has access to these frequencies.",
+        "title": "•Activate The Droids",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Auf deiner tatsächlichen Blockade Flagship. Beginnst du mit einem Battle Droid einen Kampf an einer Site ihres zugehörigen Planeten, darfst du 2 Force aktivieren oder 1 Force zurückholen."
+    },
+    {
+      "id": "Dark:70",
+      "sourceId": 70,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_94",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If opponent just Force drained you at a location, deploy on that location. Opponent's Force drains here are +1. Your battle destiny draws here are +1. If you control this location, may place Immediate Effect in Used Pile to retrieve 4 Force. (Immune to Control.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/afterher.gif",
+        "lore": "'This one's a decoy!'",
+        "subType": "Immediate",
+        "title": "•After Her!",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Nach gegnerischem Force Drain an diese Location deployen. Seine Drains hier +1; deine Battle-Destiny hier +1. Bei eigener Kontrolle Effekt in Used legen und 4 Force zurückholen. Immun gegen Control."
+    },
+    {
+      "id": "Dark:134",
+      "sourceId": 134,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_121",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "enclosed"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "forfeit": "5",
+        "gametext": "May add 1 pilot and 3 passengers. While piloted at same site as a battle droid, adds two battle destiny. Landspeed may not be increased. Immune to attrition < 4.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/armoredattacktank.gif",
+        "landspeed": "1",
+        "lore": "The AAT is the most powerful vehicle in the Trade Federation arsenal. It includes range-enhanced laser cannons, projectile launchers and anti-personnel blasters. Enclosed.",
+        "power": "5",
+        "subType": "Combat: AAT",
+        "title": "•••Armored Attack Tank",
+        "type": "Vehicle",
+        "uniqueness": "***"
+      },
+      "explanationDe": "Ein Pilot und drei Passagiere. Bemannt an derselben Site wie ein Battle Droid zwei zusätzliche Battle-Destiny. Landspeed nicht erhöhbar. Immunität <4."
+    },
+    {
+      "id": "Dark:156",
+      "sourceId": 156,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_95",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Your [Trade Federation] starfighters are forfeit +2. During every draw phase, opponent loses 1 Force unless they occupy a battleground system. Effect lost if you do not occupy two battleground systems with [Trade Federation] starships.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/atlastwearegettingresults.gif",
+        "lore": "First sign that your blockade is going well: the Queen's on the comlink.",
+        "title": "•At Last We Are Getting Results",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deine Trade-Federation-Starfighter Forfeit +2. In jeder Draw-Phase verliert der Gegner 1 Force, außer er besetzt ein Battleground-System. Effekt verloren, wenn du nicht zwei Battleground-Systeme mit Trade-Federation-Schiffen besetzt."
+    },
+    {
+      "id": "Dark:206",
+      "sourceId": 206,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_73",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "leader"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "Your infantry battle droids deploy -1 to same site. While with another battle droid, adds 1 to your total battle destiny here. Your battle droids may move to this site for free.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/battledroidofficer.gif",
+        "lore": "Leader. Officer battle droids contain programming that permits them to adapt to unusual situations. Known to malfunction from time to time.",
+        "power": "3",
+        "subType": "Droid",
+        "title": "•••Battle Droid Officer",
+        "type": "Character",
+        "uniqueness": "***"
+      },
+      "explanationDe": "Eigene Infantry Battle Droids deployen an derselben Site −1. Mit anderem Battle Droid gesamte Battle-Destiny +1. Eigene Battle Droids dürfen kostenlos zu dieser Site ziehen."
+    },
+    {
+      "id": "Dark:207",
+      "sourceId": 207,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_74",
+      "rawFront": {
+        "armor": "2",
+        "deploy": "2",
+        "destiny": "3",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "2",
+        "gametext": "Adds 2 to power of anything he pilots (3 while piloting a battleship). While piloting a battleship, draws one battle destiny if unable to otherwise.",
+        "icons": [
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/battledroidpilot.gif",
+        "lore": "Pilot battle droids require navigational programming not found in other types of battle droids. Therefore, even though they lack weaponry, their manufacturing cost is still the same.",
+        "power": "0",
+        "subType": "Droid",
+        "title": "Battle Droid Pilot",
+        "type": "Character"
+      },
+      "explanationDe": "Als Pilot Power +2, auf Battleship +3. Beim Steuern eines Battleships eine Battle-Destiny, falls sonst keine möglich."
+    },
+    {
+      "id": "Dark:275",
+      "sourceId": 275,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_114",
+      "rawFront": {
+        "armor": "7",
+        "characteristics": [
+          "Trade Federation (starship)",
+          "Droid Control Ship"
+        ],
+        "deploy": "7",
+        "destiny": "1",
+        "forfeit": "7",
+        "gametext": "May add 4 pilots, 4 passengers, 2 vehicles and 4 droid starfighters. Permanent pilot provides ability of 2. Once per game, may deploy a Neimoidian pilot aboard from Reserve Deck; reshuffle.",
+        "hyperspeed": "3",
+        "icons": [
+          "Trade Federation",
+          "Pilot",
+          "Nav Computer",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/blockadeflagship.gif",
+        "lore": "Aware that the Senate was sending a commission to Naboo, the Trade Federation evacuated many of its battleships, leaving its flagship to operate as the Droid Control Ship.",
+        "power": "6",
+        "subType": "Capital: Trade Federation Battleship",
+        "title": "•Blockade Flagship",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Blockade Flagship"
+      ],
+      "rulings": [
+        "The once per game action may deploy a Neimoidian pilot to a Blockade Flagship site."
+      ],
+      "explanationDe": "Vier Piloten, vier Passagiere, zwei Fahrzeuge und vier Droid Starfighter; permanenter Pilot Ability 2. Einmal pro Spiel Neimoidian-Piloten aus Reserve an Bord deployen und mischen."
+    },
+    {
+      "id": "Dark:277",
+      "sourceId": 277,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_111",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Dark: Your Docking Bay transit from here is free. Light: Your Docking Bay transit to and from here requires +8 Force.",
+        "icons": [
+          "Interior",
+          "Exterior",
+          "Starship",
+          "Mobile",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/blockadeflagshipdockingbay.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Blockade Flagship: Docking Bay",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Blockade Flagship"
+      ],
+      "rulings": [
+        "A starfighter (belonging to <u>either player</u>!) at same system or sector as Blockade Flagship may land here.",
+        "A starfighter (belonging to <u>either player</u>!) here may take off to same system or sector as Blockade Flagship.",
+        "If Blockade Flagship is lost from table, this site remains on table.",
+        "If Blockade Flagship is 'blown away' (see Bravo Fighter), this site and all cards here are lost, and Blockade Flagship sites cannot be deployed for remainder of game."
+      ],
+      "explanationDe": "Dark: eigener Docking-Bay-Transit von hier kostenlos. Light: eigener Docking-Bay-Transit zu oder von hier kostet jeweils 8 Force zusätzlich."
+    },
+    {
+      "id": "Dark:298",
+      "sourceId": 298,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_75",
+      "rawFront": {
+        "ability": "2",
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "4",
+        "gametext": "Once during your deploy phase, may draw destiny: (0-2) no result; (3-4) Askol draws one battle destiny if unable to otherwise for remainder of turn; (5+) Askol is power +4 for remainder of turn.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/bokaskol.gif",
+        "lore": "At birth, a Pacithhips gene configuration usually indicates if they're to become a farmer, an intellectual, or a warrior. Bok Askol's destiny remained a mystery for years.",
+        "power": "1",
+        "subType": "Alien",
+        "title": "•Bok Askol",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "The values listed are ranges, for example a destiny of 3.5 fulfills the 3-4 range.",
+        "If a draw doesn't fit any range (such as a draw of 2.5), no result."
+      ],
+      "explanationDe": "Einmal in deiner Deploy-Phase Destiny ziehen: 0–2 ohne Zusatz, 3–4 bis Zugende eine Battle-Destiny falls sonst keine möglich, ab 5 Power +4 bis Zugende."
+    },
+    {
+      "id": "Dark:357",
+      "sourceId": 357,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_76",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "Trade Federation",
+          "Neimoidian"
+        ],
+        "deploy": "3",
+        "destiny": "1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "5",
+        "gametext": "Adds 3 to power of any capital starship he pilots. Once per game may take Activate The Droids into hand from Reserve Deck; reshuffle. While aboard Blockade Flagship, it is immune to attrition < 5 and Activate The Droids is immune to Alter.",
+        "icons": [
+          "Pilot",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/captaindaultaydofine.gif",
+        "lore": "Neimoidian captain of the Trade Federation Droid Control Ship blockading Naboo. Cowardly, lazy, and extremely greedy.",
+        "power": "3",
+        "subType": "Republic",
+        "title": "•Captain Daultay Dofine",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Dofine"
+      ],
+      "explanationDe": "Als Capital-Ship-Pilot Power +3. Einmal pro Spiel Activate The Droids aus Reserve suchen und mischen. An Bord der Blockade Flagship gibt Dofine ihr Immunität <5 und macht Activate The Droids immun gegen Alter."
+    },
+    {
+      "id": "Dark:384",
+      "sourceId": 384,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_101",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "If a battle was just initiated, lose 2 Force to prevent all weapons from being fired for remainder of battle. OR Target all your battle droids at a site. Targets may not have their forfeit value reduced for remainder of turn. OR Cancel Blaster Proficiency.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/ceasefire.gif",
+        "lore": "The amount of time it takes for a subcommand to transfer to an officer battle droid, and then to the rest of his regiment, is .396 of a second.",
+        "subType": "Used",
+        "title": "•Cease Fire!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Nach Kampfbeginn 2 Force verlieren, damit in diesem Kampf keine Waffen feuern. Alternativ alle eigenen Battle Droids einer Site bis Zugende vor Forfeit-Abzügen schützen oder Blaster Proficiency aufheben."
+    },
+    {
+      "id": "Dark:630",
+      "sourceId": 630,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_77",
+      "rawFront": {
+        "ability": "6",
+        "characteristics": [
+          "lightsaber"
+        ],
+        "deploy": "7",
+        "destiny": "1",
+        "extraText": [
+          "Dark Jedi"
+        ],
+        "forfeit": "7",
+        "gametext": "Permanent weapon is •Maul's Double-Bladed Lightsaber (twice per battle, may target a character for free; draw two destiny; target 'hit,' and its forfeit = 0, if total destiny > defense value).",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent weapon",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/darthmaulwithlightsaber.gif",
+        "lore": "'Yes, my Master.'",
+        "power": "7",
+        "subType": "Sith",
+        "title": "•Darth Maul With Lightsaber",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Maul",
+        "Maul's Double-Bladed Lightsaber"
+      ],
+      "explanationDe": "Permanentes Doppelklingen-Lichtschwert: zweimal je Kampf kostenlos auf Charakter zielen, zwei Destiny; Summe über Verteidigung trifft und setzt Forfeit auf 0."
+    },
+    {
+      "id": "Dark:633",
+      "sourceId": 633,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_78",
+      "rawFront": {
+        "ability": "7",
+        "characteristics": [
+          "Trade Federation"
+        ],
+        "deploy": "6",
+        "destiny": "1",
+        "extraText": [
+          "Dark Jedi Master"
+        ],
+        "forfeit": "8",
+        "gametext": "While no other characters present, if opponent just lost a Jedi from table, may lose 1 Force to place that Jedi out of play. While on Coruscant, may use 1 Force to add one battle destiny in a battle your Neimoidian is in. Immune to attrition.",
+        "icons": [
+          "Warrior",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/darthsidious.gif",
+        "lore": "Mysterious Sith Master who is manipulating the Trade Federation for his own nefarious ends. Shrouded in mystery, his identity and agenda remain unclear.",
+        "power": "5",
+        "subType": "Dark Jedi Master",
+        "title": "•Darth Sidious",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Sidious"
+      ],
+      "explanationDe": "Allein anwesend nach Verlust eines gegnerischen Jedi: 1 Force verlieren und diesen Jedi aus dem Spiel nehmen. Auf Coruscant für 1 Force eine Battle-Destiny zu einem Kampf mit deinem Neimoidianer hinzufügen. Immun gegen Attrition."
+    },
+    {
+      "id": "Dark:725",
+      "sourceId": 725,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_115",
+      "rawFront": {
+        "characteristics": [
+          "Trade Federation (starship)"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "extraText": [
+          "No Hyperdrive"
+        ],
+        "forfeit": "3",
+        "gametext": "Deploys -1 to Naboo or same system as your battleship. While at same system as your battleship, may deploy Droid Starfighter Laser Cannons aboard from Reserve Deck; reshuffle.",
+        "icons": [
+          "Trade Federation",
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/dfssquadronstarfighter.gif",
+        "lore": "Starfighters assigned to DFS Squadron are provided with advanced targeting routines to assist them in protecting Trade Federation command ships.",
+        "maneuver": "2",
+        "power": "2",
+        "subType": "Starfighter: Droid Starfighter",
+        "title": "•••DFS Squadron Starfighter",
+        "type": "Starship",
+        "uniqueness": "***",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/DFS Squadron Starfighter (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Deploy auf Naboo oder am System deines Battleships −1. Am selben System wie dein Battleship Droid Starfighter Laser Cannons aus Reserve an Bord deployen und mischen."
+    },
+    {
+      "id": "Dark:726",
+      "sourceId": 726,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_116",
+      "rawFront": {
+        "characteristics": [
+          "Trade Federation (starship)"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "extraText": [
+          "No Hyperdrive"
+        ],
+        "forfeit": "3",
+        "gametext": "Deploys -1 to same location as your battleship. While with another droid starfighter at a system, once per battle if about to draw a battle destiny here, may instead draw two and choose one.",
+        "icons": [
+          "Trade Federation",
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/dfs1015.gif",
+        "lore": "Tactical support starfighter that utilizes learning subroutines to maximize the effectiveness of droid starfighter offensive strategies.",
+        "maneuver": "2",
+        "power": "2",
+        "subType": "Starfighter: Droid Starfighter",
+        "title": "•DFS-1015",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy am Ort deines Battleships −1. Mit anderem Droid Starfighter an einem System einmal pro Kampf statt einer Battle-Destiny zwei ziehen und eine wählen."
+    },
+    {
+      "id": "Dark:727",
+      "sourceId": 727,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_117",
+      "rawFront": {
+        "characteristics": [
+          "Trade Federation (starship)"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "No Hyperdrive"
+        ],
+        "forfeit": "3",
+        "gametext": "Deploys -1 to same location as your battleship. While with another droid starfighter at a system, opponent may not draw more than one battle destiny here.",
+        "icons": [
+          "Trade Federation",
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/dfs1308.gif",
+        "lore": "1308 was one of several droids who analyzed the N-1 starfighter during the Trade Federation's occupation of Naboo. Was unable to calculate the 'human factor' inside the N-1.",
+        "maneuver": "2",
+        "power": "2",
+        "subType": "Starfighter: Droid Starfighter",
+        "title": "•DFS-1308",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Deploy am Ort deines Battleships −1. Mit anderem Droid Starfighter an einem System zieht der Gegner dort höchstens eine Battle-Destiny."
+    },
+    {
+      "id": "Dark:728",
+      "sourceId": 728,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_118",
+      "rawFront": {
+        "characteristics": [
+          "Trade Federation (starship)"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "extraText": [
+          "No Hyperdrive"
+        ],
+        "forfeit": "3",
+        "gametext": "While at same system as your battleship, DFS-327 is power +3, and opponent's pilots deploy +2 to starfighters at this system.",
+        "icons": [
+          "Trade Federation",
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/dfs327.gif",
+        "lore": "Droid starfighter programmed for battleship defense. Will not pursue enemy starfighters once repelled, but can disable vital systems on attacking capital starships.",
+        "maneuver": "2",
+        "power": "2",
+        "subType": "Starfighter: Droid Starfighter",
+        "title": "•DFS-327",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Am selben System wie dein Battleship Power +3; gegnerische Piloten deployen dort auf Starfighter +2."
+    },
+    {
+      "id": "Dark:779",
+      "sourceId": 779,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_96",
+      "rawFront": {
+        "destiny": "1",
+        "gametext": "Use 4 Force to deploy on table. If your battle droid was just lost, may place it here. During your control phase, may use 2 Force (1 Force if your piloted MTT on table) to take any battle droid from here into hand. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/droidracks.gif",
+        "lore": "The Trade Federation utilizes such efficient methods of droid deployment that it is rumored even they do not know exactly how many battle droids are in circulation",
+        "title": "•Droid Racks",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Für 4 Force auslegen. Gerade verlorenen eigenen Battle Droid hier ablegen. In deiner Kontrollphase für 2 Force, mit bemanntem eigenen MTT auf dem Tisch für 1 Force, einen abgelegten Battle Droid auf die Hand nehmen. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:783",
+      "sourceId": 783,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_127",
+      "rawFront": {
+        "characteristics": [
+          "cannon",
+          "laser cannon"
+        ],
+        "destiny": "6",
+        "gametext": "Deploy on your droid starfighter. May target a starship using 2 Force. Draw destiny. Target hit if destiny > defense value. If destiny +1 = defense value, target is power = 0 until end of turn.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/droidstarfighterlasercannons.gif",
+        "lore": "Standard weapon aboard all droid starfighters. Used to eliminate fast- moving starfighters which battleship laser batteries have difficulty targeting.",
+        "subType": "Starship",
+        "title": "Droid Starfighter Laser Cannons",
+        "type": "Weapon"
+      },
+      "explanationDe": "Auf deinem Droid Starfighter. Für 2 Force auf Schiff feuern: Destiny über Verteidigung trifft. Bei Destiny genau 1 unter Verteidigung stattdessen Power des Ziels bis Zugende 0."
+    },
+    {
+      "id": "Dark:785",
+      "sourceId": 785,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_102",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Target an opponent's weapon at same site as your battle droid. Each of that weapon's destiny draws are -1 for remainder of turn. OR If your battle droid just fired a blaster and hit a character, all opponent's weapons at same site are lost.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/dropyourweapons.gif",
+        "lore": "In situations of confrontation, a command high on a battle droid's priority queue is to neutralize any kind of armament an opponent has.",
+        "subType": "Used",
+        "title": "•Drop Your Weapons",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Gegnerische Waffe an derselben Site wie dein Battle Droid: jede Waffen-Destiny bis Zugende −1. Alternativ nach eigenem Battle-Droid-Blastertreffer auf Charakter alle gegnerischen Waffen an derselben Site verlieren lassen."
+    },
+    {
+      "id": "Dark:868",
+      "sourceId": 868,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_128",
+      "rawFront": {
+        "destiny": "2",
+        "gametext": "Deploy on your AAT. May target a character or vehicle using 1 Force. Draw destiny. May subtract 1. If destiny = target's destiny number, target is hit.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/energyshelllaunchers.gif",
+        "lore": "AAT weapon designed for wide-spread destruction. Can devastate opposing infantry.",
+        "subType": "Vehicle",
+        "title": "Energy Shell Launchers",
+        "type": "Weapon"
+      },
+      "explanationDe": "Auf deinem AAT. Für 1 Force auf Charakter oder Fahrzeug feuern, eine Destiny; optional 1 abziehen. Entspricht sie der Destiny-Nummer des Ziels, ist es getroffen. Bei mehreren Ziel-Destiny-Werten wählt dessen Spieler einen."
+    },
+    {
+      "id": "Dark:941",
+      "sourceId": 941,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_97",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on table. Your Force generation is +1 at systems you control. Opponent's non-unique starfighters are deploy +1 (or +2 to a system you occupy). (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/fightersstraightahead.gif",
+        "lore": "Sometimes a swarm of starfighters can look more imposing than it really is. Mostly though, it's just best to avoid them altogether.",
+        "title": "•Fighters Straight Ahead",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Eigene Force-Generierung +1 je kontrolliertem System. Gegnerische nicht einzigartige Starfighter deployen +1, an von dir besetztem System +2. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:1093",
+      "sourceId": 1093,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_103",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "During any deploy phase, target a character at same site as your battle droid. Target is landspeed = 0 for remainder of turn. OR If opponent just deployed a character to same site as your battle droid, opponent must use 1 Force or place that character in hand.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/halt.gif",
+        "lore": "'Coruscant?'",
+        "subType": "Used",
+        "title": "•Halt!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "In einer Deploy-Phase Charakter an derselben Site wie dein Battle Droid anvisieren: Landspeed bis Zugende 0. Alternativ nach gegnerischem Charakter-Deploy dort muss Gegner 1 Force verwenden oder Charakter auf die Hand zurücknehmen."
+    },
+    {
+      "id": "Dark:1305",
+      "sourceId": 1305,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_80",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "Infantry battle droid",
+          "Trade Federation"
+        ],
+        "deploy": "3",
+        "destiny": "3",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "Power +1 in battles you initiate. Once per turn, if this droid just fired a blaster and 'hit' an opponent's character, opponent loses 1 Force. Opponent's Gungans and Republic characters present are forfeit -1.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/infantrybattledroid.gif",
+        "lore": "Main unit of the Trade Federation droid army. Cheap to manufacture. Required to be in contact with a Droid Control Ship at all times.",
+        "power": "2",
+        "subType": "Droid",
+        "title": "Infantry Battle Droid",
+        "type": "Character"
+      },
+      "explanationDe": "Beim Angreifen Power +1. Einmal je Zug verliert der Gegner nach einem eigenen Blastertreffer dieses Droiden auf Charakter 1 Force. Gegnerische anwesende Gungans und Republic-Charaktere Forfeit −1."
+    },
+    {
+      "id": "Dark:6418",
+      "sourceId": 6418,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_113",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Invasion: Deploy Naboo system with Blockade Flagship there, swamp, and Droid Racks. {For} remainder of game, you may not deploy cards with ability except [Trade Federation] starships and characters with 'Trade Federation' in lore. Civil Disorder is canceled. {While} this side up, once during your deploy phase may deploy a Naboo site from Reserve Deck; reshuffle. Opponent's Force icons at Naboo system are canceled. {Flip} this card if you control Theed Palace Throne Room (with a Neimoidian there) and Naboo system. In Complete Control: {While} this side up, you lose no more than 2 Force to any Force drain. Your battle droids deploy -1. If you have two [Presence] droids with different card titles (or a [Presence] droid and a Neimoidian) in battle at a site, draw two battle destiny if unable to otherwise. Your droid starfighters are immune to attrition < 3. If opponent just drew an Interrupt for battle destiny, once per battle you may place that card out of play. {Flip} this card if opponent controls Naboo system or Theed Palace Throne Room.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/invasion.gif",
+        "title": "Invasion / In Complete Control",
+        "type": "Objective"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "Invasion: Deploy Naboo system with Blockade Flagship there, swamp, and Droid Racks. {For} remainder of game, you may not deploy cards with ability except [Trade Federation] starships and characters with 'Trade Federation' in lore. Civil Disorder is canceled. {While} this side up, once during your deploy phase may deploy a Naboo site from Reserve Deck; reshuffle. Opponent's Force icons at Naboo system are canceled. {Flip} this card if you control Theed Palace Throne Room (with a Neimoidian there) and Naboo system. In Complete Control: {While} this side up, you lose no more than 2 Force to any Force drain. Your battle droids deploy -1. If you have two [Presence] droids with different card titles (or a [Presence] droid and a Neimoidian) in battle at a site, draw two battle destiny if unable to otherwise. Your droid starfighters are immune to attrition < 3. If opponent just drew an Interrupt for battle destiny, once per battle you may place that card out of play. {Flip} this card if opponent controls Naboo system or Theed Palace Throne Room.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/incompletecontrol.gif",
+        "title": "Invasion / In Complete Control",
+        "type": "Objective"
+      },
+      "rulings": [
+        "While 0-side is up, Naboo is a non-battleground in all states. For example, it may not be deployed by cards that deploy a battleground and it does not count towards the five battleground systems for Hidden Base.",
+        "As an exception, Naboo is considered a battleground during the 'start of game' when being checked by cards such as Careful Planning (V)."
+      ],
+      "explanationDe": "Start: Naboo mit Blockade Flagship, Naboo-Sumpf und Droid Racks. Dauerhaft nur Trade-Federation-Schiffe und Charaktere mit Trade Federation in Lore als Karten mit Ability deploybar; Civil Disorder aufgehoben. Vorderseite: einmal je eigener Deploy-Phase Naboo-Site aus Reserve deployen; gegnerische Icons am Naboo-System aufgehoben. Kontrolle von System und Throne Room mit Neimoidianer flippt. Rückseite: höchstens 2 Force je Drain verlieren; Battle Droids Deploy −1; zwei unterschiedlich benannte Presence-Droiden oder Presence-Droide und Neimoidianer im Site-Kampf geben zwei Battle-Destiny falls sonst keine möglich. Droid Starfighter Immunität <3. Einmal pro Kampf gegnerischen als Battle-Destiny gezogenen Interrupt aus dem Spiel nehmen. Gegnerische Kontrolle von Naboo oder Throne Room flippt zurück.",
+      "faceExplanationsDe": {
+        "front": "Aufbau: Naboo mit Blockade Flagship dort, Naboo: Swamp und Droid Racks aus dem Reserve Deck auslegen. Für den Rest der Partie sind Karten mit Ability auf Trade-Federation-Raumschiffe und Charaktere mit Trade Federation in ihrer Lore beschränkt; Civil Disorder ist aufgehoben. Solange die 0-Seite oben liegt, darfst du einmal in jeder eigenen Ausspielphase eine Naboo-Site aus Reserve deployen; danach mischen. Die gegnerischen Force-Symbole am Naboo-System sind aufgehoben. Drehen, wenn du den Throne Room mit einem Neimoidianer dort sowie Naboo kontrollierst.",
+        "back": "Solange die 7-Seite oben liegt, verlierst du höchstens 2 Force pro Force Drain und deine Battle Droids kosten beim Deploy 1 weniger. Kämpfen an einer Site zwei deiner Presence-Droiden mit verschiedenen Kartentiteln oder ein Presence-Droide und ein Neimoidianer, ziehst du zwei Battle Destiny, falls du sonst weniger ziehen könntest. Deine Droid Starfighters sind immun gegen Attrition unter 3. Zieht der Gegner einen Interrupt als Battle Destiny, darfst du diesen einmal pro Kampf aus dem Spiel nehmen. Zurückdrehen, wenn der Gegner Naboo oder den Throne Room kontrolliert. Die dauerhaften Regeln der 0-Seite gelten weiter."
+      }
+    },
+    {
+      "id": "Dark:1652",
+      "sourceId": 1652,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_104",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "USED: Target a character at same site as two of your destroyer droids. For remainder or turn, target may not fire weapons and is power -2. LOST: Lose 1 Force to take up to three non-unique destroyer droids into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/masterdestroyers.gif",
+        "lore": "Shields protect destroyer droids from incoming or deflected blaster fire. Starfighter cannons, on the other hand, can cause some problems.",
+        "subType": "Used Or Lost",
+        "title": "•Master, Destroyers!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used: Charakter bei zwei eigenen Destroyer Droids bis Zugende Power −2 und ohne Waffenfeuer. Lost: 1 Force verlieren, bis zu drei nicht einzigartige Destroyer Droids aus Reserve auf die Hand nehmen und mischen."
+    },
+    {
+      "id": "Dark:1711",
+      "sourceId": 1711,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_122",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "enclosed"
+        ],
+        "deploy": "1",
+        "destiny": "3",
+        "forfeit": "3",
+        "gametext": "May add 1 pilot and 7 passengers. Your battle droids may move from this site for free. Immune to attrition < 3.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/multitrooptransport.gif",
+        "landspeed": "2",
+        "lore": "Vehicle utilized by the Trade Federation droid army. 31 meters tall. Capable of holding, transporting, and deploying up to 112 battle droids. Enclosed.",
+        "power": "2",
+        "subType": "Combat: MTT",
+        "title": "Multi Troop Transport",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Ein Pilot und sieben Passagiere. Eigene Battle Droids bewegen sich kostenlos von dieser Site. Immunität <3."
+    },
+    {
+      "id": "Dark:1729",
+      "sourceId": 1729,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_98",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on table. During your draw phase, may use 3 Force: until end of next turn, opponent generates no Force at Naboo sites you control with a battle droid. Place Effect in Lost Pile if you have no battle droids on Naboo. (Immune to Alter.)",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/naboooccupation.gif",
+        "lore": "Battle droid armies require less credits to maintain than the average soldier. Trade Federation tactics are designed to take advantage of these numbers.",
+        "title": "•Naboo Occupation",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "In deiner Draw-Phase für 3 Force bis Ende des nächsten Zuges gegnerische Force-Generierung an Naboo-Sites verhindern, die du mit einem Battle Droid kontrollierst. Ohne eigene Battle Droids auf Naboo geht der Effekt verloren. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:1748",
+      "sourceId": 1748,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_112",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Dark: Once per game, may deploy a battle droid here from Reserve Deck; reshuffle. Light: Force drain -1 here.",
+        "icons": [
+          "Interior",
+          "Planet",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/nabootheedpalacehallway.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Naboo: Theed Palace Hallway",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Dark: einmal pro Spiel Battle Droid aus Reserve hier deployen und mischen. Light: Force Drain hier −1."
+    },
+    {
+      "id": "Dark:1798",
+      "sourceId": 1798,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_67",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Non-pilot characters aboard starships are forfeit -4. Whenever a player's starship is 'hit', that player loses 1 Force (2 if starship was hit by Droid Starfighter Laser Cannons). At systems where you have only [Trade Federation] starships, all of those starships are immune to attrition < 4. At sites related to a system you occupy, your battle destinies may not be canceled by opponent.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/nothingcangetthroughourshield.gif",
+        "title": "•Nothing Can Get Through Our Shield",
+        "type": "Admiral's Order",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Admiral’s Order: Nicht-Piloten an Bord Forfeit −4. Bei getroffenem Schiff verliert dessen Spieler 1 Force, bei Droid Starfighter Laser Cannons 2. Nur Trade-Federation-Schiffe an einem System: Immunität <4. An zu besetzten Systemen gehörenden Sites darf der Gegner deine Battle-Destiny nicht aufheben."
+    },
+    {
+      "id": "Dark:1801",
+      "sourceId": 1801,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_81",
+      "rawFront": {
+        "ability": "4",
+        "characteristics": [
+          "leader",
+          "Trade Federation",
+          "Neimoidian"
+        ],
+        "deploy": "3",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "6",
+        "gametext": "Your [Presence] droids and AATs are destiny +1 if drawn for battle or weapon destiny. Once per turn, may take Take Them Away into hand from Reserve Deck; reshuffle. Immune to attrition < X, where X = twice the number of [Presence] droids present.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/nutegunrayneimoidianviceroy.gif",
+        "lore": "Neimoidian leader. Viceroy to the Trade Federation, but primarily under the influence of Darth Sidious. Ordered to take control of Naboo, and force the Queen to sign a treaty.",
+        "power": "3",
+        "subType": "Republic",
+        "title": "•Nute Gunray, Neimoidian Viceroy",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Gunray"
+      ],
+      "explanationDe": "Eigene Presence-Droiden und AATs als Battle- oder Waffen-Destiny +1. Einmal je Zug Take Them Away aus Reserve auf die Hand suchen und mischen. Immunität unter der doppelten Zahl eigener anwesender Presence-Droiden."
+    },
+    {
+      "id": "Dark:1843",
+      "sourceId": 1843,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_83",
+      "rawFront": {
+        "armor": "3",
+        "characteristics": [
+          "battle droid",
+          "leader"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "4",
+        "gametext": "Adds 2 to power of anything he pilots. May add or subtract one from a just drawn Energy Shell weapon destiny draw here. While at Battle Plains, twice per game may take Open Fire! or Cease Fire! into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/oom9.gif",
+        "lore": "Officer battle droid who acted as a unit leader in the attack against the Gungans. Required advice from the Droid Control Ship in order to defeat the Gungan energy shield.",
+        "power": "3",
+        "subType": "Droid",
+        "title": "•OOM-9",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Als Pilot Power +2. Eine gerade hier gezogene Energy-Shell-Waffen-Destiny darf OOM-9 um 1 erhöhen oder senken. An Battle Plains zweimal pro Spiel Open Fire! oder Cease Fire! aus Reserve suchen und mischen."
+    },
+    {
+      "id": "Dark:1848",
+      "sourceId": 1848,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_99",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on your AAT. Once during your control phase may use 3 Force to fire your AAT Laser Cannon on this AAT for free.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/openfire.gif",
+        "lore": "When given the attack coordinates, AAT weaponry can be programmed to track and fire automatically for maximum destruction.",
+        "title": "•Open Fire!",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Auf deinem AAT. Einmal in deiner Kontrollphase für 3 Force eine AAT Laser Cannon auf diesem AAT kostenlos abfeuern."
+    },
+    {
+      "id": "Dark:1885",
+      "sourceId": 1885,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_84",
+      "rawFront": {
+        "armor": "5",
+        "characteristics": [
+          "battle droid",
+          "leader",
+          "Trade Federation"
+        ],
+        "deploy": "6",
+        "destiny": "1",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "5",
+        "gametext": "Requires +2 Force to use Landspeed. Power +1 for each of opponent's Jedi present. While with a battledroid at a site, draws two battle destiny if unable to otherwise. Opponent's Force drains are -1 at adjacent sites.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/owo1withbackup.gif",
+        "lore": "Trade Federation battle droid leader assigned to take a squad and destroy what was left of the Jedi ambassadors. His mission went unaccomplished.",
+        "power": "6",
+        "subType": "Droid",
+        "title": "•OWO-1 With Backup",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Landspeed kostet zusätzlich 2 Force. Power +1 je anwesendem gegnerischem Jedi. Mit Battle Droid an Site zwei Battle-Destiny falls sonst keine möglich. Gegnerische Drains an angrenzenden Sites −1."
+    },
+    {
+      "id": "Dark:2028",
+      "sourceId": 2028,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_85",
+      "rawFront": {
+        "ability": "1",
+        "deploy": "0",
+        "destiny": "3",
+        "forfeit": "1",
+        "gametext": "Your characters may move from here using their landspeed for free. During your control phase, may place Vaca in Used Pile to take Lana Dobreed into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/raynovaca.gif",
+        "lore": "Coruscant taxi driver who barely makes enough money to get by. Will try any trick in the book to get an extra credit from his customer.",
+        "power": "1",
+        "subType": "Republic",
+        "title": "•Rayno Vaca",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Eigene Charaktere bewegen sich von hier mit Landspeed kostenlos. In deiner Kontrollphase Rayno in Used legen, um Lana Dobreed aus Reserve auf die Hand zu suchen; mischen."
+    },
+    {
+      "id": "Dark:6605",
+      "sourceId": 6605,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_105",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Take any non-unique destroyer droid into hand from Reserve Deck; reshuffle. OR During your deploy phase, relocate your destroyer droid to an adjacent site.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/rollingrollingrolling.gif",
+        "lore": "The Colicoids from Colla IV modeled destroyer droids after themselves in that they can roll up into a ball and move swiftly into a conflict.",
+        "subType": "Used",
+        "title": "•Rolling, Rolling, Rolling",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Nicht einzigartigen Destroyer Droid aus Reserve auf die Hand suchen und mischen oder in deiner Deploy-Phase eigenen Destroyer Droid an eine angrenzende Site versetzen."
+    },
+    {
+      "id": "Dark:2140",
+      "sourceId": 2140,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_86",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "leader",
+          "Trade Federation",
+          "Neimoidian"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "4",
+        "gametext": "While at Theed Palce Throne Room, your attrition against opponent in battles at same and related Naboo sites is +X, where X = number of battle droids present at that site. While with a battle droid, Haako is power and defense value +2.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/runehaakolegalcounsel.gif",
+        "lore": "The Trade Federation's only Neimoidian leader to have ever encountered a Jedi Knight. Assumed Daultay Dofine's responsibilities after Dofine questioned their Sith Lord's plans.",
+        "power": "2",
+        "subType": "Republic",
+        "title": "•Rune Haako, Legal Counsel",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Haako"
+      ],
+      "explanationDe": "Im Theed Palace Throne Room erhöht Rune deine Attrition in Kämpfen an gleichen und zugehörigen Naboo-Sites um die Zahl eigener dort anwesender Battle Droids. Mit Battle Droid Power und Verteidigung +2."
+    },
+    {
+      "id": "Dark:2211",
+      "sourceId": 2211,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_100",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "Deploy on Galactic Senate. While you have a senate majority, your Force generation here is +3, and your Force generation at Coruscant locations is immune to This Place Can Be A Little Rough. Place Effect in Lost Pile if opponent controls this location.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/senatehovercam.gif",
+        "lore": "Used to monitor and record events inside the Galactic Senate. By law, hovercams are required to be present in every Senate session, a law Senator Palpatine opposed.",
+        "title": "Senate Hovercam",
+        "type": "Effect"
+      },
+      "explanationDe": "Auf dem Galaktischen Senat. Mit eigener Senatsmehrheit Force-Generierung hier +3; Generierung an Coruscant-Locations immun gegen This Place Can Be A Little Rough. Effekt verloren, sobald der Gegner diese Location kontrolliert."
+    },
+    {
+      "id": "Dark:2265",
+      "sourceId": 2265,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_88",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Trade Federation",
+          "Neimoidian"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "4",
+        "gametext": "Adds 3 to power of anything he pilots. While aboard a battleship, that battleship is immune to attrition < 4 and draws a battle destiny if not able to otherwise.",
+        "icons": [
+          "Pilot",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/silunch.gif",
+        "lore": "Neimoidian Trade Federation Droid Control Ship officer. Specialized in battle droid control programming and interfaces. Does not enjoy being commanded by Daultay Dofine.",
+        "power": "2",
+        "subType": "Republic",
+        "title": "•Sil Unch",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "This card is not a commander ('commanded' doesn't count)."
+      ],
+      "explanationDe": "Als Pilot Power +3. An Bord eines Battleships gibt Sil diesem Immunität <4 und eine Battle-Destiny, falls sonst keine möglich."
+    },
+    {
+      "id": "Dark:2268",
+      "sourceId": 2268,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_123",
+      "rawFront": {
+        "deploy": "1",
+        "destiny": "3",
+        "forfeit": "2",
+        "gametext": "May add 1 pilot. May move as a 'react'. When piloted by a battle droid, vehicle and pilot are immune to attrition < 4. Pilot's power = 0. If lost, character aboard may 'jump off' (disembark).",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/singletrooperaerialplatform.gif",
+        "landspeed": "4",
+        "lore": "STAPs are used by infantry battle droids to provide a variety of range-based advantages on the battlefield.",
+        "maneuver": "4",
+        "power": "3",
+        "subType": "Combat: STAP",
+        "title": "Single Trooper Aerial Platform",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Ein Pilot; als React bewegbar. Mit Battle-Droid-Pilot haben STAP und Pilot Immunität <4. Power des Piloten 0. Geht die STAP verloren, darf ein Charakter an Bord abspringen und an derselben Site bleiben."
+    },
+    {
+      "id": "Dark:2335",
+      "sourceId": 2335,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_89",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "battle droid"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "While with an opponent's Jedi, your other battle droids present are power +1. Opponent's Jedi are deploy +4 to same site. While with another battle droid at a site, draws one battle destiny if unable to otherwise.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/ssa1015.gif",
+        "lore": "Security battle droid whose programming assured him a Jedi could be subdued. Supposed to be designated SSA-101, but a mistake in production pushed him back to 1015.",
+        "power": "2",
+        "subType": "Droid",
+        "title": "•SSA-1015",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Mit gegnerischem Jedi haben deine anderen anwesenden Battle Droids Power +1. Gegnerische Jedi deployen an derselben Site +4. Mit anderem Battle Droid an Site eine Battle-Destiny, falls sonst keine möglich."
+    },
+    {
+      "id": "Dark:2336",
+      "sourceId": 2336,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_90",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "battle droid"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "At same site, opponent's spies and smugglers are deploy +4 and may not apply their ability toward drawing battle destiny. While with another battle droid at a site, draws one battle destiny if unable to otherwise.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/ssa306.gif",
+        "lore": "Security battle droid was assigned guard duty at Theed Palace. His shift can only be ended by a blaster shot.",
+        "power": "2",
+        "subType": "Droid",
+        "title": "•SSA-306",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Gegnerische Spione und Schmuggler deployen an derselben Site +4 und tragen dort keine Ability zur Battle-Destiny bei. Mit anderem Battle Droid an Site eine Battle-Destiny, falls sonst keine möglich."
+    },
+    {
+      "id": "Dark:2337",
+      "sourceId": 2337,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_91",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "battle droid"
+        ],
+        "deploy": "3",
+        "destiny": "2",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "While with another battle droid, power +3. If with a battle droid on Naboo and you just verified opponent's Reserve Deck, may lose 2 Force to search that Reserve Deck and place one card you find there out of play.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/ssa719.gif",
+        "lore": "Security battle droid assigned to quell uprisings before they have a chance to gather momentum. Believes the best form of defense is offense.",
+        "power": "2",
+        "subType": "Droid",
+        "title": "•SSA-719",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Mit anderem Battle Droid Power +3. Auf Naboo mit Battle Droid nach eigener Überprüfung der gegnerischen Reserve: 2 Force verlieren, diese Reserve durchsuchen und eine Karte daraus aus dem Spiel nehmen; mischen."
+    },
+    {
+      "id": "Dark:2341",
+      "sourceId": 2341,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_129",
+      "rawFront": {
+        "characteristics": [
+          "blaster",
+          "cannon",
+          "laser cannon"
+        ],
+        "destiny": "2",
+        "gametext": "Deploy on your STAP. Vehicle is power +3. May target a character, creature or vehicle for free. Draw two destiny and choose one. Target hit if destiny +2 > defense value.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/stapblastercannons.gif",
+        "lore": "Standard weapon equipped on a Single Trooper Aerial Platform. STAP laser cannons can be devastating due to the high speed of the STAP itself.",
+        "subType": "Vehicle",
+        "title": "STAP Blaster Cannons",
+        "type": "Weapon"
+      },
+      "explanationDe": "Auf deiner STAP; Fahrzeug Power +3. Kostenlos auf Charakter, Kreatur oder Fahrzeug feuern; zwei Destiny ziehen und eine wählen. Destiny +2 über Verteidigung trifft."
+    },
+    {
+      "id": "Dark:2404",
+      "sourceId": 2404,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_106",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: Subtract one from a just drawn battle destiny. LOST: During opponent's control phase, use X Force to 'break cover' of an opponent's undercover spy at same site as your battle droid or Neimoidian, where X = spy's deploy cost.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/takethemaway.gif",
+        "lore": "During the occupation of Naboo, battle droids were ordered to arrest any Naboo citizens on sight.",
+        "subType": "Used Or Lost",
+        "title": "•Take Them Away",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used: gerade gezogene Battle-Destiny um 1 senken. Lost: In gegnerischer Kontrollphase Undercover-Spion bei deinem Battle Droid oder Neimoidianer für Force in Höhe seiner Deploy-Kosten enttarnen."
+    },
+    {
+      "id": "Dark:2417",
+      "sourceId": 2417,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_92",
+      "rawFront": {
+        "armor": "3",
+        "characteristics": [
+          "battle droid",
+          "commander"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "extraText": [
+          "Battle Droid"
+        ],
+        "forfeit": "3",
+        "gametext": "Adds 3 to power of any AAT he pilots. While piloting an AAT, forfeit +2, draws one battle destiny if unable to otherwise, and your other [Presence] droids at this site are immune to attrition < 4.",
+        "icons": [
+          "Presence",
+          "Episode I",
+          "Pilot",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/tankcommander.gif",
+        "lore": "AATs require officer battle droids to command them and relay orders from the Droid Control Ship. Programmed with sophisticated tank warfare tactics.",
+        "power": "1",
+        "subType": "Droid",
+        "title": "Tank Commander",
+        "type": "Character"
+      },
+      "explanationDe": "Als AAT-Pilot Power +3, eigener Forfeit +2 und eine Battle-Destiny, falls sonst keine möglich. Deine anderen Presence-Droiden an dieser Site erhalten Immunität <4."
+    },
+    {
+      "id": "Dark:2520",
+      "sourceId": 2520,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_68",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Landed starfighters and vehicles aboard starships are forfeit = 0. Once during your control phase may target your droid starfighter and opponent's starfighter present at same system. Both players draw destiny. You add your starfighter's power and maneuver. Opponent adds starfighter's power. Starship with lowest total is lost.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/thedeflectorshieldistoostrong.gif",
+        "title": "•The Deflector Shield Is Too Strong",
+        "type": "Admiral's Order",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Admiral’s Order: gelandete Starfighter und Fahrzeuge an Bord Forfeit 0. Einmal pro eigener Kontrollphase eigenen Droid Starfighter gegen gegnerischen anwesenden Starfighter am selben System vergleichen: Destiny + eigene Power und Maneuver gegen gegnerische Destiny + Power. Niedrigeres Schiff verloren; Gleichstand ohne Verlust."
+    },
+    {
+      "id": "Dark:2554",
+      "sourceId": 2554,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_107",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "If a battle was just initiated, your non-unique battle droids are each power +1 for remainder of battle. (Immune to Sense if battle at a Naboo site.) OR Take a non-unique battle droid or non-unique droid starfighter into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/theretheyare.gif",
+        "lore": "When unexplained droid losses are detected, a Droid Control Ship can call in reinforcements in seconds.",
+        "subType": "Used",
+        "title": "•There They Are!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Nach Kampfbeginn eigene nicht einzigartige Battle Droids jeweils Power +1 bis Kampfende; an Naboo-Site immun gegen Sense. Alternativ nicht einzigartigen Battle Droid oder Droid Starfighter aus Reserve auf die Hand suchen und mischen."
+    },
+    {
+      "id": "Dark:2575",
+      "sourceId": 2575,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_108",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: For remainder of turn, subtract 2 from any attempt to 'blow away' Blockade Flagship. LOST: During any deploy phase, use 3 Force to target any starship at same system as your battleship. Target is hyperspeed = 0 until end of turn.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/thisisnotgood.gif",
+        "lore": "'Everything's overheated.'",
+        "subType": "Used Or Lost",
+        "title": "•This Is Not Good",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used: Flagship-Sprengversuche bis Zugende −2. Lost: In einer Deploy-Phase für 3 Force ein Schiff am selben System wie dein Battleship bis Zugende auf Hyperspeed 0 setzen."
+    },
+    {
+      "id": "Dark:2623",
+      "sourceId": 2623,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_119",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "Trade Federation (starship)"
+        ],
+        "deploy": "1",
+        "destiny": "2",
+        "extraText": [
+          "No Hyperdrive"
+        ],
+        "forfeit": "3",
+        "gametext": "May add 2 pilots and 6 vehicles. Deploys and moves like a starfighter. While at a site, once during your deploy phase may take an MTT into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Trade Federation",
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/tradefederationlandingcraft.gif",
+        "lore": "C-9979 landing craft designed to transport and unload Multi Troop Transports and its battle droid cargo as rapidly as possible.",
+        "power": "2",
+        "subType": "Capital: Trade Federation Landing Craft",
+        "title": "Trade Federation Landing Craft",
+        "type": "Starship"
+      },
+      "explanationDe": "Zwei Piloten und sechs Fahrzeuge. Deploy und Bewegung wie Starfighter; bleibt sonst Capital Ship. An einer Site einmal in deiner Deploy-Phase MTT aus Reserve auf die Hand suchen und mischen."
+    },
+    {
+      "id": "Dark:2624",
+      "sourceId": 2624,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_109",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "Use 2 Force to target a starship at same system as your [Trade Federation] starship armed with a weapon. Target is forfeit = 0 until end of turn. OR During battle, add X to your total power, where X = armor of one of your [Trade Federation] starships in that battle.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/tradefederationtactics.gif",
+        "lore": "Organizations as wealthy as the Trade Federation can afford large amounts of military hardware, all purchased under the guise of protecting their commercial interests.",
+        "subType": "Lost",
+        "title": "•Trade Federation Tactics",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Für 2 Force Schiff am selben System wie dein bewaffnetes Trade-Federation-Schiff bis Zugende auf Forfeit 0 setzen. Alternativ im Kampf Armor eines deiner teilnehmenden Trade-Federation-Schiffe zur gesamten Power addieren."
+    },
+    {
+      "id": "Dark:2641",
+      "sourceId": 2641,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_124",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "enclosed"
+        ],
+        "deploy": "2",
+        "destiny": "4",
+        "forfeit": "4",
+        "gametext": "May add 7 passengers. Once per turn, may deploy a battle droid leader to same site from Reserve Deck; reshuffle. Immune to attrition < 3 (< 5 if your AAT or STAP present).",
+        "icons": [
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/tt6.gif",
+        "landspeed": "3",
+        "lore": "Primary command liaison transport. Contains the majority of officer battle droids. Has priority to unload as soon as the area is secured. Enclosed.",
+        "power": "2",
+        "subType": "Combat: MTT",
+        "title": "•TT-6",
+        "type": "Vehicle",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Sieben Passagiere; permanenter Presence-Pilot mit Ability 0. Einmal je Zug Battle-Droid-Leader aus Reserve an dieselbe Site deployen und mischen. Immunität <3, mit eigenem AAT oder STAP anwesend <5."
+    },
+    {
+      "id": "Dark:2642",
+      "sourceId": 2642,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_125",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "enclosed"
+        ],
+        "deploy": "2",
+        "destiny": "4",
+        "forfeit": "4",
+        "gametext": "May add 4 passengers and 3 STAPs. Once per turn, may deploy a STAP to same site from Reserve Deck; reshuffle. Immune to attrition < 3 (< 5 if your AAT or STAP present).",
+        "icons": [
+          "Pilot",
+          "Presence",
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/tt9.gif",
+        "landspeed": "3",
+        "lore": "Auxiliary mobilization supply transport. Coordinates with the Droid Control Ship to determine whether additional STAPs are needed in any given area. Enclosed.",
+        "power": "2",
+        "subType": "Combat: MTT",
+        "title": "•TT-9",
+        "type": "Vehicle",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Vier Passagiere und drei STAPs; permanenter Presence-Pilot mit Ability 0. Einmal je Zug STAP aus Reserve an dieselbe Site deployen und mischen. Immunität <3, mit eigenem AAT oder STAP anwesend <5."
+    },
+    {
+      "id": "Dark:2765",
+      "sourceId": 2765,
+      "side": "Dark",
+      "set": "14",
+      "gempId": "14_110",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Once during battle, target a participating starfighter present with your droid starfighter. Draw destiny. If destiny > target's defense value, target 'hit.' OR If opponent's starfighter was just 'hit' where your droid starfighter is present, activate up to 4 Force.",
+        "icons": [
+          "Episode I",
+          "Theed Palace"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/werehitartoo.gif",
+        "lore": "Complex recursive algorithms are used by Trade Federation starships to seek out and destroy enemies within targeting range.",
+        "subType": "Used",
+        "title": "••We're Hit, Artoo",
+        "type": "Interrupt",
+        "uniqueness": "**"
+      },
+      "explanationDe": "Einmal pro Kampf anwesenden teilnehmenden Starfighter mit eigenem Droid Starfighter anvisieren: Destiny über Verteidigung trifft. Alternativ nach gegnerischem Starfighter-Treffer hier mit eigenem Droid Starfighter bis zu 4 Force aktivieren."
+    }
+  ]
+}

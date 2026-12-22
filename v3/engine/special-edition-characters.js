@@ -57,7 +57,7 @@ cardForfeitValueAt=function(card,side,slot,...args){
  if(PremiereUnits.hasSubtype(card,"Alien")&&card.uniquenessLimit!==1){const jabba=seAll(side,'Dark:1344').find(e=>sePalace(e.slot)&&seSetupMatch(state.locations[e.slot],'Audience Chamber'));if(jabba)add(2,jabba.card,'Jabba in Audience Chamber');}
  if(seTrait(card,'musician')){const greeata=seAll(side,'Dark:1072').find(e=>seSetupMatch(state.locations[e.slot],'Audience Chamber')&&e.card!==card);if(greeata)add(3,greeata.card,'Greeata in Audience Chamber');}
  if(card.type==='Starship'&&/\bTIE\/ln\b/i.test(card.subType)){const vengeance=seAll(side,'Dark:2712').find(e=>e.slot===slot);if(vengeance)add(2,vengeance.card,'Vengeance unterstützt TIE/lns');}
- if(card.seCharmed?.turn===state.game.timing.turn)return V3Forfeit.set(0,card.seCharmed.source,'Rystall: verzaubert bis Zugende',card);
+ if(card.seCharmed?.turn===state.game.timing.turn&&v3ForfeitReductionAllowed(card,side,slot))return V3Forfeit.set(0,card.seCharmed.source,'Rystall: verzaubert bis Zugende',card);
  return value===null?null:Math.max(0,value);
 };
 characterLocationAllowed=function(card,loc,...args){

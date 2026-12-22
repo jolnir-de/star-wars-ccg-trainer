@@ -1,0 +1,9 @@
+'use strict';
+const corRevealIds=['Light:2108','Dark:1438'];
+// Duplicate printings share a card title; differing personas/titles do not make
+// two different card titles into duplicate cards for this hand check.
+const corHandDuplicate=c=>origTitle(c);
+ccInterruptProviders.push(({card,index,side,enemy,own,window,add})=>{if(!origEnabled()||window||!corRevealIds.includes(card.id)||forceBudget(side)<5||!origOwn(enemy).hand.length)return;for(const pile of ['Used','Lost'])add(card,index,'jp:orig:corReveal',[pile],'Gegnerische Hand für 5 Force aufdecken ('+pile+')',{cost:5,pile,seSenseImmune:true,jpResolve:(_p,done)=>{const hand=origOwn(enemy).hand,duplicates=new Set(hand.filter(c=>hand.filter(t=>corHandDuplicate(t)===corHandDuplicate(c)).length>1).map(corHandDuplicate));if(!duplicates.size){ // The no-duplicate branch always places this card in Used.
+ const resolving=state.hothResolvingInterrupts?.find(f=>f.card===card);if(resolving)resolving.rule={...resolving.rule,pile:'Used'};origChoose(side,card,'RevealNoDuplicates',[{args:['done'],label:'Keine Duplikate: Interrupt in Used Pile'}],()=>done(),{shown:hand.slice(),publicView:true});return;}
+ if(pile==='Used')origChoose(side,card,'RevealChooseCard',hand.map(target=>({args:[target.instanceId],card:target,label:target.name+' in gegnerischen Used Pile'})),choice=>{const at=hand.indexOf(choice.card);if(at>=0)origOwn(enemy).used.push(hand.splice(at,1)[0]);done();},{shown:hand.slice(),publicView:true});else origChoose(side,card,'RevealLoseDuplicates',[{args:['done'],label:'Alle Karten mehrfach vorhandener Titel verlieren'}],()=>{for(const target of hand.slice())if(duplicates.has(corHandDuplicate(target)))origOwn(enemy).lost.push(hand.splice(hand.indexOf(target),1)[0]);done();},{shown:hand.slice(),publicView:true});}});});
+OriginalRules.addImplementation('coruscant-hand-interrupts',corRevealIds);

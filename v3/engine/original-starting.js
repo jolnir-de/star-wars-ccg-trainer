@@ -1,0 +1,6 @@
+'use strict';
+const origStartingBase={create:PremiereGame.createState,objective:seSetupObjective,interrupts:jpStartingInterrupts};
+PremiereGame.createState=function(game,...args){const result=origStartingBase.create(game,...args);if(game.cardRulesVersion>=40&&game.playFormat===OriginalRules.FORMAT){result.originalExternalBySide=Object.fromEntries(PremiereGame.sides.map(side=>[side,(game.starterDecks?.[side.toLowerCase()]?.externalCards??[]).map((card,index)=>({...structuredClone(card),instanceId:side+':external:'+(index+1),owner:side}))]));result.originalShieldStackBySide={Light:[],Dark:[]};}return result;};
+function origPrepareStartingEffects(){if(!origEnabled()||state.originalStartingEffectsPrepared)return;state.originalStartingEffectsPrepared=true;for(const side of PremiereGame.sides){const own=origOwn(side);own.deck.push(...own.hand.splice(0));const card=own.deck.find(c=>c.id===(side==='Light'?'Light:107':'Dark:931'));if(card&&!origReflectionsIIIStart(side,card))throw Error('Ungültiger Starting-Effect-Aufbau für '+side);}}
+seSetupObjective=function(...args){origPrepareStartingEffects();return origStartingBase.objective(...args);};
+jpStartingInterrupts=function(...args){origPrepareStartingEffects();return origStartingBase.interrupts(...args);};

@@ -5,7 +5,7 @@
 const enFinalForfeitBase={value:cardForfeitValueAt,battle:battleForfeitValue};
 function enDelevarSource(c,side,slot){return enEnabled()&&c?.type==='Character'?enAll(side,'Light:537').find(e=>e.slot===slot||enOnPlanet(slot,'hoth')&&/echo med lab/.test(enTitle(state.locations[e.slot]))):null;}
 function enProtectedForfeit(c,side,slot,calculate){
- const source=enDelevarSource(c,side,slot);if(!source)return calculate();
+ const source=enDelevarSource(c,side,slot);if(!source||!v3ForfeitReductionAllowed(c,side,slot))return calculate();
  const add=V3Forfeit.add,set=V3Forfeit.set;
  V3Forfeit.add=function(value,...args){return add(Number.isFinite(value)&&value<0?0:value,...args);};
  V3Forfeit.set=function(value,by,label,target){return set(target===c&&Number.isFinite(value)?Math.max(value,c.forfeit??0):value,by,label,target);};

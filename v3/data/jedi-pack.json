@@ -1,0 +1,305 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "102",
+  "cards": [
+    {
+      "id": "Light:966",
+      "sourceId": 966,
+      "side": "Light",
+      "set": "102",
+      "gempId": "102_1",
+      "rawFront": {
+        "destiny": "4",
+        "errataSymbol": "E1",
+        "gametext": "Deploy on table. If Counter Assault is played, may use 1 Force to add one destiny to your total. If Sense or Alter just played, may use X Force to exclude X Dark Jedi from being the 'highest-ability character.'",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Light/large/forluck.gif",
+        "lore": "Before swinging across the treacherous abyss, Leia gave Luke a kiss for luck. Despite an incessant storm of laserblasts, they made it.",
+        "title": "•For Luck",
+        "type": "Effect",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/For Luck (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "The player playing Sense or Alter must then immediately choose a new target character if possible. If not possible, the Sense or Alter fails.",
+        "If Alter is played in response to the attempted deployment of this Effect, this Effect's game text may not be used yet."
+      ],
+      "explanationDe": "Auf den Tisch deployen. Bei Counter Assault darf1 Force verwendet werden, um eine Destiny zum eigenen Gesamtwert zu addieren. Nach Sense/Alter fürX Force X Dark Jedi bei der höchsten Charakter-Ability ausschließen."
+    },
+    {
+      "id": "Light:1094",
+      "sourceId": 1094,
+      "side": "Light",
+      "set": "102",
+      "gempId": "102_2",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "gambler",
+          "Corellian"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "forfeit": "3",
+        "gametext": "<none>",
+        "icons": [
+          "Pilot",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Light/large/han.gif",
+        "lore": "Corellian. Graduated with honors from the Imperial Academy. Dishonorably discharged. Wanders the galaxy building a reputation as a gambler and a hot-shot pilot.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Han",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Han"
+      ],
+      "explanationDe": "Han besitzt keinen zusätzlichen Spieltext. Es gelten seine gedruckten Werte und Symbole."
+    },
+    {
+      "id": "Light:1491",
+      "sourceId": 1491,
+      "side": "Light",
+      "set": "102",
+      "gempId": "102_3",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "Alderaanian",
+          "leader",
+          "female"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "forfeit": "3",
+        "gametext": "<none>",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Light/large/leia.gif",
+        "lore": "Adopted daughter of the Viceroy and First Chairman of Alderaan. Became a political leader at a young age. The injustices of the New Order led her to join the Rebellion.",
+        "power": "2",
+        "subType": "Rebel",
+        "title": "•Leia",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Leia"
+      ],
+      "explanationDe": "Leia besitzt keinen zusätzlichen Spieltext. Es gelten ihre gedruckten Werte und Symbole."
+    },
+    {
+      "id": "Light:1608",
+      "sourceId": 1608,
+      "side": "Light",
+      "set": "102",
+      "gempId": "102_4",
+      "rawFront": {
+        "characteristics": [
+          "enclosed"
+        ],
+        "deploy": "2",
+        "destiny": "4",
+        "forfeit": "4",
+        "gametext": "Requires 1 pilot to use. May carry 1 passenger. May move as a 'react.' may 'bullseye' one Womp Rat per turn. *Landspeed = 4, OR 1 character may shuttle to or from same site for free.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Light/large/lukest16skyhopper.gif",
+        "landspeed": "*",
+        "lore": "Enclosed vehicle used by Luke Skywalker for his early pilot training. Often raced with Biggs Darklighter through Beggar's Canyon.",
+        "maneuver": "5",
+        "power": "2",
+        "subType": "Shuttle",
+        "title": "•Luke's T-16 Skyhopper",
+        "type": "Vehicle",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Ein Pilot und ein Passagier. Landspeed4 oder einmaliger kostenloser Shuttle-Transport eines Charakters mit Verbrauch der regulären Bewegung. Darf als React ziehen und einmal je Zug einen Womp Rat am gleichen Ort bullseyen."
+    },
+    {
+      "id": "Light:2491",
+      "sourceId": 2491,
+      "side": "Light",
+      "set": "102",
+      "gempId": "102_5",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "musician",
+          "scout",
+          "Bith"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "forfeit": "4",
+        "gametext": "For each other musician at same site, during any control phase you may use 1 Force to choose one opponent's alien present. That alien cannot utilize its game text for remainder of that turn.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Light/large/tedndahai.gif",
+        "lore": "Male Bith musician. Member in good standing of the Intergalactic Federation of Musicians. Plays the Fanfar in Figrin D'an's band. Once worked for the Empire as a scout.",
+        "power": "1",
+        "subType": "Alien",
+        "title": "•Tedn Dahai",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Tedn Dahai"
+      ],
+      "explanationDe": "Während einer beliebigen Kontrollphase darfst du für jeden weiteren Musiker am selben Ort 1 Force verwenden und einen anwesenden gegnerischen Alien wählen. Sein Spieltext bleibt bis zum Ende dieses Zuges aufgehoben."
+    },
+    {
+      "id": "Dark:617",
+      "sourceId": 617,
+      "side": "Dark",
+      "set": "102",
+      "gempId": "102_6",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on your side of table. When Surprise Assault is played, may use 1 Force to add one destiny to your total. Also, when Sense or Alter is played, may use X Force to exclude X Jedi from being the 'highest-ability character.'",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Dark/large/darkforces.gif",
+        "lore": "'The ability to destroy a planet is insignificant next to the power of the Force.'",
+        "title": "•Dark Forces",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "The player playing Sense or Alter must then immediately choose a new target character if possible. If not possible, the Sense or Alter fails.",
+        "If Alter is played in response to the attempted deployment of this Effect, this Effect's game text may not be used yet."
+      ],
+      "explanationDe": "Auf den Tisch deployen. Bei Surprise Assault für1 Force eine Destiny zum eigenen Gesamtwert addieren. Nach Sense/Alter können fürX Force X Jedi bei der Bestimmung der höchsten Charakter-Ability ausgeschlossen werden."
+    },
+    {
+      "id": "Dark:880",
+      "sourceId": 880,
+      "side": "Dark",
+      "set": "102",
+      "gempId": "102_7",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Dark: Tarkin deploys free here. If you control, all Imperials with ability > 2 on table are forfeit +2. Light: If you control, Force drain +1 here.",
+        "icons": [
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Dark/large/eriadu.gif",
+        "lightSideIcons": 0,
+        "parsec": "1",
+        "subType": "System",
+        "title": "•Eriadu",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Tarkin spielt hier kostenlos aus. Kontrolliert Dark Side Eriadu, erhalten ihre Imperials mit Ability über 2 überall Forfeit +2. Kontrolliert Light Side Eriadu, erhält ihr Force Drain hier +1."
+    },
+    {
+      "id": "Dark:1065",
+      "sourceId": 1065,
+      "side": "Dark",
+      "set": "102",
+      "gempId": "102_8",
+      "rawFront": {
+        "destiny": "4",
+        "errataDate": "2023-02-01",
+        "errataNotes": "Wording clarified from 'has just begun to move' to 'is about to move' (and that if successful, starship's movement is prevented, not that it 'returns'). Wording also clarified that Gravity Shadow targets the highest-ability pilot.",
+        "errataSymbol": "E1",
+        "gametext": "If opponent's starship is about to move through hyperspace, target that starship and its highest-ability pilot. Draw destiny. If destiny > pilot's ability, starship may not move this turn. If destiny = pilot's ability, starship is lost.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Dark/large/gravityshadow.gif",
+        "lore": "'Traveling through hyperspace ain't like dustin' crops, boy!' Gravitational phenomena cast shadows in hyperspace, posing a serious threat to lightspeed navigation.",
+        "subType": "Lost",
+        "title": "•Gravity Shadow",
+        "type": "Interrupt",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Gravity Shadow (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "Can be played as a response to any hyperspace movement, including (for example) Hyper Escape.",
+        "Targets both the starship and the highest ability pilot (either a permanent pilot or a character who is piloting).",
+        "If multiple permanent pilots and/or character pilots are tied for highest ability, Dark chooses one to target.",
+        "For Han, Chewie, And The Falcon, targets Han's 3 ability."
+      ],
+      "explanationDe": "Vor gegnerischer Hyperspeed-Bewegung Schiff und höchste Pilot-Ability anvisieren. Destiny über der Ability verhindert seine Bewegung für diesen Zug; Gleichstand verliert das Schiff."
+    },
+    {
+      "id": "Dark:1703",
+      "sourceId": 1703,
+      "side": "Dark",
+      "set": "102",
+      "gempId": "102_10",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "leader"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "forfeit": "3",
+        "icons": [
+          "Pilot",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Dark/large/motti.gif",
+        "lore": "Considered an overrated leader by many subordinates. Has a disturbing lack of faith. Became a member of the Death Star's command triumvirate despite his failings.",
+        "power": "2",
+        "subType": "Imperial",
+        "title": "•Motti",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Motti"
+      ],
+      "explanationDe": "Motti besitzt keinen zusätzlichen Spieltext. Es gelten seine gedruckten Werte und Symbole."
+    },
+    {
+      "id": "Dark:2424",
+      "sourceId": 2424,
+      "side": "Dark",
+      "set": "102",
+      "gempId": "102_11",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "ISB agent",
+          "leader"
+        ],
+        "deploy": "4",
+        "destiny": "1",
+        "forfeit": "3",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JediPack-Dark/large/tarkin.gif",
+        "lore": "Imperial Governor of the Seswenna Sector. Conceived and implemented the Death Star project. A leader in the effort to crush the Rebellion.",
+        "power": "2",
+        "subType": "Imperial",
+        "title": "•Tarkin",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Tarkin"
+      ],
+      "explanationDe": "Tarkin besitzt keinen zusätzlichen Spieltext. Es gelten seine gedruckten Werte und Symbole."
+    }
+  ]
+}

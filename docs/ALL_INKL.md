@@ -40,6 +40,8 @@ node scripts/prepare-special-edition.mjs --check
 node scripts/check-endor.mjs
 node scripts/check-death-star-ii.mjs
 node scripts/check-enhanced.mjs
+node scripts/check-original.mjs
+node scripts/original-matches.mjs --check
 node scripts/special-edition-matches.mjs --check
 node scripts/endor-matches.mjs --check
 node scripts/death-star-ii-matches.mjs --check

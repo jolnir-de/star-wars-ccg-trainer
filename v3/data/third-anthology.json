@@ -1,0 +1,203 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "111",
+  "cards": [
+    {
+      "id": "Light:32",
+      "sourceId": 32,
+      "side": "Light",
+      "set": "111",
+      "gempId": "111_1",
+      "rawFront": {
+        "destiny": "5",
+        "gametext": "Deploy on 1st marker. Yavin 4 locations do not count for Imperial Decree. S-foils and your 'insert' cards are canceled. Once during each of your turns, may take up to two sites (or one site and one Effect) with 'Echo' in title or one planet system with two [Light Side Force] icons into hand from Reserve Deck; reshuffle. (Immune to Alter.)",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ThirdAnthology-Light/large/anewsecretbase.gif",
+        "lore": "Due to constant Imperial pursuit, Alliance engineers became adept at constructing new facilities quickly.",
+        "title": "•A New Secret Base",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "Owner searches Reserve Deck before announcing what they will take.",
+        "Owner may choose any of these options to take into hand:<ul><li>1 Echo site</li><li>2 Echo sites</li><li>1 Echo Effect</li><li>1 Echo site and 1 Echo Effect</li><li>1 planet system with 2 Light icons</li></ul>"
+      ],
+      "explanationDe": "Auf den ersten Marker deployen. Yavin4 zählt nicht für Imperial Decree. S-foils und eigene Inserts werden aufgehoben. Einmal je eigenem Zug bis zwei Echo-Sites oder eine Echo-Site und einen Echo-Effect oder einen Planeten mit zwei Light-Icons aus Reserve auf die Hand suchen."
+    },
+    {
+      "id": "Light:141",
+      "sourceId": 141,
+      "side": "Light",
+      "set": "111",
+      "gempId": "111_2",
+      "rawFront": {
+        "characteristics": [
+          "Rebel (starship)"
+        ],
+        "deploy": "4",
+        "destiny": "0 or 7",
+        "destinyValues": [
+          0,
+          7
+        ],
+        "forfeit": "5",
+        "gametext": "May add 1 pilot. Permanent astromech aboard is *R2-D2, who adds 2 to power, maneuver and hyperspeed. Luke of ability < 5 deploys free aboard. Immune to attrition < 5 when Luke piloting.",
+        "hyperspeed": "5",
+        "icons": [
+          "Nav Computer",
+          "Scomp Link",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ThirdAnthology-Light/large/artoodetooinred5.gif",
+        "lore": "R2-D2 saved Luke and his starfighter more times than the young pilot could count.",
+        "maneuver": "4",
+        "power": "3",
+        "subType": "Starfighter: X-Wing",
+        "title": "•Artoo-Detoo In Red 5",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Red 5",
+        "R2-D2"
+      ],
+      "rulings": [
+        "Any Luke pilot character card is a matching pilot, including Luke cards with 5 or more ability."
+      ],
+      "explanationDe": "Ein Pilot. Der permanente R2-D2 gibt Power, Maneuver und Hyperspeed +2. Luke ist ein passender Pilot; mit Ability unter5 deployt er kostenlos an Bord. Mit Luke als Pilot immun gegen Attrition unter5."
+    },
+    {
+      "id": "Light:804",
+      "sourceId": 804,
+      "side": "Light",
+      "set": "111",
+      "gempId": "111_3",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Rogue T-47s are immune to attrition < 4 (or < 6 if matching pilot aboard). Once during each of your turns, may take one maintenance droid, Bacta Tank, Lone Rogue, [Hoth] Luke, [Special Edition] Wedge, Zev or Hobbie into hand from Reserve Deck; reshuffle.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ThirdAnthology-Light/large/echobasegarrison.gif",
+        "lore": "'All troop carriers will assemble at the North Entrance. The heavy Transport ships will leave as soon as they're loaded.'",
+        "title": "•Echo Base Garrison",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Rogue-T-47 sind immun gegen Attrition unter4, mit passendem Piloten unter6. Einmal je eigenem Zug einen Maintenance-Droiden, Bacta Tank, Lone Rogue, Hoth-Luke, SE-Wedge, Zev oder Hobbie aus Reserve suchen."
+    },
+    {
+      "id": "Light:5725",
+      "sourceId": 5725,
+      "side": "Light",
+      "set": "111",
+      "gempId": "111_4",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Massassi Base Operations: Deploy Yavin 4 system and Yavin 4: Docking Bay. {For} remainder of game, you may not play Revolution or Force drain at Yavin 4 sites or sectors. {While} this side up, you generate no more than 1 Force from each Yavin 4 site. Once during each of your deploy phases, may deploy one Yavin 4 site from Reserve Deck; reshuffle. Each Imperial is deploy +2 to Yavin 4. {Flip} this card if you control three Yavin 4 sites and opponent controls fewer than three Yavin 4 sites. {Place} out of play if Yavin 4 is 'blown away.' One In A Million: {While} this side up, may deploy Death Star system without completing Death Star Plans. Once during each of your deploy phases, may take one Rebel Tech, Death Star system, Attack Run or Proton Torpedoes into hand from Reserve Deck; reshuffle. Your total power is +3 in battles at systems. If Death Star is 'blown away,' adds 3 to Force lost for each opponent's Death Star site and, for remainder of game, your Force drains at battleground systems where you have a starfighter present with a pilot character aboard are each +2.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ThirdAnthology-Light/large/massassibaseoperations.gif",
+        "title": "Massassi Base Operations / One In A Million",
+        "type": "Objective"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "Massassi Base Operations: Deploy Yavin 4 system and Yavin 4: Docking Bay. {For} remainder of game, you may not play Revolution or Force drain at Yavin 4 sites or sectors. {While} this side up, you generate no more than 1 Force from each Yavin 4 site. Once during each of your deploy phases, may deploy one Yavin 4 site from Reserve Deck; reshuffle. Each Imperial is deploy +2 to Yavin 4. {Flip} this card if you control three Yavin 4 sites and opponent controls fewer than three Yavin 4 sites. {Place} out of play if Yavin 4 is 'blown away.' One In A Million: {While} this side up, may deploy Death Star system without completing Death Star Plans. Once during each of your deploy phases, may take one Rebel Tech, Death Star system, Attack Run or Proton Torpedoes into hand from Reserve Deck; reshuffle. Your total power is +3 in battles at systems. If Death Star is 'blown away,' adds 3 to Force lost for each opponent's Death Star site and, for remainder of game, your Force drains at battleground systems where you have a starfighter present with a pilot character aboard are each +2.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ThirdAnthology-Light/large/oneinamillion.gif",
+        "title": "Massassi Base Operations / One In A Million",
+        "type": "Objective"
+      },
+      "rulings": [
+        "The 'For remainder of game' section is saying that Light may not play Revolution <u>anywhere</u>."
+      ],
+      "explanationDe": "Startet mit Yavin4 und Docking Bay. Eigene Revolution und Drains an Yavin-Sites/Sektoren bleiben verboten. Vorne: Sites erzeugen maximal1 Force, eine Yavin-Site je Deployphase aus Reserve, Imperials dort deploy +2. Mit drei kontrollierten Yavin-Sites flippen. Hinten: Death Star ohne abgeschlossene Plans deployen, gezielte Reserve-Suche und System-Gesamtpower +3. Death-Star-Zerstörung erhöht Gegnerverlust je eigener gegnerischer DS-Site um3 und schaltet dauerhafte Drain-Boni für pilotierte Starfighter frei. Bei Yavin-Zerstörung Objective aus dem Spiel.",
+      "faceExplanationsDe": {
+        "front": "Massassi Base Operations: Baue Yavin 4 und Yavin 4: Docking Bay auf. Für den Rest des Spiels darfst du weder Revolution spielen noch an Yavin-4-Sites oder -Sektoren Force Drains durchführen. Solange diese Seite oben liegt, erzeugt jede Yavin-4-Site höchstens 1 Force für dich. Einmal in jeder eigenen Deploy-Phase darfst du eine Yavin-4-Site aus Reserve deployen; danach mischen. Imperials kosten beim Deployment nach Yavin 4 jeweils 2 Force mehr. Wechsle bei drei von dir kontrollierten Yavin-4-Sites, wenn der Gegner weniger als drei kontrolliert. Wird Yavin 4 zerstört, kommt das Objective aus dem Spiel.",
+        "back": "One In A Million: Die dauerhaften Verbote für Revolution und Yavin-4-Site-/Sektor-Drains bleiben bestehen. Du darfst das Death-Star-System ohne abgeschlossene Death Star Plans deployen. Einmal in jeder eigenen Deploy-Phase darfst du einen Rebel Tech, Death Star, Attack Run oder Proton Torpedoes aus Reserve auf die Hand nehmen; danach mischen. Deine gesamte Power in System-Battles steigt um 3. Wird der Death Star zerstört, erhöht jede gegnerische Death-Star-Site den Force-Verlust um 3. Danach erhalten deine Drains an Battleground-Systemen für den Rest des Spiels +2, wenn dort ein Starfighter mit einem Pilot-Charakter an Bord anwesend ist. Wird Yavin 4 zerstört, kommt das Objective aus dem Spiel."
+      }
+    },
+    {
+      "id": "Light:1948",
+      "sourceId": 1948,
+      "side": "Light",
+      "set": "111",
+      "gempId": "111_5",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "Alderaanian",
+          "senator",
+          "female"
+        ],
+        "deploy": "0",
+        "destiny": "1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "6",
+        "gametext": "Deploys only if Rescue The Princess on table. May not be transferred while imprisoned. Adds 2 to your Force drains here. For remainder of game, your objective cannot be placed out of play and, if Leia not on table, flip Sometimes I Amaze Even Myself.",
+        "icons": [
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ThirdAnthology-Light/large/prisoner2187.gif",
+        "lore": "Princess Leia Organa. Alderaanian senator. Targeted by Vader for capture and interrogation. The Dark Lord of the Sith wanted her alive.",
+        "power": "4",
+        "subType": "Rebel",
+        "title": "•Prisoner 2187",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Leia"
+      ],
+      "explanationDe": "Nur mit Rescue The Princess deployen. Im Gefängnis kein Gefangenentransfer. Eigene Drains am Ort +2. Nach ihrem Ausspielen bleibt das eigene Objective für das ganze Spiel vor Aus-dem-Spiel-Legen geschützt; ohne Leia auf dem Tisch dreht dessen Rückseite zurück."
+    },
+    {
+      "id": "Dark:6635",
+      "sourceId": 6635,
+      "side": "Dark",
+      "set": "111",
+      "gempId": "111_6",
+      "rawFront": {
+        "destiny": "0",
+        "gametext": "Set Your Course For Alderaan: Deploy Death Star and Alderaan systems and Docking Bay 327. {For} remainder of game, Revolution is canceled and Commence Primary Ignition may target only Alderaan, Yavin 4, Hoth or a Subjugated planet. {While} this side up, once during each of your deploy phases, may take one card with 'Death Star' in title into hand from Reserve Deck; reshuffle. You may not Force drain at Alderaan system. At Death Star sites, your Force drains and battle damage against you are canceled. {Flip} this card if Alderaan is 'blown away.' The Ultimate Power In The Universe: {While} this side up, once during each of your deploy phases, may deploy one battleground system from Reserve Deck; reshuffle. Your Star Destroyers deploy -2 (or -1 if Victory class) to Death Star system. Your Force drains at battleground systems where you have a Star Destroyer are each +1 (or +2 if that Star Destroyer is Imperial- or Super-class). If Yavin 4 system is 'blown away,' adds 3 to Force lost for each opponent's Yavin 4 site. {Place} out of play if Death Star is 'blown away.'",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ThirdAnthology-Dark/large/setyourcourseforalderaan.gif",
+        "title": "Set Your Course For Alderaan / The Ultimate Power In The Universe",
+        "type": "Objective"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "Set Your Course For Alderaan: Deploy Death Star and Alderaan systems and Docking Bay 327. {For} remainder of game, Revolution is canceled and Commence Primary Ignition may target only Alderaan, Yavin 4, Hoth or a Subjugated planet. {While} this side up, once during each of your deploy phases, may take one card with 'Death Star' in title into hand from Reserve Deck; reshuffle. You may not Force drain at Alderaan system. At Death Star sites, your Force drains and battle damage against you are canceled. {Flip} this card if Alderaan is 'blown away.' The Ultimate Power In The Universe: {While} this side up, once during each of your deploy phases, may deploy one battleground system from Reserve Deck; reshuffle. Your Star Destroyers deploy -2 (or -1 if Victory class) to Death Star system. Your Force drains at battleground systems where you have a Star Destroyer are each +1 (or +2 if that Star Destroyer is Imperial- or Super-class). If Yavin 4 system is 'blown away,' adds 3 to Force lost for each opponent's Yavin 4 site. {Place} out of play if Death Star is 'blown away.'",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/ThirdAnthology-Dark/large/theultimatepowerintheuniverse.gif",
+        "title": "Set Your Course For Alderaan / The Ultimate Power In The Universe",
+        "type": "Objective"
+      },
+      "rulings": [
+        "On the 7-side, a Force drain would be +1 where Dark has a Victory-class, Resurgent-class or Interdictor-class Star Destroyer. A Force drain would be +2 where Dark has an Imperial-class or Super-class.",
+        "If Dark has both types at the same system (e.g. a Victory-class Star Destroyer for Force drain +1, with an Imperial-class Star Destroyer for Force drain +2), the Force drain is +2.",
+        "A common online 'misprint' of the 7-side states that 'Your Force drains at battleground systems where you have a Star Destroyer are each +2 (or +1 if that Star Destroyer is Victory-class).' but the correct text found on all physical copies of the card is 'Your Force drains at battleground systems where you have a Star Destroyer are each +1 (or +2 if that Star Destroyer is Imperial- or Super-class).'"
+      ],
+      "explanationDe": "Startet mit Death Star, Alderaan und Docking Bay327. Revolution bleibt aufgehoben und Primary Ignition ist auf genannte/Subjugated Planeten beschränkt. Vorne: Death-Star-Karten suchen, kein Alderaan-Drain; eigene DS-Site-Drains und Battle-Schaden gegen dich dort werden aufgehoben. Bei Alderaan-Zerstörung flippen. Hinten: Battleground-System aus Reserve deployen, Star Destroyer zum Death Star günstiger und System-Drain-Boni. Yavin-Zerstörung verursacht je gegnerischer Yavin-Site3 Zusatzverlust. Bei Death-Star-Zerstörung aus dem Spiel.",
+      "faceExplanationsDe": {
+        "front": "Set Your Course For Alderaan: Baue Death Star, Alderaan und Death Star: Docking Bay 327 auf. Für den Rest des Spiels ist Revolution aufgehoben; Commence Primary Ignition darf nur Alderaan, Yavin 4, Hoth oder einen Subjugated-Planeten wählen. Einmal in jeder eigenen Deploy-Phase darfst du eine Karte mit Death Star im Titel aus Reserve auf die Hand nehmen; danach mischen. Du darfst am Alderaan-System keinen Force Drain durchführen. An Death-Star-Sites werden deine Force Drains sowie Battle Damage gegen dich aufgehoben. Wechsle, sobald Alderaan zerstört wurde.",
+        "back": "The Ultimate Power In The Universe: Revolution bleibt aufgehoben und die dauerhafte Zielbeschränkung für Commence Primary Ignition gilt weiter. Einmal in jeder eigenen Deploy-Phase darfst du ein Battleground-System aus Reserve deployen; danach mischen. Deine Star Destroyer kosten zum Death-Star-System 2 Force weniger, Victory-Class-Schiffe 1 weniger. Deine Drains an Battleground-Systemen mit eigenem Star Destroyer erhalten +1; mit einem Imperial- oder Super-Class-Star-Destroyer dort +2. Wird Yavin 4 zerstört, erhöht jede gegnerische Yavin-4-Site den Force-Verlust um 3. Wird der Death Star zerstört, kommt dieses Objective aus dem Spiel."
+      }
+    }
+  ]
+}

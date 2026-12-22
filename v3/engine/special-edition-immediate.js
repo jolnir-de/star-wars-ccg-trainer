@@ -1,6 +1,6 @@
 'use strict';
 const seImmediateBase={options:seEffectDeployOptions,settle:settleHothEffect,lost:queueCharacterLoss,finishLoss:finishPendingForceLoss,power:cardPowerModifier,craft:craftStats,immune:battleImmunity,effects:hothEffectOptions,grab:immediateEffectResponses};
-const seImmuneToControl=card=>seEnabled()&&['Light:1134','Light:1490','Dark:1940'].includes(card?.id);
+const seImmuneToControl=card=>typeof origR3ImmuneToControl==='function'&&origR3ImmuneToControl(card)||typeof origTheedImmuneToControl==='function'&&origTheedImmuneToControl(card)||typeof origTatImmuneToControl==='function'&&origTatImmuneToControl(card)||seEnabled()&&['Light:1134','Light:1490','Dark:1940'].includes(card?.id);
 function seImmediateFree(side){return seHasEffect(side,side==='Light'?'Light:2815':'Dark:1850');}
 function seOnShuttle(side,character,ship,site){
  if(!seEnabled()||!PremiereUnits.capital(ship)||!/Star Destroyer/i.test(ship.subType??'')||!seLive(character)||!(seTrait(character,'admiral')||seTrait(character,'moff')||cardAbility(character)>5&&character.side==='Dark'))return;

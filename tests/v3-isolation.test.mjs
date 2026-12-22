@@ -39,7 +39,7 @@ test('The combined release preserves every stable V2 game file and bounds indepe
  try{
   const release=await buildWeb(output),files=new Map(release.files.map(file=>[file.path,file]));
   for(const file of lock.files)assert.equal(files.get(file.path)?.sha256,file.sha256,'Published V2 file changed: '+file.path);
-  assert.deepEqual(release.variants,{v2:{version:'2.19.3',entry:'v2.html',status:'stable'},v3:{version:'3.0.0-preview.17',entry:'v3.html',status:'preview'}});
+  assert.deepEqual(release.variants,{v2:{version:'2.19.3',entry:'v2.html',status:'stable'},v3:{version:'3.0.0-preview.18',entry:'v3.html',status:'preview'}});
   assert.equal(files.has('v3/v2-baseline.json'),false);assert.equal(files.has('V3_TODO.md'),false);
   const game=await readFile(join(output,'v3.html'),'utf8');assert.equal((game.match(/<script src="v3\/engine\/[^\"]+\.[a-f0-9]{12}\.js"/g)??[]).length,15);
   const startup=new Set([...game.matchAll(/(?:src|href)="((?:v3\/engine|v3\/assets|assets)\/[^"?]+)(?:\?[^\"]*)?"/g)].map(m=>m[1]));
@@ -47,10 +47,13 @@ test('The combined release preserves every stable V2 game file and bounds indepe
   const initial=release.files.filter(f=>f.path==='v3.html'||startup.has(f.path));
   assert.ok(initial.every(f=>!/^engine\/|^data\/|collector-|cloud-city|jabbas-palace|dagobah|hoth|special-edition|endor/.test(f.path)));
   assert.ok(initial.reduce((n,f)=>n+f.gzipBytes,0)<600*1024,'V3 startup keeps the 600 KiB budget');
+  const originalNames=new Set(['premiere-2-player','jedi-pack','rebel-leader','esb-2-player','official-tournament-sealed-deck','third-anthology','jabbas-palace-sealed-deck','reflections-ii','tatooine','coruscant','reflections-iii','theed-palace']);
+  const originalBytes=release.files.filter(f=>/^v3\/(engine|data|assets)\/original[.-]/.test(f.path)||f.path.startsWith('v3/data/')&&originalNames.has(f.path.slice(8).split('.')[0])).reduce((n,f)=>n+f.gzipBytes,0);
   const enhancedBytes=release.files.filter(f=>/^v3\/(engine|data)\/enhanced[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
   const ds2Bytes=release.files.filter(f=>/^v3\/(engine|data)\/death-star-ii[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
   const enBytes=release.files.filter(f=>/^v3\/(engine|data)\/endor[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0);
-  const seBytes=release.files.filter(f=>/^v3\/(engine|data)\/special-edition[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0),allV3=release.files.filter(f=>f.path.startsWith('v3/')||f.path==='v3.html').reduce((n,f)=>n+f.gzipBytes,0);
+  const seBytes=release.files.filter(f=>/^v3\/(engine|data)\/special-edition[.-]/.test(f.path)).reduce((n,f)=>n+f.gzipBytes,0),allV3WithOriginal=release.files.filter(f=>f.path.startsWith('v3/')||f.path==='v3.html').reduce((n,f)=>n+f.gzipBytes,0),allV3=allV3WithOriginal-originalBytes;
+  assert.ok(originalBytes<400*1024,'Full Original pool remains an optional download bounded at 400 KiB');
   assert.ok(allV3-enhancedBytes-ds2Bytes-seBytes-enBytes<1000*1024,'Existing V3 code/data retains its 1000 KiB budget');
   assert.ok(allV3-ds2Bytes-enBytes<1200*1024,'V3 before Endor retains its 1200 KiB budget');
   assert.ok(enBytes<200*1024,'Endor remains optional and bounded: 200 KiB');

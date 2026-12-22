@@ -53,7 +53,7 @@ cardForfeitValueAt=function(card,side,slot,...args){let n=enLocBase.forfeit(card
  if(c?.id==='Light:855'&&enLocText(i,PremiereGame.otherSide(side))&&enPrinted(i,PremiereGame.otherSide(side))==='Dark'&&seControl(PremiereGame.otherSide(side),i)&&enEwok(card)&&isSite(state.locations[slot])&&enEndor(state.locations[slot]))n+=V3Forfeit.add(-1,c,'Chief Chirpa’s Hut: Ewok Forfeit −1');
  if(c?.id==='Dark:383'&&enLocText(i,side)&&enPrinted(i,side)==='Light'&&!seOccupy(side,i)&&seTrait(card,'trooper'))n+=V3Forfeit.add(-1,c,'Carida unbesetzt: Trooper Forfeit −1');
  }return Math.max(0,n);};
-forceFromLocations=function(side,...args){const result=enLocBase.generation(side,...args);if(enEnabled())for(const [i,c]of state.locations.entries())if(c?.id==='Light:389'&&enLocText(i,side)&&enPrinted(i,side)==='Light'&&sePresent(side,i).some(PremiereUnits.capital)&&seOccupy(side,i))result.count+=2;return result;};
+forceFromLocations=function(side,...args){const result=enLocBase.generation(side,...args);if(enEnabled())for(const [i,c]of state.locations.entries())if(c?.id==='Light:389'&&enLocText(i,side)&&enPrinted(i,side)==='Light'&&sePresent(side,i).some(PremiereUnits.capital)&&seOccupy(side,i))result.count+=v3GenerationTerm(side,i,2,c);return result;};
 forceDrainEffects=function(side,slot,...args){let p=enLocBase.drain(side,slot,...args);if(!p||!enEnabled())return p;const c=state.locations[slot],t=enLocText(slot,side),printed=enPrinted(slot,side),present=sePresent(side,slot);if(!t)return p;let n=0;
  if(c.id==='Light:843')n=printed==='Light'||!enEndorUnits(c=>PremiereUnits.hasSubtype(c,"Imperial")).some(e=>e.side===side)?-1:0;
  if(c.id==='Dark:842'&&printed==='Light'&&!enEndorUnits(enEwok).some(e=>e.side===side))n=-1;

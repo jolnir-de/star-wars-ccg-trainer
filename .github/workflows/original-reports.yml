@@ -1,0 +1,41 @@
+name: Original card integration reports
+on:
+  push:
+    branches: [codex/v3-complete-original-decipher-cards]
+permissions:
+  contents: read
+jobs:
+  reports:
+    if: contains(github.event.head_commit.message, '[original-reports]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate the actual opening and complete-match reports
+        run: |
+          node scripts/v3-deck-audit.mjs
+          node scripts/v3-deck-matches.mjs
+          node scripts/special-edition-matches.mjs
+          node scripts/endor-matches.mjs
+          node scripts/death-star-ii-matches.mjs
+          node scripts/enhanced-matches.mjs
+          node scripts/original-matches.mjs
+      - name: Preserve generated reports for review and local commit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-integration-reports
+          path: |
+            docs/v3-deck-audit.json
+            docs/v3-deck-matches.json
+            docs/special-edition-matches.json
+            docs/endor-matches.json
+            docs/death-star-ii-matches.json
+            docs/enhanced-matches.json
+            docs/original-matches.json
+          retention-days: 7

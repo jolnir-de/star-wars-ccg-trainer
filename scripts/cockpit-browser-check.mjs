@@ -33,6 +33,10 @@ test('Falcon cockpit keeps controls usable and only game links trigger an access
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No overflow at '+width);
       assert.equal(await page.getByRole('heading',{level:1}).isVisible(),true);
       assert.equal(await page.locator('.cockpit-console .cockpit-terminal').count(),1);assert.equal(await page.locator('.cockpit-console .table-scene .galaxy-map').isVisible(),true);assert.equal(await page.locator('a[href="v2.html"]').count(),0);
+      assert.equal(await page.evaluate(()=>{
+        const windows=[document.querySelector('body>.topbar'),document.querySelector('.cockpit-console'),...document.querySelectorAll('main>.section'),document.querySelector('body>.footer')].map(node=>node.getBoundingClientRect());
+        return windows.every(rect=>Math.abs(rect.left-windows[0].left)<1&&Math.abs(rect.width-windows[0].width)<1);
+      }),true,'All homepage windows share the same width and outer edges at '+width);
       for(const path of ['v3.html'])assert.equal(await page.locator('.hero .actions a[href="'+path+'"]').isVisible(),true);
       await page.screenshot({path:'.hosting-qa-cockpit-'+width+'.png'});
     }

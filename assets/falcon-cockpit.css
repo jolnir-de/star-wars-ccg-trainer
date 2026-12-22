@@ -51,3 +51,7 @@
 
 @media(max-width:760px){.cockpit-console{grid-template-columns:1fr;padding:25px 23px;gap:6px;overflow:hidden}.cockpit-home .table-scene{width:100%;min-height:260px;justify-self:stretch;align-self:center;margin:0}.galaxy-map{width:112%;max-width:380px}.cockpit-home .home-starter{width:112px}.cockpit-home .home-starter-light{transform:translate(-47px,-8px) rotate(-8deg)}.cockpit-home .home-starter-dark{transform:translate(47px,4px) rotate(8deg)}.cockpit-home .scene-caption{bottom:8px}.cockpit-terminal{padding:0}.cockpit-home .hero .actions{grid-template-columns:1fr 1fr}.cockpit-home .hero .actions .button{padding:11px 9px}}
 @media(max-width:360px){.cockpit-console{padding:23px 20px}.cockpit-home .hero .actions{grid-template-columns:1fr}.cockpit-home .table-scene{min-height:245px}}
+.cockpit-home{--cockpit-window-width:1104px;--cockpit-gutter:32px}
+.cockpit-home>.topbar,.cockpit-home>.footer,.cockpit-home main>.section,.cockpit-home .cockpit-bridge{width:calc(100% - var(--cockpit-gutter) - var(--cockpit-gutter));max-width:var(--cockpit-window-width);margin-left:auto;margin-right:auto}
+.cockpit-home .cockpit-bridge{padding-left:0;padding-right:0}
+@media(max-width:760px){.cockpit-home{--cockpit-gutter:14px}}

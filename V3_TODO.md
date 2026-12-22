@@ -117,4 +117,6 @@ Mit V3.0.0-preview.17, Release bfa91ff28e50125d, auf starwarsccg.de veröffentli
 - [x] 613 eindeutige spielbare Originalkarten aus zwölf Veröffentlichungen mit expliziten Regelfreigaben und deutschen Erklärungen integrieren.
 - [x] Je acht zusätzliche Themendecks pro Seite sowie den gesamten Pool von 2.517 Karten im lokalen Deckeditor bereitstellen.
 - [x] Starting Effects, Zusatzstapel, Podrennen, Senat, Representatives, Lightsaber Combat und neue Theed-Regeln mit Sichtbarkeit und Replay verbinden.
-- [ ] Abschließende Gesamtprüfungen, vollständige Testpartien, PR und Veröffentlichung mit öffentlicher Abnahme belegen. [Prüfstand](docs/ORIGINAL_CARDS_V3.md)
+- [x] Abschließende Gesamtprüfungen, vollständige Testpartien, PR und Veröffentlichung mit öffentlicher Abnahme belegen. [Prüfstand](docs/ORIGINAL_CARDS_V3.md)
+
+Mit V3.0.0-preview.18, Release `8dca8ffd78fab599`, auf starwarsccg.de veröffentlicht: 1.914 Node-Tests, 28 Browserprüfungen, 88 vollständige Testpartien, 64 neue Deck-Startpaarungen und öffentliche Abnahme bestanden. [PR #126](https://github.com/jolnir-de/star-wars-ccg-trainer/pull/126) · [Prüfprotokoll](docs/original-public-release.json).

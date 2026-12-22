@@ -8,10 +8,10 @@ import {gzipSync} from 'node:zlib';
 import vm from 'node:vm';
 import {buildWeb, webPages} from '../scripts/build-web.mjs';
 
-test('public release is self-contained, versioned, small and excludes private material', async () => {
+test('private legacy regression fixture is self-contained, versioned, small and excludes private material', async () => {
   const output = await mkdtemp(join(tmpdir(), 'swccg-web-release-'));
   try {
-    const release = await buildWeb(output);
+    const release = await buildWeb(output,{legacyV2:true});
     const paths = new Set(release.files.map(file => file.path));
     for (const file of release.files) {
       assert.ok(!/local-print|drucktexte|\.env|\.git|tests\/|node_modules|README|package-lock/i.test(file.path));
@@ -71,7 +71,13 @@ test('public release is self-contained, versioned, small and excludes private ma
     assert.ok(initialFiles.reduce((n, f) => n + f.gzipBytes, 0) < 600 * 1024, 'Initial game code and data retain the 600 KiB gzip budget');
     const v2Files=release.files.filter(file=>!file.path.startsWith('v3/')&&file.path!=='v3.html');
     assert.ok(v2Files.filter(file => /(?:engine|data)\/dagobah[.-]/.test(file.path)).reduce((n, f) => n + f.gzipBytes, 0) < 180 * 1024, 'On-demand V2 Dagobah rules and decks: 180 KiB gzip');
-    assert.ok(v2Files.filter(file => !bannerArt.includes(file)&&!coverArt.includes(file)&&!cockpitArt.includes(file)).reduce((n, f) => n + f.gzipBytes, 0) < 1000 * 1024, 'V2 keeps its original complete-package budget: 1000 KiB gzip');
+    const readingArchive=v2Files.filter(file=>file.path.startsWith('regelbuecher/')||/^assets\/rulebooks\./.test(file.path));
+    assert.ok(readingArchive.reduce((n,f)=>n+f.gzipBytes,0)<128*1024,'Detailed static rulebooks have their own 128 KiB gzip budget, loaded only when opened');
+    const logoArt=release.files.filter(file=>/^assets\/swccg-logo\./.test(file.path));
+    assert.equal(logoArt.length,1);assert.ok(logoArt[0].gzipBytes<24*1024,'Original header logo stays within a separate 24 KiB media budget');
+    const logo=await readFile(join(output,logoArt[0].path),'utf8'),jpeg=Buffer.from(logo.match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/)[1],'base64');
+    assert.equal(createHash('sha256').update(jpeg).digest('hex'),'03e9d288d6b13a9eb8febec68bff25865a25ad4dc120670af24a908b253d278f','Embedded original logo pixels are unchanged');
+    assert.ok(v2Files.filter(file => !bannerArt.includes(file)&&!coverArt.includes(file)&&!cockpitArt.includes(file)&&!readingArchive.includes(file)&&!logoArt.includes(file)).reduce((n, f) => n + f.gzipBytes, 0) < 1000 * 1024, 'V2 keeps its original complete-package budget: 1000 KiB gzip');
     assert.equal(release.files.filter(file=>/^engine\/cloud-city-all\./.test(file.path)).length,1,'Cloud City uses one optional script request');
     assert.ok(v2Files.filter(file=>/(?:engine|data)\/cloud-city[.-]/.test(file.path)).reduce((n,f)=>n+f.gzipBytes,0)<180*1024,'Optional V2 Cloud City rules and decks: 180 KiB gzip');
     assert.equal(release.files.filter(file=>/^engine\/jabbas-palace-all\./.test(file.path)).length,1,'Jabba’s Palace uses one optional script request');
@@ -85,7 +91,7 @@ test('public release is self-contained, versioned, small and excludes private ma
     assert.match(config, /DEFLATE/);
     assert.match(config, /Require all denied/);
     assert.equal((await readdir(output)).includes('.git'), false);
-    await assert.rejects(buildWeb(output), /muss leer sein/);
+    await assert.rejects(buildWeb(output,{legacyV2:true}), /muss leer sein/);
   } finally {
     const target = resolve(output);
     if (!target.startsWith(resolve(tmpdir()) + sep) || !target.includes('swccg-web-release-')) throw new Error('Unexpected cleanup path');

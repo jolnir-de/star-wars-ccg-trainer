@@ -1,6 +1,6 @@
 # Originale Decipher-Karten in V3
 
-V3.0.0-preview.18 ergänzt 613 eindeutige spielbare Karten aus zwölf Veröffentlichungen. Zusammen mit den bisherigen Editionen und Enhanced umfasst das optionale Format **Alle Originalkarten bis Theed Palace** 2.517 Karten. V2.19.3 und alle bisherigen V3-Formate bleiben erhalten.
+V3.0.0-preview.18 ergänzt 613 eindeutige spielbare Karten aus zwölf Veröffentlichungen. Zusammen mit den bisherigen Editionen und Enhanced umfasst das optionale Format **Alle Originalkarten bis Theed Palace** 2.517 Karten. Die lokalen V2.19.3-Quellen und alle bisherigen V3-Formate bleiben erhalten. Öffentlich bleibt V3 der aktuelle Trainer; die bestehende V2-Weiterleitung und Regelbuchbibliothek werden beibehalten.
 
 | Veröffentlichung | Neue Karten |
 | --- | ---: |

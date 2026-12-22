@@ -2,7 +2,7 @@
 
 ## Architekturentscheidung
 
-V2.19.3 bleibt als stabile Variante erhalten. Die zusätzliche V3-Vorschau hat einen eigenen Einstieg, eigene Engine-/Datenpfade und getrennte Spielstände. Der gemeinsame Builder prüft beide Varianten und erhält die bisherigen veröffentlichten V2-Spieldateien bytegleich. Versionsangaben und getrennte Ladebudgets sind unter [V3 parallel entwickeln](V3_PARALLEL.md) dokumentiert. Die Verbesserungsreihenfolge steht in [V3_TODO.md](../V3_TODO.md); der Deckeditor kommt zuletzt.
+V3 ist der einzige öffentliche Trainer. `v2.html` ist eine Weiterleitung für alte Lesezeichen. Der normale Builder veröffentlicht ausschließlich die aktuelle Spielengine und ihre Daten; eingefrorene V2-Quellen bleiben unveränderte private Regressionstest-Fixtures. Details zu Archiv, Einzel-Leseseiten und Build-Modi: [Regelbuchbibliothek](RULEBOOK_LIBRARY.md).
 
 Der Einzelspieler-Trainer bleibt zunächst eine statische Website. HTML, CSS, JavaScript und geprüfte JSON-Kataloge genügen für das Spiel gegen den Bot. Die Regeln, Zufallsfolge und Entscheidungen laufen im Browser; Autosaves liegen im Browserprofil des Spielers. Auf dem Webspace werden weder PHP noch ein laufender Node-Server für den Trainer benötigt.
 

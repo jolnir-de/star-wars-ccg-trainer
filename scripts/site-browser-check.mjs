@@ -12,7 +12,7 @@ test('built fan homepage, guides and hashed game run without remote images', {ti
   const output = await mkdtemp(join(tmpdir(), 'swccg-web-browser-'));
   let browser, server;
   try {
-    await buildWeb(output);
+    await buildWeb(output,{legacyV2:true});
     server = startLocalV2Server({port: 0, siteRoot: output});
     await once(server, 'listening');
     const origin = 'http://127.0.0.1:' + server.address().port;

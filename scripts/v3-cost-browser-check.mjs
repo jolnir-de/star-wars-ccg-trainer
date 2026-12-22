@@ -29,7 +29,7 @@ const scenario=side=>({name:'cost browser '+side,format,phase:2,player:side,acti
 test('V3 explains canonical deploy and movement costs, source cards, payment and resumed positions for both sides',{timeout:180000},async()=>{
  const output=await mkdtemp(join(tmpdir(),'swccg-v3-cost-browser-'));let browser,server;
  try{
-  await buildWeb(output);server=startLocalV2Server({port:0,siteRoot:output,reportPath:null});await once(server,'listening');const origin='http://127.0.0.1:'+server.address().port;
+  await buildWeb(output,{legacyV2:true});server=startLocalV2Server({port:0,siteRoot:output,reportPath:null});await once(server,'listening');const origin='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({channel:process.env.SWCCG_CHROMIUM_CHANNEL||'chrome'});const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],requests=[];
   page.on('dialog',d=>d.accept());page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
   await page.goto(origin+'/v2.html');await page.waitForFunction(()=>!document.querySelector('#start').disabled);assert.equal(requests.some(url=>url.includes('/v3/')),false,'V2 has no V3 download');

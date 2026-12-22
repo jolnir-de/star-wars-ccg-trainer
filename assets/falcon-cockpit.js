@@ -3,7 +3,7 @@
   const status=document.querySelector('.hyperjump-status'),skip=document.querySelector('.hyperjump-skip');
   if(!canvas||!lock||!status||!skip)return;
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'),duration=1050;
-  const gamePaths=new Set(['v2.html','v3.html'].map(path=>new URL(path,document.baseURI).pathname));
+  const gamePaths=new Set(['v3.html'].map(path=>new URL(path,document.baseURI).pathname));
   const panels=[...document.querySelectorAll('body>.topbar,body>main,body>.footer')];
   let destination=null,trigger=null,frameId=0,timer=0,started=0,lastDraw=0,context=null,navigating=false;
   let seed=1300;
@@ -48,7 +48,7 @@
     event.preventDefault();if(destination||navigating)return;
     destination=url.href;trigger=anchor;started=performance.now();
     try{context=canvas.getContext('2d');}catch{context=null;}
-    status.textContent=url.pathname.endsWith('v3.html')?'Sprung zum V3-Trainer …':'Sprung zum V2-Trainer …';
+    status.textContent='Sprung zum Spiel …';
     space.setAttribute('aria-hidden','false');lock.hidden=false;document.body.classList.add('is-hyperjumping');document.querySelector('main').setAttribute('aria-busy','true');
     panels.forEach(panel=>{panel.inert=true;});skip.focus({preventScroll:true});frameId=requestAnimationFrame(draw);timer=setTimeout(finish,duration);
   });

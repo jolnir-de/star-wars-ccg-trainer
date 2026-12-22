@@ -18,7 +18,7 @@ test('The stable V2 source and all its game inputs retain their release baseline
 test('V3 has independent modules, decks, storage keys and a distinct save format',async()=>{
  const html=await read('v3.html'),storage=await read('v3/assets/session-storage.js');assert.match(html,/src="v3\/assets\/session-storage.js"/);assert.match(storage,/const saveKey='swccg\.v3\.autosave'/);assert.match(storage,/const saveVersion=3;/);assert.match(html,/const autoBotKey='swccg\.v3\.autoBot'/);
  assert.doesNotMatch(html,/swccg\.v2\./);assert.doesNotMatch(html,/(?:src="|readLocalJson\(')(?:engine|data)\//);
- assert.match(html,/href="v2.html"/);assert.match(await read('v3/assets/playfield-views.js'),/swccg\.v3\.tableView/);
+ assert.doesNotMatch(html,/href="v2.html"/);assert.match(await read('v3/assets/playfield-views.js'),/swccg\.v3\.tableView/);
  for(const path of v3SourceAssets){assert.ok(path.startsWith('v3/'));assert.ok((await read(path)).length>0);}
 });
 
@@ -34,12 +34,12 @@ test('All nine V3 catalogs and every V3 deck choice pass the isolated V3 validat
  }
 });
 
-test('The combined release preserves every stable V2 game file and bounds independent V3 downloads',async()=>{
+test('The public release retires V2 and bounds independent V3 downloads',async()=>{
  const output=await mkdtemp(join(tmpdir(),'swccg-v3-release-'));
  try{
   const release=await buildWeb(output),files=new Map(release.files.map(file=>[file.path,file]));
-  for(const file of lock.files)assert.equal(files.get(file.path)?.sha256,file.sha256,'Published V2 file changed: '+file.path);
-  assert.deepEqual(release.variants,{v2:{version:'2.19.3',entry:'v2.html',status:'stable'},v3:{version:'3.0.0-preview.18',entry:'v3.html',status:'preview'}});
+  assert.equal([...files.keys()].some(path=>path.startsWith('engine/')),false,'No retired game engine in the public release');assert.ok((await readFile(join(output,'v2.html'),'utf8')).includes('http-equiv="refresh"'));
+  assert.deepEqual(release.variants,{v3:{version:'3.0.0-preview.18',entry:'v3.html',status:'current'}});
   assert.equal(files.has('v3/v2-baseline.json'),false);assert.equal(files.has('V3_TODO.md'),false);
   const game=await readFile(join(output,'v3.html'),'utf8');assert.equal((game.match(/<script src="v3\/engine\/[^\"]+\.[a-f0-9]{12}\.js"/g)??[]).length,15);
   const startup=new Set([...game.matchAll(/(?:src|href)="((?:v3\/engine|v3\/assets|assets)\/[^"?]+)(?:\?[^\"]*)?"/g)].map(m=>m[1]));

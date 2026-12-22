@@ -4,6 +4,8 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Retired public trainer: preserve old bookmarks, use the current game.
+  RewriteRule ^v2\.html$ /v3.html [R=302,L]
   RewriteCond %{HTTP_HOST} ^starwarsccg\.de$ [NC]
   RewriteRule ^ https://www.starwarsccg.de%{REQUEST_URI} [R=301,L]
   RewriteCond %{HTTP_HOST} ^www\.starwarsccg\.de$ [NC]

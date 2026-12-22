@@ -4,10 +4,12 @@ import {gzipSync} from 'node:zlib';
 import {resolve, dirname, relative, sep} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
+import {rulebookPages,renderRulebookPage} from './rulebooks.mjs';
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const webPages = ['index.html', 'v2.html', 'v3.html', 'editionen.html', 'anleitungen/index.html',
   'anleitungen/schnellstart.html', 'anleitungen/spielzug.html', 'anleitungen/kampf.html',
-  'anleitungen/a-new-hope.html','anleitungen/hoth.html','anleitungen/dagobah.html','anleitungen/cloud-city.html','anleitungen/jabbas-palace.html'];
+  'anleitungen/a-new-hope.html','anleitungen/hoth.html','anleitungen/dagobah.html','anleitungen/cloud-city.html','anleitungen/jabbas-palace.html',...rulebookPages];
 const cloudCityModules=['rules','card-rules','session','space','sabacc','captives','devices','freezing','locations','weather-vane','units','weapons','effects','abilities','reacts','interrupts','battle','duels','storage','timing','layout','support','captive-battle','reactions','answers','information','drains','nabrun','limits','bot'].map(name=>`engine/cloud-city-${name}.js`);
 const jabbasPalaceModules=["rules","card-rules","session","layout","units","abilities","locations","creatures","weapons","devices","effects","sabacc","interrupts","battle","captives","storage","support","reacts","vehicles","timing","combinations","answers","droids","numbers","attacks","personas","choices","mindscan","bot"].map(name=>`engine/jabbas-palace-${name}.js`);
 const specialEditionModules=["v3/engine/special-edition-rules.js","v3/engine/special-edition-session.js","v3/engine/special-edition-traits.js","v3/engine/special-edition-layout.js","v3/engine/special-edition-objectives.js","v3/engine/special-edition-objective-abilities.js","v3/engine/special-edition-objective-training.js","v3/engine/special-edition-objective-probing.js","v3/engine/special-edition-weapons.js","v3/engine/special-edition-operatives.js","v3/engine/special-edition-craft.js","v3/engine/special-edition-squadrons.js","v3/engine/special-edition-characters.js","v3/engine/special-edition-character-actions.js","v3/engine/special-edition-devices.js","v3/engine/special-edition-locations.js","v3/engine/special-edition-location-actions.js","v3/engine/special-edition-effects.js","v3/engine/special-edition-effect-modifiers.js","v3/engine/special-edition-destiny.js","v3/engine/special-edition-storage.js","v3/engine/special-edition-creatures.js","v3/engine/special-edition-reacts.js","v3/engine/special-edition-interrupts.js","v3/engine/special-edition-battle-interrupts.js","v3/engine/special-edition-retrieval.js","v3/engine/special-edition-interrupt-actions.js","v3/engine/special-edition-battle-actions.js","v3/engine/special-edition-character-support.js","v3/engine/special-edition-character-combinations.js","v3/engine/special-edition-effect-abilities.js","v3/engine/special-edition-death-star.js","v3/engine/special-edition-immediate.js","v3/engine/special-edition-effect-events.js","v3/engine/special-edition-location-support.js","v3/engine/special-edition-craft-support.js","v3/engine/special-edition-character-clauses.js","v3/engine/special-edition-interrupt-support.js","v3/engine/special-edition-effect-policies.js"];
@@ -32,7 +34,7 @@ const bundles=[{files:enhancedModules,prefix:'v3/engine/enhanced-all'},{files:cl
   {files:deathStarIIModules,prefix:'v3/engine/death-star-ii-all'},
   {files:jabbasPalaceModules.map(path=>'v3/'+path),prefix:'v3/engine/jabbas-palace-all'}];
 
-export async function buildWeb(output) {
+export async function buildWeb(output, {legacyV2 = false} = {}) {
   output = resolve(output);
   if (output === root || !relative(root, output) || output === dirname(root)) {
     throw new Error('Das Ausgabeziel darf nicht das Repository oder dessen Elternverzeichnis sein.');
@@ -57,7 +59,7 @@ export async function buildWeb(output) {
     if (!/^[a-z0-9-]+$/.test(e.id)) throw new Error('Ungültige Banner-Edition.');
     return `assets/edition-banners/${e.id}.svg`;
   });
-  for (const source of [...bannerFiles, 'assets/edition-banners.js', ...v2SourceAssets, ...v3SourceAssets, ...homepageAssets, 'assets/version-picker.css', ...collectorFiles, 'data/editions.json', 'assets/collectors.css', 'assets/collectors.js']) {
+  for (const source of [...bannerFiles, 'assets/edition-banners.js', ...v2SourceAssets.filter(path=>legacyV2||path.startsWith('assets/')&&path!=='assets/playfield-views.js'), ...v3SourceAssets, ...homepageAssets, 'assets/rulebooks.css', 'assets/trainer-links.css', ...collectorFiles, 'data/editions.json', 'assets/collectors.css', 'assets/collectors.js']) {
     // One optional request instead of thirty serial script requests. All original
     // URLs map to this bundle; the existing script loader deduplicates the URL.
     const bundle=bundles.find(group=>group.files.includes(source));
@@ -76,7 +78,7 @@ export async function buildWeb(output) {
     await emit(path, body, 'asset');
   }
   for (const page of webPages) {
-    let body = (await readFile(resolve(root, page), 'utf8')).replaceAll('\r\n', '\n');
+    let body = (page.startsWith('regelbuecher/') ? renderRulebookPage(page) : page==='v2.html'&&!legacyV2 ? '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=v3.html"><link rel="canonical" href="v3.html"><title>Zum Spiel · Star Wars CCG</title></head><body><p><a href="v3.html">Zum aktuellen Spiel →</a></p></body></html>\n' : await readFile(resolve(root, page), 'utf8')).replaceAll('\r\n', '\n');
     // Rewrite the isolated V3 namespace before its shorter V2 suffixes.
     for (const [source, target] of [...mapping].sort((a,b)=>b[0].length-a[0].length)) {
       body = body.replaceAll(source, target);
@@ -91,7 +93,7 @@ export async function buildWeb(output) {
   const version = (await readFile(resolve(root, 'v2.html'), 'utf8')).match(/const trainerVersion='([^']+)'/)[1];
   const revision = digest(files.map(file => file.path + ':' + file.sha256).join('\n')).slice(0, 16);
   const v3Version=(await readFile(resolve(root,'v3.html'),'utf8')).match(/const trainerVersion='([^']+)'/)[1];
-  const manifest = {schema: 1, version, revision, variants:{v2:{version,entry:'v2.html',status:'stable'},v3:{version:v3Version,entry:'v3.html',status:'preview'}}, files};
+  const manifest = {schema: 1, version:legacyV2?version:v3Version, revision, variants:{...(legacyV2?{v2:{version,entry:'v2.html',status:'stable'}}:{}),v3:{version:v3Version,entry:'v3.html',status:'current'}}, files};
   await writeFile(resolve(output, 'release.json'), JSON.stringify(manifest, null, 2) + '\n');
   return manifest;
 }

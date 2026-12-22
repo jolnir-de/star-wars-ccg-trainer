@@ -14,16 +14,16 @@ const scenario=side=>({name:'combat browser '+side,format,phase:3,player:side,ac
 import {installFixture} from './support/v3-battle-fixture.mjs';
 
 
-test('V3 explains power and ability at locations, previews and resumed battles; both versions are linked',{timeout:180000},async()=>{
+test('V3 explains power and ability at locations, previews and resumed battles; the homepage links to the current game',{timeout:180000},async()=>{
  const output=await mkdtemp(join(tmpdir(),'swccg-v3-combat-browser-'));let browser,server;
  try{
   await buildWeb(output);server=startLocalV2Server({port:0,siteRoot:output,reportPath:null});await once(server,'listening');const origin='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({channel:process.env.SWCCG_CHROMIUM_CHANNEL||'chrome'});const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],requests=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());page.on('request',r=>requests.push(r.url()));await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
   await page.goto(origin+'/');const nav=page.getByRole('navigation',{name:'Hauptnavigation'});
-  assert.equal(await nav.getByRole('link',{name:'V2 spielen ↗',exact:true}).getAttribute('href'),'v2.html');assert.equal(await nav.getByRole('link',{name:'V3 testen ↗',exact:true}).getAttribute('href'),'v3.html');
-  for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'homepage fits '+width);assert.ok(await nav.getByRole('link',{name:'V3 testen ↗'}).isVisible());}
-  assert.equal(requests.some(url=>/\/(?:v3\/)?(?:engine|data)\//.test(url)),false,'home has no game/catalog downloads');await nav.getByRole('link',{name:'V2 spielen ↗'}).click();await page.waitForURL(origin+'/v2.html');await page.waitForFunction(()=>!document.querySelector('#start').disabled);assert.equal(requests.some(url=>/\/v3\/(?:engine|data)\//.test(url)),false,'V2 does not load V3');
+  assert.equal(await nav.locator('a[href="v2.html"]').count(),0);assert.equal(await nav.getByRole('link',{name:'Spielen ↗',exact:true}).getAttribute('href'),'v3.html');
+  for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'homepage fits '+width);assert.ok(await nav.getByRole('link',{name:'Spielen ↗'}).isVisible());}
+  assert.equal(requests.some(url=>/\/(?:v3\/)?(?:engine|data)\//.test(url)),false,'home has no game/catalog downloads');await nav.getByRole('link',{name:'Spielen ↗'}).click();await page.waitForURL(origin+'/v3.html');await page.waitForFunction(()=>!document.querySelector('#start').disabled);
   const ready=async()=>{await page.goto(origin+'/v3.html');await page.waitForFunction(()=>!document.querySelector('#start').disabled);await page.evaluate(()=>ensureCloudCityFormat());};
   for(const side of ['Light','Dark']){
    await page.setViewportSize({width:1440,height:1000});const spec=scenario(side),h=await savedPosition(spec);await ready();await installFixture(page,spec);await page.evaluate(value=>importScenario(value),h.saved());

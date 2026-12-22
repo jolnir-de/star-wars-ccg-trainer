@@ -32,18 +32,23 @@ test('Falcon cockpit keeps controls usable and only game links trigger an access
       await page.setViewportSize({width,height:width===1440?1000:844});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No overflow at '+width);
       assert.equal(await page.getByRole('heading',{level:1}).isVisible(),true);
-      for(const path of ['v2.html','v3.html'])assert.equal(await page.locator('.hero .actions a[href="'+path+'"]').isVisible(),true);
+      assert.equal(await page.locator('.cockpit-console .cockpit-terminal').count(),1);assert.equal(await page.locator('.cockpit-console .table-scene .galaxy-map').isVisible(),true);assert.equal(await page.locator('a[href="v2.html"]').count(),0);
+      assert.equal(await page.evaluate(()=>{
+        const windows=[document.querySelector('body>.topbar'),document.querySelector('.cockpit-console'),...document.querySelectorAll('main>.section'),document.querySelector('body>.footer')].map(node=>node.getBoundingClientRect());
+        return windows.every(rect=>Math.abs(rect.left-windows[0].left)<1&&Math.abs(rect.width-windows[0].width)<1);
+      }),true,'All homepage windows share the same width and outer edges at '+width);
+      for(const path of ['v3.html'])assert.equal(await page.locator('.hero .actions a[href="'+path+'"]').isVisible(),true);
       await page.screenshot({path:'.hosting-qa-cockpit-'+width+'.png'});
     }
     await page.setViewportSize({width:1440,height:1000});
     await page.locator('.hero .actions a[href="v3.html"]').click();
     assert.equal(page.url(),origin+'/','Navigation waits for the jump');
     assert.equal(await page.locator('.hyperjump-lock').isVisible(),true);
-    assert.match(await page.locator('.hyperjump-status').textContent(),/V3/);
+    assert.match(await page.locator('.hyperjump-status').textContent(),/Spiel/);
     assert.equal(await page.locator('main').evaluate(main=>main.inert),true);
     assert.equal(await page.locator('.hyperjump-skip').evaluate(button=>button===document.activeElement),true);
-    await page.locator('.hero .actions a[href="v2.html"]').dispatchEvent('click',{button:0});
-    assert.match(await page.locator('.hyperjump-status').textContent(),/V3/,'A second click cannot replace the destination');
+    await page.locator('.hero .actions a[href="v3.html"]').dispatchEvent('click',{button:0});
+    assert.match(await page.locator('.hyperjump-status').textContent(),/Spiel/,'A second click cannot replace the destination');
     await page.clock.runFor(450);
     assert.equal(await page.locator('.hyperjump-canvas').evaluate(canvas=>{const ctx=canvas.getContext('2d'),pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;let bright=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]>70&&pixels[i+2]>130)bright++;return bright>100;}),true,'Visible star trails are rendered');
     await page.screenshot({path:'.hosting-qa-hyperspace.png'});
@@ -53,20 +58,20 @@ test('Falcon cockpit keeps controls usable and only game links trigger an access
     assert.equal(await page.locator('main').evaluate(main=>main.inert),false,'Back navigation restores usable controls');
     await page.getByRole('link',{name:'Anleitungen',exact:true}).click();await page.waitForURL(origin+'/anleitungen/');
     await home();
-    assert.equal(await page.locator('.hero .actions a[href="v2.html"]').evaluate(anchor=>{
+    assert.equal(await page.locator('.hero .actions a[href="v3.html"]').evaluate(anchor=>{
       let allowed=false;
       window.addEventListener('click',event=>{allowed=!event.defaultPrevented;event.preventDefault();},{once:true});
       anchor.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,button:0,ctrlKey:true}));
       return allowed;
     }),true,'Modified clicks keep the browser default action');
     const popupPromise=context.waitForEvent('page');
-    await page.locator('.hero .actions a[href="v2.html"]').evaluate(anchor=>anchor.target='_blank');
-    await page.locator('.hero .actions a[href="v2.html"]').click();
-    const popup=await popupPromise;await popup.waitForURL(origin+'/v2.html');await popup.close();
-    await page.locator('.hero .actions a[href="v2.html"]').evaluate(anchor=>anchor.removeAttribute('target'));
+    await page.locator('.hero .actions a[href="v3.html"]').evaluate(anchor=>anchor.target='_blank');
+    await page.locator('.hero .actions a[href="v3.html"]').click();
+    const popup=await popupPromise;await popup.waitForURL(origin+'/v3.html');await popup.close();
+    await page.locator('.hero .actions a[href="v3.html"]').evaluate(anchor=>anchor.removeAttribute('target'));
     assert.equal(await page.locator('.hyperjump-lock').isVisible(),false,'Modified clicks keep native new-tab behavior');
-    await page.locator('.hero .actions a[href="v2.html"]').focus();await page.keyboard.press('Enter');
-    await page.locator('.hyperjump-lock').waitFor();await page.keyboard.press('Escape');await page.waitForURL(origin+'/v2.html');
+    await page.locator('.hero .actions a[href="v3.html"]').focus();await page.keyboard.press('Enter');
+    await page.locator('.hyperjump-lock').waitFor();await page.keyboard.press('Escape');await page.waitForURL(origin+'/v3.html');
     await home();await page.emulateMedia({reducedMotion:'reduce'});
     await page.locator('.hero .actions a[href="v3.html"]').click();await page.waitForURL(origin+'/v3.html');
     assert.deepEqual(errors,[]);

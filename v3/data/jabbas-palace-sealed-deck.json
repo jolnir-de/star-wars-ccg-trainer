@@ -1,0 +1,565 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "112",
+  "cards": [
+    {
+      "id": "Light:5320",
+      "sourceId": 5320,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_1",
+      "rawFront": {
+        "destiny": "0",
+        "errataSymbol": "E1",
+        "gametext": "Agents In The Court: Deploy Hutt Trade Route and a Jabba's Palace site. May deploy Yarna d'al' Gargan. Reveal one unique (•) alien from your deck whose lore specifies its species. This card is your Rep. {For} remainder of game, your Rep is a leader. Yarna d'al' Gargan is immune to Alter. You may not deploy 'insert' cards or operatives. While a rancor is at Rancor Pit, Trap Door is immune to Bo Shuda. {Flip} this card if you occupy two battleground sites (must occupy a third with a non-unique alien of your Rep's species if a non-Tatooine location is on table). No Love For The Empire: {While} this side up, once per turn you may cancel a Force drain or a just-drawn battle destiny by placing here from hand a copy of your Rep. Once during each of your control phases, you may retrieve a non-unique alien of your Rep's species. When two of your aliens are battling at any Tatooine location, add one destiny to total power. For remainder of game, your Rep may deploy from here as if from hand. {Flip} this card if you do not occupy 2 battleground sites.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/agentsinthecourt.gif",
+        "title": "Agents In The Court / No Love For The Empire",
+        "type": "Objective",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Agents In The Court (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "Agents In The Court: Deploy Hutt Trade Route and a Jabba's Palace site. May deploy Yarna d'al' Gargan. Reveal one unique (•) alien from your deck whose lore specifies its species. This card is your Rep. {For} remainder of game, your Rep is a leader. Yarna d'al' Gargan is immune to Alter. You may not deploy 'insert' cards or operatives. While a rancor is at Rancor Pit, Trap Door is immune to Bo Shuda. {Flip} this card if you occupy two battleground sites (must occupy a third with a non-unique alien of your Rep's species if a non-Tatooine location is on table). No Love For The Empire: {While} this side up, once per turn you may cancel a Force drain or a just-drawn battle destiny by placing here from hand a copy of your Rep. Once during each of your control phases, you may retrieve a non-unique alien of your Rep's species. When two of your aliens are battling at any Tatooine location, add one destiny to total power. For remainder of game, your Rep may deploy from here as if from hand. {Flip} this card if you do not occupy 2 battleground sites.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/nolovefortheempire.gif",
+        "title": "Agents In The Court / No Love For The Empire",
+        "type": "Objective"
+      },
+      "rulings": [
+        "Human is not a species, but Corellian, Mandalorian, etc are species that can be used.",
+        "A unique alien character whose species is defined via rules/rulebook may be used as a Rep."
+      ],
+      "explanationDe": "Startet mit Hutt Trade Route, Palace-Site und optional Yarna; einen einzigartigen Alien mit Spezies in Lore als Rep aufdecken und im Deck lassen. Rep ist dauerhaft Leader; Yarna gegen Alter immun. Keine Operatives/Inserts. Mit Rancor im Pit ignoriert Trap Door Bo Shuda. Besetzte Battleground-Sites und gegebenenfalls dritter Ort mit nicht-einzigartiger Rep-Spezies flippen. Hinten Rep aus Hand stapeln zum Drain-/Destiny-Aufheben, passenden Alien bergen, bei zwei Aliens auf Tatooine eine Destiny zur Power. Gestapelte Reps dürfen dauerhaft regulär deployen. Unter zwei besetzten Battleground-Sites zurückflippen.",
+      "faceExplanationsDe": {
+        "front": "Agents In The Court: Baue Hutt Trade Route und eine Jabba’s-Palace-Site auf; Yarna d’al’ Gargan ist optional. Decke einen einzigartigen Alien aus deinem Deck auf, dessen Lore seine Spezies nennt: Er ist dein Rep und bleibt anschließend im gemischten Reserve Deck. Für den Rest des Spiels ist dein Rep ein Leader, Yarna immun gegen Alter; du darfst weder Insert-Karten noch Operatives deployen. Solange ein Rancor am Rancor Pit liegt, ist Trap Door immun gegen Bo Shuda. Wechsle bei zwei von dir besetzten Battleground-Sites. Liegt irgendeine Nicht-Tatooine-Location auf dem Tisch, benötigst du zusätzlich eine dritte besetzte Battleground-Site mit einem nicht-einzigartigen Alien der Rep-Spezies.",
+        "back": "No Love For The Empire: Die dauerhaften Regeln der Vorderseite gelten weiter. Einmal pro Zug darfst du einen Force Drain oder eine gerade gezogene Battle Destiny aufheben, indem du eine Kopie deines Rep aus der Hand offen hier stapelst. Einmal in jeder eigenen Kontrollphase darfst du einen nicht-einzigartigen Alien der Rep-Spezies bergen. Kämpfen mindestens zwei deiner Aliens an einer Tatooine-Location, ziehst du eine zusätzliche Destiny ausschließlich zur gesamten Power. Für den Rest des Spiels dürfen deine hier liegenden Rep-Karten wie aus der Hand zu normalen Kosten deployen. Wechsle zurück, wenn du weniger als zwei Battleground-Sites besetzt."
+      }
+    },
+    {
+      "id": "Light:1352",
+      "sourceId": 1352,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_2",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: Creatures cannot attack here. While no Rebels present, your total power here is +2. Dark: Creatures cannot attack here. Force drain -1 here.",
+        "icons": [
+          "Interior",
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/jabbaspalaceantechamber.gif",
+        "lightSideIcons": 2,
+        "subType": "Site",
+        "title": "•Jabba's Palace: Antechamber",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Kreaturen können hier nicht angreifen. Light erhält gesamte Power +2, solange keine Rebels anwesend sind. Dark Force Drain −1."
+    },
+    {
+      "id": "Light:1473",
+      "sourceId": 1473,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_3",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "gambler",
+          "spy"
+        ],
+        "deploy": "6",
+        "destiny": "1",
+        "errataSymbol": "E1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "6",
+        "gametext": "Deploys -2 on Tatooine. When at a Tatooine site, adds one battle destiny. Permanent weapon is vibro-ax (may target character for free; both players draw destiny; target excluded from battle if your destiny +4 > target's power + opponent's destiny).",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Permanent Weapon",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/landowithvibroax.gif",
+        "lore": "Gambler. Spy in Jabba's Court. Has walked the palace's passageways and overheard many details of Jabba's operations on Tatooine.",
+        "power": "4",
+        "subType": "Alien",
+        "title": "•Lando With Vibro-Ax",
+        "type": "Character",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Lando With Vibro-Ax (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "personas": [
+        "Lando"
+      ],
+      "rulings": [
+        "The destiny drawn by the owner of Lando With Vibro-Ax is a weapon destiny.",
+        "The destiny drawn by the owner of the targeted character is <u>not</u> a weapon destiny.",
+        "This card has only one Permanent Weapon icon (two such icons is a misprint)."
+      ],
+      "explanationDe": "Lando deployt auf Tatooine −2 und addiert an Tatooine-Sites eine Battle-Destiny. Seine permanente Vibro-Ax kostet nichts: beide ziehen Destiny; eigene Destiny +4 über gegnerische Destiny plus Ziel-Power schließt den Charakter aus dem Battle aus."
+    },
+    {
+      "id": "Light:1866",
+      "sourceId": 1866,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_4",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. You may immediately take top card of Lost Pile into hand. None Shall Pass is unique (•) and a Lost Interrupt. At each opponent's <> site, your characters and vehicles are each deploy -3 and your Force generation is +1. (Immune to Alter.)",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/ouneeta.gif",
+        "lore": "Jabba's decadent behavior makes him susceptible to deception. Leia and Lando exploited this weakness, posing as Jabba's kind of scum.",
+        "title": "•Ounee Ta",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "If deployed by a Starting Interrupt (e.g. Heading For The Medical Frigate), that Interrupt is not yet in the Lost Pile and cannot be taken into hand.",
+        "If deployed during the start of game, may take top card of Lost Pile (if any) into hand. In this case Light's starting hand will have 1 more card than usual."
+      ],
+      "explanationDe": "Beim Deploy darf die oberste Lost-Karte auf die Hand. None Shall Pass ist einzigartig und Lost. An gegnerischen generischen Sites eigene Charaktere/Fahrzeuge deploy −3 und Force-Generierung +1; immun gegen Alter."
+    },
+    {
+      "id": "Light:1889",
+      "sourceId": 1889,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_5",
+      "rawFront": {
+        "ability": "2",
+        "characteristics": [
+          "smuggler"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "forfeit": "3",
+        "gametext": "Adds 2 to power of anything he pilots (or 3 to power of anything he drives). When driving a transport vehicle, it moves for free and he adds one battle destiny.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/palaceraider.gif",
+        "lore": "Smugglers from many worlds are hunted by the Empire for providing arms and supplies to the Alliance. The Outer Rim is their refuge.",
+        "power": "1",
+        "subType": "Alien",
+        "title": "Palace Raider",
+        "type": "Character"
+      },
+      "rulings": [
+        "This card is <u>not</u> an Ishi Tib."
+      ],
+      "explanationDe": "Als Pilot Power +2, als Fahrer Power +3. Ein Transportfahrzeug unter seiner Steuerung bewegt sich kostenlos und addiert eine Battle-Destiny."
+    },
+    {
+      "id": "Light:2010",
+      "sourceId": 2010,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_6",
+      "rawFront": {
+        "characteristics": [
+          "skiff"
+        ],
+        "deploy": "2",
+        "destiny": "4",
+        "forfeit": "3",
+        "gametext": "May deploy with a non-unique alien driver as a 'react'. May add 1 driver and 3 passengers. May move as a 'react'. If lost, any characters aboard may 'jump off' (disembark).",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/racingskiff.gif",
+        "landspeed": "3",
+        "lore": "Repulsor lift skiffs are used by traders and merchants to safely cross the deserts of Tatooine. Young thrill seekers sometimes upgrade them with high-powered engines.",
+        "maneuver": "4",
+        "power": "1",
+        "subType": "Transport",
+        "title": "Racing Skiff",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Ein Fahrer und drei Passagiere. Darf mit einem nicht-einzigartigen Alien-Fahrer als React deployen und sich als React bewegen. Bei Verlust dürfen eigene Charaktere an Bord abspringen und samt Karten an der Site bleiben."
+    },
+    {
+      "id": "Light:2204",
+      "sourceId": 2204,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_7",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Once during each of your turns, may deploy one Underworld Contacts, [JP] Lando, [JP] Leia, R2-D2, or C-3PO from Reserve Deck; reshuffle. Also, while Luke is at a Jabba's Palace site, opponent's aliens there must use +1 Force to use their landspeed.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/seekinganaudience.gif",
+        "lore": "'With your wisdom, I'm sure that we can work out an arrangement which will be mutually beneficial and enable us to avoid any unpleasant confrontation.'",
+        "title": "•Seeking An Audience",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Einmal je eigener Deployphase Underworld Contacts, JP-Lando/Leia, R2-D2 oder C-3PO aus Reserve deployen. Während Luke an einer Palace-Site ist, benötigen gegnerische Aliens dort +1 Force für ihre Landspeed."
+    },
+    {
+      "id": "Light:2367",
+      "sourceId": 2367,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_8",
+      "rawFront": {
+        "characteristics": [
+          "blaster"
+        ],
+        "destiny": "3",
+        "gametext": "Deploy on your warrior. May target a character or creature (except rancor or Sarlacc) using 2 Force. Draw destiny. Return character (and cards deployed on character) to owner's hand if destiny +1 > defense value. Creature lost if destiny +3 > defense value.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/stunblaster.gif",
+        "lore": "Stolen Merr-Sonn blaster. Causes no permanent damage, though efficiently immobilizes its target. Effects are more severe on animals without a thick hide.",
+        "subType": "Character",
+        "title": "Stun Blaster",
+        "type": "Weapon"
+      },
+      "explanationDe": "Kostenlos auf einen Krieger. Für2 Force Charakter oder Kreatur außer Rancor/Sarlacc anvisieren. Destiny +1 über Charakter-Verteidigung schickt ihn und seine Karten auf Besitzerhände. Gegen Kreaturen +3; Erfolg verliert die Kreatur."
+    },
+    {
+      "id": "Light:2451",
+      "sourceId": 2451,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_9",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "errataSymbol": "E1",
+        "gametext": "Light: Your characters here aboard vehicles are each power +1. Dark: Unless you control Hutt Trade Route, your game text on Tatooine: Jabba's Palace is canceled.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/tatooinehutttraderoutedesert.gif",
+        "lightSideIcons": 2,
+        "subType": "Site",
+        "title": "•Tatooine: Hutt Trade Route (Desert)",
+        "type": "Location",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Tatooine Hutt Trade Route (Desert) (Light) (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "When Light deploys Tatooine: Jabba's Palace, Light may choose to cause its force loss before the game text is canceled."
+      ],
+      "explanationDe": "Light-Charaktere an Bord von Fahrzeugen erhalten hier Power +1. Dark-Spieltext auf Tatooine: Jabba's Palace bleibt aufgehoben, solange Dark die Hutt Trade Route nicht kontrolliert."
+    },
+    {
+      "id": "Light:2676",
+      "sourceId": 2676,
+      "side": "Light",
+      "set": "112",
+      "gempId": "112_10",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on a Tatooine site. Your Force generation here is +1. Opponent may not cancel or modify Force drains at each Tatooine battleground site where you have two aliens with different card titles. At any time, you may use 2 Force to raise your converted Tatooine site to top.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Light/large/underworldcontacts.gif",
+        "lore": "Influence, like any commodity, has a price in the Outer Rim territories.",
+        "title": "•Underworld Contacts",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Auf eine Tatooine-Site deployen; Force-Generierung dort +1. Eigene Tatooine-Battleground-Drains mit zwei Aliens unterschiedlicher Titel darf der Gegner weder modifizieren noch aufheben. Für2 Force eine eigene konvertierte Tatooine-Site nach oben drehen."
+    },
+    {
+      "id": "Dark:1194",
+      "sourceId": 1194,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_11",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Opponent may not cancel or modify Force drains at each Tatooine battleground site where you have two aliens with different card titles. Also, attrition against you is reduced by 2 when two of your non-unique aliens with different card titles are in battle.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/huttinfluence.gif",
+        "lore": "Jabba's criminal empire extends to all reaches of the Outer Rim.",
+        "title": "•Hutt Influence",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Eigene Tatooine-Battleground-Drains mit zwei Aliens unterschiedlicher Titel sind vor gegnerischer Änderung/Aufhebung geschützt. Zwei eigene nicht-einzigartige Aliens unterschiedlicher Titel im Battle reduzieren Attrition gegen dich um2."
+    },
+    {
+      "id": "Dark:1359",
+      "sourceId": 1359,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_12",
+      "rawFront": {
+        "darkSideIcons": 2,
+        "destiny": "0",
+        "gametext": "Dark: During your move phase, your aliens may move between here and any Jabba's Palace site. Light: While your Lando here, opponent's Lower Passages game text is canceled. Force drain -1 here.",
+        "icons": [
+          "Interior",
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/jabbaspalacelowerpassages.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Jabba's Palace: Lower Passages",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Dark-Aliens können in eigener Bewegungsphase zwischen hier und beliebigen Palace-Sites ziehen. Ein anwesender gegnerischer Lando hebt diesen Dark-Spieltext auf. Light Force Drain −1."
+    },
+    {
+      "id": "Dark:1672",
+      "sourceId": 1672,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_13",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "smuggler"
+        ],
+        "deploy": "2",
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "forfeit": "3",
+        "gametext": "Adds 2 to power of anything he pilots or drives. When driving a transport vehicle, adds one battle destiny. When piloting at a cloud sector, once per turn adds one battle destiny during battle at a related exterior site.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/mercenarypilot.gif",
+        "lore": "Smugglers. Candidates who resent authority often abandon Imperial academies to sell their piloting skills to criminals. Will work for any high paying crime syndicate.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "Mercenary Pilot",
+        "type": "Character",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Mercenary Pilot (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Als Pilot oder Fahrer Power +2. Unter seiner Steuerung addiert ein Transportfahrzeug eine Battle-Destiny. Als Pilot an einem Wolkensektor einmal je Zug eine Battle-Destiny für einen Battle an einer verwandten äußeren Site."
+    },
+    {
+      "id": "Dark:1676",
+      "sourceId": 1676,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_14",
+      "rawFront": {
+        "ability": "4",
+        "characteristics": [
+          "gangster",
+          "leader",
+          "Hutt"
+        ],
+        "deploy": "5",
+        "destiny": "1",
+        "extraText": [
+          "Force-Sensitive"
+        ],
+        "forfeit": "6",
+        "gametext": "Deploys -2 to a Jabba's Palace site. When with your alien leader, adds one battle destiny. May escort a captive. To use his landspeed requires +1 Force. May not be targeted by weapons unless your other aliens present are each 'hit.' Immune to attrition < 4.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/mightyjabba.gif",
+        "lore": "Hutt leader of notorious criminal organization. Gangster of the vilest ilk. Would rather forfeit a fortune in cash than risk one whisper attesting to his mercy.",
+        "power": "3",
+        "subType": "Alien",
+        "title": "•Mighty Jabba",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Jabba"
+      ],
+      "explanationDe": "Mighty Jabba deployt an Palace-Sites −2; mit eigenem Alien-Leader eine weitere Battle-Destiny. Darf Gefangene eskortieren. Seine Landspeed kostet +1 Force. Waffen dürfen ihn erst anvisieren, wenn alle anderen eigenen anwesenden Aliens getroffen sind. Immun gegen Attrition unter4."
+    },
+    {
+      "id": "Dark:6534",
+      "sourceId": 6534,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_15",
+      "rawFront": {
+        "destiny": "0",
+        "errataSymbol": "E1",
+        "gametext": "My Kind Of Scum: Deploy Desert Heart and a Jabba's Palace site. May deploy Well Guarded. Reveal one unique (•) alien from your deck whose lore specifies its species. This card is your Rep. {For} remainder of game, your Rep is a leader. Well Guarded is immune to Alter. You may not deploy 'insert' cards or operatives. While frozen Han on table, Rebels are immune to No Bargain and Bad Feeling Have I. {Flip} this card if you occupy two battleground sites (must occupy a third with a non-unique alien of your Rep's species if a non-Tatooine location is on table). Fearless And Inventive: {While} this side up, once per turn you may cancel a Force drain or a just-drawn battle destiny by placing here from hand a copy of your Rep. Once during each of your control phases, you may retrieve a non-unique alien of your Rep's species. While Jabba and Bib on table, your battle destiny draws are each +2. Wounded Wookiee is destiny +3. Unless a non-Tatooine location is on table, your aliens are forfeit +2. For remainder of game, your Rep may deploy from here as if from hand. {Flip} this card if you do not occupy 2 battleground sites.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/mykindofscum.gif",
+        "title": "My Kind Of Scum / Fearless And Inventive",
+        "type": "Objective",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/My Kind Of Scum (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rawBack": {
+        "destiny": "7",
+        "gametext": "My Kind Of Scum: Deploy Desert Heart and a Jabba's Palace site. May deploy Well Guarded. Reveal one unique (•) alien from your deck whose lore specifies its species. This card is your Rep. {For} remainder of game, your Rep is a leader. Well Guarded is immune to Alter. You may not deploy 'insert' cards or operatives. While frozen Han on table, Rebels are immune to No Bargain and Bad Feeling Have I. {Flip} this card if you occupy two battleground sites (must occupy a third with a non-unique alien of your Rep's species if a non-Tatooine location is on table). Fearless And Inventive: {While} this side up, once per turn you may cancel a Force drain or a just-drawn battle destiny by placing here from hand a copy of your Rep. Once during each of your control phases, you may retrieve a non-unique alien of your Rep's species. While Jabba and Bib on table, your battle destiny draws are each +2. Wounded Wookiee is destiny +3. Unless a non-Tatooine location is on table, your aliens are forfeit +2. For remainder of game, your Rep may deploy from here as if from hand. {Flip} this card if you do not occupy 2 battleground sites.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/fearlessandinventive.gif",
+        "title": "My Kind Of Scum / Fearless And Inventive",
+        "type": "Objective"
+      },
+      "rulings": [
+        "Human is not a species, but Corellian, Mandalorian, etc are species that can be used.",
+        "A unique alien character whose species is defined via rules/rulebook may be used as a Rep."
+      ],
+      "explanationDe": "Startet mit Desert Heart, Palace-Site und optional Well Guarded; einzigartigen Alien mit Spezies in Lore als Rep zeigen und im Deck lassen. Rep dauerhaft Leader; Well Guarded immun gegen Alter. Keine Operatives/Inserts; mit gefrorenem Han Rebels gegen No Bargain/Bad Feeling immun. Flip-Bedingungen wie Agents In The Court. Hinten Rep aus Hand zum Aufheben stapeln, passenden Alien bergen, mit Jabba/Bib Battle-Destiny +2, Wounded Wookiee Destiny +3, ohne Nicht-Tatooine-Location Aliens Forfeit +2. Gestapelte Reps regulär deployen; unter zwei besetzten Battleground-Sites zurückflippen.",
+      "faceExplanationsDe": {
+        "front": "My Kind Of Scum: Baue Desert Heart und eine Jabba’s-Palace-Site auf; Well Guarded ist optional. Decke einen einzigartigen Alien aus deinem Deck auf, dessen Lore seine Spezies nennt: Er ist dein Rep und bleibt anschließend im gemischten Reserve Deck. Für den Rest des Spiels ist dein Rep ein Leader, Well Guarded immun gegen Alter; du darfst weder Insert-Karten noch Operatives deployen. Solange der eingefrorene Han auf dem Tisch liegt, sind Rebels immun gegen No Bargain und Bad Feeling Have I. Wechsle bei zwei besetzten Battleground-Sites. Bei irgendeiner Nicht-Tatooine-Location auf dem Tisch benötigst du eine dritte besetzte Battleground-Site mit einem nicht-einzigartigen Alien der Rep-Spezies.",
+        "back": "Fearless And Inventive: Die dauerhaften Regeln der Vorderseite gelten weiter. Einmal pro Zug darfst du einen Force Drain oder eine gerade gezogene Battle Destiny aufheben, indem du eine Rep-Kopie aus der Hand offen hier stapelst. Einmal in jeder eigenen Kontrollphase darfst du einen nicht-einzigartigen Alien der Rep-Spezies bergen. Sind Jabba und Bib auf dem Tisch, erhält jede deiner Battle-Destiny-Ziehungen +2. Wounded Wookiee hat Destiny +3. Solange keine Nicht-Tatooine-Location auf dem Tisch liegt, erhalten deine Aliens Forfeit +2. Deine hier liegenden Rep-Karten dürfen für den Rest des Spiels wie aus der Hand zu normalen Kosten deployen. Wechsle bei weniger als zwei besetzten Battleground-Sites zurück."
+      }
+    },
+    {
+      "id": "Dark:1787",
+      "sourceId": 1787,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_16",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. You may immediately take top card of Lost Pile into hand. Effects, Epic Events, and Objectives are immune to Honor Of The Jedi. At each opponent's <> site, your characters and vehicles are each deploy -3 and your Force generation is +1. (Immune to Alter.)",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/noescape.gif",
+        "lore": "Jabba's influence is not easily ignored. Neither are his voracious and vile appetites. Even Jedi soon learn this lesson.",
+        "title": "•No Escape",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "If deployed by a Starting Interrupt (e.g. Prepared Defenses), that Interrupt is not yet in the Lost Pile and cannot be taken into hand.",
+        "If deployed during the start of game, may take top card of Lost Pile (if any) into hand. In this case Dark's starting hand will have 1 more card than usual.",
+        "Example: A Starting Interrupt deploys Naboo Occupation which is immediately lost, then No Escape to take Naboo Occupation into hand."
+      ],
+      "explanationDe": "Beim Deploy optional oberste Lost-Karte auf die Hand. Effects, Epic Events und Objectives sind gegen Honor Of The Jedi immun. An gegnerischen generischen Sites eigene Charaktere/Fahrzeuge deploy −3 und Force-Generierung +1. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:1930",
+      "sourceId": 1930,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_17",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on table. Once during each of your turns, may deploy one Boelo, Bib, Ephant Mon, Jabba's Sail Barge, Jabba's Space Cruiser, or Hutt Influence from Reserve Deck; reshuffle. Also, your aliens aboard Jabba's Sail Barge are immune to attrition < 6. (Immune to Alter.)",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/powerofthehutt.gif",
+        "lore": "Jabba runs his organization out of a palace built around a B'omarr monastery. His fortress near the border of the western Dune Sea is safe from enemies in Mos Eisley.",
+        "title": "•Power Of The Hutt",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Einmal je eigener Deployphase Boelo, Bib, Ephant Mon, Jabba's Sail Barge/Space Cruiser oder Hutt Influence aus Reserve deployen. Eigene Aliens an Bord der Sail Barge sind immun gegen Attrition unter6. Immun gegen Alter."
+    },
+    {
+      "id": "Dark:2009",
+      "sourceId": 2009,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_18",
+      "rawFront": {
+        "characteristics": [
+          "skiff"
+        ],
+        "deploy": "2",
+        "destiny": "4",
+        "forfeit": "3",
+        "gametext": "May deploy with a driver (must be Barada, Klaatu, or a non-unique alien) as a 'react'. May add 1 driver and 3 passengers. May move as a 'react'. If lost, any characters aboard may 'jump off' (disembark).",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/racingskiff.gif",
+        "landspeed": "3",
+        "lore": "Barada and Klaatu strip down and rebuild old skiffs to race on the Dune Sea. Jabba allows the practice to continue for now.",
+        "maneuver": "4",
+        "power": "1",
+        "subType": "Transport",
+        "title": "Racing Skiff",
+        "type": "Vehicle"
+      },
+      "explanationDe": "Ein Fahrer und drei Passagiere. React-Deploy mit Barada, Klaatu oder einem nicht-einzigartigen Alien-Fahrer; React-Bewegung möglich. Bei Verlust können Charaktere an Bord abspringen."
+    },
+    {
+      "id": "Dark:2366",
+      "sourceId": 2366,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_19",
+      "rawFront": {
+        "characteristics": [
+          "blaster"
+        ],
+        "destiny": "3",
+        "gametext": "Deploy on your warrior. May target a character or creature (except rancor or Sarlacc) using 2 Force. Draw destiny. Return character (and cards deployed on character) to owner's hand if destiny +1 > defense value. Creature lost if destiny +3 > defense value.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/stunblaster.gif",
+        "lore": "High-tech Merr-Sonn police immobilizer. Magnetic pulse slows victim's voluntary brain signals. Creatures with thickly insulated cerebral cavities are not affected.",
+        "subType": "Character",
+        "title": "Stun Blaster",
+        "type": "Weapon"
+      },
+      "explanationDe": "Kostenloser Stun Blaster auf Kriegern. Schuss für2 Force: Destiny +1 gegen Charaktere führt zur Rückkehr auf Besitzerhände samt Karten. Gegen Kreaturen Destiny +3 und Verlust; Rancor/Sarlacc sind ausgeschlossen."
+    },
+    {
+      "id": "Dark:2444",
+      "sourceId": 2444,
+      "side": "Dark",
+      "set": "112",
+      "gempId": "112_20",
+      "rawFront": {
+        "darkSideIcons": 2,
+        "destiny": "0",
+        "gametext": "Dark: Your character movement from here (except for Jawas) requires +1 landspeed. Light: Your character movement from here (except for Jawas) requires +1 landspeed.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/JabbasPalaceSealedDeck-Dark/large/tatooinedesertheart.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Tatooine: Desert Heart",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Charaktere beider Seiten benötigen für Bewegung von hier einen zusätzlichen Landspeed-Punkt. Jawas sind ausgenommen; dies ist eine Reichweitenanforderung und kein Force-Aufschlag."
+    }
+  ]
+}

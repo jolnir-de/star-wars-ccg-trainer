@@ -83,7 +83,7 @@ cardPowerModifier=function(card,side,slot,...args){
 };
 cardForfeitValueAt=function(card,side,slot,...args){let value=jpUnitBase.forfeit(card,side,slot,...args);if(!jpEnabled()||!Number.isFinite(value))return value;
  value+=jpAmbassadorBonus(card,side,'forfeit');const loc=state.locations[slot],planet=sitePlanet(loc),same=PremiereGame.sides.flatMap(s=>ccPresent(s,slot));
- if(card.jpForfeitZeroTurn===state.game.timing.turn)return V3Forfeit.set(0,card.v3ForfeitZeroSource??card,'Fähigkeit setzt Forfeit auf 0',card);
+ if(card.jpForfeitZeroTurn===state.game.timing.turn&&v3ForfeitReductionAllowed(card,side,slot))return V3Forfeit.set(0,card.v3ForfeitZeroSource??card,'Fähigkeit setzt Forfeit auf 0',card);
  value+=card.jpForfeitTurn===state.game.timing.turn?V3Forfeit.penalties(card):0;
  if(['Light:387','Light:962','Light:1339'].includes(card.id)&&jpAtAudience(side,{'Light:387':'Light:1406','Light:962':'Light:730','Light:1339':'Light:1690'}[card.id]))value+=V3Forfeit.add(2,v3AudienceSource(side,{'Light:387':'Light:1406','Light:962':'Light:730','Light:1339':'Light:1690'}[card.id]),'Unterstützung in Audience Chamber');
  if(['Dark:49','Dark:122','Dark:393'].includes(card.id)&&jpAtAudience(side,{'Dark:49':'Dark:1720','Dark:122':'Dark:1922','Dark:393':'Dark:878'}[card.id]))value+=V3Forfeit.add(1,v3AudienceSource(side,{'Dark:49':'Dark:1720','Dark:122':'Dark:1922','Dark:393':'Dark:878'}[card.id]),'Unterstützung in Audience Chamber');

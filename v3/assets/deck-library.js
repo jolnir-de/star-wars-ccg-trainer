@@ -1,17 +1,27 @@
 /* V3 local decks. Only identifiers/counts are stored or exported, never card texts. */
 const V3DeckModel=(()=>{
- const formats=['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition','endor','death-star-ii'].map((_,i,a)=>a.slice(0,i+1).join('-')).concat('premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii-enhanced');
+ const formats=['premiere','a-new-hope','hoth','dagobah','cloud-city','jabbas-palace','special-edition','endor','death-star-ii'].map((_,i,a)=>a.slice(0,i+1).join('-')).concat('premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii-enhanced','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii-enhanced-original');
  const key='swccg.v3.customDecks',draftKey='swccg.v3.deckEditor.draft',maxBytes=512000,maxDecks=40;
  const custom=id=>typeof id==='string'&&/^custom-[a-z]{16,40}$/.test(id);
  function clean(value,{requireId=false}={}){
-  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!['id','name','side','format','cards','startingLocations'].includes(k)))throw Error('Unbekannte Deckfelder. Es werden nur Name, Seite, Format, Karten-IDs und Anzahlen unterstützt.');
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!['id','name','side','format','cards','startingLocations','externalCards'].includes(k)))throw Error('Unbekannte Deckfelder. Es werden nur Name, Seite, Format, Karten-IDs und Anzahlen unterstützt.');
   if(typeof value.name!=='string'||value.name.length>80||!['Light','Dark'].includes(value.side)||!formats.includes(value.format)||!Array.isArray(value.cards)||value.cards.length>120||!Array.isArray(value.startingLocations)||value.startingLocations.length>60||(value.id!==undefined&&!custom(value.id))||(requireId&&!custom(value.id)))throw Error('Ungültige Deckangaben.');
   const ids=new Set(),cards=value.cards.map(entry=>{
    if(!entry||Object.keys(entry).some(k=>!['id','count'].includes(k))||typeof entry.id!=='string'||!new RegExp('^'+value.side+':\\d+$').test(entry.id)||!Number.isInteger(entry.count)||entry.count<1||entry.count>60||ids.has(entry.id))throw Error('Ungültige, doppelte oder seitenfremde Kartenzeile.');
    ids.add(entry.id);return {id:entry.id,count:entry.count};
   });
   if(value.startingLocations.some(id=>typeof id!=='string'||!ids.has(id))||new Set(value.startingLocations).size!==value.startingLocations.length)throw Error('Startorte müssen unterschiedliche enthaltene Karten sein.');
-  return {...(value.id?{id:value.id}:{}),name:value.name.trim(),side:value.side,format:value.format,cards,startingLocations:[...value.startingLocations]};
+  let externalCards;
+  if(value.externalCards!==undefined){
+   if(value.format!==formats.at(-1)||!Array.isArray(value.externalCards)||value.externalCards.length>11)throw Error('Ungültiger Zusatzstapel.');
+   const extraIds=new Set();externalCards=value.externalCards.map(row=>{
+    if(!row||Object.keys(row).some(k=>!['id','count'].includes(k))||typeof row.id!=='string'||!new RegExp('^'+value.side+':\\d+$').test(row.id)||!Number.isInteger(row.count)||row.count<1||row.count>10||extraIds.has(row.id))throw Error('Ungültige Zusatzkartenzeile.');
+    extraIds.add(row.id);return {id:row.id,count:row.count};
+   });
+   const externalCount=externalCards.reduce((n,row)=>n+row.count,0),prize=externalCards.find(row=>row.id==='Dark:6435');
+   if(externalCount>(prize?.count===1?11:10))throw Error('Höchstens zehn Zusatzkarten plus gegebenenfalls Jabba’s Prize erlaubt.');
+  }
+  return {...(value.id?{id:value.id}:{}),name:value.name.trim(),side:value.side,format:value.format,cards,startingLocations:[...value.startingLocations],...(externalCards!==undefined?{externalCards}:{})};
  }
  function parse(raw){
   if(raw===null)return [];
@@ -20,7 +30,7 @@ const V3DeckModel=(()=>{
   const decks=data.decks.map(d=>clean(d,{requireId:true}));if(new Set(decks.map(d=>d.id)).size!==decks.length)throw Error('Doppelte Deckkennung.');return decks;
  }
  const total=d=>d.cards.reduce((n,c)=>n+c.count,0);
- const definition=d=>({cards:d.cards.map(c=>({...c})),startingLocations:[...d.startingLocations],theme:{id:d.id??'custom-draft',name:d.name||'Unbenanntes Deck',description:'Eigenes lokales V3-Deck'}});
+ const definition=d=>({...((d.externalCards??[]).length?{externalCards:d.externalCards.map(c=>({...c}))}:{}),cards:d.cards.map(c=>({...c})),startingLocations:[...d.startingLocations],theme:{id:d.id??'custom-draft',name:d.name||'Unbenanntes Deck',description:'Eigenes lokales V3-Deck'}});
  function validate(value,{catalog,opposite,readDecks,rules}){
   let deck;try{deck=clean(value);}catch(e){return {valid:false,total:0,errors:[e.message],warnings:[]};}
   const count=total(deck),errors=[],warnings=[];if(!deck.name)errors.push('Bitte gib einen Decknamen ein.');
@@ -50,10 +60,10 @@ const V3Decks=(()=>{
  function load(force=false){try{const next=localStorage.getItem(V3DeckModel.key);if(!force&&loaded&&next===raw&&!error)return;raw=next;decks=V3DeckModel.parse(raw);error='';}catch(e){decks=[];error='Lokaler Deckspeicher nicht lesbar: '+e.message;}loaded=true;cache.clear();}
  function items(){load();return structuredClone(decks);}
  function find(id){return items().find(d=>d.id===id);}
- function cardsFor(format){const allowed=PremiereData.PLAY_FORMATS[format]??[];return [...new Map([...(catalog??[]),...(aNewHopeCatalog??[]),...(hothCatalog??[]),...(dagobahCatalog??[]),...(cloudCityCatalog??[]),...(jabbasPalaceCatalog??[]),...(specialEditionCatalog??[]),...(endorCatalog??[]),...(deathStarIICatalog??[]),...(enhancedCatalog??[])].filter(c=>allowed.includes(c.set)).map(c=>[c.id,c])).values()];}
+ function cardsFor(format){const allowed=PremiereData.PLAY_FORMATS[format]??[];return [...new Map([...(catalog??[]),...(aNewHopeCatalog??[]),...(hothCatalog??[]),...(dagobahCatalog??[]),...(cloudCityCatalog??[]),...(jabbasPalaceCatalog??[]),...(specialEditionCatalog??[]),...(endorCatalog??[]),...(deathStarIICatalog??[]),...(enhancedCatalog??[]),...(typeof originalCatalog==='undefined'?[]:originalCatalog??[])].filter(c=>allowed.includes(c.set)).map(c=>[c.id,c])).values()];}
  function validate(deck){
   const base=formatDeckChoices?.[deck.format];if(!base)return {valid:false,total:V3DeckModel.total(deck),errors:['Format muss zur Regelprüfung geladen werden.'],warnings:[],unloaded:true};
-  return V3DeckModel.validate(deck,{catalog:cardsFor(deck.format),opposite:base[deck.side==='Light'?'dark':'light'][0].definition,readDecks:readStarterDecks,rules:latestCardRulesVersion});
+  return V3DeckModel.validate(deck,{catalog:cardsFor(deck.format),opposite:base[deck.side==='Light'?'dark':'light'][0].definition,readDecks:readStarterDecks,rules:deck.format===PremiereData.ORIGINAL_FORMAT?PremiereData.ORIGINAL_RULES_VERSION:latestCardRulesVersion});
  }
  function choices(format,base){
   if(!base)return base;load();const key=format+'|'+raw;
@@ -82,7 +92,7 @@ const V3Decks=(()=>{
   if(!V3DeckModel.formats.includes(format))throw Error('Unbekanntes Format.');
   if(formatDeckChoices?.[format])return true;
   if(format===mixedFormat){const [payload,variants]=await Promise.all([readLocalJson('v3/data/a-new-hope.json'),readLocalJson('v3/data/play-format-decks.json')]);aNewHopeCatalog=readCatalog(payload,PremiereData.A_NEW_HOPE);formatDeckChoices[format]=PremiereData.readFormatDeckChoices(format,launchDeckSources.deckLists,launchDeckSources.themedLists,variants,[...catalog,...aNewHopeCatalog]);return true;}
-  return (format===enhancedFormat?ensureEnhancedFormat:format===deathStarIIFormat?ensureDeathStarIIFormat:format===endorFormat?ensureEndorFormat:format===specialEditionFormat?ensureSpecialEditionFormat:format===jabbasPalaceFormat?ensureJabbasPalaceFormat:format===cloudCityFormat?ensureCloudCityFormat:format===dagobahFormat?ensureDagobahFormat:ensureHothFormat)();
+  return (format===PremiereData.ORIGINAL_FORMAT?ensureOriginalFormat:format===enhancedFormat?ensureEnhancedFormat:format===deathStarIIFormat?ensureDeathStarIIFormat:format===endorFormat?ensureEndorFormat:format===specialEditionFormat?ensureSpecialEditionFormat:format===jabbasPalaceFormat?ensureJabbasPalaceFormat:format===cloudCityFormat?ensureCloudCityFormat:format===dagobahFormat?ensureDagobahFormat:ensureHothFormat)();
  }
  async function select(id){
   const entry=find(id),request=++selecting;if(!entry||!launchOpen){pendingSelection=false;if(dom())syncLaunchStartButtons();return false;}

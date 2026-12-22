@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {harness} from './support/original-harness.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8').replace(/^\uFEFF/,''));
+test('all 54 standard Reflections II cards have an explicit implementation and individual German explanation',()=>{const source=read('v3/data/reflections-ii.json'),explanations=read('v3/data/original-reflections-ii-explanations.json'),h=harness();const ids=source.cards.map(c=>c.id).sort(),actual=[...h.run("[...R2UnitsImplemented,...r2DevicesImplemented,...r2EffectIds,...r2ComboIds,...r2OrderIds,...r2ObjIds,'Dark:6435']")].sort();assert.equal(ids.length,54);assert.deepEqual(actual,ids);assert.deepEqual(Object.keys(explanations).sort(),ids);assert.ok(Object.values(explanations).every(s=>typeof s==='string'&&s.length>70));assert.equal(h.run("catalog.filter(c=>c.set==='10').every(c=>PremiereCardRules.entry(c).complete)"),true);});
+test('Reflections II German objective faces are separated and Prize stays a single physical status card',()=>{const faces=read('v3/data/original-objective-faces-reflections-ii.json');assert.deepEqual(Object.keys(faces).sort(),['Dark:6079','Dark:6435','Light:6004']);for(const item of Object.values(faces)){assert.equal(typeof item.front,'string');assert.equal(typeof item.back,'string');assert.notEqual(item.front,item.back);assert.ok(item.front.length>150&&item.back.length>150);}assert.match(faces['Dark:6435'].back,/kein Objective-Flip/);});

@@ -1,5 +1,5 @@
 'use strict';
-const enhGameEnabled=()=>!!currentGame()&&(currentGame()?.cardRulesVersion??0)>=EnhancedRules.VERSION&&currentGame()?.playFormat===EnhancedRules.FORMAT;
+const enhGameEnabled=()=>!!currentGame()&&(currentGame()?.cardRulesVersion??0)>=EnhancedRules.VERSION&&[EnhancedRules.FORMAT,PremiereData.ORIGINAL_FORMAT].includes(currentGame()?.playFormat);
 const enhEnabled=()=>!!state&&enhGameEnabled();
 // Combined character types are enabled only by this opt-in rule version.
 const enhSubtypeBase=PremiereUnits.hasSubtype;

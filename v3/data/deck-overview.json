@@ -1200,6 +1200,156 @@
           }
         }
       ]
+    },
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii-enhanced-original": {
+      "light": [
+        {
+          "id": "original-naboo-befreiung",
+          "name": "Amidalas Befreiung von Naboo",
+          "cover": {
+            "id": "Light:1973",
+            "name": "•Queen Amidala",
+            "image": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/queenamidala.gif"
+          }
+        },
+        {
+          "id": "original-gungan-armee",
+          "name": "Wesa gotta grand army!",
+          "cover": {
+            "id": "Light:1023",
+            "name": "•General Jar Jar",
+            "image": "https://res.starwarsccg.org/cards/TheedPalace-Light/large/generaljarjar.gif"
+          }
+        },
+        {
+          "id": "original-senat-frieden",
+          "name": "Frieden im Galaktischen Senat",
+          "cover": {
+            "id": "Light:2381",
+            "name": "•Supreme Chancellor Valorum",
+            "image": "https://res.starwarsccg.org/cards/Coruscant-Light/large/supremechancellorvalorum.gif"
+          }
+        },
+        {
+          "id": "original-watch-your-step",
+          "name": "Schmuggler auf Tatooine",
+          "cover": {
+            "id": "Light:6004",
+            "name": "Watch Your Step / This Place Can Be A Little Rough",
+            "image": "https://res.starwarsccg.org/cards/ReflectionsII-Light/large/watchyourstep.gif"
+          }
+        },
+        {
+          "id": "original-jedi-combat",
+          "name": "Jedi im Generatorraum",
+          "cover": {
+            "id": "Light:1983",
+            "name": "•Qui-Gon Jinn, Jedi Master",
+            "image": "https://res.starwarsccg.org/cards/ReflectionsIII-Light/large/quigonjinnjedimaster.gif"
+          }
+        },
+        {
+          "id": "original-podrace-anakin",
+          "name": "Anakins Boonta-Eve-Rennen",
+          "cover": {
+            "id": "Light:110",
+            "name": "•Anakin's Podracer",
+            "image": "https://res.starwarsccg.org/cards/Tatooine-Light/large/anakinspodracer.gif"
+          }
+        },
+        {
+          "id": "original-rebel-leader",
+          "name": "Rebel Leaders und Massassi Base",
+          "cover": {
+            "id": "Light:5849",
+            "name": "•Red Leader In Red 1",
+            "image": "https://res.starwarsccg.org/cards/RebelLeader-Light/large/redleaderinred1.gif"
+          }
+        },
+        {
+          "id": "original-otsd-patrouille",
+          "name": "Corulag-Patrouille aus dem OTSD",
+          "cover": {
+            "id": "Light:131",
+            "name": "•Arleil Schous",
+            "image": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/arleilschous.gif"
+          }
+        }
+      ],
+      "dark": [
+        {
+          "id": "original-naboo-invasion",
+          "name": "Invasion der Handelsföderation",
+          "cover": {
+            "id": "Dark:1801",
+            "name": "•Nute Gunray, Neimoidian Viceroy",
+            "image": "https://res.starwarsccg.org/cards/TheedPalace-Dark/large/nutegunrayneimoidianviceroy.gif"
+          }
+        },
+        {
+          "id": "original-senat-blockade",
+          "name": "Die Blockade wird legal",
+          "cover": {
+            "id": "Dark:1586",
+            "name": "•Lott Dod",
+            "image": "https://res.starwarsccg.org/cards/Coruscant-Dark/large/lottdod.gif"
+          }
+        },
+        {
+          "id": "original-wattos-geschaeft",
+          "name": "Wattos Geschäft in Mos Espa",
+          "cover": {
+            "id": "Dark:2746",
+            "name": "•Watto",
+            "image": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/watto.gif"
+          }
+        },
+        {
+          "id": "original-black-sun",
+          "name": "Xizors Schwarze Sonne",
+          "cover": {
+            "id": "Dark:1941",
+            "name": "•Prince Xizor",
+            "image": "https://res.starwarsccg.org/cards/ReflectionsII-Dark/large/princexizor.gif"
+          }
+        },
+        {
+          "id": "original-sith-combat",
+          "name": "Mauls Rache im Generatorraum",
+          "cover": {
+            "id": "Dark:1580",
+            "name": "•Lord Maul",
+            "image": "https://res.starwarsccg.org/cards/ReflectionsIII-Dark/large/lordmaul.gif"
+          }
+        },
+        {
+          "id": "original-podrace-sebulba",
+          "name": "Sebulbas Boonta-Eve-Rennen",
+          "cover": {
+            "id": "Dark:2195",
+            "name": "•Sebulba's Podracer",
+            "image": "https://res.starwarsccg.org/cards/Tatooine-Dark/large/sebulbaspodracer.gif"
+          }
+        },
+        {
+          "id": "original-imperiale-premium",
+          "name": "Die ultimative Macht des Imperiums",
+          "cover": {
+            "id": "Dark:6635",
+            "name": "Set Your Course For Alderaan / The Ultimate Power In The Universe",
+            "image": "https://res.starwarsccg.org/cards/ThirdAnthology-Dark/large/setyourcourseforalderaan.gif"
+          }
+        },
+        {
+          "id": "original-carbon-testing",
+          "name": "Carbon Chamber Testing mit Jabba’s Prize",
+          "cover": {
+            "id": "Dark:6161",
+            "name": "Carbon Chamber Testing / My Favorite Decoration",
+            "image": "https://res.starwarsccg.org/cards/SpecialEdition-Dark/large/carbonchambertesting.gif"
+          }
+        }
+      ]
     }
   }
 }

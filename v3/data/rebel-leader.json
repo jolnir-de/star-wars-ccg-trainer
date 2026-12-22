@@ -1,0 +1,82 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "103",
+  "cards": [
+    {
+      "id": "Light:5552",
+      "sourceId": 5552,
+      "side": "Light",
+      "set": "103",
+      "gempId": "103_1",
+      "rawFront": {
+        "deploy": "5",
+        "destiny": "2",
+        "forfeit": "4",
+        "gametext": "May add 1 pilot or passenger. Permanent pilot aboard is •Dutch, who provides ability of 2, adds 2 to power and may draw one battle destiny if not able to otherwise.",
+        "hyperspeed": "4",
+        "icons": [
+          "Pilot",
+          "Nav Computer",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/RebelLeader-Light/large/goldleaderingold1.gif",
+        "lore": "At the Battle of Yavin, Dutch led his squadron of outdated but reliable Y-wings in the first wave of the assault against the Death Star.",
+        "maneuver": "3",
+        "power": "2",
+        "subType": "Starfighter: Y-Wing",
+        "title": "•Gold Leader In Gold 1",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Gold 1",
+        "Dutch"
+      ],
+      "rulings": [
+        "This <u>is not</u> the same starship persona as Gold Squadron 1, so both could be on table at same time.",
+        "This <u>is</u> the same starship persona as Gold 1, so both cannot be on table at same time.",
+        "The permanent pilot <u>is</u> the same persona as the character card Dutch, so both cannot be on table at same time."
+      ],
+      "explanationDe": "Dieses Schiff kann einen zusätzlichen Piloten oder Passagier tragen. Der permanente Pilot Dutch liefert Ability 2 und Power +2. Ohne andere Berechtigung darf das Schiff eine Battle-Destiny ziehen."
+    },
+    {
+      "id": "Light:5849",
+      "sourceId": 5849,
+      "side": "Light",
+      "set": "103",
+      "gempId": "103_2",
+      "rawFront": {
+        "deploy": "6",
+        "destiny": "2",
+        "forfeit": "5",
+        "gametext": "Permanent pilot aboard is •Red Leader, who provides ability of 2, adds 2 to power and may draw one battle destiny if not able to otherwise.",
+        "hyperspeed": "5",
+        "icons": [
+          "Pilot",
+          "Nav Computer",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/RebelLeader-Light/large/redleaderinred1.gif",
+        "lore": "Called 'Boss' or 'Chief' by his squadron, Garven Dreis was the first pilot to fire proton torpedoes at the Death Star's exhaust port during the Battle of Yavin.",
+        "maneuver": "4",
+        "power": "3",
+        "subType": "Starfighter: X-Wing",
+        "title": "•Red Leader In Red 1",
+        "type": "Starship",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Red 1",
+        "Red Leader"
+      ],
+      "rulings": [
+        "This <u>is not</u> the same starship persona as Red Squadron 1, so both could be on table at same time.",
+        "This <u>is</u> the same starship persona as Red 1, so both cannot be on table at same time.",
+        "The permanent pilot <u>is</u> the same persona as the character card Red Leader, so both cannot be on table at same time."
+      ],
+      "explanationDe": "Der permanente Pilot Red Leader liefert Ability 2 und Power +2. Ohne andere Berechtigung darf das Schiff eine Battle-Destiny ziehen."
+    }
+  ]
+}

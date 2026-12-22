@@ -1,0 +1,13 @@
+'use strict';
+const corJediBase={cost:crewDeployCost,allowed:characterLocationAllowed,immune:battleImmunity};
+const corCouncil=c=>OriginalCoruscantRules.title(c)==='coruscant: jedi council chamber';
+const corJediOnly=new Set(['Light:706','Light:1916']);
+characterLocationAllowed=function(c,loc,...args){if(origEnabled()&&corJediOnly.has(c.id)&&!corCouncil(loc))return false;return corJediBase.allowed(c,loc,...args);};
+crewDeployCost=function(c,side,loc,...args){let n=corJediBase.cost(c,side,loc,...args);if(origEnabled()&&n!==null&&c.id==='Light:1614'&&!corCouncil(loc))n+=costTerm(3,c,'Mace Windu: außerhalb Jedi Council Chamber');return n;};
+battleImmunity=function(side,c,slot,...args){const n=corJediBase.immune(side,c,slot,...args);return origEnabled()&&origLive(c)&&['Light:706','Light:1916','Light:1614'].includes(c.id)&&corCouncil(state.locations[slot])?V3Protection.max(n,Infinity,c,'Jedi Council Chamber: immun gegen Attrition'):n;};
+origProviders.push(side=>{const out=[];for(const e of origAll(side)){const c=e.card;if(!corCouncil(state.locations[e.slot]))continue;
+ if(c.id==='Light:706'&&!origUsed(c,'depaPeek')&&forceBudget(side)>=1)for(const owner of PremiereGame.sides)if(origOwn(owner).deck.length)out.push(origOption(c,'depaPeek',[owner],owner+': oberste Reserve-Karte ansehen',()=>{spendForce(side,1);origMark(c,'depaPeek');const own=origOwn(owner),target=own.deck.at(-1);origChoose(side,c,'DepaPeek',[{args:['keep'],card:target,label:target.name+': zurücklegen'},{args:['used'],card:target,label:target.name+' in Used Pile'}],choice=>{if(choice.args[0]==='used'&&own.deck.at(-1)===target)own.used.push(own.deck.pop());},{shown:[target],publicView:false});return true;}));
+ if(c.id==='Light:1614'&&state.activeSide===side&&state.phase===1&&!origUsed(c,'maceLoss')&&!origAll().some(e=>ccPersona(e.card,'Maul'))&&origAll(side).some(e=>ccPersona(e.card,'Amidala')&&isSite(state.locations[e.slot])&&origBattleground(e.slot)))out.push(origOption(c,'maceLoss',[],'Mace: Gegner verliert 2 Force',()=>{origMark(c,'maceLoss');dagoLoss(PremiereGame.otherSide(side),2,c.name,()=>{});return true;}));
+ }return out;});
+origResponses.push((side,w)=>{if(w.kind!=='destiny'||!['battle','weapon'].includes(w.purpose)||!corCancelResponseAvailable(side,w))return [];return origAll(side,'Light:1916').filter(e=>corCouncil(state.locations[e.slot])&&!origUsed(e.card,'ploRedraw')).map(e=>origOption(e.card,'ploRedraw',[],'Plo Koon: Destiny neu ziehen',()=>{if(!corCancelResponseLive(side,w))return false;origMark(e.card,'ploRedraw');w.corCancelActor=side;w.draw.cancelled=true;w.redraw=true;return true;}));});
+OriginalRules.addImplementation('coruscant-jedi',['Light:706','Light:1916','Light:1614']);

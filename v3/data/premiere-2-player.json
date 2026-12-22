@@ -1,0 +1,166 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "101",
+  "cards": [
+    {
+      "id": "Light:679",
+      "sourceId": 679,
+      "side": "Light",
+      "set": "101",
+      "gempId": "101_1",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "errataSymbol": "D-E1",
+        "gametext": "Light: If you control, Luke and Obi-Wan are power +2 on Death Star. Dark: If you control, opponent needs 2 ability to control each Death Star site.",
+        "icons": [
+          "Interior",
+          "Mobile"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/PremiereIntroductoryTwoPlayerGame-Light/large/deathstarlevel6coreshaftcorridor.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Death Star: Level 6 Core Shaft Corridor",
+        "type": "Location",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Death Star Level 6 Core Shaft Corridor (Light) (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Kontrolliert Light Side diesen Korridor, erhalten Luke und Obi-Wan auf dem Todesstern Power +2. Kontrolliert Dark Side ihn, braucht der Gegner mindestens 2 Gesamt-Ability, um Todesstern-Sites zu kontrollieren; seine Presence ändert sich dadurch nicht."
+    },
+    {
+      "id": "Light:1590",
+      "sourceId": 1590,
+      "side": "Light",
+      "set": "101",
+      "gempId": "101_2",
+      "rawFront": {
+        "ability": "3",
+        "deploy": "4",
+        "destiny": "1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "4",
+        "gametext": "Must deploy on Tatooine, but may move elsewhere. May not be deployed if two or more of opponent's unique (•) characters on table. Your warriors at same site as Luke, or adjacent sites are forfeit +1.",
+        "icons": [
+          "Warrior"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/PremiereIntroductoryTwoPlayerGame-Light/large/luke.gif",
+        "lore": "Raised by guardians Owen and Beru Lars on a moisture farm on Tatooine, where Owen wanted him to stay. Nicknamed 'Wormie' by childhood friends Camie and Fixer.",
+        "power": "2",
+        "subType": "Rebel",
+        "title": "•Luke",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Luke"
+      ],
+      "explanationDe": "Luke darf nur auf Tatooine ausspielen. Zwei oder mehr gegnerische einzigartige Charaktere auf dem Tisch verhindern sein Ausspielen. Deine Krieger am selben oder einem benachbarten Ort erhalten Forfeit +1."
+    },
+    {
+      "id": "Light:2138",
+      "sourceId": 2138,
+      "side": "Light",
+      "set": "101",
+      "gempId": "101_3",
+      "rawFront": {
+        "destiny": "6",
+        "errataSymbol": "E1",
+        "gametext": "At any time, move Luke as a regular move (using landspeed for free) to a battle just initiated at an adjacent site. Luke is power +2 during that battle, unless Vader is present or adjacent to the battle site. OR You may cancel Vader's Obsession.",
+        "imageUrl": "https://res.starwarsccg.org/cards/PremiereIntroductoryTwoPlayerGame-Light/large/runlukerun.gif",
+        "lore": "After seeing Vader strike down Obi-Wan, Luke attacked recklessly until he heard the old Jedi Master's voice warn, 'Run Luke, Run!'",
+        "subType": "Lost",
+        "title": "•Run Luke, Run!",
+        "type": "Interrupt",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Run Luke, Run! (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Zu einem gerade begonnenen Battle an einer angrenzenden Site kann Luke mit kostenloser regulärer Landspeed ziehen. Er erhält dort Power +2, außer Vader ist anwesend oder angrenzend. Alternativ Vader's Obsession aufheben."
+    },
+    {
+      "id": "Dark:677",
+      "sourceId": 677,
+      "side": "Dark",
+      "set": "101",
+      "gempId": "101_4",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "errataSymbol": "E1",
+        "gametext": "Dark: If you control, may deploy a docking bay directly from your Reserve Deck. Reshuffle deck. Light: If you control, with a Rebel with ability > 2 present, Force drain +2 here.",
+        "icons": [
+          "Interior",
+          "Mobile",
+          "Scomp Link"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/PremiereIntroductoryTwoPlayerGame-Dark/large/deathstardockingcontrolroom327.gif",
+        "lightSideIcons": 0,
+        "subType": "Site",
+        "title": "•Death Star: Docking Control Room 327",
+        "type": "Location",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Death Star Docking Control Room 327 (Dark) (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Kontrolliert Dark Side diesen Raum, darf sie eine Docking Bay direkt aus ihrem Reserve Deck ausspielen und danach mischen. Kontrolliert Light Side mit einem anwesenden Rebel mit Ability über 2, erhält ihr Force Drain hier +2."
+    },
+    {
+      "id": "Dark:2693",
+      "sourceId": 2693,
+      "side": "Dark",
+      "set": "101",
+      "gempId": "101_5",
+      "rawFront": {
+        "ability": "6",
+        "deploy": "7",
+        "destiny": "1",
+        "extraText": [
+          "Dark Jedi"
+        ],
+        "forfeit": "5",
+        "gametext": "Must deploy on Death Star, but may move elsewhere. May not be deployed if two or more of opponent's unique (•) characters on table. If in a losing battle, draw destiny. If destiny > 4, 'choke' (lose) one Imperial present (your choice).",
+        "icons": [
+          "Warrior"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/PremiereIntroductoryTwoPlayerGame-Dark/large/vader.gif",
+        "lore": "Sought to extinguish all Jedi. Former student of Obi-Wan Kenobi. Seduced by the dark side of the Force.",
+        "power": "4",
+        "subType": "Imperial",
+        "title": "•Vader",
+        "type": "Character",
+        "uniqueness": "*"
+      },
+      "personas": [
+        "Vader"
+      ],
+      "explanationDe": "Vader deployt nur auf dem Death Star und nicht bei zwei gegnerischen einzigartigen Charakteren auf dem Tisch. Verliert er einen Battle, zieht er Destiny: über4 muss ein Imperial an seinem Ort nach eigener Wahl verloren gehen."
+    },
+    {
+      "id": "Dark:2703",
+      "sourceId": 2703,
+      "side": "Dark",
+      "set": "101",
+      "gempId": "101_6",
+      "rawFront": {
+        "destiny": "6",
+        "gametext": "During your move phase, if Vader moves to Luke's site from an adjacent site, begin a duel between them. Each adds two destiny to power. Winner retrieves lost Force equal to the difference. Loser loses same amount of Force, plus the character.",
+        "imageUrl": "https://res.starwarsccg.org/cards/PremiereIntroductoryTwoPlayerGame-Dark/large/vadersobsession.gif",
+        "lore": "Vader sought to hunt down and destroy all Jedi. After completing the circle with Obi-Wan, he turned his attention to the young Skywalker.",
+        "subType": "Lost",
+        "title": "•Vader's Obsession",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "rulings": [
+        "The destinies are 'duel destinies' (e.g. for The Ebb Of Battle or Deep Hatred).",
+        "Vader cannot duel a captive Luke (such as a Luke that's been captured via Bring Him Before Me or There Is Good In Him)."
+      ],
+      "explanationDe": "Nach Vaders Bewegung aus einer angrenzenden Site zu Luke während eigener Bewegungsphase ein Duell beginnen. Beide addieren zwei Destiny zu ihrer Power. Der Sieger birgt die abgerundete Differenz, der Verlierer verliert dieselbe Force-Zahl und seinen Charakter."
+    }
+  ]
+}

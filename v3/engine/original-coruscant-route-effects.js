@@ -1,0 +1,12 @@
+'use strict';
+const corRouteIds=['Light:2198','Dark:884'];
+const corRouteBase={options:hothEffectOptions,settle:settleHothEffect,drain:forceDrainEffects,interrupt:hothInterruptOptions};
+const corRoutes=()=>origEffects().filter(e=>corRouteIds.includes(e.card.id));
+const corRouteProtected=(slot,title)=>corRoutes().some(e=>e.site===slot&&(title==='trample'?e.card.id==='Light:2198':e.card.id==='Dark:884'));
+hothEffectOptions=function(side,w=null){const out=corRouteBase.options(side,w);if(origEnabled()&&!w&&state.activeSide===side&&state.phase===2)origOwn(side).hand.forEach((card,index)=>{if(!corRouteIds.includes(card.id)||!withinDeploymentLimit(card,side))return;state.locations.forEach((loc,site)=>{if(loc&&PremiereLocations.conditions(state,site,side).dockingBay&&origControl(side,site))out.push({card,index,site,choice:[index,'corRoute',site],label:card.name+' auf '+loc.name,cost:0,corRoute:true});});});return out;};
+settleHothEffect=function(e,...args){if(origEnabled()&&e.corRoute&&!e.cancelled){(state.locationEffects??={})[e.site]??=[];state.locationEffects[e.site].push({card:e.card,target:e.side});return true;}return corRouteBase.settle(e,...args);};
+forceDrainEffects=function(side,slot,...args){let p=corRouteBase.drain(side,slot,...args);if(!origEnabled()||!p)return p;if(corRoutes().some(e=>e.site===slot))return null;if(isSite(state.locations[slot])&&origBattleground(slot)&&!PremiereLocations.conditions(state,slot,side).dockingBay)for(const e of corRoutes().filter(e=>origOwner(e.card)===side&&adjacentSites(e.site,slot)))p=V3DrainTrace.modify(p,[V3DrainTrace.term('modifier',2,e.card,'Secure Route / Establish Control: benachbarte Battleground-Site',slot)]);return p;};
+hothInterruptOptions=function(side,w=null){return corRouteBase.interrupt(side,w).filter(o=>!origEnabled()||o.mode!=='trample'||o.entry?.card?.type!=='Character'||!corRouteProtected(o.entry.slot,'trample'));};
+for(let i=0;i<ccInterruptProviders.length;i++){const provider=ccInterruptProviders[i];ccInterruptProviders[i]=ctx=>provider(origEnabled()&&ctx.card.id==='Light:924'?{...ctx,all:ctx.all.filter(e=>e.card.type!=='Character'||!corRouteProtected(e.slot,'fallen portal'))}:ctx);}
+origContinuousProviders.push(()=>{for(const e of corRoutes().slice())if(origControl(PremiereGame.otherSide(origOwner(e.card)),e.site)){const rows=state.locationEffects[e.site],i=rows?.findIndex(r=>r.card===e.card);if(i>=0){rows.splice(i,1);origOwn(origOwner(e.card)).used.push(e.card);}}});
+OriginalRules.addImplementation('coruscant-route-effects',corRouteIds);

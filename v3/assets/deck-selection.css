@@ -20,3 +20,5 @@
 }
 
 @media(max-width:430px){#launchDeckGrid .launch-deck{flex-direction:column;justify-content:center;gap:5px}#launchDeckGrid .launch-deck-copy{text-align:center}#launchDeckGrid .launch-deck-copy strong{font-size:12px}}
+
+.original-tools{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}.original-card-grid{display:flex;flex-wrap:wrap;gap:.5rem}.original-card-link{display:flex;flex-direction:column;max-width:9rem;align-items:center}.original-card-link img{width:5rem;height:auto}.card-back-mini{display:inline-grid;place-items:center;min-height:6rem;width:4.5rem;border:1px solid #c9ab61;background:#111b2d;padding:.25rem;font-size:.75rem}.editor-extra{font-size:.75rem;margin-top:.3rem}

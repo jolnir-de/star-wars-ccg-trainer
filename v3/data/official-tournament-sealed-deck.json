@@ -1,0 +1,534 @@
+{
+  "schema": 2,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "edition": "106",
+  "cards": [
+    {
+      "id": "Light:131",
+      "sourceId": 131,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_1",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "leader"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "5",
+        "gametext": "When deployed, you may take one non-unique alien into hand from Reserve Deck; reshuffle. Adds 2 to power of anything he pilots. Your aliens deploy -1 to same or adjacent Tatooine site.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/arleilschous.gif",
+        "lore": "One of the Rebellion's main contacts on Tatooine. Widely regarded as a leader in the Mos Eisley alien community. Aging male Defel. Has lost the ability to warp light.",
+        "power": "1",
+        "subType": "Alien",
+        "title": "•Arleil Schous",
+        "type": "Character",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Arleil Schous (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Beim Ausspielen darfst du einen nicht-einzigartigen Alien aus dem Reserve Deck auf die Hand nehmen; danach mischen. Als Pilot gibt Arleil Power +2. Deine Aliens spielen am selben oder einem benachbarten Tatooine-Ort für 1 Force weniger aus."
+    },
+    {
+      "id": "Light:556",
+      "sourceId": 556,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_2",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: If you control, all non-unique Rebels are power and forfeit +1 and Rebel guards may move. Dark: If you control, Force drain -1 here.",
+        "icons": [
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/corulag.gif",
+        "lightSideIcons": 2,
+        "parsec": "4",
+        "subType": "System",
+        "title": "•Corulag",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Wenn Light Side Corulag kontrolliert, erhalten ihre nicht-einzigartigen Rebels Power +1 und Forfeit +1; Rebel Guards dürfen sich bewegen. Wenn Dark Side kontrolliert, ist ihr Force Drain hier −1."
+    },
+    {
+      "id": "Light:919",
+      "sourceId": 919,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_3",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on an opponent's location. Whenever you lose a droid from hand or Life Force, it satisfies Force loss up to its forfeit value. Once per turn, you may play Scomp Link Access to cancel a Force drain where you have a droid. Effect canceled if opponent controls this location.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/faithfulservice.gif",
+        "lore": "Unlike the Empire, the Alliance treats their droids with respect. Many droids volunteered to share the risk of battle and aid the Rebellion's assault on the Death Star.",
+        "title": "•Faithful Service",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Auf gegnerische Location. Verlorene Droiden aus Hand oder Life Force erfüllen Force-Verlust bis zu ihrem Forfeit-Wert. Einmal je Zug darf Scomp Link Access einen Drain mit eigenem Droiden dort aufheben. Bei gegnerischer Kontrolle des Effect-Ortes wird der Effect aufgehoben."
+    },
+    {
+      "id": "Light:1055",
+      "sourceId": 1055,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_4",
+      "rawFront": {
+        "characteristics": [
+          "Rebel (starship)"
+        ],
+        "deploy": "4",
+        "destiny": "3",
+        "forfeit": "3",
+        "gametext": "Deploy -2 at Yavin 4 or to same location as Dutch. May add 1 pilot or passenger. Permanent pilot aboard provides ability of 2 and adds 2 to power. Adds 1 to its ion cannon weapon destiny draws.",
+        "hyperspeed": "4",
+        "icons": [
+          "Pilot",
+          "Nav Computer",
+          "Scomp Link",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/goldsquadronywing.gif",
+        "lore": "Gold Squadron had the best Y-wing pilots in the Alliance. Lead by Jon 'Dutch' Vander. First wave of starfighters to assault the Death Star. Many were lost in the Battle of Yavin.",
+        "maneuver": "3",
+        "power": "2",
+        "subType": "Starfighter: Y-Wing",
+        "title": "•••Gold Squadron Y-wing",
+        "type": "Starship",
+        "uniqueness": "***"
+      },
+      "explanationDe": "Dieses Schiff spielt bei Yavin 4 oder am selben Ort wie Dutch für 2 Force weniger aus. Ein zusätzlicher Pilot oder Passagier kann einsteigen. Der permanente Pilot liefert Ability 2 und Power +2. Die Ion-Cannon-Waffen-Destiny des Schiffs ist jeweils +1."
+    },
+    {
+      "id": "Light:1333",
+      "sourceId": 1333,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_5",
+      "rawFront": {
+        "destiny": "3",
+        "gametext": "USED: Cancel a Force drain at a site related to a system you control. LOST: Cancel Counter Assault, It's Worse, Elis Helrot, Tallon Roll, Limited Resources or Scanning Crew. OR Use 3 Force to search your Lost Pile and take one non-unique starfighter into hand.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/itsahit.gif",
+        "lore": "Red Leader fired the first shot in the Death Star trench, causing massive internal damage. The spectacular near-miss inspired Red Squadron to double their efforts.",
+        "subType": "Used Or Lost",
+        "title": "•It's A Hit!",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used: Drain an einer Site eines selbst kontrollierten Systems aufheben. Lost: einen genannten Interrupt aufheben oder für3 Force einen nicht-einzigartigen Starfighter aus Lost auf die Hand suchen."
+    },
+    {
+      "id": "Light:2054",
+      "sourceId": 2054,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_6",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "Rebel trooper",
+          "trooper"
+        ],
+        "deploy": "1",
+        "destiny": "3",
+        "errataSymbol": "E1",
+        "forfeit": "1",
+        "gametext": "Deploys free to same site as a Rebel leader. When forfeited at same site as a Rebel 'veteran' (a leader or non-recruit trooper), also satisfies all remaining attrition against you. Once per turn, may target a non-unique Rebel warrior present; target is power +1 for remainder of turn.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/rebeltrooperrecruit.gif",
+        "lore": "New Rebel troopers gain invaluable experience while acting as support for seasoned troops. The Alliance prefers to assign rookies to soldiers on a one-to-one basis.",
+        "power": "1",
+        "subType": "Rebel",
+        "title": "Rebel Trooper Recruit",
+        "type": "Character",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Rebel Trooper Recruit (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "If prevented from being used to satisfy attrition (e.g. by Precision Targeting), his text will not satisfy all remaining attrition."
+      ],
+      "explanationDe": "Am selben Ort wie ein Rebel Leader spielt dieser Recruit kostenlos aus. Wird er mit einem Rebel Leader oder einem Trooper, der kein Recruit ist, am selben Ort forfeitet, erfüllt das auch die gesamte verbleibende Attrition. Einmal pro Zug darf ein anwesender nicht-einzigartiger Rebel-Krieger bis Zugende Power +1 erhalten."
+    },
+    {
+      "id": "Light:2072",
+      "sourceId": 2072,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_7",
+      "rawFront": {
+        "characteristics": [
+          "Rebel (starship)"
+        ],
+        "deploy": "5",
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "forfeit": "4",
+        "gametext": "Deploy -2 at Yavin 4 or to same location as Red Leader. Permanent pilot provides ability of 2 and adds 2 to power. Proton Torpedoes deploy and fire free aboard.",
+        "hyperspeed": "5",
+        "icons": [
+          "Pilot",
+          "Nav Computer",
+          "Scomp Link",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/redsquadronxwing.gif",
+        "lore": "Most Red Squadron pilots trained under Garven Dreis. Flew top cover during the Battle of Yavin. Became famous for Red 5's historic attack run.",
+        "maneuver": "4",
+        "power": "3",
+        "subType": "Starfighter: X-wing",
+        "title": "•••Red Squadron X-wing",
+        "type": "Starship",
+        "uniqueness": "***",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Red Squadron X-wing (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Dieses Schiff spielt bei Yavin 4 oder am selben Ort wie Red Leader für 2 Force weniger aus. Der permanente Pilot liefert Ability 2 und Power +2. Proton Torpedoes spielen an Bord kostenlos aus und feuern kostenlos."
+    },
+    {
+      "id": "Light:2459",
+      "sourceId": 2459,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_8",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Light: If you control, Force drain +1 here (+2 if a Vaporator present). Dark: If you control with a Tusken Raider present, Force drain +1 here.",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/tatooinejundlandwastes.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Tatooine: Jundland Wastes",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Kontrolliert Light Side diesen Ort, ist ihr Force Drain +1, mit anwesendem Vaporator +2. Kontrolliert Dark Side mit einem anwesenden Tusken Raider, ist ihr Force Drain +1."
+    },
+    {
+      "id": "Light:2910",
+      "sourceId": 2910,
+      "side": "Light",
+      "set": "106",
+      "gempId": "106_9",
+      "rawFront": {
+        "characteristics": [
+          "Independent (starship)"
+        ],
+        "deploy": "2",
+        "destiny": "3",
+        "extraText": [
+          "NO HYPERDRIVE"
+        ],
+        "forfeit": "2",
+        "gametext": "Permanent pilot aboard provides ability of 1. Power and Maneuver +2 at non-unique cloud sectors. May be carried aboard starships like a vehicle.",
+        "icons": [
+          "Pilot",
+          "Independent",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Light/large/z95headhunter.gif",
+        "lore": "Developed by Incom/Subpro. Atmospheric fighter adapted for space travel. AF-4 version refitted with Incom 2a fission engines and two Taim & Bak KX5 laser cannons.",
+        "maneuver": "4",
+        "power": "2",
+        "subType": "Starfighter: Z-95 Headhunter",
+        "title": "Z-95 Headhunter",
+        "type": "Starship"
+      },
+      "explanationDe": "Der permanente Pilot liefert Ability 1. In nicht-einzigartigen Wolkensektoren erhält das Schiff Power +2 und Maneuver +2. Es darf wie ein Fahrzeug im Frachtraum eines Raumschiffs transportiert werden."
+    },
+    {
+      "id": "Dark:251",
+      "sourceId": 251,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_10",
+      "rawFront": {
+        "characteristics": [
+          "Imperial (starship)"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "extraText": [
+          "No Hyperdrive"
+        ],
+        "forfeit": "4",
+        "gametext": "Deploy -2 to Death Star or same location as Vader. Permanent pilot aboard provides ability of 2 and adds 2 to power. Adds 1 to its weapon destiny draws.",
+        "icons": [
+          "Pilot",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/blacksquadrontie.gif",
+        "lore": "Part of Vader's hand-picked squadron stationed at the Death Star. Boasts the latest in Imperial weaponry. Each pilot and starfighter is at the peak of readiness.",
+        "maneuver": "3",
+        "power": "1",
+        "subType": "Starfighter: TIE/LN",
+        "title": "•••Black Squadron TIE",
+        "type": "Starship",
+        "uniqueness": "***",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Black Squadron TIE (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Dieses Schiff spielt beim Todesstern oder am selben Ort wie Vader für 2 Force weniger aus. Der permanente Pilot liefert Ability 2 und Power +2. Jeder Waffen-Destiny-Draw des Schiffs erhält +1."
+    },
+    {
+      "id": "Dark:388",
+      "sourceId": 388,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_11",
+      "rawFront": {
+        "ability": "3",
+        "characteristics": [
+          "ISB agent",
+          "leader"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "extraText": [
+          "Force-Attuned"
+        ],
+        "forfeit": "4",
+        "gametext": "When deployed, you may take one non-unique alien into hand from Reserve Deck; reshuffle. Adds 2 to power of anything he pilots. Your aliens deploy -1 to same or adjacent Tatooine site.",
+        "icons": [
+          "Pilot",
+          "Warrior",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/challbekan.gif",
+        "lore": "Male Morseerian leader. Methane breather. Has ties to Tatooine's Imperial government. Uses alien agents to maintain surveillance on Jabba and the Rebellion.",
+        "power": "2",
+        "subType": "Alien",
+        "title": "•Chall Bekan",
+        "type": "Character",
+        "uniqueness": "*",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Chall Bekan (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "If deployed at the start of the game using the text on 'You Can Either Profit By This...', may take a non-unique alien into hand. In this case Dark's starting hand will have 1 more card than usual."
+      ],
+      "explanationDe": "Beim Ausspielen darfst du einen nicht-einzigartigen Alien aus dem Reserve Deck auf die Hand nehmen; danach mischen. Als Pilot gibt Chall Power +2. Deine Aliens spielen am selben oder einem benachbarten Tatooine-Ort für 1 Force weniger aus."
+    },
+    {
+      "id": "Dark:555",
+      "sourceId": 555,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_12",
+      "rawFront": {
+        "darkSideIcons": 2,
+        "destiny": "0",
+        "gametext": "Dark: If you control, all non-unique Imperials are power and forfeit +1 and Imperial trooper guards may move. Light: If you control, Force drain -1 here.",
+        "icons": [
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/corulag.gif",
+        "lightSideIcons": 1,
+        "parsec": "4",
+        "subType": "System",
+        "title": "•Corulag",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Wenn Dark Side Corulag kontrolliert, erhalten ihre nicht-einzigartigen Imperials Power +1 und Forfeit +1; Imperial Trooper Guards dürfen sich bewegen. Wenn Light Side kontrolliert, ist ihr Force Drain hier −1."
+    },
+    {
+      "id": "Dark:775",
+      "sourceId": 775,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_13",
+      "rawFront": {
+        "armor": "4",
+        "characteristics": [
+          "Imperial (starship)",
+          "ship-docking capability"
+        ],
+        "deploy": "5",
+        "destiny": "3",
+        "errataSymbol": "D-E1",
+        "forfeit": "5",
+        "gametext": "May add 3 pilots, 6 passengers and 4 TIEs. Has ship-docking capability. Permanent pilots provide total ability of 2. Turbolaser Battery may deploy aboard. Your TIEs present are each power +1.",
+        "hyperspeed": "3",
+        "icons": [
+          "Pilot x2",
+          "Nav Computer",
+          "Scomp Link",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/dreadnaughtclassheavycruiser.gif",
+        "lore": "Introduced during the Clone Wars. 600 meters long. Some have cargo space converted to TIE hanger bays. Still used to maintain an Imperial presence in the Outer Rim.",
+        "power": "5",
+        "subType": "Capital: Dradnaught-Class Heavy Cruiser",
+        "title": "Dreadnaught-Class Heavy Cruiser",
+        "type": "Starship",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Dreadnaught-Class Heavy Cruiser (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Der Kreuzer trägt drei zusätzliche Piloten, sechs Passagiere und vier TIEs. Er besitzt Andockfähigkeit und permanente Piloten mit insgesamt Ability 2. Eine Turbolaser Battery darf an Bord ausspielen. Deine anwesenden TIEs erhalten jeweils Power +1."
+    },
+    {
+      "id": "Dark:973",
+      "sourceId": 973,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_14",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "Deploy on an opponent's location. Whenever you lose a droid from hand or Life Force, it satisfies Force loss up to its forfeit value. Once per turn, you may play Imperial Code Cylinder to cancel a Force drain where you have a droid. Effect canceled if opponent controls this location.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/forcedservitude.gif",
+        "lore": "The Empire often uses droids for nefarious purposes. Imperials compel droids to do jobs that are repugnant to humans. An automaton has no ethical conscience.",
+        "title": "•Forced Servitude",
+        "type": "Effect",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Auf gegnerische Location. Droidenverlust aus Hand/Life Force erfüllt Force-Verlust bis zum Forfeit-Wert. Einmal je Zug kann Imperial Code Cylinder einen Drain an einem Ort mit eigenem Droiden aufheben. Gegnerische Kontrolle des Effect-Ortes hebt den Effect auf."
+    },
+    {
+      "id": "Dark:1819",
+      "sourceId": 1819,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_15",
+      "rawFront": {
+        "characteristics": [
+          "Imperial (starship)"
+        ],
+        "deploy": "4",
+        "destiny": "2",
+        "errataSymbol": "E1",
+        "extraText": [
+          "No Hyperdrive"
+        ],
+        "forfeit": "4",
+        "gametext": "Deploy -1 at any cloud sector. Permanent pilot provides ability of 2 and adds 2 to power. Power +2 at non-unique cloud sectors. Boosted TIE Cannon may deploy aboard and fires free aboard.",
+        "icons": [
+          "Pilot",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/obsidiansquadrontie.gif",
+        "lore": "Modified TIE fighter. Specially adapted for atmospheric engagement. Some are fitted with high-output solar panels to support improved weaponry.",
+        "maneuver": "3",
+        "power": "1",
+        "subType": "Starfighter: TIE/LN",
+        "title": "•••Obsidian Squadron TIE",
+        "type": "Starship",
+        "uniqueness": "***",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Obsidian Squadron TIE (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "explanationDe": "Im Wolkensektor spielt das Schiff für 1 Force weniger aus. Der permanente Pilot liefert Ability 2 und Power +2. In einem nicht-einzigartigen Wolkensektor erhält das Schiff zusätzlich Power +2. Boosted TIE Cannon darf an Bord ausspielen und feuert kostenlos."
+    },
+    {
+      "id": "Dark:2358",
+      "sourceId": 2358,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_16",
+      "rawFront": {
+        "ability": "1",
+        "characteristics": [
+          "stormtrooper",
+          "trooper"
+        ],
+        "deploy": "1",
+        "destiny": "3",
+        "errataSymbol": "E1",
+        "forfeit": "1",
+        "gametext": "Deploys free to same site as an Imperial leader. Once per turn, may target a non-unique Imperial warrior present; target is power +1 for remainder of turn. When forfeited at same site as an Imperial leader or (non-cadet trooper), also satisfies all remaining attrition against you.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/stormtroopercadet.gif",
+        "lore": "After months of intense training, a trooper is paired with a veteran soldier. While providing support during field operations, the new trooper masters Imperial military tactics.",
+        "power": "1",
+        "subType": "Imperial",
+        "title": "Stormtrooper Cadet",
+        "type": "Character",
+        "printableSlipUrl": "https://res.starwarsccg.org/vkit/cards/standard/Stormtrooper Cadet (Errata)/image.png",
+        "printableSlipType": "ERRATA"
+      },
+      "rulings": [
+        "If prevented from being used to satisfy attrition (e.g. by Crack Shot), his text will not satisfy all remaining attrition."
+      ],
+      "explanationDe": "Am selben Ort wie ein Imperial Leader spielt dieser Cadet kostenlos aus. Einmal pro Zug darf ein anwesender nicht-einzigartiger Imperial-Krieger bis Zugende Power +1 erhalten. Wird der Cadet mit einem Imperial Leader oder einem Trooper, der kein Cadet ist, forfeitet, erfüllt das die gesamte verbleibende Attrition."
+    },
+    {
+      "id": "Dark:2428",
+      "sourceId": 2428,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_17",
+      "rawFront": {
+        "destiny": "4",
+        "gametext": "USED: Cancel a Force drain at a site related to a system you control. LOST: Cancel Surprise Assault, It Could Be Worse, Nabrun Leids, Collision! or Hyper Escape. OR Lose 1 Force to search your Lost Pile and take one non-unique starfighter into hand.",
+        "icons": [
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/tarkinsorders.gif",
+        "lore": "'Put all sections on alert!'",
+        "subType": "Used Or Lost",
+        "title": "•Tarkin's Orders",
+        "type": "Interrupt",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Used: Drain an einer Site eines kontrollierten Systems aufheben. Lost: einen genannten Interrupt aufheben oder1 Force verlieren und einen nicht-einzigartigen Starfighter aus Lost auf die Hand suchen."
+    },
+    {
+      "id": "Dark:2477",
+      "sourceId": 2477,
+      "side": "Dark",
+      "set": "106",
+      "gempId": "106_18",
+      "rawFront": {
+        "darkSideIcons": 1,
+        "destiny": "0",
+        "gametext": "Dark: If you control, Force drain +1 here (+2 if a Gaderffi Stick is present). Light:",
+        "icons": [
+          "Exterior",
+          "Planet",
+          "Premium"
+        ],
+        "imageUrl": "https://res.starwarsccg.org/cards/OfficialTournamentSealedDeck-Dark/large/tatooinetuskencanyon.gif",
+        "lightSideIcons": 1,
+        "subType": "Site",
+        "title": "•Tatooine: Tusken Canyon",
+        "type": "Location",
+        "uniqueness": "*"
+      },
+      "explanationDe": "Wenn Dark Side diesen Ort kontrolliert, ist ihr Force Drain +1, mit anwesendem Gaderffi Stick +2."
+    }
+  ]
+}

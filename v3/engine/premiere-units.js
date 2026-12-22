@@ -29,7 +29,7 @@ const PremiereUnits = (() => {
   const name = card => (card.name ?? '').replace(/^[•*]+\s*/, '');
   const rUnit = card => card?.characteristics?.includes('r-unit');
   const driveDroids = new Set(['Light:2000', 'Dark:2001']);
-  const canDrive = card => card.subType !== 'Droid' || (driveDroids.has(card.id) && !textSuppressed(card));
+  const canDrive = card => card.subType !== 'Droid' || typeof origDroidCanDrive==='function'&&origDroidCanDrive(card) || (driveDroids.has(card.id) && !textSuppressed(card));
   const bountyHunter = card => card?.type === 'Character' &&
     (card.characteristics?.includes('bounty hunter') || /(?:^|[.!?]\s+)bounty hunter\./i.test(card.lore ?? ''));
   const canEscort = card => active(card) && card.type === 'Character' &&
@@ -233,7 +233,9 @@ const PremiereUnits = (() => {
       (state.deviceUses??=[]).push({host,device,turn:state.game?.timing.turn});
   }
 
-  function remove(card, process, survive) {
+  function remove(card, process, survive, skipOriginal = false) {
+    if(!skipOriginal&&typeof origR3BeforeUnitRemove==='function')origR3BeforeUnitRemove(card);
+    if(!skipOriginal&&typeof origBeforeUnitRemove==='function'&&origBeforeUnitRemove(card,process,survive,()=>remove(card,process,survive,true)))return;
     const occupants = card.occupants ?? [];
     const attachments = [...(card.weapons ?? []), ...(card.attachments ?? []), ...(card.salt ?? []), ...(card.set==='4'?card.support??[]:[])];
     if(card.set==='4')delete card.support;
@@ -284,7 +286,7 @@ const PremiereUnits = (() => {
   }
 
   function registerExpansion({capacities=[],pilots=[]}={}){for(const [id,spec]of capacities){if(capacity.has(id))throw Error('Capacity already registered: '+id);capacity.set(id,{...spec});}for(const [id,spec]of pilots){if(matchingPilots.has(id))throw Error('Pilot already registered: '+id);matchingPilots.set(id,spec.slice());}}
-  return {registerExpansion,hasSubtype,active, accepts, add, bantha, bountyHunter, canEscort, canUseWeapon, capital, crawler, enclosed, fighter, hasDock, hasSkill, landspeedCost, matchingBattleDestiny, matchingPilot, trainingPower,
+  return {registerExpansion,hasSubtype,active, accepts, add, bantha, bountyHunter, canEscort, canUseWeapon, capital, combat, creatureVehicle, crawler, enclosed, fighter, hasDock, hasSkill, landspeedCost, matchingBattleDestiny, matchingPilot, trainingPower,
     canUseDevice,rUnit,recordDeviceUse,recordWeaponUse, remove, restrainingBolt, roles, stats, textSuppressed, tie, tube, usesMultipleWeapons};
 })();
 

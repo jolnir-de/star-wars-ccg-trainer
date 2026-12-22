@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "version": "3.0.0-preview.18",
+  "revision": "8dca8ffd78fab599",
+  "codeCommit": "93c52f2b71c91b6f838289d79afb4af4ce4ec1eb",
+  "domain": "https://www.starwarsccg.de/",
+  "entry": "https://www.starwarsccg.de/v3.html",
+  "cards": 2517,
+  "additionalCards": 613,
+  "newThemeDecksPerSide": 8,
+  "ruleVersion": 40,
+  "ci": {
+    "url": "https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/51130070210",
+    "conclusion": "success",
+    "nodeTests": {
+      "tests": 1914,
+      "pass": 1914,
+      "fail": 0
+    },
+    "browserTests": {
+      "tests": 28,
+      "pass": 28,
+      "fail": 0
+    }
+  },
+  "reportRun": "https://github.com/jolnir-de/star-wars-ccg-trainer/actions/runs/51126611378",
+  "catalogChecks": 14,
+  "sourceBoundReports": 7,
+  "fullMatches": 88,
+  "originalMatches": 8,
+  "originalDeckStartPairs": 64,
+  "openingSamples": 12288,
+  "openingRegressions": 0,
+  "handPhaseCases": 3678,
+  "artifact": {
+    "artifactId": 17579078476,
+    "artifactSha256": "568166cca3be04baf706a65ca37fea7e1e38aadf20cbd78cda8505ffbed21c7b",
+    "revision": "8dca8ffd78fab599",
+    "files": 216,
+    "localFilesMatch": true
+  },
+  "budgets": {
+    "initialGzip": 549732,
+    "originalOptionalGzip": 358950
+  },
+  "publicFiles": 215,
+  "serverVerifiedFiles": 216,
+  "retainedOldAssets": 23,
+  "existingSitePreserved": true,
+  "v2EntryRedirectPreserved": true,
+  "frozenV2Sources": 116,
+  "gzip": true,
+  "immutableV3Assets": true,
+  "publicGameAcceptance": {
+    "revision": "8dca8ffd78fab599",
+    "version": "3.0.0-preview.18",
+    "started": "2026-12-22T18:20:18.662Z",
+    "finished": "2026-12-22T18:21:11.872Z",
+    "sides": [
+      "Light",
+      "Dark"
+    ],
+    "decksPerSide": 8,
+    "cards": 2517,
+    "physicalCards": [
+      140,
+      141
+    ],
+    "secondShieldIdentityVerified": true,
+    "deterministicResume": true,
+    "externalDeckEditor": true,
+    "actualPrizeImage": true,
+    "v2AutosavePreserved": true,
+    "pageErrors": []
+  },
+  "privacy": {
+    "publicPremierePrintTexts": 16,
+    "privatePremierePrintTexts": 308,
+    "privateFilesRead": false,
+    "privateFilesPublished": false
+  },
+  "localValidation": {
+    "earlierCompleteBrowserRun": {
+      "pass": 28,
+      "fail": 0,
+      "phase": "before final cancellation audit"
+    },
+    "finalBackupRepeat": {
+      "completedPassedChecks": 12,
+      "complete": false,
+      "interrupted": true,
+      "exitCode": 1,
+      "stoppedAfterFullCISuccess": true,
+      "includesAll16OriginalDecks": true,
+      "includesNativeOriginalDrain": true
+    }
+  },
+  "knownOpenErrors": [],
+  "limitations": [
+    "Automatische Tests prüfen nicht jede mögliche Kombination aller 2.517 Karten."
+  ]
+}

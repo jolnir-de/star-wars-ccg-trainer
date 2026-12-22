@@ -1,0 +1,10 @@
+'use strict';
+const opDrainFinalBase={plan:forceDrainEffects,modify:V3DrainTrace.modify,replace:V3DrainTrace.replace,decree:ccDecree,suppress:drainSuppressionSources,cancel:PremiereGame.cancelResponse};
+let opProtectedDrainContext=null;
+function opDrainProtection(side,slot){if(!origEnabled()||!isSite(state.locations[slot])||!origOnPlanet(slot,'tatooine')||!origBattleground(slot))return null;const aliens=opPhysical(side,slot).map(e=>e.card).filter(c=>c.type==='Character'&&String(c.subType).split('/').includes('Alien'));if(new Set(aliens.map(origTitle)).size<2)return null;return [...opEffects('Light:2676',side),...opEffects('Dark:1194',side)][0]?.card??null;}
+forceDrainEffects=function(side,slot,...args){const previous=opProtectedDrainContext,source=opDrainProtection(side,slot);opProtectedDrainContext=source?{side,slot,source}:null;try{return opDrainFinalBase.plan(side,slot,...args);}finally{opProtectedDrainContext=previous;}};
+V3DrainTrace.modify=function(plan,rows,...args){const x=opProtectedDrainContext;if(x)rows=rows.filter(r=>!['modifier','optional'].includes(r.kind)||!r.source?.owner||r.source.owner===x.side);return opDrainFinalBase.modify(plan,rows,...args);};
+V3DrainTrace.replace=function(plan,rows,sources,...args){const x=opProtectedDrainContext;if(x&&sources?.length&&sources.every(c=>origOwner(c)!==x.side))return plan;return opDrainFinalBase.replace(plan,rows,sources,...args);};
+ccDecree=function(side,...args){return opProtectedDrainContext&&opProtectedDrainContext.side!==side?false:opDrainFinalBase.decree(side,...args);};
+drainSuppressionSources=function(side,...args){return opProtectedDrainContext&&opProtectedDrainContext.side!==side?[]:opDrainFinalBase.suppress(side,...args);};
+PremiereGame.cancelResponse=function(game,w,...args){if(game===state.game&&w?.kind==='drain'&&opDrainProtection(w.side,w.site)){const source=drainResolvingSource??drainActionSource,actor=source&&origOwner(source);if(actor!==w.side)return false;}return opDrainFinalBase.cancel(game,w,...args);};

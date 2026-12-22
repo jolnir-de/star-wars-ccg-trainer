@@ -1,0 +1,10 @@
+'use strict';
+const corSymmetryIds=['Light:116','Dark:2812'];
+const corSymmetryBase={options:hothEffectOptions,settle:settleHothEffect,draws:battleDestinyDrawCount};
+hothEffectOptions=function(side,w=null){const out=corSymmetryBase.options(side,w);if(origEnabled()&&!w&&state.activeSide===side&&state.phase===2)origOwn(side).hand.forEach((card,index)=>{if(corSymmetryIds.includes(card.id)&&withinDeploymentLimit(card,side))out.push({card,index,choice:[index,'corSymmetry'],label:card.name+' auslegen',cost:0,corSymmetry:true});});return out;};
+settleHothEffect=function(e,...args){if(origEnabled()&&e.corSymmetry&&!e.cancelled){(state.tableEffects??=[]).push({card:e.card,target:e.side});return true;}return corSymmetryBase.settle(e,...args);};
+origProviders.push(side=>state.activeSide===side||!state.locations.some((l,slot)=>isSite(l)&&origBattleground(slot)&&origOccupy(side,slot))||!origOwn(side).deck.length?[]:origEffects().filter(e=>corSymmetryIds.includes(e.card.id)&&origOwner(e.card)===side&&!origUsed(e.card,'symmetryActivate')).map(e=>origOption(e.card,'symmetryActivate',[],'Im gegnerischen Zug 1 Force aktivieren',()=>{origMark(e.card,'symmetryActivate');activateReserve(side,1);return true;})));
+battleDestinyDrawCount=function(side,slot,...args){let n=corSymmetryBase.draws(side,slot,...args);if(origEnabled()&&n!==null&&origEffects().some(e=>corSymmetryIds.includes(e.card.id)&&origOwner(e.card)===PremiereGame.otherSide(side))&&battleCandidates(side,slot).some(c=>c.uniquenessLimit!==1&&(PremiereUnits.fighter(c)||String(c.subType).split('/').includes('Alien'))))n=Math.min(n,2);return n;};
+const corSymmetryAlter=alterTarget;
+alterTarget=function(c,...args){return origEnabled()&&corSymmetryIds.includes((c?.card??c)?.id)?null:corSymmetryAlter(c,...args);};
+OriginalRules.addImplementation('coruscant-symmetry',corSymmetryIds);

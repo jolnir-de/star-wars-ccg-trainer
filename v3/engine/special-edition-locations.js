@@ -74,8 +74,8 @@ battleImmunity=function(side,card,slot,...args){
 forceFromLocations=function(side,...args){
  const result=seLocationBase.generation(side,...args);if(!seEnabled())return result;
  for(const [i,c]of state.locations.entries())if(c?.set==='7'&&seOwnSiteText(i,side)&&sePrintedOwn(i,side)){
-  if(c.id==='Dark:2731'&&state.locations.some(s=>isSystem(s)&&seName(s,'Kuat')))result.count+=2;
-  if(c.id==='Light:2476'){const chars=seAll(side).filter(e=>e.slot===i&&e.card.type==='Character'),best=Math.max(0,...chars.map(e=>cardForfeitValueAt(e.card,side,i)??0));result.count+=Math.max(0,...chars.filter(e=>cardForfeitValueAt(e.card,side,i)===best).map(e=>creaturePower(e.card,side,i)));}
+  if(c.id==='Dark:2731'&&state.locations.some(s=>isSystem(s)&&seName(s,'Kuat')))result.count+=v3GenerationTerm(side,i,2,c);
+  if(c.id==='Light:2476'){const chars=seAll(side).filter(e=>e.slot===i&&e.card.type==='Character'),best=Math.max(0,...chars.map(e=>cardForfeitValueAt(e.card,side,i)??0));result.count+=v3GenerationTerm(side,i,Math.max(0,...chars.filter(e=>cardForfeitValueAt(e.card,side,i)===best).map(e=>creaturePower(e.card,side,i))),c);}
  }return result;
 };
 PremiereLocations.conditions=function(game,slot,side){

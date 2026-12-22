@@ -1,3 +1,4 @@
+function v3GenerationTerm(side,slot,value,source){return typeof origGenerationTerm==='function'?origGenerationTerm(side,slot,value,source):value;}
 const {REVISION, readCatalog, readStarterDecks, buildAudit, locationTitle, isDeployableCharacter, isBantha, isLostPileEffect, permanentPilotAbility, basicWeaponRule}=PremiereData;
 let catalog=[],starterDecks=null,state=null,battleSession=null,setupDecks=null;
 let nextGameId=0, presentGame=()=>{};
@@ -13,8 +14,8 @@ function forceFromLocations(side){
  if((currentGame()?.cardRulesVersion??latestCardRulesVersion)>=28){
   for(const {card,slot,unavailable} of PremiereLocations.entries(state,side)){
    const location=state.locations[slot];
-   if(unavailable||!location||locationGroup(location)==='tatooine')continue;
-   for(const effect of card.attachments??[])total.count+=activeCardRules(effect,'capeGeneration')[0]?.amount??0;
+   if(unavailable||!location||locationGroup(location)==='tatooine'||typeof origGenerationSourceAllowed==='function'&&!origGenerationSourceAllowed(side,slot))continue;
+   for(const effect of card.attachments??[])total.count+=v3GenerationTerm(side,slot,activeCardRules(effect,'capeGeneration')[0]?.amount??0,effect);
   }
  }
  if(hothEnabled())total.count=Math.max(0,total.count+hothGeneration(side));
@@ -178,11 +179,24 @@ function necklacePassChoices(frame){
 }
 function drainAmount(plan,bonus=0){return Math.max(0,plan.base+plan.modifier+Math.min(bonus,plan.optional))}
 function forceDrainValue(side,i){const plan=drainPlan(side,i);return plan?drainAmount(plan):null}
-function forceDrainOptions(side){
+function discreteDrainEnabled(){return (currentGame()?.cardRulesVersion??0)>=40&&currentGame()?.playFormat===PremiereData.ORIGINAL_FORMAT;}
+function drainSourceAffordable(side,plan,choice){return !!choice&&choice.lossCost<=capForceLoss(side,Number.MAX_SAFE_INTEGER);}
+function forceDrainOptions(side,request=null){
  if(!state)return [];
  return state.locations.flatMap((loc,siteIndex)=>{
   const plan=drainPlan(side,siteIndex);
   if(!plan)return [];
+  if(discreteDrainEnabled()){
+   const offers=V3DrainTrace.choices(plan),requested=request?.kind==='drain'&&request.args?.[0]===siteIndex;
+   let profiles=offers;
+   if(requested){
+    if(request.args.length>3)return [];
+    const bonus=request.args[1]??0,choice=request.args.length===3?V3DrainTrace.selection(plan,request.args[2]):offers.find(p=>p.bonus===bonus);
+    if(!Number.isInteger(bonus)||!choice||choice.bonus!==bonus)return [];profiles=[choice];
+   }
+   return profiles.filter(choice=>drainSourceAffordable(side,plan,choice)).map(choice=>({siteIndex,bonus:choice.bonus,amount:drainAmount(plan,choice.bonus),sourceKeys:choice.sourceKeys,lossCost:choice.lossCost,selectedSources:choice.sources,
+    drainArgs:requested?request.args:[siteIndex,choice.bonus,choice.sourceKeys],...(plan.cost?{cost:plan.cost}:{})}));
+  }
   return [...Array(plan.optional+1)].map((_,bonus)=>({siteIndex,bonus,amount:drainAmount(plan,bonus),...(plan.cost?{cost:plan.cost}:{})}));
  });
 }
@@ -224,7 +238,7 @@ function loseForceForDrain(side,zone,index){
 }
 
 function forceLossReason(reason){
- return {battleDamage:'Battle Damage',assault:'Assault',prediction:'Prophetess',limitedResources:'Limited Resources',reegesk:'Reegesk',
+ return {origCredits:'Credits Will Do Fine',originalActionCost:'Kartenkosten (Force verlieren)',originalDrainBonusCost:'Force-Drain-Bonuskosten',originalFlagshipBlownAway:'gesprengte Blockade Flagship',originalLightsaberCombat:'Lightsaber Combat',battleDamage:'Battle Damage',assault:'Assault',prediction:'Prophetess',limitedResources:'Limited Resources',reegesk:'Reegesk',
   frostbite:'Frostbite',deathMark:'Death Mark',mournfulRoar:'Mournful Roar',r3po:'R-3PO',mainGenerator:'zerstörte Main Power Generators',
   tauntaunBones:'Tauntaun Bones',exhaustion:'Exhaustion',hothInterruptCost:'Interrupt-Kosten',hothRescueCost:'Rettungskosten'}[reason]??'Force Drain';
 }
@@ -240,27 +254,61 @@ function botPayDrainLoss(){
  }
 }
 
-function initiateForceDrain(side,i,bonus=0){
+function initiateForceDrain(side,i,bonus=0,sourceKeys){
  const plan=drainPlan(side,i);
  if(!plan||!Number.isInteger(bonus)||bonus<0||bonus>plan.optional)return false;
- announceDrainExplanation(side,i,plan,bonus);
+ const discrete=discreteDrainEnabled(),choice=discrete?(Array.isArray(sourceKeys)?V3DrainTrace.selection(plan,sourceKeys):V3DrainTrace.choices(plan).find(p=>p.bonus===bonus)):null;
+ if(discrete&&sourceKeys!==undefined&&!Array.isArray(sourceKeys))return false;
+ if(discrete&&(!choice||choice.bonus!==bonus||!drainSourceAffordable(side,plan,choice)))return false;
+ const item=announceDrainExplanation(side,i,plan,bonus,discrete?choice.sourceKeys:undefined);
  if(plan.cost){spendForce(side,plan.cost);log(side+' verwendet '+plan.cost+' Force für die Drain-Ausführung.');}
  (state.drainedSitesThisTurn??=[]).push(i);
  if(plan.participants)(state.drainedCardsThisTurn??=[]).push(...plan.participants);
- log(side+' initiiert einen Force Drain bei '+state.locations[i].name+' ('+drainAmount(plan,bonus)+' Force).');
- if(!openReactWindow('drain',side,i,bonus))resolveForceDrain(side,i,bonus);
+ const start=()=>{
+  const receipt=state.drainExplanations?.find(entry=>entry.id===item.id)??item;
+  if(discrete)receipt.selfCostPaid=choice.lossCost;
+  if(discrete&&checkLifeForceVictory()){receipt.status='canceled';receipt.reason='Der ausführende Spieler verliert beim Bezahlen der Drain-Kosten.';return;}
+  log(side+' initiiert einen Force Drain bei '+state.locations[i].name+' ('+drainAmount(plan,bonus)+' Force).');
+  if(!openReactWindow('drain',side,i,bonus))resolveForceDrain(side,i,bonus);
+ };
+ if(discrete){
+  for(const source of choice.sources){const entry=plan.weapons.find(e=>e.weapon?.instanceId===source.weaponUid&&e.host?.instanceId===source.hostUid);if(entry?.weapon)PremiereUnits.recordWeaponUse(state,entry.host,entry.weapon);}
+  if(choice.lossCost){
+   item.selfCostPaid=0;
+   if(!beginForceLoss(side,choice.lossCost,{reason:'originalDrainBonusCost',unmodifiable:true,hoth:true,drainCostExplanationId:item.id,after:start})){item.status='canceled';item.reason='Die Kosten des freiwilligen Drain-Bonus konnten nicht bezahlt werden.';}
+   return true;
+  }
+ }
+ start();
  return true;
 }
 function resolveForceDrain(side,i,bonus){
  const plan=forceDrainEffects(side,i);
  if(!plan){const item=currentDrainExplanation(side,i);if(item){item.status='canceled';item.reason='Drain nach Antworten nicht mehr zulässig (Presence oder Standortregel).';log(item.reason);}return;}
- resolvedDrainExplanation(side,i,plan,bonus);
+ let sourceKeys;
+ if(discreteDrainEnabled()){
+  const item=currentDrainExplanation(side,i),announced=item?.announced.selectedSources;
+  if(announced){
+   const parts=V3DrainTrace.optionalSources(plan),selected=announced.filter(old=>parts.some(now=>now.key===old.key&&now.hostUid===old.hostUid&&now.weaponUid===old.weaponUid));sourceKeys=selected.map(p=>p.key);
+   const choice=V3DrainTrace.selection(plan,sourceKeys);bonus=choice?.bonus??0;if(!choice)sourceKeys=[];
+  }else{
+   const choice=V3DrainTrace.choices(plan).find(p=>p.bonus===(bonus??0));if(!choice||choice.lossCost)return;sourceKeys=choice.sourceKeys;bonus=choice.bonus;
+  }
+ }
  const amount=drainAmount(plan,bonus);
- for(const {host,weapon} of plan.weapons.slice(0,bonus))if(weapon)PremiereUnits.recordWeaponUse(state,host,weapon);
- log(side+' führt Force Drain '+amount+' bei '+state.locations[i].name+' aus.');
- const fromReserve=PremiereLocations.entries(state,side).find(({card,slot,unavailable})=>!unavailable&&
-  (slot===i||adjacentSites(slot,i))&&activeCardRules(card,'drainFromReserve').length);
- beginForceLoss(PremiereGame.otherSide(side),amount,{locationIndex:i,reason:'drain',...(fromReserve?{from:'deck',fromSource:V3DrainTrace.ref(fromReserve.card)}:{})});
+ if(!discreteDrainEnabled())for(const {host,weapon} of plan.weapons.slice(0,bonus))if(weapon)PremiereUnits.recordWeaponUse(state,host,weapon);
+ const finish=()=>{
+  resolvedDrainExplanation(side,i,plan,bonus,sourceKeys);
+  log(side+' führt Force Drain '+amount+' bei '+state.locations[i].name+' aus.');
+  const fromReserve=PremiereLocations.entries(state,side).find(({card,slot,unavailable})=>!unavailable&&
+   (slot===i||adjacentSites(slot,i))&&activeCardRules(card,'drainFromReserve').length);
+  beginForceLoss(PremiereGame.otherSide(side),amount,{locationIndex:i,reason:'drain',...(fromReserve?{from:'deck',fromSource:V3DrainTrace.ref(fromReserve.card)}:{})});
+ };
+ if(discreteDrainEnabled()&&typeof dagobahEnabled==='function'&&dagobahEnabled()){
+  const selected=new Set(sourceKeys),parts=V3DrainTrace.optionalSources(plan).filter(source=>selected.has(source.key)),weapons=plan.weapons.filter(entry=>parts.some(p=>p.weaponUid===entry.weapon?.instanceId&&p.hostUid===entry.host?.instanceId));
+  if(weapons.some(entry=>/lightsaber/i.test(entry.weapon?.name??''))){withShipWeaponResponse({kind:'dagobahDrainEnhanced',side,site:i,weapons,amount},finish);return;}
+ }
+ finish();
 }
 function beginForceLoss(payer,amount,terms){
  const input=amount;
@@ -300,7 +348,7 @@ function beggarCredit(side){
 
 let quotingForce=false;
 const ownForceBudget=side=>quotingForce?Infinity:Math.max(0,(PremiereGame.zones(state,side).force?.length??0)-(typeof cloudCityEnabled==='function'&&cloudCityEnabled()?ccBlockedForce(side):0));
-const forceBudget=side=>ownForceBudget(side)+beggarCredit(side);
+const forceBudget=side=>ownForceBudget(side)+beggarCredit(side)+(typeof origTatBorrowCredit==='function'?origTatBorrowCredit(side):0);
 
 function spendForce(side,amount=1,reservedOpponentForce=0){
  const {force,used}=PremiereGame.zones(state,side);
@@ -533,7 +581,7 @@ function startingLocationChoices(deck){
 
 const latestCardRulesVersion=39;
 const hothEnabled=()=>typeof HothRules!=='undefined'&&(currentGame()?.cardRulesVersion??latestCardRulesVersion)>=HothRules.VERSION&&
- (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT].includes(currentGame().playFormat));
+ (!currentGame()?.playFormat||['premiere-a-new-hope-hoth','premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT,PremiereData.ORIGINAL_FORMAT].includes(currentGame().playFormat));
 const latestBotStrategyVersion=5;
 const usesBotPlanner=version=>[2,3,4,latestBotStrategyVersion].includes(version);
 const playerSide=()=>currentGame()?.playerSide??'Light';
@@ -553,7 +601,7 @@ function start(seed=Math.floor(Math.random()*4294967296),autoChoose=true,trainin
  const game=PremiereGame.actionState(++nextGameId,seed);
  game.publicHistory=[];
  game.starterDecks=decks;
- game.cardRulesVersion=cardRulesVersion??(playFormat===PremiereData.ENHANCED_FORMAT?39:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'?38:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'?37:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'?36:35);
+ game.cardRulesVersion=cardRulesVersion??(playFormat===PremiereData.ORIGINAL_FORMAT?40:playFormat===PremiereData.ENHANCED_FORMAT?39:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii'?38:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor'?37:playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition'?36:35);
  game.playFormat=playFormat;
  game.botStrategyVersion=botStrategyVersion;
  if(botStrategyVersion>=3)game.botPlayStyle=botPlayStyle;
@@ -882,7 +930,7 @@ function baseTravelOptions(card,side,from,to,react=false){
  const kalSpeed=card.id==='Light:1407'&&((currentGame()?.cardRulesVersion??latestCardRulesVersion)<7||!PremiereUnits.textSuppressed(card));
  const [flight]=activeCardRules(card,'deployPhaseLandspeed');
  const speed=(flight?(!react&&state.phase===2&&state.activeSide===side?flight.range:0):
-  vehicle?craftStats(card,from).landspeed:card.id==='Dark:1709'||kalSpeed?3:typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Dark:287'?3:typeof enhEnabled==='function'&&enhEnabled()&&card.id==='Dark:1395'&&enhLive(card)?3:1)+(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.cloudCityLandspeedTurn===state.game.timing.turn?1:0);
+  vehicle?craftStats(card,from).landspeed:card.id==='Dark:1709'||kalSpeed?3:typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.id==='Dark:287'?3:typeof enhEnabled==='function'&&enhEnabled()&&card.id==='Dark:1395'&&enhLive(card)?3:typeof origTatLandspeed==='function'?(origTatLandspeed(card)??1):1)+(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&card.cloudCityLandspeedTurn===state.game.timing.turn?1:0);
  if(speed>0&&groundReach(card,from,to,react&&card.id==='Light:2250'?1:speed)){
   const free=!react&&state.phase===4&&character&&PremiereUnits.hasSubtype(card,"Imperial")&&adjacentSites(from,to)&&
    garindanBenefit(side,to,'imperialMove');
@@ -966,6 +1014,7 @@ function transportOptions(side){
   if(hothEnabled()&&!free&&from!==to&&kind!=='deployAboard'&&!['dock','swap'].includes(kind)){cost+=Number(!!state.locations[from]?.collapsed)+Number(!!state.locations[to]?.collapsed);for(const at of [from,to])if(state.locations[at]?.collapsed)priced=V3CostTrace.change(priced,priced.cost+1,()=>state.locations[at],'Eingestürzte Site: Transport-Aufschlag',at);}
   if(hothEnabled()&&carrier?.crashed&&PremiereUnits.enclosed(carrier)&&['embark','exit'].includes(kind)&&card?.type==='Character'){cost=1;priced=V3CostTrace.change(priced,1,()=>carrier,'Abgestürztes geschlossenes Fahrzeug: feste Ausstiegskosten');}
   if(cost>0&&from!==to&&card?.type==='Character'){priced=costMusicianMove(priced,to);cost=priced.cost;}
+  if(kind!=='deployAboard'&&typeof origTransportAdjustment==='function'&&origEnabled()){const adjustment=origTransportAdjustment(side,card,from,to,kind,cost,carrier);if(adjustment?.deny)return;if(Number.isFinite(adjustment?.cost)){if(adjustment.source)priced=V3CostTrace.change(priced,adjustment.cost,()=>adjustment.source,adjustment.label);cost=adjustment.cost;}}
   if(cost<=(forceBudget(side)))options.push({args:[kind,from,to,unit,host,role],from,to,card,carrier,cost,label,opponentCost,...(V3CostTrace.active()?{costRows:priced.costRows}:{})});
  };
  for(const [slot,row] of (board??[]).entries())for(const [i,host] of row.entries()){
@@ -6128,7 +6177,8 @@ function battleTotals(i,initiator=battleSession?.site===i?battleSession.initiato
   V3CombatTrace.term('teamAbility',assistance,combatSource('Light:1125'),'Obi-Wan-Unterstützung');
   const raw=values.reduce((sum,value)=>sum+(Number.isFinite(value)?value:0),0)+reduction+assistance,known=Math.max(0,raw);
   if(raw<0)V3CombatTrace.term('teamAbility',-raw,null,'Ability mindestens 0');
-  return values.some(value=>value===null)&&known<4?null:known;
+  const override=typeof origAbilityOverride==='function'?origAbilityOverride(side,i,known,'battle'):null;
+  return override?override.value:values.some(value=>value===null)&&known<4?null:known;
  });
  const presentAt=side=>PremiereLocations.presentCards(state,side,i).filter(card=>!excludedAtBattle(card,i));
  const lightPresent=presentAt('Light'),darkPresent=presentAt('Dark');
@@ -6143,6 +6193,8 @@ function battleTotals(i,initiator=battleSession?.site===i?battleSession.initiato
    (initiator?team('Fear',()=>fearPowerAtSite(side,i))+team('Orbitale Unterstützung',()=>orbitalSupportPower(side,i))+team('Undercover-Unterstützung',()=>spyBattlePower(side,i)):0)+team('Docking Control',()=>dockingControlPower(side,i))+team('Sentry',()=>sentryModifier(side,i,'power'))+team('Tusken-Gruppe',()=>tuskenGroupPower(present))+team('Yerka Mig',()=>-migPowerPenalty(side,i))+(hothEnabled()?team('Weitere Editionsquellen',()=>hothBattlePower(side,i)):0);
   return cards.reduce((total,card)=>total+V3CombatTrace.group('unitPower',card.name,card,()=>{
    if(lateralDamage(card)||card.asleep)return V3CombatTrace.fixed('unitPower',card.power??0,0,card,lateralDamage(card)?'Lateral Damage: Power 0':'Schläft: Power 0');
+   const override=typeof origCharacterPowerOverride==='function'?origCharacterPowerOverride(card,side,i,initiator):null;if(Number.isFinite(override))return V3CombatTrace.term('unitPower',override,card,'Galactic Senate: Politics als Power');
+   const reset=typeof origUnitPowerOverride==='function'?origUnitPowerOverride(card,side,i):null;if(reset)return V3CombatTrace.term('unitPower',reset.value,reset.source,reset.label);
    const base=['Starship','Vehicle'].includes(card.type)?V3CombatTrace.group('craftPower','Fahrzeug / Schiff und Besatzung',card,()=>craftStats(card,i),'power'):V3CombatTrace.term('unitPower',isHoloUnit(card)?printedBattleDestiny(card):(card.power??0),card,isHoloUnit(card)?'Hologramm: Destiny als Grundwert':'Grundwert Power');
    const defense=initiator&&side!==initiator?combatTerm(activeCardRules(card,'defendingPower')[0]?.amount??0,card,'Verteidigungsbonus','unitPower'):0;
    const partner=initiator?V3CombatTrace.group('partnerPower','Kampfpartner',card,()=>combatPartnerPower(card,side,i)):0;
@@ -6265,7 +6317,7 @@ function battlePresence(side,slot){
  const candidates=battleCandidates(side,slot).filter(card=>!state.battledCardsThisTurn?.includes(card)||
   (x?.site===slot&&x.participants?.[side].includes(card)));
  if(x?.restrictedFighters&&x.site===slot)return candidates.some(card=>x.restrictedFighters[side].includes(card));
- return candidates.some(card=>card.presence===true||typeof dagobahEnabled==='function'&&dagobahEnabled()&&['Dark:9','Dark:1245'].includes(card.id)&&!PremiereUnits.textSuppressed(card)||hothEnabled()&&['Light:1404','Dark:1950'].includes(card.id)&&!PremiereUnits.textSuppressed(card))||candidates.reduce((sum,card)=>sum+(cardAbility(card)??0),0)>=1;
+ return candidates.some(card=>card.presence===true||typeof origIntrinsicPresence==='function'&&origIntrinsicPresence(card)||typeof dagobahEnabled==='function'&&dagobahEnabled()&&['Dark:9','Dark:1245'].includes(card.id)&&!PremiereUnits.textSuppressed(card)||hothEnabled()&&['Light:1404','Dark:1950'].includes(card.id)&&!PremiereUnits.textSuppressed(card))||(typeof origTotalAbility==='function'?origTotalAbility(side,slot,candidates.reduce((sum,card)=>sum+(cardAbility(card)??0),0),'presence'):candidates.reduce((sum,card)=>sum+(cardAbility(card)??0),0))>=1;
 }
 
 function battleParticipantsAt(side,site,previous=[],restricted=null){
@@ -6876,7 +6928,9 @@ function drawDestinySeries(side,kind,count,modifier,complete,modifierRows=[]){
   const automatic=()=>{if(typeof cloudCityEnabled==='function'&&cloudCityEnabled())ccAutomaticDestiny(side,draw,startDraw);else startDraw();};
   if(typeof dagobahEnabled==='function'&&dagobahEnabled())dagoResolveTop(side,automatic);else automatic();
   };
-  if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&kind==='battle')ccBeforeBattleCard(side,performDraw,substitute=>{draws.push(substitute);next();});else if(typeof seBeforeDestinyCard==='function')seBeforeDestinyCard(side,kind,performDraw);else performDraw();
+  const normal=()=>{if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&kind==='battle')ccBeforeBattleCard(side,performDraw,substitute=>{draws.push(substitute);next();});else if(typeof seBeforeDestinyCard==='function')seBeforeDestinyCard(side,kind,performDraw);else performDraw();};
+  if(typeof origR3BeforeDestiny==='function'&&origR3BeforeDestiny(side,kind,normal,substitute=>{draws.push(substitute);next();},{modifier,modifierRows}))return;
+  normal();
  }
  next();
 }
@@ -6997,6 +7051,7 @@ function settlePowerSegment(){
    return;
   }
  }
+ if(typeof origScheduleAutomaticBattleDestinies==='function')origScheduleAutomaticBattleDestinies(x);
  if(!x.nightDestinyScheduled){
   x.nightDestinyScheduled=true;
   const nightCount=new Set(PremiereLocations.nightEffectsAt(state,x.site).map(effect=>effect.card.id)).size;
@@ -7009,7 +7064,7 @@ function settlePowerSegment(){
  const next=x.additionalDestinies?.shift();
  if(next){
   drawDestinySeries(next.side,next.purpose,next.count,0,draws=>{
-   (x.additionalDraws??=[]).push({side:next.side,purpose:next.purpose,draws:draws.map(battleDrawInfo)});
+   (x.additionalDraws??=[]).push({side:next.side,purpose:next.purpose,...(next.source?{source:V3Battle.ref(next.source)}:{}),draws:draws.map(battleDrawInfo)});
    x[next.purpose+'Destiny'][next.side]+=PremiereBattle.total(draws)??0;
    settlePowerSegment();
   });
@@ -7253,6 +7308,7 @@ function shootWeapon(side,shot,complete){
   if(frame?.cancelled){v3CancelWeapon(side,shot);complete();return;}
   const v3Modifiers=v3WeaponDestinyQuote(side,shot),sourceBonus=v3Modifiers.totals;shot.v3DestinyTerms=v3Modifiers.rows[0]?.rows??[];
   drawDestinySeries(side,'weapon',shot.draws,sourceBonus,draws=>{
+   const resolveDraws=draws=>{
    v3RecordWeaponDraws(shot,draws);
    const valid=draws.filter(draw=>!draw.cancelled);
    const automated=PremiereWeapons.projector(shot.weapon)||PremiereWeapons.seeker(shot.weapon);
@@ -7285,6 +7341,8 @@ function shootWeapon(side,shot,complete){
     withShipWeaponResponse({kind:'weaponDefense',side,shot,site:slot},finish);
    }else finish();};
    if(typeof dagobahEnabled==='function'&&dagobahEnabled()&&shot.target.type==='Starship'&&!Number.isFinite(PremiereWeapons.definition(shot.weapon)?.threshold))dagoTargetTotal(side,shot.target,total,value=>{if(Number.isFinite(total)&&value!==total)(shot.v3TotalRows??=[]).push(V3Battle.row(value-total,shot.target.dagobahCrazyDestiny?.source??null,'Geändertes Gesamtergebnis nach Antwort'));total=value;finishTotal();});else finishTotal();
+   };
+   if(typeof origSelectWeaponDestinies==='function')origSelectWeaponDestinies(side,shot,draws,resolveDraws);else resolveDraws(draws);
   },shot.v3DestinyTerms);
  });
 }
@@ -7689,15 +7747,16 @@ function battleAttritionProtection(side,card,site,members){
 
 function battleForfeitValue(card,side,ignoreWeaponHit=false){
  const replacement=battleSession.droidHitForfeits?.get(card);
+ if(Number.isFinite(replacement)&&!v3ForfeitReductionAllowed(card,side,battleSession.site)){const normal=cardForfeitValueAt(card,side,battleSession.site);return replacement>normal?V3CombatTrace.reset('forfeit',replacement,card.v3ForfeitReplacementSource??card,'Umgeleiteter Treffer: höherer Forfeit'):normal;}
  if(Number.isFinite(replacement))return V3Forfeit.set(replacement,card.v3ForfeitReplacementSource??card,'Umgeleiteter Treffer: ersetzter Forfeit',card);
- if(!ignoreWeaponHit&&battleSession.zeroForfeit?.includes(card)||lateralDamage(card))return V3Forfeit.set(0,lateralDamage(card)?targetedUtinniEffects(card).find(e=>e.card.id==='Dark:1480')?.card:card.v3WeaponForfeitZeroSource??card,'Waffen- / Lateral-Damage-Wirkung: Forfeit 0',card);
+ if((!ignoreWeaponHit&&battleSession.zeroForfeit?.includes(card)||lateralDamage(card))&&v3ForfeitReductionAllowed(card,side,battleSession.site))return V3Forfeit.set(0,lateralDamage(card)?targetedUtinniEffects(card).find(e=>e.card.id==='Dark:1480')?.card:card.v3WeaponForfeitZeroSource??card,'Waffen- / Lateral-Damage-Wirkung: Forfeit 0',card);
  return cardForfeitValueAt(card,side,battleSession.site);
 }
 
 function cardForfeitValueAt(card,side,slot){
  const F=V3Forfeit;
- if(hothEnabled()&&card.hothForfeitZero)return F.set(0,card.v3ForfeitZeroSource??card,'You Have Failed Me: Forfeit 0',card);
- if(card.asleep)return F.set(0,card.v3SleepSource??card,'Schläft: Forfeit 0',card);
+ if(hothEnabled()&&card.hothForfeitZero&&v3ForfeitReductionAllowed(card,side,slot))return F.set(0,card.v3ForfeitZeroSource??card,'You Have Failed Me: Forfeit 0',card);
+ if(card.asleep&&v3ForfeitReductionAllowed(card,side,slot))return F.set(0,card.v3SleepSource??card,'Schläft: Forfeit 0',card);
  const base=isHoloUnit(card)?printedBattleDestiny(card):card.battleForfeit??(activeCardRules(card,'brainiac').length?state.botHand.length:activeCardRules(card,'septoid').length?card.septoidForfeit??7:(card.forfeit??null)===null?null:card.forfeit*tonnikaFactor(card));
  if(!Number.isFinite(base))return F.add(null,card,'Kein gültiger Forfeit-Wert');
  const printed=card.forfeit??0;F.add(printed,card,Number.isFinite(card.forfeit)?'Gedruckter Forfeit':'Grundwert: Rechenstart 0 für variablen Forfeit');if(base!==printed)F.add(base-printed,card,isHoloUnit(card)?'Hologram: Destiny als Forfeit':card.battleForfeit!==undefined?'Ersetzter Forfeit-Wert':activeCardRules(card,'brainiac').length?'Brainiac: Handkartenzahl':activeCardRules(card,'septoid').length?'Septoid: gewählter Forfeit':'Tonnika Sisters: gedruckter Wert verdoppelt');
@@ -7719,7 +7778,7 @@ function cardForfeitValueAt(card,side,slot){
  if(version>=19&&matchesRegisteredTarget(card,'jawa')){const sources=(state.tableEffects??[]).filter(effect=>effect.target===side).flatMap(({card})=>activeCardRules(card,'globalJawaForfeit').map(rule=>({card,amount:rule.amount}))),amount=Math.max(0,...sources.map(e=>e.amount));modifier+=F.add(amount,sources.find(e=>e.amount===amount)?.card,'Stärkster globaler Jawa-Bonus (nicht kumulativ)');}
  if(exterior&&matchesRegisteredTarget(card,'jawa')){const present=PremiereGame.sides.flatMap(actor=>PremiereLocations.presentCards(state,actor,slot));if(version>=14){const source=present.find(unit=>activeCardRules(unit,'jawaForfeit').length);if(source)modifier+=F.add(activeCardRules(source,'jawaForfeit')[0].amount,source,'Jawa-Unterstützung an Exterior-Site');}else{const crawlers=present.filter(PremiereUnits.crawler);modifier+=F.add(version===0?crawlers.length:Math.min(crawlers.length,1),crawlers[0],'Sandcrawler: älterer Regelstand');}}
  modifier+=warRoomForfeitModifier(card,version);
- return F.floor(base+modifier-tacticalPenalty(card,'forfeit')+utinniGearBonus(card,slot,'forfeit')-lukeUtinniPenalty(card,'forfeit'));
+ return F.floor(base+modifier-(v3ForfeitReductionAllowed(card,side,slot)?tacticalPenalty(card,'forfeit'):0)+utinniGearBonus(card,slot,'forfeit')-(v3ForfeitReductionAllowed(card,side,slot)?lukeUtinniPenalty(card,'forfeit'):0));
 }
 
 function garoufSuspended(card,slot){
@@ -8300,6 +8359,7 @@ function resolveResponsePass(side){
  if(typeof dagobahEnabled==='function'&&dagobahEnabled()&&frame.kind.startsWith('dagobah')){frame.finish?.(frame);return true;}
  if(typeof cloudCityEnabled==='function'&&cloudCityEnabled()&&frame.kind.startsWith('cloudCity')){frame.finish?.(frame);return true;}
  if(typeof ds2Enabled==='function'&&ds2Enabled()&&frame.kind.startsWith('ds2')){frame.finish?.(frame);return true;}
+ if(typeof origEnabled==='function'&&origEnabled()&&frame.kind.startsWith('original')){frame.finish?.(frame);return true;}
  if(frame.kind==='beforeBattleDestiny'){battleDestiny(frame.side,false);return true;}
  if(frame.kind==='justFired'){frame.finish();return true;}
  if(frame.kind==='poisonStinger'){settlePoisonStinger(frame);return true;}
@@ -8566,6 +8626,7 @@ function settleBattleTimingInterrupt(frame,parent){
 
 function settleCancelledResponse(game){
  const cancelled=PremiereGame.removeCancelledResponse(game);
+ if(typeof origEnabled==='function'&&origEnabled()&&cancelled?.kind?.startsWith('original'))cancelled.finish?.(cancelled);
  if(hothEnabled()&&cancelled?.kind==='hothRescue')cancelled.afterCancel?.();
  if(['weaponTarget','evazanWindow'].includes(cancelled?.kind))cancelled.finish?.(cancelled);
  if(cancelled?.kind==='battleForceLost'&&cancelled.key==='remaining'&&!cancelled.debt.remaining)finishPendingForceLoss(cancelled.debt);
@@ -8966,8 +9027,8 @@ function initiateReactDeploy(side,...args){
  return true;
 }
 
-const isAlter=card=>['Light:95','Dark:94'].includes(card.id);
-const isSense=card=>['Light:2217','Dark:2216'].includes(card.id);
+const isAlter=card=>['Light:95','Dark:94'].includes(card.id)||typeof origR2CounterKind==='function'&&origR2CounterKind(card)==='Alter';
+const isSense=card=>['Light:2217','Dark:2216'].includes(card.id)||typeof origR2CounterKind==='function'&&origR2CounterKind(card)==='Sense';
 function alterTarget(card,site){
  if(card?.type!=='Effect'||['Starting','Immediate','Political'].includes(card.subType))return false;
  if(activeCardRules(card,'locationEffect').some(rule=>rule.darkWaters)){
@@ -9716,7 +9777,7 @@ function baseLegalActions(position,side,request){
  }else if(position.phase===1){
   for(const option of wagerOptions(side))actions.push(offer('wager',option.args,option));
   for(const option of controlTheftOptions(side))actions.push(offer('controlTheft',option.args,option));
-  for(const option of forceDrainOptions(side))actions.push(offer('drain',option.bonus?[option.siteIndex,option.bonus]:[option.siteIndex],option));
+  for(const option of forceDrainOptions(side,request))actions.push(offer('drain',option.drainArgs??(option.bonus?[option.siteIndex,option.bonus]:[option.siteIndex]),option));
   for(const option of seekerMoves(side))actions.push(offer('moveSeeker',option.args,option));
   for(const option of recycleHandOptions(side))actions.push(offer('recycleHand',option.args,option));
  }else if(position.phase===2){
@@ -9974,6 +10035,7 @@ function performAction(action,followUp=true){
   const fromHand=!!(state&&valid.card&&PremiereGame.zones(state,valid.side).hand?.includes(valid.card));
   const usedDevice=hothEnabled()?hothActionDevice(valid):null;
   if(fromHand&&valid.card.type==='Interrupt')delete valid.card.grabbedBy;
+  if(valid.card?.type==='Interrupt'&&typeof origR3OnInterruptPlayed==='function'&&(fromHand||valid.originalLostInterrupt))origR3OnInterruptPlayed(valid.card,valid.side);
   v3Observation=V3Battle.observe(valid);
   const result=executeAction(valid);
   if(result&&usedDevice)PremiereUnits.recordDeviceUse(state,usedDevice.host,usedDevice.device);
@@ -10966,7 +11028,7 @@ function finishCreatureChoice(frame,...args){
  }else showCreature('creatureFight',PremiereGame.otherSide(frame.side));
  return true;
 }
-function creaturePower(card,side,site){return ['Starship','Vehicle'].includes(card.type)?craftStats(card,site).power+cardPowerModifier(card,side,site):(card.power??0)+cardPowerModifier(card,side,site);}
+function creaturePower(card,side,site){const override=typeof origCharacterPowerOverride==='function'?origCharacterPowerOverride(card,side,site,battleSession?.initiator):null;if(Number.isFinite(override))return override;const reset=typeof origUnitPowerOverride==='function'?origUnitPowerOverride(card,side,site):null;if(reset)return reset.value;return ['Starship','Vehicle'].includes(card.type)?craftStats(card,site).power+cardPowerModifier(card,side,site):(card.power??0)+cardPowerModifier(card,side,site);}
 function resolveCreaturePower(drawAttackDestiny){
  if(hothEnabled())return hothResolveCreaturePower(drawAttackDestiny);
  const attack=state.creatureAttack;

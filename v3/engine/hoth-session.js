@@ -504,11 +504,11 @@ function hothCheckpoint(event,next) {
 function hothGeneration(side) {
  let bonus=0;
  for(const [slot] of state.locations.entries()) {
-  if(PremiereLocations.ruleAt(state,slot,side,'hothGeneration')&&PremiereLocations.control(state,side,slot,cardAbility)===true)bonus++;
+  if(PremiereLocations.ruleAt(state,slot,side,'hothGeneration')&&PremiereLocations.control(state,side,slot,cardAbility)===true)bonus+=v3GenerationTerm(side,slot,1,state.locations[slot]);
   const suppressed=state.hothGenerationSuppression?.some(record=>record.side===side&&record.slot===slot&&record.turn===state.game.timing.turn);
   const image=hothEffects('Dark:1253').some(effect=>effect.site===slot||adjacentSites(effect.site,slot)||
    PremiereGame.sides.some(actor=>PremiereLocations.entries(state,actor).some(entry=>entry.slot===slot&&!entry.unavailable&&locationTitle(entry.card)==='darth vader')));
-  if((suppressed||image)&&(!image||suppressed||PremiereLocations.presence(state,side,slot,cardAbility)!==true))bonus-=PremiereLocations.icons(state,slot,side)??0;
+  if((suppressed||image)&&(!image||suppressed||PremiereLocations.presence(state,side,slot,cardAbility)!==true))bonus-=typeof origGenerationContextActive==='function'&&origGenerationContextActive()?0:PremiereLocations.icons(state,slot,side)??0;
  }
  return bonus;
 }

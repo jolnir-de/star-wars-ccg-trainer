@@ -33,10 +33,10 @@ forceFromLocations=function(side){
  const result=dagoLocationHooks.generation(side);if(!dagobahEnabled())return result;
  for(const [slot,loc] of state.locations.entries()){
   if(!loc||loc.collapsed||loc.blownAway)continue;
-  result.count+=(PremiereLocations.icons(state,slot,side)??0)-(dagoLocationHooks.icons(state,slot,side)??0);
-  if(side===dagoLocationPlayer(slot,'Dark')&&['Light:598','Light:600'].includes(loc.id)&&PremiereLocations.occupy(state,side,slot,cardAbility)===true)result.count++;
-  if(side===dagoLocationPlayer(slot,'Dark')&&loc.id==='Dark:910')for(const name of ['darth vader','emperor'])if(dagoUnits().some(entry=>entry.side===side&&!entry.unavailable&&dagoTitle(entry.card).includes(name)))result.count++;
-  if(dagoEffects('Light:1808').some(effect=>effect.site===slot||adjacentSites(effect.site,slot))||PremiereLocations.presentCards(state,'Light',slot).some(card=>/^obi-wan/.test(dagoTitle(card)))&&dagoEffects('Light:1808').length){if(PremiereLocations.presence(state,side,slot,cardAbility)!==true)result.count-=PremiereLocations.icons(state,slot,side)??0;}
+  if(!(typeof origGenerationContextActive==='function'&&origGenerationContextActive()))result.count+=(PremiereLocations.icons(state,slot,side)??0)-(dagoLocationHooks.icons(state,slot,side)??0);
+  if(side===dagoLocationPlayer(slot,'Dark')&&['Light:598','Light:600'].includes(loc.id)&&PremiereLocations.occupy(state,side,slot,cardAbility)===true)result.count+=v3GenerationTerm(side,slot,1,loc);
+  if(side===dagoLocationPlayer(slot,'Dark')&&loc.id==='Dark:910')for(const name of ['darth vader','emperor'])if(dagoUnits().some(entry=>entry.side===side&&!entry.unavailable&&dagoTitle(entry.card).includes(name)))result.count+=v3GenerationTerm(side,slot,1,loc);
+  if(dagoEffects('Light:1808').some(effect=>effect.site===slot||adjacentSites(effect.site,slot))||PremiereLocations.presentCards(state,'Light',slot).some(card=>/^obi-wan/.test(dagoTitle(card)))&&dagoEffects('Light:1808').length){if(PremiereLocations.presence(state,side,slot,cardAbility)!==true)result.count-=typeof origGenerationContextActive==='function'&&origGenerationContextActive()?0:PremiereLocations.icons(state,slot,side)??0;}
  }
  result.count+=dagoUnits().filter(entry=>entry.side===side&&!entry.unavailable&&entry.card.subType==='Jedi Master').length;result.count=Math.max(0,result.count);return result;
 };
@@ -76,5 +76,5 @@ battleInitiationCost=function(slot){return dagoLocationHooks.cost(slot)+(dagobah
 drainPlan=function(side,slot){const plan=dagoLocationHooks.drain(side,slot);if(!plan||!dagobahEnabled())return plan;const effect=dagoEffects('Light:2741')[0],result=V3DrainTrace.cost(plan,effect?[V3DrainTrace.term('cost',1,effect.card,'Globale Ausführungskosten')]:[]);return result.cost>forceBudget(side)?null:result;};
 dagoActionOptions=function(side){return dagoLocationHooks.actions(side).concat(dagobahEnabled()&&!state.pendingCardView&&!state.pendingForceLoss&&!PremiereGame.responseWindow(state.game)?dagoLocationActions(side):[]);};
 characterTraits=function(card){const traits=dagoLocationHooks.traits(card);if(dagobahEnabled()&&card.attachments?.some(effect=>effect.id==='Dark:937'&&dagoText(effect))&&!traits.includes('leader'))return traits.concat('leader');return traits;};
-cardForfeitValueAt=function(card,side,slot){if(dagobahEnabled()&&(card.dagobahNeuralUntil>=state.game.timing.turn||card.dagobahForfeitZeroTurn===state.game.timing.turn))return V3Forfeit.set(0,card.v3ForfeitZeroSource??card.v3PowerZeroSource??card,'Neural / Zuckuss: Forfeit 0',card);return dagoLocationHooks.forfeit(card,side,slot);};
+cardForfeitValueAt=function(card,side,slot){if(v3ForfeitReductionAllowed(card,side,slot)&&dagobahEnabled()&&(card.dagobahNeuralUntil>=state.game.timing.turn||card.dagobahForfeitZeroTurn===state.game.timing.turn))return V3Forfeit.set(0,card.v3ForfeitZeroSource??card.v3PowerZeroSource??card,'Neural / Zuckuss: Forfeit 0',card);return dagoLocationHooks.forfeit(card,side,slot);};
 cardPowerModifier=function(card,side,slot,present){const value=dagoLocationHooks.power(card,side,slot,present);return dagobahEnabled()&&(card.dagobahMeditationUntil||card.dagobahNeuralUntil>=state.game.timing.turn)?V3CombatTrace.reset('modifierPower',-(card.power??0),card.v3PowerZeroSource??card,'Meditation / Neural-Effekt: Power 0'):value;};

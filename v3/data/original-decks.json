@@ -1,0 +1,3723 @@
+{
+  "schema": 1,
+  "formats": {
+    "premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii-enhanced-original": {
+      "Light": [
+        {
+          "theme": {
+            "id": "original-naboo-befreiung",
+            "name": "Amidalas Befreiung von Naboo",
+            "description": "Amidala und Panaka führen die Royal Naboo Security Forces durch Theed; Bravo-Piloten sichern das System.",
+            "cover": "Light:1973"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Throne Room, Hallway und Courtyard beginnen im Spiel. Deploye Amidala und Panaka zunächst im Freien und bewege sie durch den Hallway zum Thronraum.",
+            "tactics": "Kontrolliere den Thronraum mit Amidala für den Wechsel. Halte danach Battlegrounds mit Amidala oder Panaka; das Objective verursacht dort zusätzlichen Force-Verlust. Bravo-Schiffe brauchen ihre Piloten."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:6006",
+              "count": 1
+            },
+            {
+              "id": "Light:1747",
+              "count": 1
+            },
+            {
+              "id": "Light:1745",
+              "count": 1
+            },
+            {
+              "id": "Light:1738",
+              "count": 1
+            },
+            {
+              "id": "Light:1740",
+              "count": 1
+            },
+            {
+              "id": "Light:1722",
+              "count": 1
+            },
+            {
+              "id": "Light:278",
+              "count": 1
+            },
+            {
+              "id": "Light:1973",
+              "count": 2
+            },
+            {
+              "id": "Light:1891",
+              "count": 2
+            },
+            {
+              "id": "Light:1982",
+              "count": 1
+            },
+            {
+              "id": "Light:2112",
+              "count": 1
+            },
+            {
+              "id": "Light:604",
+              "count": 1
+            },
+            {
+              "id": "Light:1159",
+              "count": 1
+            },
+            {
+              "id": "Light:1392",
+              "count": 1
+            },
+            {
+              "id": "Light:2135",
+              "count": 4
+            },
+            {
+              "id": "Light:550",
+              "count": 1
+            },
+            {
+              "id": "Light:138",
+              "count": 1
+            },
+            {
+              "id": "Light:321",
+              "count": 1
+            },
+            {
+              "id": "Light:322",
+              "count": 1
+            },
+            {
+              "id": "Light:323",
+              "count": 1
+            },
+            {
+              "id": "Light:324",
+              "count": 1
+            },
+            {
+              "id": "Light:326",
+              "count": 1
+            },
+            {
+              "id": "Light:1728",
+              "count": 2
+            },
+            {
+              "id": "Light:105",
+              "count": 1
+            },
+            {
+              "id": "Light:1892",
+              "count": 1
+            },
+            {
+              "id": "Light:1730",
+              "count": 2
+            },
+            {
+              "id": "Light:1033",
+              "count": 1
+            },
+            {
+              "id": "Light:1726",
+              "count": 1
+            },
+            {
+              "id": "Light:1337",
+              "count": 1
+            },
+            {
+              "id": "Light:1318",
+              "count": 1
+            },
+            {
+              "id": "Light:143",
+              "count": 5
+            },
+            {
+              "id": "Light:2751",
+              "count": 5
+            },
+            {
+              "id": "Light:2405",
+              "count": 5
+            },
+            {
+              "id": "Light:129",
+              "count": 1
+            },
+            {
+              "id": "Light:525",
+              "count": 3
+            },
+            {
+              "id": "Light:2033",
+              "count": 3
+            },
+            {
+              "id": "Light:107",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Light:37",
+              "count": 1
+            },
+            {
+              "id": "Light:75",
+              "count": 1
+            },
+            {
+              "id": "Light:117",
+              "count": 1
+            },
+            {
+              "id": "Light:212",
+              "count": 1
+            },
+            {
+              "id": "Light:746",
+              "count": 1
+            },
+            {
+              "id": "Light:755",
+              "count": 1
+            },
+            {
+              "id": "Light:1113",
+              "count": 1
+            },
+            {
+              "id": "Light:1839",
+              "count": 1
+            },
+            {
+              "id": "Light:2666",
+              "count": 1
+            },
+            {
+              "id": "Light:2816",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Amidalas Befreiung von Naboo",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:1973",
+              "Light:6006",
+              "Light:1891",
+              "Light:1982",
+              "Light:2112",
+              "Light:604",
+              "Light:1159",
+              "Light:1392"
+            ],
+            "start": "Light:6006",
+            "opening": "Throne Room, Hallway und Courtyard beginnen im Spiel. Deploye Amidala und Panaka zunächst im Freien und bewege sie durch den Hallway zum Thronraum.",
+            "main": "Kontrolliere den Thronraum mit Amidala für den Wechsel. Halte danach Battlegrounds mit Amidala oder Panaka; das Objective verursacht dort zusätzlichen Force-Verlust. Bravo-Schiffe brauchen ihre Piloten.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-gungan-armee",
+            "name": "Wesa gotta grand army!",
+            "description": "Boss Nass, General Jar Jar und Tarpals stellen eine geschützte Gungan-Armee mit Fambaa und Kaadus auf.",
+            "cover": "Light:1023"
+          },
+          "strategy": {
+            "start": "Beginne mit •Naboo: Battle Plains. Der Starting Effect erlaubt den Zugriff auf zehn zusätzliche Antwortkarten außerhalb der 60 Karten.",
+            "opening": "Beginne an den Battle Plains und bringe Boss Nass in seine Chambers. Baue Gungan Guard, Warrior und General als Gruppe auf; Fambaa und Energy Shield schützen den Vormarsch.",
+            "tactics": "Unterschiedliche Gungan-Titel versorgen Steady, Steady. Nutze Kaadus und Tarpals für Bewegung und Angriff. Boomas benötigen passende Träger; verteile deine Armee erst nach gesicherter Verteidigung."
+          },
+          "startingLocations": [
+            "Light:1732"
+          ],
+          "cards": [
+            {
+              "id": "Light:1732",
+              "count": 1
+            },
+            {
+              "id": "Light:1736",
+              "count": 1
+            },
+            {
+              "id": "Light:1733",
+              "count": 1
+            },
+            {
+              "id": "Light:1734",
+              "count": 1
+            },
+            {
+              "id": "Light:1738",
+              "count": 1
+            },
+            {
+              "id": "Light:1722",
+              "count": 1
+            },
+            {
+              "id": "Light:307",
+              "count": 2
+            },
+            {
+              "id": "Light:1023",
+              "count": 2
+            },
+            {
+              "id": "Light:371",
+              "count": 2
+            },
+            {
+              "id": "Light:2088",
+              "count": 1
+            },
+            {
+              "id": "Light:1087",
+              "count": 3
+            },
+            {
+              "id": "Light:1088",
+              "count": 5
+            },
+            {
+              "id": "Light:1089",
+              "count": 4
+            },
+            {
+              "id": "Light:925",
+              "count": 2
+            },
+            {
+              "id": "Light:1405",
+              "count": 3
+            },
+            {
+              "id": "Light:1086",
+              "count": 2
+            },
+            {
+              "id": "Light:2350",
+              "count": 1
+            },
+            {
+              "id": "Light:2798",
+              "count": 1
+            },
+            {
+              "id": "Light:822",
+              "count": 3
+            },
+            {
+              "id": "Light:372",
+              "count": 1
+            },
+            {
+              "id": "Light:300",
+              "count": 2
+            },
+            {
+              "id": "Light:2797",
+              "count": 4
+            },
+            {
+              "id": "Light:1789",
+              "count": 4
+            },
+            {
+              "id": "Light:234",
+              "count": 4
+            },
+            {
+              "id": "Light:2806",
+              "count": 3
+            },
+            {
+              "id": "Light:525",
+              "count": 1
+            },
+            {
+              "id": "Light:2033",
+              "count": 3
+            },
+            {
+              "id": "Light:107",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Light:37",
+              "count": 1
+            },
+            {
+              "id": "Light:75",
+              "count": 1
+            },
+            {
+              "id": "Light:117",
+              "count": 1
+            },
+            {
+              "id": "Light:212",
+              "count": 1
+            },
+            {
+              "id": "Light:746",
+              "count": 1
+            },
+            {
+              "id": "Light:755",
+              "count": 1
+            },
+            {
+              "id": "Light:1113",
+              "count": 1
+            },
+            {
+              "id": "Light:1839",
+              "count": 1
+            },
+            {
+              "id": "Light:2666",
+              "count": 1
+            },
+            {
+              "id": "Light:2816",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Wesa gotta grand army!",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Light:1023",
+              "Light:307",
+              "Light:371",
+              "Light:2088",
+              "Light:1087",
+              "Light:1088",
+              "Light:1089",
+              "Light:925"
+            ],
+            "start": "Light:1732",
+            "opening": "Beginne an den Battle Plains und bringe Boss Nass in seine Chambers. Baue Gungan Guard, Warrior und General als Gruppe auf; Fambaa und Energy Shield schützen den Vormarsch.",
+            "main": "Unterschiedliche Gungan-Titel versorgen Steady, Steady. Nutze Kaadus und Tarpals für Bewegung und Angriff. Boomas benötigen passende Träger; verteile deine Armee erst nach gesicherter Verteidigung.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-senat-frieden",
+            "name": "Frieden im Galaktischen Senat",
+            "description": "Valorum und seine Senatoren gewinnen Mehrheiten, während Jedi und die Naboo-Delegation die übrigen Battlegrounds sichern.",
+            "cover": "Light:2381"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Beginne mit Galactic Senate und Coruscant: Docking Bay als zweiter Episode-I-Location. Suche Senatoren mit Peace-Agenda und sichere früh eine Mehrheit.",
+            "tactics": "Zwei Senatoren mit Peace oder drei Senatoren wechseln das Objective. Politics bestimmt die individuelle Power im Senats-Battle; schütze die Mehrheit und nutze Political Effects, statt Jedi dort als alleinige Kämpfer einzuplanen."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:5802",
+              "count": 1
+            },
+            {
+              "id": "Light:569",
+              "count": 1
+            },
+            {
+              "id": "Light:567",
+              "count": 1
+            },
+            {
+              "id": "Light:561",
+              "count": 1
+            },
+            {
+              "id": "Light:572",
+              "count": 1
+            },
+            {
+              "id": "Light:1722",
+              "count": 1
+            },
+            {
+              "id": "Light:1738",
+              "count": 1
+            },
+            {
+              "id": "Light:2381",
+              "count": 2
+            },
+            {
+              "id": "Light:2213",
+              "count": 2
+            },
+            {
+              "id": "Light:1160",
+              "count": 2
+            },
+            {
+              "id": "Light:984",
+              "count": 2
+            },
+            {
+              "id": "Light:1516",
+              "count": 2
+            },
+            {
+              "id": "Light:1712",
+              "count": 1
+            },
+            {
+              "id": "Light:1903",
+              "count": 1
+            },
+            {
+              "id": "Light:2504",
+              "count": 1
+            },
+            {
+              "id": "Light:2847",
+              "count": 1
+            },
+            {
+              "id": "Light:1646",
+              "count": 1
+            },
+            {
+              "id": "Light:2208",
+              "count": 1
+            },
+            {
+              "id": "Light:1974",
+              "count": 1
+            },
+            {
+              "id": "Light:367",
+              "count": 1
+            },
+            {
+              "id": "Light:1614",
+              "count": 1
+            },
+            {
+              "id": "Light:1651",
+              "count": 1
+            },
+            {
+              "id": "Light:564",
+              "count": 2
+            },
+            {
+              "id": "Light:1975",
+              "count": 1
+            },
+            {
+              "id": "Light:2012",
+              "count": 1
+            },
+            {
+              "id": "Light:365",
+              "count": 1
+            },
+            {
+              "id": "Light:1545",
+              "count": 1
+            },
+            {
+              "id": "Light:1223",
+              "count": 1
+            },
+            {
+              "id": "Light:1914",
+              "count": 1
+            },
+            {
+              "id": "Light:2532",
+              "count": 1
+            },
+            {
+              "id": "Light:144",
+              "count": 1
+            },
+            {
+              "id": "Light:2212",
+              "count": 1
+            },
+            {
+              "id": "Light:2900",
+              "count": 1
+            },
+            {
+              "id": "Light:2727",
+              "count": 4
+            },
+            {
+              "id": "Light:202",
+              "count": 4
+            },
+            {
+              "id": "Light:1769",
+              "count": 3
+            },
+            {
+              "id": "Light:1680",
+              "count": 3
+            },
+            {
+              "id": "Light:2322",
+              "count": 1
+            },
+            {
+              "id": "Light:525",
+              "count": 3
+            },
+            {
+              "id": "Light:2221",
+              "count": 1
+            },
+            {
+              "id": "Light:99",
+              "count": 1
+            },
+            {
+              "id": "Light:107",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Light:37",
+              "count": 1
+            },
+            {
+              "id": "Light:75",
+              "count": 1
+            },
+            {
+              "id": "Light:117",
+              "count": 1
+            },
+            {
+              "id": "Light:212",
+              "count": 1
+            },
+            {
+              "id": "Light:746",
+              "count": 1
+            },
+            {
+              "id": "Light:755",
+              "count": 1
+            },
+            {
+              "id": "Light:1113",
+              "count": 1
+            },
+            {
+              "id": "Light:1839",
+              "count": 1
+            },
+            {
+              "id": "Light:2666",
+              "count": 1
+            },
+            {
+              "id": "Light:2816",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Frieden im Galaktischen Senat",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:2381",
+              "Light:5802",
+              "Light:2213",
+              "Light:1160",
+              "Light:984",
+              "Light:1516",
+              "Light:1712",
+              "Light:1903"
+            ],
+            "start": "Light:5802",
+            "opening": "Beginne mit Galactic Senate und Coruscant: Docking Bay als zweiter Episode-I-Location. Suche Senatoren mit Peace-Agenda und sichere früh eine Mehrheit.",
+            "main": "Zwei Senatoren mit Peace oder drei Senatoren wechseln das Objective. Politics bestimmt die individuelle Power im Senats-Battle; schütze die Mehrheit und nutze Political Effects, statt Jedi dort als alleinige Kämpfer einzuplanen.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-watch-your-step",
+            "name": "Schmuggler auf Tatooine",
+            "description": "Watch Your Step verbindet Schmuggler am Boden mit Frachtern über Tatooine, Corellia und Kessel.",
+            "cover": "Light:6004"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Cantina, Docking Bay 94 und Tatooine beginnen im Spiel. Suche Kessel oder Corellia und verteile günstige Schmuggler auf zwei Battlegrounds.",
+            "tactics": "Wechsle mit zwei Schmuggler-Battlegrounds. Zwei Schmuggler im Battle liefern zusätzliche Battle Destiny. Spare starke Lost Interrupts für die spätere Wiederverwendung; Sense und Alter sind durch das Objective ausgeschlossen."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:6004",
+              "count": 1
+            },
+            {
+              "id": "Light:2440",
+              "count": 1
+            },
+            {
+              "id": "Light:2447",
+              "count": 1
+            },
+            {
+              "id": "Light:2432",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:527",
+              "count": 1
+            },
+            {
+              "id": "Light:2470",
+              "count": 1
+            },
+            {
+              "id": "Light:641",
+              "count": 2
+            },
+            {
+              "id": "Light:1681",
+              "count": 2
+            },
+            {
+              "id": "Light:2411",
+              "count": 1
+            },
+            {
+              "id": "Light:1473",
+              "count": 2
+            },
+            {
+              "id": "Light:1100",
+              "count": 2
+            },
+            {
+              "id": "Light:397",
+              "count": 2
+            },
+            {
+              "id": "Light:1596",
+              "count": 2
+            },
+            {
+              "id": "Light:553",
+              "count": 1
+            },
+            {
+              "id": "Light:1884",
+              "count": 1
+            },
+            {
+              "id": "Light:5668",
+              "count": 1
+            },
+            {
+              "id": "Light:137",
+              "count": 1
+            },
+            {
+              "id": "Light:1879",
+              "count": 2
+            },
+            {
+              "id": "Light:1965",
+              "count": 2
+            },
+            {
+              "id": "Light:1677",
+              "count": 1
+            },
+            {
+              "id": "Light:1728",
+              "count": 1
+            },
+            {
+              "id": "Light:1889",
+              "count": 2
+            },
+            {
+              "id": "Light:523",
+              "count": 5
+            },
+            {
+              "id": "Light:1184",
+              "count": 4
+            },
+            {
+              "id": "Light:1754",
+              "count": 4
+            },
+            {
+              "id": "Light:1873",
+              "count": 1
+            },
+            {
+              "id": "Light:2253",
+              "count": 1
+            },
+            {
+              "id": "Light:2309",
+              "count": 4
+            },
+            {
+              "id": "Light:2515",
+              "count": 3
+            },
+            {
+              "id": "Light:2868",
+              "count": 1
+            },
+            {
+              "id": "Light:747",
+              "count": 1
+            },
+            {
+              "id": "Light:1866",
+              "count": 1
+            },
+            {
+              "id": "Light:2204",
+              "count": 1
+            },
+            {
+              "id": "Light:1429",
+              "count": 1
+            },
+            {
+              "id": "Light:107",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Light:37",
+              "count": 1
+            },
+            {
+              "id": "Light:75",
+              "count": 1
+            },
+            {
+              "id": "Light:117",
+              "count": 1
+            },
+            {
+              "id": "Light:212",
+              "count": 1
+            },
+            {
+              "id": "Light:746",
+              "count": 1
+            },
+            {
+              "id": "Light:755",
+              "count": 1
+            },
+            {
+              "id": "Light:1113",
+              "count": 1
+            },
+            {
+              "id": "Light:1839",
+              "count": 1
+            },
+            {
+              "id": "Light:2666",
+              "count": 1
+            },
+            {
+              "id": "Light:2816",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Schmuggler auf Tatooine",
+            "domain": "space",
+            "focus": "drain",
+            "keyCards": [
+              "Light:6004",
+              "Light:641",
+              "Light:1681",
+              "Light:2411",
+              "Light:1473",
+              "Light:1100",
+              "Light:397",
+              "Light:1596"
+            ],
+            "start": "Light:6004",
+            "opening": "Cantina, Docking Bay 94 und Tatooine beginnen im Spiel. Suche Kessel oder Corellia und verteile günstige Schmuggler auf zwei Battlegrounds.",
+            "main": "Wechsle mit zwei Schmuggler-Battlegrounds. Zwei Schmuggler im Battle liefern zusätzliche Battle Destiny. Spare starke Lost Interrupts für die spätere Wiederverwendung; Sense und Alter sind durch das Objective ausgeschlossen.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-jedi-combat",
+            "name": "Jedi im Generatorraum",
+            "description": "Qui-Gon und Obi-Wan nutzen Inner Strength und vorbereitete Combat Cards für Lightsaber Combat in Theed.",
+            "cover": "Light:1983"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Generator Core, Generator und Inner Strength beginnen im Spiel. Bringe Qui-Gon und Obi-Wan mit ihren Lightsabers nach Theed und lege bewusst hohe Destiny-Karten als Combat Cards bereit.",
+            "tactics": "Der Objective-Wechsel richtet sich nach einem gegnerischen Jedi in einem inneren Naboo-Battleground. Auf der Rückseite ersetzt Lightsaber Combat den normalen Battle deiner Jedi; Duell-Modifikatoren zählen dabei nicht."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:6014",
+              "count": 1
+            },
+            {
+              "id": "Light:1744",
+              "count": 1
+            },
+            {
+              "id": "Light:1742",
+              "count": 1
+            },
+            {
+              "id": "Light:1745",
+              "count": 1
+            },
+            {
+              "id": "Light:1747",
+              "count": 1
+            },
+            {
+              "id": "Light:1738",
+              "count": 1
+            },
+            {
+              "id": "Light:1740",
+              "count": 1
+            },
+            {
+              "id": "Light:1722",
+              "count": 1
+            },
+            {
+              "id": "Light:1312",
+              "count": 1
+            },
+            {
+              "id": "Light:1983",
+              "count": 3
+            },
+            {
+              "id": "Light:1805",
+              "count": 3
+            },
+            {
+              "id": "Light:2869",
+              "count": 1
+            },
+            {
+              "id": "Light:1616",
+              "count": 1
+            },
+            {
+              "id": "Light:706",
+              "count": 1
+            },
+            {
+              "id": "Light:1433",
+              "count": 1
+            },
+            {
+              "id": "Light:1916",
+              "count": 1
+            },
+            {
+              "id": "Light:2269",
+              "count": 1
+            },
+            {
+              "id": "Light:1891",
+              "count": 1
+            },
+            {
+              "id": "Light:1973",
+              "count": 1
+            },
+            {
+              "id": "Light:2135",
+              "count": 2
+            },
+            {
+              "id": "Light:1986",
+              "count": 2
+            },
+            {
+              "id": "Light:1814",
+              "count": 2
+            },
+            {
+              "id": "Light:41",
+              "count": 2
+            },
+            {
+              "id": "Light:470",
+              "count": 1
+            },
+            {
+              "id": "Light:1847",
+              "count": 1
+            },
+            {
+              "id": "Light:2167",
+              "count": 1
+            },
+            {
+              "id": "Light:2773",
+              "count": 1
+            },
+            {
+              "id": "Light:1383",
+              "count": 3
+            },
+            {
+              "id": "Light:419",
+              "count": 3
+            },
+            {
+              "id": "Light:632",
+              "count": 3
+            },
+            {
+              "id": "Light:2363",
+              "count": 5
+            },
+            {
+              "id": "Light:921",
+              "count": 2
+            },
+            {
+              "id": "Light:26",
+              "count": 1
+            },
+            {
+              "id": "Light:27",
+              "count": 1
+            },
+            {
+              "id": "Light:28",
+              "count": 1
+            },
+            {
+              "id": "Light:29",
+              "count": 1
+            },
+            {
+              "id": "Light:525",
+              "count": 2
+            },
+            {
+              "id": "Light:2221",
+              "count": 1
+            },
+            {
+              "id": "Light:99",
+              "count": 1
+            },
+            {
+              "id": "Light:107",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Light:37",
+              "count": 1
+            },
+            {
+              "id": "Light:75",
+              "count": 1
+            },
+            {
+              "id": "Light:117",
+              "count": 1
+            },
+            {
+              "id": "Light:212",
+              "count": 1
+            },
+            {
+              "id": "Light:746",
+              "count": 1
+            },
+            {
+              "id": "Light:755",
+              "count": 1
+            },
+            {
+              "id": "Light:1113",
+              "count": 1
+            },
+            {
+              "id": "Light:1839",
+              "count": 1
+            },
+            {
+              "id": "Light:2666",
+              "count": 1
+            },
+            {
+              "id": "Light:2816",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Jedi im Generatorraum",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:1983",
+              "Light:6014",
+              "Light:1805",
+              "Light:2869",
+              "Light:1616",
+              "Light:706",
+              "Light:1433",
+              "Light:1916"
+            ],
+            "start": "Light:6014",
+            "opening": "Generator Core, Generator und Inner Strength beginnen im Spiel. Bringe Qui-Gon und Obi-Wan mit ihren Lightsabers nach Theed und lege bewusst hohe Destiny-Karten als Combat Cards bereit.",
+            "main": "Der Objective-Wechsel richtet sich nach einem gegnerischen Jedi in einem inneren Naboo-Battleground. Auf der Rückseite ersetzt Lightsaber Combat den normalen Battle deiner Jedi; Duell-Modifikatoren zählen dabei nicht.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-podrace-anakin",
+            "name": "Anakins Boonta-Eve-Rennen",
+            "description": "Anakins Podracer, Shmi und die Tatooine-Gruppe gewinnen das Rennen und halten die angrenzenden Battlegrounds.",
+            "cover": "Light:110"
+          },
+          "strategy": {
+            "start": "Beginne mit •Tatooine: Mos Espa. Der Starting Effect erlaubt den Zugriff auf zehn zusätzliche Antwortkarten außerhalb der 60 Karten.",
+            "opening": "Beginne in Mos Espa; die Podrace Arena kommt durch den Starting Interrupt aus Reserve und spiele Podrace Prep als Starting Interrupt. Lege Anakins Podracer, Boonta Eve Podrace und I Did It! für das Rennen bereit.",
+            "tactics": "Prüfe bei jeder Renn-Destiny, ob ein Redraw oder eine Rücknahme sinnvoll ist. Jar Jar, Padme und Qui-Gon sichern Mos Espa; die Rennbelohnung ersetzt keine Verteidigung der Sites."
+          },
+          "startingLocations": [
+            "Light:2468"
+          ],
+          "cards": [
+            {
+              "id": "Light:2473",
+              "count": 1
+            },
+            {
+              "id": "Light:2474",
+              "count": 1
+            },
+            {
+              "id": "Light:2441",
+              "count": 1
+            },
+            {
+              "id": "Light:2468",
+              "count": 1
+            },
+            {
+              "id": "Light:2475",
+              "count": 1
+            },
+            {
+              "id": "Light:2470",
+              "count": 1
+            },
+            {
+              "id": "Light:2432",
+              "count": 1
+            },
+            {
+              "id": "Light:1917",
+              "count": 1
+            },
+            {
+              "id": "Light:110",
+              "count": 1
+            },
+            {
+              "id": "Light:302",
+              "count": 1
+            },
+            {
+              "id": "Light:1205",
+              "count": 1
+            },
+            {
+              "id": "Light:2251",
+              "count": 2
+            },
+            {
+              "id": "Light:1888",
+              "count": 2
+            },
+            {
+              "id": "Light:1981",
+              "count": 2
+            },
+            {
+              "id": "Light:1806",
+              "count": 2
+            },
+            {
+              "id": "Light:1370",
+              "count": 2
+            },
+            {
+              "id": "Light:2583",
+              "count": 1
+            },
+            {
+              "id": "Light:346",
+              "count": 1
+            },
+            {
+              "id": "Light:699",
+              "count": 1
+            },
+            {
+              "id": "Light:1571",
+              "count": 1
+            },
+            {
+              "id": "Light:1085",
+              "count": 1
+            },
+            {
+              "id": "Light:2874",
+              "count": 1
+            },
+            {
+              "id": "Light:1375",
+              "count": 2
+            },
+            {
+              "id": "Light:877",
+              "count": 2
+            },
+            {
+              "id": "Light:1984",
+              "count": 1
+            },
+            {
+              "id": "Light:335",
+              "count": 1
+            },
+            {
+              "id": "Light:2516",
+              "count": 1
+            },
+            {
+              "id": "Light:2801",
+              "count": 1
+            },
+            {
+              "id": "Light:390",
+              "count": 4
+            },
+            {
+              "id": "Light:818",
+              "count": 3
+            },
+            {
+              "id": "Light:874",
+              "count": 2
+            },
+            {
+              "id": "Light:893",
+              "count": 3
+            },
+            {
+              "id": "Light:1764",
+              "count": 3
+            },
+            {
+              "id": "Light:35",
+              "count": 3
+            },
+            {
+              "id": "Light:2614",
+              "count": 1
+            },
+            {
+              "id": "Light:2891",
+              "count": 1
+            },
+            {
+              "id": "Light:26",
+              "count": 1
+            },
+            {
+              "id": "Light:29",
+              "count": 1
+            },
+            {
+              "id": "Light:525",
+              "count": 1
+            },
+            {
+              "id": "Light:2033",
+              "count": 1
+            },
+            {
+              "id": "Light:107",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Light:37",
+              "count": 1
+            },
+            {
+              "id": "Light:75",
+              "count": 1
+            },
+            {
+              "id": "Light:117",
+              "count": 1
+            },
+            {
+              "id": "Light:212",
+              "count": 1
+            },
+            {
+              "id": "Light:746",
+              "count": 1
+            },
+            {
+              "id": "Light:755",
+              "count": 1
+            },
+            {
+              "id": "Light:1113",
+              "count": 1
+            },
+            {
+              "id": "Light:1839",
+              "count": 1
+            },
+            {
+              "id": "Light:2666",
+              "count": 1
+            },
+            {
+              "id": "Light:2816",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Anakins Boonta-Eve-Rennen",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Light:110",
+              "Light:2251",
+              "Light:1888",
+              "Light:1981",
+              "Light:1806",
+              "Light:1370",
+              "Light:2583",
+              "Light:346"
+            ],
+            "start": "Light:2468",
+            "opening": "Beginne in Mos Espa; die Podrace Arena kommt durch den Starting Interrupt aus Reserve und spiele Podrace Prep als Starting Interrupt. Lege Anakins Podracer, Boonta Eve Podrace und I Did It! für das Rennen bereit.",
+            "main": "Prüfe bei jeder Renn-Destiny, ob ein Redraw oder eine Rücknahme sinnvoll ist. Jar Jar, Padme und Qui-Gon sichern Mos Espa; die Rennbelohnung ersetzt keine Verteidigung der Sites.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-rebel-leader",
+            "name": "Rebel Leaders und Massassi Base",
+            "description": "Gold Leader, Red Leader und Artoo in Red 5 schützen den Aufbau der Massassi Base und übernehmen später die Systeme.",
+            "cover": "Light:5849"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Yavin 4 und seine Docking Bay beginnen im Spiel. Besetze drei Yavin-Sites mit günstigen Rebels und halte die Starfighter zunächst gemeinsam im System.",
+            "tactics": "Wechsle mit drei kontrollierten Yavin-Sites. Die Rückseite erhöht deine gesamte Power in System-Battles um 3. Artoo in Red 5 benötigt einen Piloten; Luke kann kostenlos an Bord kommen. Bei einer Death-Star-Partie ist der Trench-Angriff eine zusätzliche Option."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Light:5725",
+              "count": 1
+            },
+            {
+              "id": "Light:2849",
+              "count": 1
+            },
+            {
+              "id": "Light:2853",
+              "count": 1
+            },
+            {
+              "id": "Light:2855",
+              "count": 1
+            },
+            {
+              "id": "Light:2858",
+              "count": 1
+            },
+            {
+              "id": "Light:2859",
+              "count": 1
+            },
+            {
+              "id": "Light:2851",
+              "count": 1
+            },
+            {
+              "id": "Light:2857",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:655",
+              "count": 1
+            },
+            {
+              "id": "Light:681",
+              "count": 1
+            },
+            {
+              "id": "Light:169",
+              "count": 1
+            },
+            {
+              "id": "Light:2050",
+              "count": 1
+            },
+            {
+              "id": "Light:5849",
+              "count": 2
+            },
+            {
+              "id": "Light:5552",
+              "count": 2
+            },
+            {
+              "id": "Light:141",
+              "count": 2
+            },
+            {
+              "id": "Light:2072",
+              "count": 3
+            },
+            {
+              "id": "Light:1055",
+              "count": 3
+            },
+            {
+              "id": "Light:1590",
+              "count": 2
+            },
+            {
+              "id": "Light:1094",
+              "count": 1
+            },
+            {
+              "id": "Light:1491",
+              "count": 1
+            },
+            {
+              "id": "Light:2491",
+              "count": 1
+            },
+            {
+              "id": "Light:2054",
+              "count": 4
+            },
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:2035",
+              "count": 1
+            },
+            {
+              "id": "Light:1963",
+              "count": 2
+            },
+            {
+              "id": "Light:1070",
+              "count": 1
+            },
+            {
+              "id": "Light:966",
+              "count": 1
+            },
+            {
+              "id": "Light:919",
+              "count": 1
+            },
+            {
+              "id": "Light:89",
+              "count": 5
+            },
+            {
+              "id": "Light:1333",
+              "count": 4
+            },
+            {
+              "id": "Light:2138",
+              "count": 3
+            },
+            {
+              "id": "Light:2033",
+              "count": 3
+            },
+            {
+              "id": "Light:523",
+              "count": 2
+            },
+            {
+              "id": "Light:1184",
+              "count": 1
+            },
+            {
+              "id": "Light:107",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Light:37",
+              "count": 1
+            },
+            {
+              "id": "Light:75",
+              "count": 1
+            },
+            {
+              "id": "Light:117",
+              "count": 1
+            },
+            {
+              "id": "Light:212",
+              "count": 1
+            },
+            {
+              "id": "Light:746",
+              "count": 1
+            },
+            {
+              "id": "Light:755",
+              "count": 1
+            },
+            {
+              "id": "Light:1113",
+              "count": 1
+            },
+            {
+              "id": "Light:1839",
+              "count": 1
+            },
+            {
+              "id": "Light:2666",
+              "count": 1
+            },
+            {
+              "id": "Light:2816",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Rebel Leaders und Massassi Base",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:5849",
+              "Light:5725",
+              "Light:2050",
+              "Light:5552",
+              "Light:141",
+              "Light:2072",
+              "Light:1055",
+              "Light:1590"
+            ],
+            "start": "Light:5725",
+            "opening": "Yavin 4 und seine Docking Bay beginnen im Spiel. Besetze drei Yavin-Sites mit günstigen Rebels und halte die Starfighter zunächst gemeinsam im System.",
+            "main": "Wechsle mit drei kontrollierten Yavin-Sites. Die Rückseite erhöht deine gesamte Power in System-Battles um 3. Artoo in Red 5 benötigt einen Piloten; Luke kann kostenlos an Bord kommen. Bei einer Death-Star-Partie ist der Trench-Angriff eine zusätzliche Option.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-otsd-patrouille",
+            "name": "Corulag-Patrouille aus dem OTSD",
+            "description": "Die OTSD-Piloten führen Red- und Gold-Squadron-Schiffe, während Recruit-Trupps die Landeplätze halten.",
+            "cover": "Light:131"
+          },
+          "strategy": {
+            "start": "Beginne mit •Corulag. Der Starting Effect erlaubt den Zugriff auf zehn zusätzliche Antwortkarten außerhalb der 60 Karten.",
+            "opening": "Beginne bei Corulag. Bringe erst Piloten und einsatzbereite Schiffe zusammen, danach öffne mit den Docking Bays sichere Übergänge zum Boden.",
+            "tactics": "Arleil und die Rebels unterstützen die Rekruten. Nutze Faithful Service mit einem entbehrlichen Droiden nur bei passendem Force-Verlust. Halte deine Squadron-Schiffe zusammen und bewahre Its A Hit! für verwandte Sites."
+          },
+          "startingLocations": [
+            "Light:556"
+          ],
+          "cards": [
+            {
+              "id": "Light:556",
+              "count": 1
+            },
+            {
+              "id": "Light:2459",
+              "count": 1
+            },
+            {
+              "id": "Light:2447",
+              "count": 1
+            },
+            {
+              "id": "Light:2853",
+              "count": 1
+            },
+            {
+              "id": "Light:2849",
+              "count": 1
+            },
+            {
+              "id": "Light:1427",
+              "count": 1
+            },
+            {
+              "id": "Light:131",
+              "count": 2
+            },
+            {
+              "id": "Light:2054",
+              "count": 5
+            },
+            {
+              "id": "Light:2072",
+              "count": 3
+            },
+            {
+              "id": "Light:1055",
+              "count": 3
+            },
+            {
+              "id": "Light:2910",
+              "count": 3
+            },
+            {
+              "id": "Light:5849",
+              "count": 1
+            },
+            {
+              "id": "Light:5552",
+              "count": 1
+            },
+            {
+              "id": "Light:1590",
+              "count": 1
+            },
+            {
+              "id": "Light:1094",
+              "count": 1
+            },
+            {
+              "id": "Light:1491",
+              "count": 1
+            },
+            {
+              "id": "Light:2491",
+              "count": 1
+            },
+            {
+              "id": "Light:2787",
+              "count": 1
+            },
+            {
+              "id": "Light:2035",
+              "count": 1
+            },
+            {
+              "id": "Light:137",
+              "count": 1
+            },
+            {
+              "id": "Light:5668",
+              "count": 1
+            },
+            {
+              "id": "Light:919",
+              "count": 1
+            },
+            {
+              "id": "Light:747",
+              "count": 1
+            },
+            {
+              "id": "Light:966",
+              "count": 1
+            },
+            {
+              "id": "Light:2367",
+              "count": 2
+            },
+            {
+              "id": "Light:1333",
+              "count": 5
+            },
+            {
+              "id": "Light:89",
+              "count": 5
+            },
+            {
+              "id": "Light:2138",
+              "count": 2
+            },
+            {
+              "id": "Light:2033",
+              "count": 3
+            },
+            {
+              "id": "Light:523",
+              "count": 3
+            },
+            {
+              "id": "Light:1184",
+              "count": 3
+            },
+            {
+              "id": "Light:2253",
+              "count": 1
+            },
+            {
+              "id": "Light:107",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Light:37",
+              "count": 1
+            },
+            {
+              "id": "Light:75",
+              "count": 1
+            },
+            {
+              "id": "Light:117",
+              "count": 1
+            },
+            {
+              "id": "Light:212",
+              "count": 1
+            },
+            {
+              "id": "Light:746",
+              "count": 1
+            },
+            {
+              "id": "Light:755",
+              "count": 1
+            },
+            {
+              "id": "Light:1113",
+              "count": 1
+            },
+            {
+              "id": "Light:1839",
+              "count": 1
+            },
+            {
+              "id": "Light:2666",
+              "count": 1
+            },
+            {
+              "id": "Light:2816",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Corulag-Patrouille aus dem OTSD",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Light:131",
+              "Light:2054",
+              "Light:2072",
+              "Light:1055",
+              "Light:2910",
+              "Light:5849",
+              "Light:5552",
+              "Light:1590"
+            ],
+            "start": "Light:556",
+            "opening": "Beginne bei Corulag. Bringe erst Piloten und einsatzbereite Schiffe zusammen, danach öffne mit den Docking Bays sichere Übergänge zum Boden.",
+            "main": "Arleil und die Rebels unterstützen die Rekruten. Nutze Faithful Service mit einem entbehrlichen Droiden nur bei passendem Force-Verlust. Halte deine Squadron-Schiffe zusammen und bewahre Its A Hit! für verwandte Sites.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        }
+      ],
+      "Dark": [
+        {
+          "theme": {
+            "id": "original-naboo-invasion",
+            "name": "Invasion der Handelsföderation",
+            "description": "Gunray, Haako und OOM-9 besetzen Naboo mit Battle Droids, Panzern und einer Droidenjäger-Flotte.",
+            "cover": "Dark:1801"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Naboo, Blockade Flagship, Swamp und Droid Racks beginnen im Spiel. Suche Naboo-Sites und baue Droiden an Swamp und Courtyard auf.",
+            "tactics": "Kontrolliere das Naboo-System und den Throne Room mit einem Neimoidianer für den Wechsel. Benutze Transporter und Panzer mit passenden Droiden-Piloten; auf der Rückseite reichen unterschiedliche Battle-Droid-Titel für zwei Battle Destinies."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6418",
+              "count": 1
+            },
+            {
+              "id": "Dark:1721",
+              "count": 1
+            },
+            {
+              "id": "Dark:275",
+              "count": 1
+            },
+            {
+              "id": "Dark:1735",
+              "count": 1
+            },
+            {
+              "id": "Dark:779",
+              "count": 1
+            },
+            {
+              "id": "Dark:1737",
+              "count": 1
+            },
+            {
+              "id": "Dark:1746",
+              "count": 1
+            },
+            {
+              "id": "Dark:1748",
+              "count": 1
+            },
+            {
+              "id": "Dark:1739",
+              "count": 1
+            },
+            {
+              "id": "Dark:277",
+              "count": 1
+            },
+            {
+              "id": "Dark:276",
+              "count": 1
+            },
+            {
+              "id": "Dark:1801",
+              "count": 2
+            },
+            {
+              "id": "Dark:2140",
+              "count": 1
+            },
+            {
+              "id": "Dark:1843",
+              "count": 2
+            },
+            {
+              "id": "Dark:1885",
+              "count": 1
+            },
+            {
+              "id": "Dark:206",
+              "count": 2
+            },
+            {
+              "id": "Dark:207",
+              "count": 3
+            },
+            {
+              "id": "Dark:1305",
+              "count": 4
+            },
+            {
+              "id": "Dark:2200",
+              "count": 2
+            },
+            {
+              "id": "Dark:721",
+              "count": 2
+            },
+            {
+              "id": "Dark:1711",
+              "count": 1
+            },
+            {
+              "id": "Dark:134",
+              "count": 2
+            },
+            {
+              "id": "Dark:44",
+              "count": 1
+            },
+            {
+              "id": "Dark:2417",
+              "count": 1
+            },
+            {
+              "id": "Dark:2641",
+              "count": 1
+            },
+            {
+              "id": "Dark:725",
+              "count": 2
+            },
+            {
+              "id": "Dark:726",
+              "count": 1
+            },
+            {
+              "id": "Dark:727",
+              "count": 1
+            },
+            {
+              "id": "Dark:728",
+              "count": 1
+            },
+            {
+              "id": "Dark:1729",
+              "count": 1
+            },
+            {
+              "id": "Dark:57",
+              "count": 1
+            },
+            {
+              "id": "Dark:216",
+              "count": 1
+            },
+            {
+              "id": "Dark:205",
+              "count": 2
+            },
+            {
+              "id": "Dark:1093",
+              "count": 4
+            },
+            {
+              "id": "Dark:1652",
+              "count": 3
+            },
+            {
+              "id": "Dark:2554",
+              "count": 3
+            },
+            {
+              "id": "Dark:6605",
+              "count": 3
+            },
+            {
+              "id": "Dark:931",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Dark:40",
+              "count": 1
+            },
+            {
+              "id": "Dark:209",
+              "count": 1
+            },
+            {
+              "id": "Dark:485",
+              "count": 1
+            },
+            {
+              "id": "Dark:743",
+              "count": 1
+            },
+            {
+              "id": "Dark:927",
+              "count": 1
+            },
+            {
+              "id": "Dark:1851",
+              "count": 1
+            },
+            {
+              "id": "Dark:2097",
+              "count": 1
+            },
+            {
+              "id": "Dark:2197",
+              "count": 1
+            },
+            {
+              "id": "Dark:2552",
+              "count": 1
+            },
+            {
+              "id": "Dark:2774",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Invasion der Handelsföderation",
+            "domain": "ground",
+            "focus": "vehicles",
+            "keyCards": [
+              "Dark:1801",
+              "Dark:6418",
+              "Dark:275",
+              "Dark:2140",
+              "Dark:1843",
+              "Dark:1885",
+              "Dark:206",
+              "Dark:207"
+            ],
+            "start": "Dark:6418",
+            "opening": "Naboo, Blockade Flagship, Swamp und Droid Racks beginnen im Spiel. Suche Naboo-Sites und baue Droiden an Swamp und Courtyard auf.",
+            "main": "Kontrolliere das Naboo-System und den Throne Room mit einem Neimoidianer für den Wechsel. Benutze Transporter und Panzer mit passenden Droiden-Piloten; auf der Rückseite reichen unterschiedliche Battle-Droid-Titel für zwei Battle Destinies.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-senat-blockade",
+            "name": "Die Blockade wird legal",
+            "description": "Lott Dod und die Blockade-Fraktion drehen Mehrheiten zu ihren Gunsten; die Handelsföderation sichert Naboo.",
+            "cover": "Dark:1586"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Beginne mit Galactic Senate und Naboo als zweiter Episode-I-Location. Spiele Senatoren mit Blockade-Agenda und Political Effects für die Mehrheit.",
+            "tactics": "Zwei Senatoren mit Blockade oder drei Senatoren wechseln das Objective. Bewahre genug Senatoren im Senat, während Droiden und Neimoidianer andere Sites besetzen. Gestapelte Senatoren auf Political Effects sind keine Presence im Senat."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6535",
+              "count": 1
+            },
+            {
+              "id": "Dark:568",
+              "count": 1
+            },
+            {
+              "id": "Dark:1721",
+              "count": 1
+            },
+            {
+              "id": "Dark:566",
+              "count": 1
+            },
+            {
+              "id": "Dark:1735",
+              "count": 1
+            },
+            {
+              "id": "Dark:1737",
+              "count": 1
+            },
+            {
+              "id": "Dark:276",
+              "count": 1
+            },
+            {
+              "id": "Dark:1586",
+              "count": 2
+            },
+            {
+              "id": "Dark:1896",
+              "count": 2
+            },
+            {
+              "id": "Dark:2616",
+              "count": 2
+            },
+            {
+              "id": "Dark:78",
+              "count": 2
+            },
+            {
+              "id": "Dark:203",
+              "count": 1
+            },
+            {
+              "id": "Dark:812",
+              "count": 1
+            },
+            {
+              "id": "Dark:1859",
+              "count": 1
+            },
+            {
+              "id": "Dark:2862",
+              "count": 1
+            },
+            {
+              "id": "Dark:2608",
+              "count": 1
+            },
+            {
+              "id": "Dark:645",
+              "count": 1
+            },
+            {
+              "id": "Dark:1800",
+              "count": 1
+            },
+            {
+              "id": "Dark:2139",
+              "count": 1
+            },
+            {
+              "id": "Dark:2489",
+              "count": 1
+            },
+            {
+              "id": "Dark:563",
+              "count": 2
+            },
+            {
+              "id": "Dark:2200",
+              "count": 3
+            },
+            {
+              "id": "Dark:2621",
+              "count": 1
+            },
+            {
+              "id": "Dark:782",
+              "count": 2
+            },
+            {
+              "id": "Dark:1766",
+              "count": 1
+            },
+            {
+              "id": "Dark:1868",
+              "count": 1
+            },
+            {
+              "id": "Dark:2576",
+              "count": 1
+            },
+            {
+              "id": "Dark:1702",
+              "count": 1
+            },
+            {
+              "id": "Dark:873",
+              "count": 1
+            },
+            {
+              "id": "Dark:53",
+              "count": 1
+            },
+            {
+              "id": "Dark:92",
+              "count": 1
+            },
+            {
+              "id": "Dark:2211",
+              "count": 1
+            },
+            {
+              "id": "Dark:2726",
+              "count": 4
+            },
+            {
+              "id": "Dark:1784",
+              "count": 4
+            },
+            {
+              "id": "Dark:2333",
+              "count": 3
+            },
+            {
+              "id": "Dark:2538",
+              "count": 2
+            },
+            {
+              "id": "Dark:1835",
+              "count": 1
+            },
+            {
+              "id": "Dark:2755",
+              "count": 1
+            },
+            {
+              "id": "Dark:524",
+              "count": 2
+            },
+            {
+              "id": "Dark:2220",
+              "count": 1
+            },
+            {
+              "id": "Dark:98",
+              "count": 1
+            },
+            {
+              "id": "Dark:931",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Dark:40",
+              "count": 1
+            },
+            {
+              "id": "Dark:209",
+              "count": 1
+            },
+            {
+              "id": "Dark:485",
+              "count": 1
+            },
+            {
+              "id": "Dark:743",
+              "count": 1
+            },
+            {
+              "id": "Dark:927",
+              "count": 1
+            },
+            {
+              "id": "Dark:1851",
+              "count": 1
+            },
+            {
+              "id": "Dark:2097",
+              "count": 1
+            },
+            {
+              "id": "Dark:2197",
+              "count": 1
+            },
+            {
+              "id": "Dark:2552",
+              "count": 1
+            },
+            {
+              "id": "Dark:2774",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Die Blockade wird legal",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:1586",
+              "Dark:6535",
+              "Dark:1896",
+              "Dark:2616",
+              "Dark:78",
+              "Dark:203",
+              "Dark:812",
+              "Dark:1859"
+            ],
+            "start": "Dark:6535",
+            "opening": "Beginne mit Galactic Senate und Naboo als zweiter Episode-I-Location. Spiele Senatoren mit Blockade-Agenda und Political Effects für die Mehrheit.",
+            "main": "Zwei Senatoren mit Blockade oder drei Senatoren wechseln das Objective. Bewahre genug Senatoren im Senat, während Droiden und Neimoidianer andere Sites besetzen. Gestapelte Senatoren auf Political Effects sind keine Presence im Senat.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-wattos-geschaeft",
+            "name": "Wattos Geschäft in Mos Espa",
+            "description": "Watto kontrolliert Junkyard und Mos Espa mit Aliens, Pit Droids und bezahlten Überraschungen.",
+            "cover": "Dark:2746"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Junkyard und Mos Espa beginnen im Spiel. Bringe Watto früh an einen Battleground und besetze Mos Espa; Watto muss am Junkyard anwesend sein.",
+            "tactics": "Die Rückseite verteuert gegnerische nicht-einzigartige Aliens. Bei Wattos verdecktem Angebot entscheidet Light zwischen Force-Verlust und der Chance auf kostenloses Deployment. Gardulla, Tusken und das Podrace ergänzen die Site-Kontrolle."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6543",
+              "count": 1
+            },
+            {
+              "id": "Dark:2478",
+              "count": 1
+            },
+            {
+              "id": "Dark:2467",
+              "count": 1
+            },
+            {
+              "id": "Dark:2469",
+              "count": 1
+            },
+            {
+              "id": "Dark:2463",
+              "count": 1
+            },
+            {
+              "id": "Dark:2472",
+              "count": 1
+            },
+            {
+              "id": "Dark:2445",
+              "count": 1
+            },
+            {
+              "id": "Dark:2746",
+              "count": 3
+            },
+            {
+              "id": "Dark:1010",
+              "count": 1
+            },
+            {
+              "id": "Dark:1005",
+              "count": 1
+            },
+            {
+              "id": "Dark:1034",
+              "count": 1
+            },
+            {
+              "id": "Dark:1058",
+              "count": 1
+            },
+            {
+              "id": "Dark:1083",
+              "count": 1
+            },
+            {
+              "id": "Dark:1421",
+              "count": 1
+            },
+            {
+              "id": "Dark:2841",
+              "count": 1
+            },
+            {
+              "id": "Dark:2494",
+              "count": 1
+            },
+            {
+              "id": "Dark:2649",
+              "count": 3
+            },
+            {
+              "id": "Dark:1374",
+              "count": 3
+            },
+            {
+              "id": "Dark:1908",
+              "count": 3
+            },
+            {
+              "id": "Dark:172",
+              "count": 1
+            },
+            {
+              "id": "Dark:412",
+              "count": 1
+            },
+            {
+              "id": "Dark:2009",
+              "count": 2
+            },
+            {
+              "id": "Dark:1672",
+              "count": 2
+            },
+            {
+              "id": "Dark:2366",
+              "count": 2
+            },
+            {
+              "id": "Dark:1678",
+              "count": 1
+            },
+            {
+              "id": "Dark:2747",
+              "count": 1
+            },
+            {
+              "id": "Dark:1980",
+              "count": 1
+            },
+            {
+              "id": "Dark:1771",
+              "count": 1
+            },
+            {
+              "id": "Dark:301",
+              "count": 1
+            },
+            {
+              "id": "Dark:2195",
+              "count": 1
+            },
+            {
+              "id": "Dark:2194",
+              "count": 1
+            },
+            {
+              "id": "Dark:2346",
+              "count": 1
+            },
+            {
+              "id": "Dark:2748",
+              "count": 5
+            },
+            {
+              "id": "Dark:2886",
+              "count": 4
+            },
+            {
+              "id": "Dark:1907",
+              "count": 3
+            },
+            {
+              "id": "Dark:524",
+              "count": 2
+            },
+            {
+              "id": "Dark:1263",
+              "count": 2
+            },
+            {
+              "id": "Dark:931",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Dark:40",
+              "count": 1
+            },
+            {
+              "id": "Dark:209",
+              "count": 1
+            },
+            {
+              "id": "Dark:485",
+              "count": 1
+            },
+            {
+              "id": "Dark:743",
+              "count": 1
+            },
+            {
+              "id": "Dark:927",
+              "count": 1
+            },
+            {
+              "id": "Dark:1851",
+              "count": 1
+            },
+            {
+              "id": "Dark:2097",
+              "count": 1
+            },
+            {
+              "id": "Dark:2197",
+              "count": 1
+            },
+            {
+              "id": "Dark:2552",
+              "count": 1
+            },
+            {
+              "id": "Dark:2774",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Wattos Geschäft in Mos Espa",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:2746",
+              "Dark:6543",
+              "Dark:1010",
+              "Dark:1005",
+              "Dark:1034",
+              "Dark:1058",
+              "Dark:1083",
+              "Dark:1421"
+            ],
+            "start": "Dark:6543",
+            "opening": "Junkyard und Mos Espa beginnen im Spiel. Bringe Watto früh an einen Battleground und besetze Mos Espa; Watto muss am Junkyard anwesend sein.",
+            "main": "Die Rückseite verteuert gegnerische nicht-einzigartige Aliens. Bei Wattos verdecktem Angebot entscheidet Light zwischen Force-Verlust und der Chance auf kostenloses Deployment. Gardulla, Tusken und das Podrace ergänzen die Site-Kontrolle.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-black-sun",
+            "name": "Xizors Schwarze Sonne",
+            "description": "Prince Xizor verbindet seine Vigos mit Kopfgeldjägern und einer unabhängigen Flotte.",
+            "cover": "Dark:1941"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Imperial City, Xizor und Coruscant beginnen im Spiel. Bringe Xizor geschützt an einen Battleground, während Vigos und Kopfgeldjäger weitere Sites besetzen.",
+            "tactics": "Auf der Rückseite erhöhen Black-Sun-Agenten die Attrition. Halte Xizor im Spiel und beobachte Luke an Battleground-Sites. Guri beschränkt Battle Destiny; die unabhängigen Schiffe bilden eine gemeinsame Flotte."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6079",
+              "count": 1
+            },
+            {
+              "id": "Dark:570",
+              "count": 1
+            },
+            {
+              "id": "Dark:560",
+              "count": 1
+            },
+            {
+              "id": "Dark:566",
+              "count": 1
+            },
+            {
+              "id": "Dark:2469",
+              "count": 1
+            },
+            {
+              "id": "Dark:1737",
+              "count": 1
+            },
+            {
+              "id": "Dark:437",
+              "count": 1
+            },
+            {
+              "id": "Dark:1941",
+              "count": 2
+            },
+            {
+              "id": "Dark:1090",
+              "count": 2
+            },
+            {
+              "id": "Dark:2716",
+              "count": 3
+            },
+            {
+              "id": "Dark:769",
+              "count": 1
+            },
+            {
+              "id": "Dark:2293",
+              "count": 1
+            },
+            {
+              "id": "Dark:130",
+              "count": 1
+            },
+            {
+              "id": "Dark:292",
+              "count": 1
+            },
+            {
+              "id": "Dark:703",
+              "count": 1
+            },
+            {
+              "id": "Dark:311",
+              "count": 1
+            },
+            {
+              "id": "Dark:1644",
+              "count": 1
+            },
+            {
+              "id": "Dark:1645",
+              "count": 1
+            },
+            {
+              "id": "Dark:10",
+              "count": 1
+            },
+            {
+              "id": "Dark:1248",
+              "count": 1
+            },
+            {
+              "id": "Dark:412",
+              "count": 1
+            },
+            {
+              "id": "Dark:2522",
+              "count": 1
+            },
+            {
+              "id": "Dark:2351",
+              "count": 1
+            },
+            {
+              "id": "Dark:2719",
+              "count": 1
+            },
+            {
+              "id": "Dark:290",
+              "count": 1
+            },
+            {
+              "id": "Dark:2914",
+              "count": 1
+            },
+            {
+              "id": "Dark:1247",
+              "count": 1
+            },
+            {
+              "id": "Dark:252",
+              "count": 1
+            },
+            {
+              "id": "Dark:2553",
+              "count": 1
+            },
+            {
+              "id": "Dark:1259",
+              "count": 1
+            },
+            {
+              "id": "Dark:210",
+              "count": 1
+            },
+            {
+              "id": "Dark:2879",
+              "count": 1
+            },
+            {
+              "id": "Dark:51",
+              "count": 4
+            },
+            {
+              "id": "Dark:522",
+              "count": 4
+            },
+            {
+              "id": "Dark:689",
+              "count": 1
+            },
+            {
+              "id": "Dark:892",
+              "count": 2
+            },
+            {
+              "id": "Dark:1036",
+              "count": 4
+            },
+            {
+              "id": "Dark:2219",
+              "count": 1
+            },
+            {
+              "id": "Dark:2291",
+              "count": 4
+            },
+            {
+              "id": "Dark:1832",
+              "count": 1
+            },
+            {
+              "id": "Dark:1263",
+              "count": 2
+            },
+            {
+              "id": "Dark:931",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Dark:40",
+              "count": 1
+            },
+            {
+              "id": "Dark:209",
+              "count": 1
+            },
+            {
+              "id": "Dark:485",
+              "count": 1
+            },
+            {
+              "id": "Dark:743",
+              "count": 1
+            },
+            {
+              "id": "Dark:927",
+              "count": 1
+            },
+            {
+              "id": "Dark:1851",
+              "count": 1
+            },
+            {
+              "id": "Dark:2097",
+              "count": 1
+            },
+            {
+              "id": "Dark:2197",
+              "count": 1
+            },
+            {
+              "id": "Dark:2552",
+              "count": 1
+            },
+            {
+              "id": "Dark:2774",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Xizors Schwarze Sonne",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:1941",
+              "Dark:6079",
+              "Dark:1090",
+              "Dark:2716",
+              "Dark:769",
+              "Dark:2293",
+              "Dark:130",
+              "Dark:292"
+            ],
+            "start": "Dark:6079",
+            "opening": "Imperial City, Xizor und Coruscant beginnen im Spiel. Bringe Xizor geschützt an einen Battleground, während Vigos und Kopfgeldjäger weitere Sites besetzen.",
+            "main": "Auf der Rückseite erhöhen Black-Sun-Agenten die Attrition. Halte Xizor im Spiel und beobachte Luke an Battleground-Sites. Guri beschränkt Battle Destiny; die unabhängigen Schiffe bilden eine gemeinsame Flotte.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-sith-combat",
+            "name": "Mauls Rache im Generatorraum",
+            "description": "Lord Maul und Darth Sidious nutzen Deep Hatred und verdeckte Combat Cards für Lightsaber Combat.",
+            "cover": "Dark:1580"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Generator Core, Generator und Deep Hatred beginnen im Spiel. Bringe Maul mit seinem Double-Bladed Lightsaber nach Theed und speichere hohe Destiny-Karten als Combat Cards.",
+            "tactics": "Sobald ein gegnerischer Jedi in einem inneren Naboo-Battleground erscheint, wechselt das Objective zu Lightsaber Combat. Dieser verwendet zwei Destiny-Werte ohne gewöhnliche Duel-Modifikatoren. Der Kontrollphasen-Effekt der Vorderseite hält gegnerische Charaktere fern."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6485",
+              "count": 1
+            },
+            {
+              "id": "Dark:1743",
+              "count": 1
+            },
+            {
+              "id": "Dark:1741",
+              "count": 1
+            },
+            {
+              "id": "Dark:1748",
+              "count": 1
+            },
+            {
+              "id": "Dark:1746",
+              "count": 1
+            },
+            {
+              "id": "Dark:1737",
+              "count": 1
+            },
+            {
+              "id": "Dark:1739",
+              "count": 1
+            },
+            {
+              "id": "Dark:1721",
+              "count": 1
+            },
+            {
+              "id": "Dark:686",
+              "count": 1
+            },
+            {
+              "id": "Dark:1580",
+              "count": 3
+            },
+            {
+              "id": "Dark:633",
+              "count": 2
+            },
+            {
+              "id": "Dark:630",
+              "count": 1
+            },
+            {
+              "id": "Dark:721",
+              "count": 3
+            },
+            {
+              "id": "Dark:1886",
+              "count": 1
+            },
+            {
+              "id": "Dark:1887",
+              "count": 1
+            },
+            {
+              "id": "Dark:1885",
+              "count": 1
+            },
+            {
+              "id": "Dark:206",
+              "count": 1
+            },
+            {
+              "id": "Dark:1305",
+              "count": 2
+            },
+            {
+              "id": "Dark:1801",
+              "count": 1
+            },
+            {
+              "id": "Dark:2140",
+              "count": 1
+            },
+            {
+              "id": "Dark:1656",
+              "count": 2
+            },
+            {
+              "id": "Dark:1659",
+              "count": 1
+            },
+            {
+              "id": "Dark:2535",
+              "count": 1
+            },
+            {
+              "id": "Dark:2559",
+              "count": 1
+            },
+            {
+              "id": "Dark:1985",
+              "count": 1
+            },
+            {
+              "id": "Dark:469",
+              "count": 1
+            },
+            {
+              "id": "Dark:1846",
+              "count": 1
+            },
+            {
+              "id": "Dark:2166",
+              "count": 1
+            },
+            {
+              "id": "Dark:2558",
+              "count": 1
+            },
+            {
+              "id": "Dark:2803",
+              "count": 1
+            },
+            {
+              "id": "Dark:1655",
+              "count": 3
+            },
+            {
+              "id": "Dark:1790",
+              "count": 4
+            },
+            {
+              "id": "Dark:280",
+              "count": 4
+            },
+            {
+              "id": "Dark:624",
+              "count": 3
+            },
+            {
+              "id": "Dark:971",
+              "count": 3
+            },
+            {
+              "id": "Dark:2521",
+              "count": 1
+            },
+            {
+              "id": "Dark:2584",
+              "count": 1
+            },
+            {
+              "id": "Dark:731",
+              "count": 1
+            },
+            {
+              "id": "Dark:524",
+              "count": 1
+            },
+            {
+              "id": "Dark:2220",
+              "count": 1
+            },
+            {
+              "id": "Dark:931",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Dark:40",
+              "count": 1
+            },
+            {
+              "id": "Dark:209",
+              "count": 1
+            },
+            {
+              "id": "Dark:485",
+              "count": 1
+            },
+            {
+              "id": "Dark:743",
+              "count": 1
+            },
+            {
+              "id": "Dark:927",
+              "count": 1
+            },
+            {
+              "id": "Dark:1851",
+              "count": 1
+            },
+            {
+              "id": "Dark:2097",
+              "count": 1
+            },
+            {
+              "id": "Dark:2197",
+              "count": 1
+            },
+            {
+              "id": "Dark:2552",
+              "count": 1
+            },
+            {
+              "id": "Dark:2774",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Mauls Rache im Generatorraum",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:1580",
+              "Dark:6485",
+              "Dark:633",
+              "Dark:630",
+              "Dark:721",
+              "Dark:1886",
+              "Dark:1887",
+              "Dark:1885"
+            ],
+            "start": "Dark:6485",
+            "opening": "Generator Core, Generator und Deep Hatred beginnen im Spiel. Bringe Maul mit seinem Double-Bladed Lightsaber nach Theed und speichere hohe Destiny-Karten als Combat Cards.",
+            "main": "Sobald ein gegnerischer Jedi in einem inneren Naboo-Battleground erscheint, wechselt das Objective zu Lightsaber Combat. Dieser verwendet zwei Destiny-Werte ohne gewöhnliche Duel-Modifikatoren. Der Kontrollphasen-Effekt der Vorderseite hält gegnerische Charaktere fern.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-podrace-sebulba",
+            "name": "Sebulbas Boonta-Eve-Rennen",
+            "description": "Sebulba und seine Konkurrenten fahren das Boonta-Eve-Rennen; Watto und Tatooine-Aliens halten die Sites.",
+            "cover": "Dark:2195"
+          },
+          "strategy": {
+            "start": "Beginne mit •Tatooine: Mos Espa. Der Starting Effect erlaubt den Zugriff auf zehn zusätzliche Antwortkarten außerhalb der 60 Karten.",
+            "opening": "Beginne in Mos Espa; die Podrace Arena kommt durch den Starting Interrupt aus Reserve und spiele Start Your Engines! als Starting Interrupt. Lege Sebulbas Podracer und Boonta Eve Podrace bereit; weitere Podracer bieten Alternativen.",
+            "tactics": "Sebulba und Watto liefern den Kern. Setze Hit Racer, Podracer Collision und Pit Crews zum passenden Zeitpunkt ein. Gardulla und Tusken Raider beeinflussen die Rennkarten, während die übrigen Aliens Mos Espa sichern."
+          },
+          "startingLocations": [
+            "Dark:2467"
+          ],
+          "cards": [
+            {
+              "id": "Dark:2472",
+              "count": 1
+            },
+            {
+              "id": "Dark:2467",
+              "count": 1
+            },
+            {
+              "id": "Dark:2469",
+              "count": 1
+            },
+            {
+              "id": "Dark:2445",
+              "count": 1
+            },
+            {
+              "id": "Dark:2463",
+              "count": 1
+            },
+            {
+              "id": "Dark:2478",
+              "count": 1
+            },
+            {
+              "id": "Dark:2346",
+              "count": 1
+            },
+            {
+              "id": "Dark:301",
+              "count": 1
+            },
+            {
+              "id": "Dark:2195",
+              "count": 1
+            },
+            {
+              "id": "Dark:220",
+              "count": 1
+            },
+            {
+              "id": "Dark:795",
+              "count": 1
+            },
+            {
+              "id": "Dark:2493",
+              "count": 1
+            },
+            {
+              "id": "Dark:2194",
+              "count": 2
+            },
+            {
+              "id": "Dark:2746",
+              "count": 2
+            },
+            {
+              "id": "Dark:1010",
+              "count": 1
+            },
+            {
+              "id": "Dark:172",
+              "count": 1
+            },
+            {
+              "id": "Dark:628",
+              "count": 1
+            },
+            {
+              "id": "Dark:1005",
+              "count": 1
+            },
+            {
+              "id": "Dark:1034",
+              "count": 1
+            },
+            {
+              "id": "Dark:1058",
+              "count": 1
+            },
+            {
+              "id": "Dark:1481",
+              "count": 1
+            },
+            {
+              "id": "Dark:2008",
+              "count": 1
+            },
+            {
+              "id": "Dark:2649",
+              "count": 3
+            },
+            {
+              "id": "Dark:1908",
+              "count": 4
+            },
+            {
+              "id": "Dark:2747",
+              "count": 1
+            },
+            {
+              "id": "Dark:1980",
+              "count": 1
+            },
+            {
+              "id": "Dark:926",
+              "count": 1
+            },
+            {
+              "id": "Dark:1146",
+              "count": 1
+            },
+            {
+              "id": "Dark:1232",
+              "count": 1
+            },
+            {
+              "id": "Dark:1148",
+              "count": 5
+            },
+            {
+              "id": "Dark:1918",
+              "count": 5
+            },
+            {
+              "id": "Dark:1907",
+              "count": 4
+            },
+            {
+              "id": "Dark:2748",
+              "count": 3
+            },
+            {
+              "id": "Dark:2886",
+              "count": 3
+            },
+            {
+              "id": "Dark:524",
+              "count": 1
+            },
+            {
+              "id": "Dark:1263",
+              "count": 2
+            },
+            {
+              "id": "Dark:931",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Dark:40",
+              "count": 1
+            },
+            {
+              "id": "Dark:209",
+              "count": 1
+            },
+            {
+              "id": "Dark:485",
+              "count": 1
+            },
+            {
+              "id": "Dark:743",
+              "count": 1
+            },
+            {
+              "id": "Dark:927",
+              "count": 1
+            },
+            {
+              "id": "Dark:1851",
+              "count": 1
+            },
+            {
+              "id": "Dark:2097",
+              "count": 1
+            },
+            {
+              "id": "Dark:2197",
+              "count": 1
+            },
+            {
+              "id": "Dark:2552",
+              "count": 1
+            },
+            {
+              "id": "Dark:2774",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Sebulbas Boonta-Eve-Rennen",
+            "domain": "ground",
+            "focus": "drain",
+            "keyCards": [
+              "Dark:2195",
+              "Dark:2194",
+              "Dark:2746",
+              "Dark:1010",
+              "Dark:172",
+              "Dark:628",
+              "Dark:1005",
+              "Dark:1034"
+            ],
+            "start": "Dark:2467",
+            "opening": "Beginne in Mos Espa; die Podrace Arena kommt durch den Starting Interrupt aus Reserve und spiele Start Your Engines! als Starting Interrupt. Lege Sebulbas Podracer und Boonta Eve Podrace bereit; weitere Podracer bieten Alternativen.",
+            "main": "Sebulba und Watto liefern den Kern. Setze Hit Racer, Podracer Collision und Pit Crews zum passenden Zeitpunkt ein. Gardulla und Tusken Raider beeinflussen die Rennkarten, während die übrigen Aliens Mos Espa sichern.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-imperiale-premium",
+            "name": "Die ultimative Macht des Imperiums",
+            "description": "Vader, Motti und Tarkin führen eine imperiale Flotte, während der Death Star auf Alderaan ausgerichtet wird.",
+            "cover": "Dark:6635"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Death Star, Alderaan und Docking Bay 327 beginnen im Spiel. Suche Death-Star-Karten und stelle Gunner, Tarkin, Superlaser und Commence Primary Ignition für einen echten Schuss bereit.",
+            "tactics": "Die Vorderseite erlaubt Primary Ignition nur gegen bestimmte Systeme. Nach Alderaans Zerstörung liefern Star Destroyer günstigeren Flottenaufbau und stärkere System-Drains. Motti und Tarkin als Charaktere benötigen einen Platz an Bord."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6635",
+              "count": 1
+            },
+            {
+              "id": "Dark:654",
+              "count": 1
+            },
+            {
+              "id": "Dark:79",
+              "count": 1
+            },
+            {
+              "id": "Dark:675",
+              "count": 1
+            },
+            {
+              "id": "Dark:677",
+              "count": 1
+            },
+            {
+              "id": "Dark:682",
+              "count": 1
+            },
+            {
+              "id": "Dark:669",
+              "count": 1
+            },
+            {
+              "id": "Dark:670",
+              "count": 1
+            },
+            {
+              "id": "Dark:2848",
+              "count": 1
+            },
+            {
+              "id": "Dark:1426",
+              "count": 1
+            },
+            {
+              "id": "Dark:2693",
+              "count": 2
+            },
+            {
+              "id": "Dark:1703",
+              "count": 1
+            },
+            {
+              "id": "Dark:2424",
+              "count": 1
+            },
+            {
+              "id": "Dark:657",
+              "count": 2
+            },
+            {
+              "id": "Dark:2358",
+              "count": 3
+            },
+            {
+              "id": "Dark:6734",
+              "count": 1
+            },
+            {
+              "id": "Dark:1060",
+              "count": 1
+            },
+            {
+              "id": "Dark:358",
+              "count": 1
+            },
+            {
+              "id": "Dark:519",
+              "count": 1
+            },
+            {
+              "id": "Dark:723",
+              "count": 1
+            },
+            {
+              "id": "Dark:176",
+              "count": 1
+            },
+            {
+              "id": "Dark:1291",
+              "count": 2
+            },
+            {
+              "id": "Dark:2715",
+              "count": 2
+            },
+            {
+              "id": "Dark:775",
+              "count": 1
+            },
+            {
+              "id": "Dark:251",
+              "count": 3
+            },
+            {
+              "id": "Dark:1819",
+              "count": 2
+            },
+            {
+              "id": "Dark:2378",
+              "count": 1
+            },
+            {
+              "id": "Dark:508",
+              "count": 1
+            },
+            {
+              "id": "Dark:667",
+              "count": 1
+            },
+            {
+              "id": "Dark:617",
+              "count": 1
+            },
+            {
+              "id": "Dark:973",
+              "count": 1
+            },
+            {
+              "id": "Dark:1787",
+              "count": 1
+            },
+            {
+              "id": "Dark:2879",
+              "count": 1
+            },
+            {
+              "id": "Dark:1065",
+              "count": 4
+            },
+            {
+              "id": "Dark:2428",
+              "count": 4
+            },
+            {
+              "id": "Dark:1266",
+              "count": 4
+            },
+            {
+              "id": "Dark:2703",
+              "count": 1
+            },
+            {
+              "id": "Dark:1263",
+              "count": 2
+            },
+            {
+              "id": "Dark:892",
+              "count": 2
+            },
+            {
+              "id": "Dark:931",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Dark:40",
+              "count": 1
+            },
+            {
+              "id": "Dark:209",
+              "count": 1
+            },
+            {
+              "id": "Dark:485",
+              "count": 1
+            },
+            {
+              "id": "Dark:743",
+              "count": 1
+            },
+            {
+              "id": "Dark:927",
+              "count": 1
+            },
+            {
+              "id": "Dark:1851",
+              "count": 1
+            },
+            {
+              "id": "Dark:2097",
+              "count": 1
+            },
+            {
+              "id": "Dark:2197",
+              "count": 1
+            },
+            {
+              "id": "Dark:2552",
+              "count": 1
+            },
+            {
+              "id": "Dark:2774",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Die ultimative Macht des Imperiums",
+            "domain": "space",
+            "focus": "space",
+            "keyCards": [
+              "Dark:6635",
+              "Dark:2693",
+              "Dark:1703",
+              "Dark:2424",
+              "Dark:657",
+              "Dark:2358",
+              "Dark:6734",
+              "Dark:1060"
+            ],
+            "start": "Dark:6635",
+            "opening": "Death Star, Alderaan und Docking Bay 327 beginnen im Spiel. Suche Death-Star-Karten und stelle Gunner, Tarkin, Superlaser und Commence Primary Ignition für einen echten Schuss bereit.",
+            "main": "Die Vorderseite erlaubt Primary Ignition nur gegen bestimmte Systeme. Nach Alderaans Zerstörung liefern Star Destroyer günstigeren Flottenaufbau und stärkere System-Drains. Motti und Tarkin als Charaktere benötigen einen Platz an Bord.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        },
+        {
+          "theme": {
+            "id": "original-carbon-testing",
+            "name": "Carbon Chamber Testing mit Jabba’s Prize",
+            "description": "Boba und die Kopfgeldjäger testen Carbon-Freezing mit dem extern aufgebauten Jabba’s Prize.",
+            "cover": "Dark:6161"
+          },
+          "strategy": {
+            "start": "Dieses Objective als Startkarte wählen. Die benötigten Aufbaukarten gehören zu den 60 Karten; der Starting Effect und sein Zusatzstapel werden vor dem Aufbau vorbereitet.",
+            "opening": "Carbonite Chamber, Security Tower und Carbonite Chamber Console gehören zu den 60 Karten. Jabba’s Prize liegt als eigene externe Aufbaukarte daneben; das Objective baut den Gefangenen physisch auf.",
+            "tactics": "Halte die Kammer und bringe eine Eskorte mit einem Gefangenen zum Console-Test. Zuckuss Snare Rifle, We Have A Prisoner und IG-88 erweitern die Gefangenenoptionen. Jabba und seine Palace-Karten sichern die spätere Übergabe."
+          },
+          "startingLocations": [],
+          "cards": [
+            {
+              "id": "Dark:6161",
+              "count": 1
+            },
+            {
+              "id": "Dark:437",
+              "count": 1
+            },
+            {
+              "id": "Dark:457",
+              "count": 1
+            },
+            {
+              "id": "Dark:380",
+              "count": 1
+            },
+            {
+              "id": "Dark:458",
+              "count": 1
+            },
+            {
+              "id": "Dark:447",
+              "count": 1
+            },
+            {
+              "id": "Dark:225",
+              "count": 1
+            },
+            {
+              "id": "Dark:1359",
+              "count": 1
+            },
+            {
+              "id": "Dark:2446",
+              "count": 1
+            },
+            {
+              "id": "Dark:291",
+              "count": 2
+            },
+            {
+              "id": "Dark:703",
+              "count": 1
+            },
+            {
+              "id": "Dark:311",
+              "count": 1
+            },
+            {
+              "id": "Dark:2912",
+              "count": 2
+            },
+            {
+              "id": "Dark:2915",
+              "count": 2
+            },
+            {
+              "id": "Dark:10",
+              "count": 1
+            },
+            {
+              "id": "Dark:1248",
+              "count": 2
+            },
+            {
+              "id": "Dark:1644",
+              "count": 1
+            },
+            {
+              "id": "Dark:1645",
+              "count": 1
+            },
+            {
+              "id": "Dark:1676",
+              "count": 1
+            },
+            {
+              "id": "Dark:232",
+              "count": 1
+            },
+            {
+              "id": "Dark:878",
+              "count": 1
+            },
+            {
+              "id": "Dark:295",
+              "count": 1
+            },
+            {
+              "id": "Dark:1672",
+              "count": 2
+            },
+            {
+              "id": "Dark:2009",
+              "count": 1
+            },
+            {
+              "id": "Dark:2351",
+              "count": 1
+            },
+            {
+              "id": "Dark:290",
+              "count": 1
+            },
+            {
+              "id": "Dark:379",
+              "count": 1
+            },
+            {
+              "id": "Dark:87",
+              "count": 1
+            },
+            {
+              "id": "Dark:316",
+              "count": 1
+            },
+            {
+              "id": "Dark:2697",
+              "count": 1
+            },
+            {
+              "id": "Dark:1192",
+              "count": 1
+            },
+            {
+              "id": "Dark:1930",
+              "count": 1
+            },
+            {
+              "id": "Dark:1787",
+              "count": 1
+            },
+            {
+              "id": "Dark:2188",
+              "count": 1
+            },
+            {
+              "id": "Dark:2754",
+              "count": 5
+            },
+            {
+              "id": "Dark:1116",
+              "count": 3
+            },
+            {
+              "id": "Dark:522",
+              "count": 3
+            },
+            {
+              "id": "Dark:689",
+              "count": 3
+            },
+            {
+              "id": "Dark:2291",
+              "count": 2
+            },
+            {
+              "id": "Dark:1036",
+              "count": 2
+            },
+            {
+              "id": "Dark:1263",
+              "count": 2
+            },
+            {
+              "id": "Dark:931",
+              "count": 1
+            }
+          ],
+          "externalCards": [
+            {
+              "id": "Dark:40",
+              "count": 1
+            },
+            {
+              "id": "Dark:209",
+              "count": 1
+            },
+            {
+              "id": "Dark:485",
+              "count": 1
+            },
+            {
+              "id": "Dark:743",
+              "count": 1
+            },
+            {
+              "id": "Dark:927",
+              "count": 1
+            },
+            {
+              "id": "Dark:1851",
+              "count": 1
+            },
+            {
+              "id": "Dark:2097",
+              "count": 1
+            },
+            {
+              "id": "Dark:2197",
+              "count": 1
+            },
+            {
+              "id": "Dark:2552",
+              "count": 1
+            },
+            {
+              "id": "Dark:2774",
+              "count": 1
+            },
+            {
+              "id": "Dark:6435",
+              "count": 1
+            }
+          ],
+          "botPlan": {
+            "version": 1,
+            "name": "Carbon Chamber Testing mit Jabba’s Prize",
+            "domain": "ground",
+            "focus": "capture",
+            "keyCards": [
+              "Dark:6161",
+              "Dark:291",
+              "Dark:703",
+              "Dark:311",
+              "Dark:2912",
+              "Dark:10",
+              "Dark:1248",
+              "Dark:1644"
+            ],
+            "start": "Dark:6161",
+            "opening": "Carbonite Chamber, Security Tower und Carbonite Chamber Console gehören zu den 60 Karten. Jabba’s Prize liegt als eigene externe Aufbaukarte daneben; das Objective baut den Gefangenen physisch auf.",
+            "main": "Halte die Kammer und bringe eine Eskorte mit einem Gefangenen zum Console-Test. Zuckuss Snare Rifle, We Have A Prisoner und IG-88 erweitern die Gefangenenoptionen. Jabba und seine Palace-Karten sichern die spätere Übergabe.",
+            "fallback": "Halte eine bezahlbare Gruppe zusammen und ausreichend Force für Antworten bereit. Sichere zuerst einen eigenen Battleground; beginne einen Battle erst nach Prüfung von Power, Waffen und Destiny."
+          }
+        }
+      ]
+    }
+  }
+}

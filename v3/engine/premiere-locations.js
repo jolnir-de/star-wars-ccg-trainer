@@ -83,6 +83,7 @@ const PremiereLocations = (() => {
     let known = 0, uncertain = false;
     for (const {card} of entries(state, side).filter(entry => entry.slot === slot && !entry.unavailable)) {
       if (card.undercover) continue;
+      if((state.game?.cardRulesVersion??0)>=40&&state.game?.playFormat==='premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii-enhanced-original'&&card.cardIcons?.includes('Presence'))return true;
       if ((state.game?.cardRulesVersion??0)>=32&&['premiere-a-new-hope-hoth-dagobah','premiere-a-new-hope-hoth-dagobah-cloud-city'].includes(state.game?.playFormat)&&['Dark:9','Dark:1245'].includes(card.id)&&!units.textSuppressed(card))return true;
       if (card.presence === true || (state.game?.cardRulesVersion??0)>=31 && ['Light:1404','Dark:1950'].includes(card.id) && !units.textSuppressed(card)) return true;
       if (card.type && !['Character', 'Vehicle', 'Starship', 'Creature'].includes(card.type)&&!['Light:694','Dark:1274'].includes(state.locations[slot]?.id)) continue;
@@ -90,6 +91,8 @@ const PremiereLocations = (() => {
       if (Number.isFinite(value)) known += value;
       else uncertain = true;
     }
+    const override=typeof origAbilityOverride==='function'?origAbilityOverride(side,slot,known,'presence'):null;
+    if(override){known=override.value;uncertain=false;}
     return known >= 1 ? true : uncertain ? null : false;
   }
 
@@ -176,17 +179,17 @@ const PremiereLocations = (() => {
   function forceGeneration(state, side) {
     let count = 1, unknown = 0;
     state.locations.forEach((card, slot) => {
-      if (!card || effectsAt(state, slot).some(effect => effect.justiceMode === 'generation')) return;
-      const value = icons(state, slot, side);
+      if (!card || effectsAt(state, slot).some(effect => effect.justiceMode === 'generation') || typeof origGenerationSourceAllowed==='function'&&!origGenerationSourceAllowed(side,slot)) return;
+      const contextual=typeof origGenerationContextActive==='function'&&origGenerationContextActive(),value=contextual?PremiereLocations.icons(state,slot,side):icons(state,slot,side);
       if (value === null) unknown++;
-      else count += value;
+      else count += typeof origGenerationTerm==='function'?origGenerationTerm(side,slot,value,card):value;
     });
     for (const {card, slot, unavailable} of entries(state, side)) {
       const location = state.locations[slot];
-      if (!unavailable && card.id === 'Light:1593' && location &&
+      if (!unavailable && card.id === 'Light:1593' && location && (typeof origGenerationSourceAllowed!=='function'||origGenerationSourceAllowed(side,slot)) &&
           !effectsAt(state, slot).some(effect => effect.justiceMode === 'generation') &&
           !(state.game?.cardRulesVersion >= 7 && units.textSuppressed(card)) &&
-          (system(location) || region(location) !== 'Tatooine')) count++;
+          (system(location) || region(location) !== 'Tatooine')) count+=typeof origGenerationTerm==='function'?origGenerationTerm(side,slot,1,card):1;
     }
     return {count, unknown};
   }

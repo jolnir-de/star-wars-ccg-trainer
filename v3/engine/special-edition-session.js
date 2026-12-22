@@ -1,6 +1,6 @@
 'use strict';
-const seEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=36&&[SpecialEditionRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT].includes(currentGame()?.playFormat);
-const seGameEnabled=()=>!!currentGame()&&(currentGame().cardRulesVersion??0)>=36&&[SpecialEditionRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT].includes(currentGame().playFormat);
+const seEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=36&&[SpecialEditionRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT,PremiereData.ORIGINAL_FORMAT].includes(currentGame()?.playFormat);
+const seGameEnabled=()=>!!currentGame()&&(currentGame().cardRulesVersion??0)>=36&&[SpecialEditionRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor','premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT,PremiereData.ORIGINAL_FORMAT].includes(currentGame().playFormat);
 const seTitle=SpecialEditionRules.title,seOwn=ccOwn,seUnits=ccUnits,seLive=ccText;
 let seCatalog=[],seUpdating=false;
 const seProviders=[],seResponses=[],seTiming=[],seContinuousProviders=[];
@@ -24,7 +24,7 @@ const seEffects=(id,side)=>seTable().filter(e=>(!id||e.card.id===id)&&(!side||se
 const sePlanet=(card,planet)=>sitePlanet(card)===planet||isSystem(card)&&locationTitle(card)===planet||Number.isInteger(card?.dagobahSystemSlot)&&locationTitle(state.locations[card.dagobahSystemSlot])===planet||!!card&&(CloudCityRules.city(card)||CloudCityRules.cloud(card))&&ccPlanet(card)===planet;
 const seOnPlanet=(slot,planet)=>(isSite(state.locations[slot])||CloudCityRules.cloud(state.locations[slot]))&&sePlanet(state.locations[slot],planet);
 const seSystem=slot=>isSystem(state.locations[slot])?slot:state.locations.findIndex(c=>isSystem(c)&&sePlanet(state.locations[slot],locationTitle(c)));
-const seBattleground=slot=>{const c=state.locations[slot];return !!c&&!c.blownAway&&!c.collapsed&&((PremiereLocations.icons(state,slot,'Light')??0)>0)&&((PremiereLocations.icons(state,slot,'Dark')??0)>0)&&!HothRules.shielded(state,slot);};
+const seBattleground=slot=>{if(typeof origRaceArenaClosed==='function'&&origRaceArenaClosed(slot))return false;const c=state.locations[slot];return !!c&&!c.blownAway&&!c.collapsed&&((PremiereLocations.icons(state,slot,'Light')??0)>0)&&((PremiereLocations.icons(state,slot,'Dark')??0)>0)&&!HothRules.shielded(state,slot);};
 const seControl=(side,slot)=>PremiereLocations.control(state,side,slot,cardAbility)===true;
 const seOccupy=(side,slot)=>PremiereLocations.occupy(state,side,slot,cardAbility)===true;
 const sePrintedSide=(slot,side)=>PremiereLocations.printedSide(state,slot,side);
@@ -58,7 +58,7 @@ function seOperativeControl(game,side,slot,ability){
  if(!seEnabled()||game!==state)return true;
  return seUnits().some(e=>e.side===side&&e.slot===slot&&!e.unavailable&&!e.card.undercover&&
   !(SpecialEditionRules.operative(e.card)&&SpecialEditionRules.matchingPlanet(e.card)===sitePlanet(state.locations[slot]))&&
-  (e.card.presence===true||Number(ability(e.card))>0));
+  (e.card.presence===true||typeof origIntrinsicPresence==='function'&&origIntrinsicPresence(e.card)||Number(ability(e.card))>0));
 }
 const seUnitBase={ability:battleAbilityAt,deploy:characterLocationAllowed,travel:travelOptions};
 battleAbilityAt=function(card,slot,...args){if(seEnabled()&&SpecialEditionRules.matchingPlanet(card)===sitePlanet(state.locations[slot]))return V3CombatTrace.fixed('ability',card.ability??0,0,card,'Operative: keine Ability zur Battle Destiny auf dem passenden Planeten');return seUnitBase.ability(card,slot,...args);};

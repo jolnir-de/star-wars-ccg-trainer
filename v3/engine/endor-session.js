@@ -1,6 +1,6 @@
 'use strict';
-const enEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=37&&[EndorRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT].includes(currentGame()?.playFormat);
-const enGameEnabled=()=>!!currentGame()&&(currentGame().cardRulesVersion??0)>=37&&[EndorRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT].includes(currentGame()?.playFormat);
+const enEnabled=()=>!!state&&(currentGame()?.cardRulesVersion??0)>=37&&[EndorRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT,PremiereData.ORIGINAL_FORMAT].includes(currentGame()?.playFormat);
+const enGameEnabled=()=>!!currentGame()&&(currentGame().cardRulesVersion??0)>=37&&[EndorRules.FORMAT,'premiere-a-new-hope-hoth-dagobah-cloud-city-jabbas-palace-special-edition-endor-death-star-ii',PremiereData.ENHANCED_FORMAT,PremiereData.ORIGINAL_FORMAT].includes(currentGame()?.playFormat);
 const enOwn=seOwn,enUnits=ccUnits,enOwner=seOwner,enEntry=ccEntry,enLive=ccText,enTitle=EndorRules.title;
 let enCatalog=[],enUpdating=false;
 const enProviders=[],enResponses=[],enTiming=[],enContinuousProviders=[];

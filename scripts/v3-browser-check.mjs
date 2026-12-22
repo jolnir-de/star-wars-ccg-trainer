@@ -47,7 +47,7 @@ test('Parallel V2/V3 games retain isolated saves, preferences, data, imports and
   assert.equal(JSON.parse(v3.saved).version,3);assert.equal(await page.evaluate(()=>localStorage.getItem('swccg.v2.autosave')),v2.saved);
   assert.equal(requests.some(url=>/^\/(?:engine|data)\//.test(new URL(url).pathname)),false,'V3 uses its own game modules and catalogs');
   assert.equal(requests.some(url=>/^\/v3\/(?:engine|data)\/.*(?:hoth|dagobah|cloud-city|jabbas-palace|collector-)/.test(new URL(url).pathname)),false,'later-edition game data remain lazy; visible cover art is allowed');
-  assert.match(await page.locator('.variant-notice').innerText(),/Entwicklungsversion/);
+  assert.match(await page.locator('.variant-notice').innerText(),/Dein Spiel · Dein Lerntempo/);
   await page.locator('.variant-notice').screenshot({path:'.hosting-qa-v3-preview-notice.png'});
   await page.locator('#tableViewChoice').selectOption('table');
   assert.equal(await page.evaluate(()=>importScenario(localStorage.getItem('swccg.v2.autosave'))),false,'V3 rejects a V2 import');

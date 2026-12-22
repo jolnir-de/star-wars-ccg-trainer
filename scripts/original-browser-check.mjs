@@ -22,6 +22,7 @@ test('all sixteen Original decks start with physical extras; own stack UI, edito
    const rivalSide=side==='Light'?'Dark':'Light',rival=definitions[rivalSide][(index+3)%8],sample={side,deck:definition.theme.id,rival:rival.theme.id,expected:120+definition.externalCards.reduce((n,r)=>n+r.count,0)+rival.externalCards.reduce((n,r)=>n+r.count,0)};
    await page.goto(origin+'/v3.html');await page.waitForFunction(()=>!document.querySelector('#start').disabled);
    if(side==='Light'&&index===0)assert.equal(requests.some(p=>/\/v3\/(engine|data|assets)\/original/.test(p)),false,'Original rules remain lazy at first startup');
+   if(side==='Light'&&index===0){const details=await page.evaluate(async()=>{await ensureOriginalCatalog();return {text:cardTextDetails(originalCatalog.find(c=>c.id==='Dark:6435')),rulesLoaded:typeof OriginalRules!=='undefined'};});assert.match(details.text,/V3 · Originalkarten bis Theed Palace/);assert.match(details.text,/Vorderseite · Deutsche Erklärung/);assert.equal(details.rulesLoaded,false,'Catalog inspection does not load the optional game engine');}
    await page.evaluate(()=>localStorage.setItem('swccg.v2.autosave','preserve-v2-save'));
    await page.locator('#launchSides [data-side="'+side.toLowerCase()+'"]').click();
    assert.equal(await page.locator('[data-deck-format="'+format+'"] [data-deck]').count(),8);
@@ -29,6 +30,7 @@ test('all sixteen Original decks start with physical extras; own stack UI, edito
    await page.waitForFunction(format=>!!formatDeckChoices?.[format],format).catch(async e=>{throw Error(e.message+' '+JSON.stringify({errors,hint:await page.locator('#playFormatHint').innerText(),recent:requests.slice(-12)}));});
    assert.equal(await page.evaluate(()=>origCatalog.length),2517);
    const invalid=await page.evaluate(()=>{const fail=[];for(const side of ['Light','Dark'])for(const c of formatDeckChoices[originalFormat][side.toLowerCase()].filter(c=>c.deck.theme?.id.startsWith('original-'))){const d=c.definition,result=V3Decks.validate({name:d.theme.name,side,format:originalFormat,cards:d.cards,startingLocations:d.startingLocations,externalCards:d.externalCards});if(!result.valid)fail.push({id:d.theme.id,errors:result.errors});}return fail;});assert.deepEqual(invalid,[],'new themes validate in real editor');
+   if(index===0){await page.evaluate(sample=>showStarterDeck(sample.side.toLowerCase(),sample.deck,originalFormat),sample);assert.match(await page.locator('#starterDeckTitle').innerText(),/60 Karten · 10 Zusatzkarten/);assert.match(await page.locator('#starterDeckCards').innerText(),/Zusatzstapel und Aufbaukarten/);assert.ok(await page.locator('#starterDeckCards .deck-card-link').count()>definition.cards.length);await page.locator('#starterDeckDialog').evaluate(e=>e.close());}
    await page.evaluate(sample=>{el('autoBot').checked=false;el('autoBot').dispatchEvent(new Event('change'));el('autoBotDeck').checked=false;renderLaunch();const side=sample.side==='Light'?'dark':'light';deckSelector(side).value=deckId(formatDeckChoices[originalFormat][side].find(d=>d.deck.theme?.id===sample.rival).deck);},sample);
    await page.locator('#start').click();
    await page.evaluate(()=>{
@@ -62,6 +64,9 @@ test('all sixteen Original decks start with physical extras; own stack UI, edito
   assert.equal(await page.evaluate(()=>V3Decks.validate(V3DeckEditor.snapshot()).valid),true);
   assert.equal(await page.evaluate(()=>JSON.stringify({seed:currentGame().seed,ids:OriginalPhysicalInventory.collect(state).ids})),matchBeforeEditor);
   await page.evaluate(()=>closeDeckEditor());
+  await page.evaluate(()=>inspectDeckCard('Dark:6435'));
+  assert.match(await page.locator('#cardInspectorBody').innerText(),/Vorderseite · Deutsche Erklärung/);
+  assert.doesNotMatch(await page.locator('#cardInspectorBody').innerText(),/[07]-Seite · Deutsche Erklärung/);
   assert.equal(new Set(requests.filter(p=>/\/v3\/engine\/original-all\./.test(p))).size,1);assert.deepEqual(errors,[]);
  }finally{await browser?.close();if(server?.listening)await new Promise(resolve=>server.close(resolve));assert.ok(resolve(output).startsWith(resolve(tmpdir())+sep));await rm(output,{recursive:true,force:true});}
 });

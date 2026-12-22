@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "source": "swccgpc/swccg-card-json",
+  "revision": "65cd150d20634447a5499d763ac324436158c7a8",
+  "inputSha256": {
+    "Light": "bff27dcde1cad712c6fce6f3fddc17d062bf25ade60a2720ccc5977adcb38c32",
+    "Dark": "e153c31cf67846e4536581e59c4975dc6e9d7cc6abf5a4bc6170bedae3163539"
+  },
+  "sourceDigest": "c321fd5104150bc072b808010dcd4429c3ee887b79902e6e4d5cc5e9ccb601d0",
+  "verifiedCards": 613,
+  "missing": [],
+  "unexpected": [],
+  "rawRecordsMatch": true,
+  "counts": [
+    {
+      "set": "101",
+      "name": "premiere-2-player",
+      "cards": 6
+    },
+    {
+      "set": "102",
+      "name": "jedi-pack",
+      "cards": 10
+    },
+    {
+      "set": "103",
+      "name": "rebel-leader",
+      "cards": 2
+    },
+    {
+      "set": "104",
+      "name": "esb-2-player",
+      "cards": 7
+    },
+    {
+      "set": "106",
+      "name": "official-tournament-sealed-deck",
+      "cards": 18
+    },
+    {
+      "set": "111",
+      "name": "third-anthology",
+      "cards": 6
+    },
+    {
+      "set": "112",
+      "name": "jabbas-palace-sealed-deck",
+      "cards": 20
+    },
+    {
+      "set": "10",
+      "name": "reflections-ii",
+      "cards": 54
+    },
+    {
+      "set": "11",
+      "name": "tatooine",
+      "cards": 90
+    },
+    {
+      "set": "12",
+      "name": "coruscant",
+      "cards": 180
+    },
+    {
+      "set": "13",
+      "name": "reflections-iii",
+      "cards": 100
+    },
+    {
+      "set": "14",
+      "name": "theed-palace",
+      "cards": 120
+    }
+  ],
+  "excluded": [
+    {
+      "id": "Light:5352",
+      "title": "•Artoo, Brave Little Droid (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5393",
+      "title": "•Boss Nass (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5541",
+      "title": "•General Jar Jar (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5710",
+      "title": "•Mace Windu (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5714",
+      "title": "•Mace Windu, Jedi Master (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5729",
+      "title": "•Master Qui-Gon (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5766",
+      "title": "•Obi-Wan Kenobi, Padawan Learner (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5787",
+      "title": "•Padme Naberrie (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5792",
+      "title": "•Panaka, Protector Of The Queen (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5812",
+      "title": "•Queen Amidala (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5813",
+      "title": "•Queen Amidala, Ruler Of Naboo (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5814",
+      "title": "•Qui-Gon Jinn (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5815",
+      "title": "•Qui-Gon Jinn's Lightsaber (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5907",
+      "title": "•Senator Palpatine (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5930",
+      "title": "•Supreme Chancellor Valorum (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:5976",
+      "title": "•Threepio With His Parts Showing (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Light:6041",
+      "title": "•Yoda, Senior Council Member (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6105",
+      "title": "•Aurra Sing (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6219",
+      "title": "•Darth Maul (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6221",
+      "title": "•Darth Maul, Young Apprentice (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6222",
+      "title": "•Darth Sidious (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6365",
+      "title": "Hyperoute Navigation Chart",
+      "reason": "non-playable-game-aid"
+    },
+    {
+      "id": "Dark:6516",
+      "title": "•Maul's Sith Infiltrator (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6548",
+      "title": "•Nute Gunray, Neimoidian Viceroy (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6608",
+      "title": "•Rune Haako, Legal Counsel (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6620",
+      "title": "•Sebulba (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6695",
+      "title": "•The Phantom Menace (AI)",
+      "reason": "alternate-art"
+    },
+    {
+      "id": "Dark:6748",
+      "title": "•Watto (AI)",
+      "reason": "alternate-art"
+    }
+  ]
+}

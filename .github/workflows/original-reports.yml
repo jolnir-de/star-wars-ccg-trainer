@@ -16,15 +16,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate the actual opening and complete-match reports
-        run: |
-          node scripts/v3-deck-audit.mjs
-          node scripts/v3-deck-matches.mjs
-          node scripts/special-edition-matches.mjs
-          node scripts/endor-matches.mjs
-          node scripts/death-star-ii-matches.mjs
-          node scripts/enhanced-matches.mjs
-          node scripts/original-matches.mjs
+      - name: Verify all eight Original matches first
+        run: node scripts/original-matches.mjs
+      - name: Regenerate 12288 opening samples
+        if: ${{ !contains(github.event.head_commit.message, '[original-only]') }}
+        run: node scripts/v3-deck-audit.mjs
+      - name: Regenerate 48 existing-format matches
+        if: ${{ !contains(github.event.head_commit.message, '[original-only]') }}
+        run: node scripts/v3-deck-matches.mjs
+      - name: Regenerate Special Edition matches
+        if: ${{ !contains(github.event.head_commit.message, '[original-only]') }}
+        run: node scripts/special-edition-matches.mjs
+      - name: Regenerate Endor matches
+        if: ${{ !contains(github.event.head_commit.message, '[original-only]') }}
+        run: node scripts/endor-matches.mjs
+      - name: Regenerate Death Star II matches
+        if: ${{ !contains(github.event.head_commit.message, '[original-only]') }}
+        run: node scripts/death-star-ii-matches.mjs
+      - name: Regenerate Enhanced matches
+        if: ${{ !contains(github.event.head_commit.message, '[original-only]') }}
+        run: node scripts/enhanced-matches.mjs
       - name: Preserve generated reports for review and local commit
         if: always()
         uses: actions/upload-artifact@v4
@@ -38,4 +49,7 @@ jobs:
             docs/death-star-ii-matches.json
             docs/enhanced-matches.json
             docs/original-matches.json
+            dist/original-matches.json
+            dist/original-match-progress.json
+            dist/original-match-unfinished-state-*.json
           retention-days: 7

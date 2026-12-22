@@ -64,6 +64,7 @@ export const originalModules=[
   "v3/engine/original-reflections-ii-orders.js",
   "v3/engine/original-reflections-ii-prize.js",
   "v3/engine/original-reflections-ii-units.js",
+  "v3/engine/original-reflections-ii-wys-actions.js",
   "v3/engine/original-reflections-iii-battle-events.js",
   "v3/engine/original-reflections-iii-combat.js",
   "v3/engine/original-reflections-iii-destiny-effects.js",
